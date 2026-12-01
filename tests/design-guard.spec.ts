@@ -16,14 +16,8 @@ const ROOT = path.resolve(__dirname, '..');
 
 // Customer-facing production pages. design-system.html is exempt where noted
 // (it documents the rules and uses em-dashes as internal label separators).
-const PRODUCTION_PAGES = [
-  'index.html',
-  'training/index.html',
-  'scopeful/index.html',
-  'jobs/index.html',
-  'et/index.html',
-  '404.html',
-];
+// One list for every gate: these guards and the Lighthouse gate (scripts/lighthouse-gate.mjs).
+const PRODUCTION_PAGES: string[] = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/production-pages.json'), 'utf8'));
 
 const read = (rel: string) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const stripComments = (html: string) => html.replace(/<!--[\s\S]*?-->/g, '');

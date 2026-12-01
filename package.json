@@ -15,8 +15,9 @@
     "test:visual:update": "playwright test --config=playwright.config.ts --update-snapshots",
     "test:a11y": "playwright test --config=playwright.config.ts --grep @a11y",
     "test:security": "playwright test --config=playwright.config.ts --grep @security",
-    "test:lighthouse": "lhci autorun",
-    "serve": "npx serve -l 8080 ."
+    "test:lighthouse": "node scripts/lighthouse-gate.mjs",
+    "serve": "npx serve -l 8080 .",
+    "build:site": "node scripts/extract-tokens.mjs && npx --yes esbuild@0.24.2 css/styles.css --minify --outfile=css/styles.css --allow-overwrite --log-level=warning && node scripts/cache-bust.mjs"
   },
   "repository": {
     "type": "git",
@@ -33,13 +34,13 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.10.0",
     "@google-analytics/data": "^4.0.0",
-    "@lhci/cli": "^0.14.0",
     "@playwright/test": "^1.50.0",
     "@types/node": "^20.0.0",
     "dotenv": "^17.3.1",
     "google-ads-api": "^23.0.0",
     "googleapis": "^171.4.0",
     "htmlhint": "^1.9.1",
+    "lighthouse": "^13.6.0",
     "serve": "^14.2.0",
     "stylelint": "^17.2.0",
     "stylelint-config-standard": "^40.0.0",
