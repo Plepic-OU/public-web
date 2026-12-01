@@ -11,22 +11,27 @@ if (dnt === '1' || dnt === 'yes') return;
 // localhost from US servers, and were most of GA4's sessions.
 if (!/(^|\.)plepic\.com$/.test(location.hostname)) return;
 
-// The tag (~350 KB with the Ads tag it pulls in) loads once the page is idle, so
-// it no longer competes with first paint. gtag() calls below queue in dataLayer
-// meanwhile and send when it arrives; only a visitor who leaves within the first
-// seconds goes unrecorded.
+// The tag (~350 KB with the Ads tag it pulls in) loads at the visitor's first
+// interaction, or 5 s after load, whichever comes first. Parsed during page load
+// it blocks the main thread for 100-450 ms on a slow phone and costs the
+// Lighthouse 100 gate its performance score. gtag() calls below queue in
+// dataLayer meanwhile and send when it arrives; a visitor who leaves within
+// those seconds without touching the page goes unrecorded.
+var tagRequested = false;
 function loadTag() {
+  if (tagRequested) return;
+  tagRequested = true;
   var tag = document.createElement('script');
   tag.async = true;
   tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-65CCEV6RS9';
   document.head.appendChild(tag);
 }
-function whenIdle() {
-  if ('requestIdleCallback' in window) requestIdleCallback(loadTag, { timeout: 3000 });
-  else setTimeout(loadTag, 1500);
-}
-if (document.readyState === 'complete') whenIdle();
-else window.addEventListener('load', whenIdle, { once: true });
+['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function(type) {
+  window.addEventListener(type, loadTag, { once: true, passive: true });
+});
+function afterLoad() { setTimeout(loadTag, 5000); }
+if (document.readyState === 'complete') afterLoad();
+else window.addEventListener('load', afterLoad, { once: true });
 
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
