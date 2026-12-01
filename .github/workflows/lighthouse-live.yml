@@ -1,0 +1,37 @@
+name: lighthouse-live
+
+# The ci lighthouse gate, run on plepic.com itself after every deploy and every
+# morning. scripts/tracking.js loads Google's tags only on plepic.com, so this
+# is the one place their effect on the score is measured. A red run emails.
+on:
+  workflow_run:
+    workflows: ["Deploy to GitHub Pages"]
+    types: [completed]
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+jobs:
+  lighthouse-live:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Wait until plepic.com serves this commit
+        # GitHub Pages caches for 10 minutes; measure the deploy, not the page before it.
+        run: |
+          npm run build:site
+          for i in $(seq 1 60); do
+            curl -s https://plepic.com/ -o live.html && cmp -s live.html index.html && exit 0
+            sleep 15
+          done
+          echo "plepic.com did not serve this commit's index.html within 15 minutes"
+          exit 1
+      - run: npm run test:lighthouse -- https://plepic.com

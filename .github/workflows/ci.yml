@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main]
 
-# Job ids below (lint, tests, claims) are the required status checks on main.
+# Job ids below (lint, tests, claims, lighthouse) are the required status checks on main.
 # Renaming a job or adding a `name:` field changes the check context and
 # silently unblocks — or permanently blocks — merges. Keep the ids exact.
 
@@ -50,3 +50,22 @@ jobs:
       - run: node scripts/check-claims.mjs
         env:
           BASE_REF: ${{ github.base_ref }}
+
+  lighthouse:
+    # Every production page must score 100 in all four Lighthouse categories,
+    # mobile and desktop, on the built site. Lighthouse 13 needs Node 22.19+.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build:site
+      - run: |
+          npx serve -l 8080 . > /dev/null 2>&1 &
+          until curl -sf http://localhost:8080/ > /dev/null; do sleep 1; done
+          npm run test:lighthouse

@@ -32,7 +32,11 @@ window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-65CCEV6RS9');
-gtag('config', 'AW-17874572217');
+// No Ads page view on load: it sets a third-party doubleclick cookie, which
+// fails Lighthouse Best Practices, and no campaign targets a remarketing list.
+// The config still stores the gclid, so the click conversions below keep
+// their attribution.
+gtag('config', 'AW-17874572217', { send_page_view: false });
 
 // Conversion tracking (GA4 events + Google Ads conversions).
 // Values are modeled intent. The registration form carries the seat price,
