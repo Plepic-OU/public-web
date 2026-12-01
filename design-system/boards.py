@@ -1221,6 +1221,7 @@ comp_body = """  <div class="board">
     <div class="grid3">
       <div><h3>The box is optional</h3><p>Most things are a rule and some space. Use a panel only when content must lift off the page.</p></div>
       <div><h3>Judge a flourish at its count</h3><p>Craft on one specimen is noise across a row. Judge a flourish at the number it ships.</p></div>
+      <div><h3>A photograph carries its claim</h3><p>A photograph that is not a face comes with the headline it proves. It skips <span class="mono">--photo-grade</span>, which is for faces, and a licensed one shows its credit under the frame.</p></div>
     </div>
   </div>""" % (
     "".join(btn_row(c, spec, use) for c, spec, use in BTN_SIZES),
