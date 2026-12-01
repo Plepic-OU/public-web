@@ -1468,6 +1468,97 @@ p:last-child {
   margin-bottom: var(--space-lg);
 }
 
+/* Why Claude Code: the deck's harness slide. Frame and panel share one grid
+   cell, so the panel sits on the photo's lower left, clear of the horse's head,
+   with no absolute positioning. The credit is a CC BY 4.0 licence term. */
+.harness-section {
+  background: var(--bg);
+  scroll-margin-top: var(--header-height);
+}
+
+.harness-figure {
+  display: grid;
+  margin: 0;
+}
+
+.harness-frame {
+  grid-area: 1 / 1;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.harness-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.harness-panel {
+  grid-area: 1 / 1;
+  align-self: end;
+  justify-self: start;
+  width: min(520px, 46%);
+  margin: var(--space-xl);
+  padding: var(--space-xl);
+  background: var(--bg);
+  border-radius: 14px;
+}
+
+.harness-panel h2 {
+  margin: 0;
+  text-wrap: balance;
+}
+
+.harness-credit {
+  grid-area: 2 / 1;
+  margin: var(--space-sm) 0 0;
+  text-align: right;
+}
+
+.harness-credit,
+.harness-sign {
+  font-size: 0.9rem;
+  color: var(--text-3);
+}
+
+.harness-text {
+  max-width: 38rem;
+  margin-top: var(--space-lg);
+}
+
+.harness-text p {
+  text-wrap: pretty;
+}
+
+.harness-text .harness-sign {
+  margin-top: var(--space-sm);
+}
+
+/* Phones and tablets: the panel would cover the horse, so it leaves the photo
+   and follows the credit, which stays a caption under the frame. Measured:
+   at 1024px a 46% panel already reaches the horse's nose. */
+@media (max-width: 1100px) {
+  .harness-frame img {
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    object-position: 30% center;
+  }
+
+  .harness-credit {
+    text-align: left;
+  }
+
+  .harness-panel {
+    grid-area: 3 / 1;
+    width: auto;
+    margin: var(--space-lg) 0 0;
+    padding: 0;
+    background: none;
+    border-radius: 0;
+  }
+}
+
 @media (min-width: 769px) {
   .offering-rows .proposal-doc-row {
     grid-template-columns: 160px 1fr;
