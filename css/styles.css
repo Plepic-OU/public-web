@@ -1483,9 +1483,25 @@ p:last-child {
 
 .harness-frame {
   grid-area: 1 / 1;
+  position: relative;
+  container-type: inline-size;
   border-radius: 16px;
   overflow: hidden;
   border: 1px solid var(--border);
+}
+
+/* Fractions of the photo keep the label on the hindquarters, above the reins. */
+.harness-llm {
+  position: absolute;
+  left: 78%;
+  top: 46%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 5cqw;
+  line-height: 1;
+  color: var(--surface);
+  pointer-events: none;
 }
 
 .harness-frame img {
@@ -1543,6 +1559,11 @@ p:last-child {
     aspect-ratio: 3 / 2;
     object-fit: cover;
     object-position: 30% center;
+  }
+
+  /* The 3:2 crop at 30% drops 4.7% of the photo's width on the left. */
+  .harness-llm {
+    left: 86.9%;
   }
 
   .harness-credit {
