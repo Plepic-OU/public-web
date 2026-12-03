@@ -444,4 +444,19 @@ test.describe('design guard @design-guard', () => {
       }
     }
   });
+
+  test('harness band: the headline panel paints above the photo', async ({ page }) => {
+    // Frame and panel share one grid cell; a positioned frame paints over an
+    // unstacked panel, and screenshots of the frame alone never show it.
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+    const headline = page.locator('.harness-panel h2');
+    await headline.scrollIntoViewIfNeeded();
+    const onTop = await headline.evaluate((h) => {
+      const r = h.getBoundingClientRect();
+      const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      return !!hit && h.closest('.harness-panel')!.contains(hit);
+    });
+    expect(onTop, 'the harness photo covers the "A harness turns raw power into work" panel; keep z-index on .harness-panel').toBe(true);
+  });
 });
