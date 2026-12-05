@@ -9,16 +9,16 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="robots" content="noindex">
 
-  <title>Mauritius water: where to start | Plepic</title>
+  <title>Exploring Mauritius water: where does it go? | Plepic</title>
 
   <!-- Google Analytics + Google Ads -->
   <script src="/scripts/tracking.js"></script>
 
-  <meta name="description" content="Mauritius loses 60% of the water it produces. An outside engineer's proposal for where to start: measure first, in the East zone.">
+  <meta name="description" content="Mauritius loses 60% of the water it produces. An outside look, from public data, at where the water goes and what measuring it would show.">
 
   <!-- Open Graph -->
-  <meta property="og:title" content="Mauritius water: where to start | Plepic">
-  <meta property="og:description" content="Mauritius loses 60% of the water it produces. An outside engineer's proposal for where to start: measure first, in the East zone.">
+  <meta property="og:title" content="Exploring Mauritius water: where does it go? | Plepic">
+  <meta property="og:description" content="Mauritius loses 60% of the water it produces. An outside look, from public data, at where the water goes and what measuring it would show.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://plepic.com/mu/water/">
   <meta property="og:image" content="https://plepic.com/images/plepic-og.png">
@@ -36,8 +36,8 @@
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Mauritius water: where to start | Plepic">
-  <meta name="twitter:description" content="Mauritius loses 60% of the water it produces. An outside engineer's proposal for where to start: measure first, in the East zone.">
+  <meta name="twitter:title" content="Exploring Mauritius water: where does it go? | Plepic">
+  <meta name="twitter:description" content="Mauritius loses 60% of the water it produces. An outside look, from public data, at where the water goes and what measuring it would show.">
   <meta name="twitter:image" content="https://plepic.com/images/plepic-og.png">
 
   <!-- PWA / Mobile -->
@@ -83,10 +83,18 @@
     @media (min-width: 1024px) {
       .mw-hero-after { grid-template-columns: 1fr 1fr; }
     }
+    @media (min-width: 901px) {
+      .mw-hero { position: relative; padding-top: var(--header-height); }
+      .mw-hero > .container:first-child { position: absolute; z-index: 2; left: 0; right: 0; top: calc(var(--header-height) + var(--space-lg)); pointer-events: none; }
+      .mw-hero-copy { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; gap: var(--space-sm); max-width: 25rem; padding: 0; }
+      .mw-hero-copy h1 { font-size: 2.2rem; line-height: 1.15; }
+      .mw-stage .mw-story { top: 13.5rem; align-content: start; }
+      .mw-stage .mw-caption, .mw-stage .mw-next { align-self: start; }
+    }
     .mw-notice { display: none; position: absolute; left: var(--sl); top: var(--space-md); max-width: 24rem; margin: 0; padding: 0 0.4rem; font: 400 0.8rem/1.45 var(--font-body); color: var(--text-2); background: rgb(from var(--bg) r g b / 0.88); }
     .mw-stage.is-static .mw-notice-static { display: block; }
     @media (prefers-reduced-motion: reduce) { .mw-stage:not(.is-static) .mw-notice-motion { display: block; } }
-    .mw-stage { --sl: max(var(--space-xl), calc((100cqi - var(--max-width)) / 2 + var(--space-xl))); --story: calc(var(--sl) + clamp(15rem, 26cqi, 25rem)); --cw: calc(100cqi - var(--story)); position: relative; container-type: size; height: clamp(520px, calc(100svh - var(--header-height) - 5.2rem), 880px); overflow: hidden; background: var(--bg); }
+    .mw-stage { --mw-water: #2a6fb0; --mw-water-light: #3f8fdb; --mw-water-deep: #1c4f82; --sl: max(var(--space-xl), calc((100cqi - var(--max-width)) / 2 + var(--space-xl))); --story: calc(var(--sl) + clamp(15rem, 26cqi, 25rem)); --cw: calc(100cqi - var(--story)); position: relative; container-type: size; height: clamp(560px, calc(100svh - var(--header-height)), 900px); overflow: hidden; background: var(--bg); }
     .mw-still, .mw-canvas, .mw-labels { position: absolute; top: 0; left: var(--story); width: var(--cw); height: 100cqb; }
     .mw-still img { position: absolute; inset: 0; width: var(--cw); height: 100cqb; }
     .mw-still img { object-fit: contain; }
@@ -106,10 +114,10 @@
     .mw-lb-village { color: var(--text-2); }
     .mw-lb-res span, .mw-lb-zone span { text-shadow: none; }
     .mw-lb-res b, .mw-lb-res i, .mw-lb-zone b, .mw-lb-zone i { display: table; margin: 0 auto; padding: 0 4px; background: rgb(from var(--bg) r g b / 0.90); }
-    .mw-lb-res b { color: var(--green-dark); }
+    .mw-lb-res b { color: var(--mw-water-deep); }
     .mw-lb-prev { display: none !important; }
     .mw-lb.is-hot .mw-lb-prev { display: table !important; }
-    .mw-readout { position: absolute; top: var(--space-lg); right: var(--space-xl); display: grid; justify-items: end; text-align: right; opacity: 0; transition: opacity var(--dur-settle) var(--ease-settle); pointer-events: none; }
+    .mw-readout { position: absolute; top: var(--space-sm); right: var(--space-xl); display: grid; justify-items: end; text-align: right; opacity: 0; transition: opacity var(--dur-settle) var(--ease-settle); pointer-events: none; }
     .mw-readout.is-on { opacity: 1; }
     .mw-readout-num { font: 700 clamp(2.6rem, 2rem + 2.6vw, 4.4rem)/1 var(--font-mono); letter-spacing: -0.03em; color: var(--accent); }
     .mw-readout-text { font: 500 1.15rem/1.4 var(--font-body); color: var(--text-2); }
@@ -133,6 +141,7 @@
     .mw-next li { counter-increment: mw-next; display: grid; grid-template-columns: 2rem 1fr; font: 400 1.05rem/1.4 var(--font-body); color: var(--text-2); }
     .mw-next li::before { content: counter(mw-next); font: 700 1.25rem/1.25 var(--font-mono); color: var(--text); }
     .mw-next li b { display: block; font: 600 1.2rem/1.25 var(--font-body); color: var(--text); }
+    .mw-next-note { margin: 0 0 var(--space-sm); font: 400 1rem/1.45 var(--font-body); color: var(--text-2); }
     .mw-next a { font: 600 1.05rem/1.4 var(--font-body); }
     .mw-caption.is-on { opacity: 1; }
     .mw-controls { position: absolute; right: var(--space-xl); bottom: var(--space-md); display: flex; align-items: flex-end; gap: var(--space-lg); opacity: 0; transition: opacity var(--dur-settle) var(--ease-settle); }
@@ -156,11 +165,12 @@
     .mw-stage.is-seek * { transition: none !important; }
     .mw-stage.is-bare > :not(.mw-canvas) { display: none; }
     .mw-stage.is-bare .mw-canvas { -webkit-mask-image: none; mask-image: none; }
-    @media (max-width: 700px) {
-      .mw-stage { --band: 28.5rem; --story: 0px; --sl: var(--space-md); height: calc(clamp(300px, 42svh, 390px) + var(--band)); }
+    .mw-hero:has(.mw-stage.is-bare) .mw-hero-copy { visibility: hidden; }
+    @media (max-width: 900px) {
+      .mw-stage { --band: 32rem; --story: 0px; --sl: var(--space-md); height: calc(clamp(300px, 42svh, 390px) + var(--band)); }
       .mw-still, .mw-still img, .mw-canvas, .mw-labels { height: calc(100cqb - var(--band)); }
       .mw-canvas { -webkit-mask-image: none; mask-image: none; }
-      .mw-story { left: var(--space-md); right: var(--space-md); width: auto; top: calc(100cqb - var(--band) + 0.4rem); bottom: auto; height: 18.6rem; align-content: start; }
+      .mw-story { left: var(--space-md); right: var(--space-md); width: auto; top: calc(100cqb - var(--band) + 0.4rem); bottom: auto; height: 22rem; align-content: start; }
       .mw-caption, .mw-next { align-self: start; }
       .mw-caption { font-size: 1.45rem; }
       .mw-caption span, .mw-next li { font-size: 1rem; }
@@ -172,7 +182,7 @@
       .mw-readout-num { font-size: 2.2rem; }
       .mw-readout-text, .mw-dial-note, .mw-dial-big { font-size: 0.85rem; max-width: 13rem; }
       .mw-dial { gap: var(--space-sm); font-size: 0.72rem; }
-      .mw-controls { left: var(--space-md); right: var(--space-md); top: calc(100cqb - var(--band) + 19.4rem); bottom: auto; align-items: flex-start; justify-content: space-between; gap: var(--space-sm); }
+      .mw-controls { left: var(--space-md); right: var(--space-md); top: calc(100cqb - var(--band) + 22.8rem); bottom: auto; align-items: flex-start; justify-content: space-between; gap: var(--space-sm); }
       .mw-whatif { flex: 1; gap: 0 var(--space-sm); }
       .mw-whatif output { font-size: 0.72rem; }
       .mw-whatif legend span { display: block; margin: 0; }
@@ -184,6 +194,7 @@
       .mw-legend summary { padding: 0.7rem 0.5rem; }
       .mw-lb { font-size: 12.5px; }
     }
+    @media (max-height: 780px) { .mw-next-note { display: none; } }
     @media (prefers-reduced-motion: reduce) { .mw-replay { display: none; } }
 
     #mw-zone-parts dl { max-width: 46rem; margin: var(--space-md) 0 0; font-size: 1rem; line-height: 1.6; }
@@ -293,14 +304,14 @@
     <section id="island" class="mw-hero mw-section">
       <div class="container">
         <div class="mw-hero-copy">
-          <p class="label">An outside engineer&rsquo;s proposal &middot; not commissioned by CWA</p>
-          <h1>Mauritius water: <span class="highlight">where to start</span></h1>
+          <p class="label">An outside view from public data &middot; not commissioned by CWA</p>
+          <h1>Exploring Mauritius water: <span class="highlight">where does it go?</span></h1>
         </div>
       </div>
       <div id="mw-stage" class="mw-stage">
         <picture class="mw-still">
-          <source media="(max-width: 700px)" srcset="/mu/water/still-390.webp" width="780" height="708" data-rest="/mu/water/rest-390.webp">
-          <img src="/mu/water/still-1440.webp" width="1310" height="1128" data-rest="/mu/water/rest-1440.webp" alt="Relief model of Mauritius cut from paper, seen from the south-west under a low sun." fetchpriority="high">
+          <source media="(max-width: 900px)" srcset="/mu/water/still-390.webp" width="780" height="708" data-rest="/mu/water/rest-390.webp">
+          <img src="/mu/water/still-1440.webp" width="1310" height="1254" data-rest="/mu/water/rest-1440.webp" alt="Relief model of Mauritius cut from paper, seen from the south-west under a low sun." fetchpriority="high">
         </picture>
         <canvas class="mw-canvas" tabindex="0" role="img" aria-label="Interactive relief model of Mauritius. Drag to turn it, use the buttons to zoom. The zone table below selects each zone."></canvas>
         <div class="mw-labels" aria-hidden="true"></div>
@@ -316,23 +327,24 @@
         <div class="mw-story">
           <p class="mw-caption" aria-live="polite"></p>
           <div class="mw-next">
-            <p class="label">Proposal, to be checked with CWA</p>
-            <p class="mw-next-title">A 100-day water sprint</p>
+            <p class="label">A proposal, to be checked with CWA</p>
+            <p class="mw-next-title">A 100-day water sprint to find out</p>
             <ol>
-              <li><span><b>Your best engineers, one team.</b> Mauritian engineers working alongside CWA.</span></li>
-              <li><span><b>Measure before digging.</b> Water balance, bulk meters, night flow and the map, all at once.</span></li>
-              <li><span><b>Show where to start.</b> One open model that ranks the East zone, district by district.</span></li>
+              <li><span><b>Mauritian engineers, with CWA.</b> A small team beside the people who run the network.</span></li>
+              <li><span><b>Measure before digging.</b> Water balance, bulk meters, night flow and the map, side by side.</span></li>
+              <li><span><b>Then decide what to fix first.</b> On evidence, district by district.</span></li>
             </ol>
+            <p class="mw-next-note">Built from public data only. CWA&rsquo;s engineers know what this model cannot.</p>
             <a href="#first-step">The first step for each ministry</a>
           </div>
         </div>
         <ol class="mw-captions" hidden>
-          <li>Seven reservoirs feed the island. <span>Filled to their levels of 30 October 2026.</span></li>
+          <li>Seven reservoirs feed the island. <span>Their levels are public. These are from 30 October 2026.</span></li>
           <li>The water leaves for six zones. <span>In proportion to each zone&rsquo;s daily production.</span></li>
-          <li>60% is produced and not billed. <span>200.5 million m&sup3; in 2025.</span></li>
-          <li>New pipe went in. The loss did not fall.</li>
-          <li>The East loses most: 71%. <span>So the measuring starts there. Districts are illustrative.</span></li>
-          <li>Measure each district. <span>Night flow, pressure, bursts and meters. Scenario, not a forecast: the East 10 points lower.</span></li>
+          <li>60% is produced and not billed. <span>200.5 million m&sup3; in 2025. This much is well known.</span></li>
+          <li>New pipe went in. The loss stayed near 60%. <span>The national audit found no effect on the loss.</span></li>
+          <li>The East loses most: 71%. Why there? <span>Nobody can yet say. Half of the bulk meters surveyed in 2021 were defective.</span></li>
+          <li>What would measuring show? <span>Where the water goes at night, district by district, and which pipes matter most. Districts are illustrative.</span></li>
           <li>Proposal: a 100-day water sprint.</li>
         </ol>
         <div class="mw-controls">
@@ -357,7 +369,7 @@
             <li><b>Measured</b> Peak labels show the OpenStreetMap elevation.</li>
             <li><b>Measured</b> OpenStreetMap buildings are dense around Curepipe and Vacoas, thin in the east.</li>
             <li><b>Computed</b> Contours, zone tint and columns. Zone borders approximate.</li>
-            <li><b>Computed</b> Green water arrives; ember water is produced, not billed.</li>
+            <li><b>Computed</b> Blue water arrives; orange water is produced, not billed.</li>
             <li><b>Illustrative</b> Trunk routes. CWA&rsquo;s network map is not published as open data.</li>
             <li><b>Illustrative</b> Well points. Borehole positions are not published.</li>
             <li><b>Illustrative</b> How metered districts could divide the East zone.</li>
@@ -371,6 +383,31 @@
     </section>
 
     <!-- 2. Where the water goes. The scene reads every number from the row attributes. -->
+    <section id="why" class="mw-section">
+      <div class="container">
+        <p class="label">Three questions before any plan</p>
+        <h2>Why is it hard to say <span class="highlight">where the water goes?</span></h2>
+        <div class="mw-grid">
+          <div class="panel-white mw-card">
+            <p class="panel-header">What everyone can see</p>
+            <p>The press reports reservoir levels from Water Resources Commission figures: 51.4% across the seven on 30 October 2026. The national audit publishes the loss by zone each year.</p>
+            <p>What is not public is where, inside a zone, the water is lost.</p>
+          </div>
+          <div class="panel-white mw-card">
+            <p class="panel-header">What makes it hard to measure</p>
+            <p>The national audit of December 2025 found that of 666 bulk production meters surveyed in 2021, &ldquo;50 per cent were defective&rdquo;, and that 50,959 customer meters were defective at the end of 2024.</p>
+            <p>So CWA &ldquo;has not been in a position to gauge the magnitude of the water balance components&rdquo;. The loss-reduction unit was planned with 16 posts and had 6 staff in May 2025.</p>
+          </div>
+          <div class="panel-white mw-card">
+            <p class="panel-header">What measuring would give</p>
+            <p>In the audit&rsquo;s words, a water balance &ldquo;allows a utility gauge the magnitude of its water loss problem and set priorities&rdquo;.</p>
+            <p>In practice: how much is leaks and how much is meters and billing, and which districts to work on first.</p>
+          </div>
+        </div>
+        <p class="mw-note mt-xl">This page is built from published documents only. CWA holds data and experience that it does not show. Corrections are welcome.</p>
+      </div>
+    </section>
+
     <section id="zones" class="mw-section">
       <div class="container">
         <p class="label">Six supply zones</p>
@@ -632,7 +669,7 @@
           <p>A study is already due there. In October 2026, Singapore Cooperation Enterprise was asked to study loss reduction in the East zone: where losses are highest, meter reliability, pipe renewal and the introduction of technological solutions. A team of nine experts was mobilised, and the work also covers a national strategy to reduce these losses. Its report is due by the end of December 2026. Phase one could complement it, if CWA wishes.</p>
         </div>
         <figure class="mw-east-figure">
-          <img src="/mu/water/east.webp" width="1310" height="1128" alt="The East zone in the relief model, divided into illustrative metered districts that follow the roads, each with a logger marker at its inlet." loading="lazy">
+          <img src="/mu/water/east.webp" width="1310" height="1254" alt="The East zone in the relief model, divided into illustrative metered districts that follow the roads, each with a logger marker at its inlet." loading="lazy">
           <figcaption>Illustrative: how metered districts could divide the East zone. The cells follow the roads; they are not CWA&rsquo;s districts.</figcaption>
         </figure>
         <button type="button" id="mw-show-east" class="btn btn-outline btn-sm">Show this view in the model</button>
@@ -968,7 +1005,7 @@
     </section>
 
     <div class="container">
-      <p class="mw-build">Built in <span id="mw-build-hours">5.7</span> hours by one engineer directing agents.</p>
+      <p class="mw-build">Built in <span id="mw-build-hours">6.1</span> hours by one engineer directing agents.</p>
     </div>
 
   </main>

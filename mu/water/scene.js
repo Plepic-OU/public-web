@@ -11,7 +11,7 @@ const ZONES = zoneRows.map((tr) => ({
   loss: +tr.dataset.loss / 100, production: +tr.dataset.production,
 }));
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const PHONE = matchMedia('(max-width: 700px)').matches;
+const PHONE = matchMedia('(max-width: 900px)').matches;
 
 let selected = -1;
 let onSelect = () => {};
@@ -52,14 +52,14 @@ async function boot() {
   // ---------------------------------------------------------------- tokens
   const css = getComputedStyle(document.documentElement);
   const cx = document.createElement('canvas').getContext('2d');
-  function token(name) {
-    cx.fillStyle = css.getPropertyValue(name).trim();
+  function token(name, el) {
+    cx.fillStyle = (el ? getComputedStyle(el) : css).getPropertyValue(name).trim();
     const n = parseInt(cx.fillStyle.slice(1), 16);
     return new THREE.Vector3((n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255);
   }
   const COL = {
     bg: token('--bg'), bgAlt: token('--bg-alt'), surface: token('--surface'), border: token('--border'), ink: token('--text'),
-    vivid: token('--green-vivid'), brand: token('--green-brand'), dark: token('--green-dark'), accent: token('--accent'),
+    vivid: token('--mw-water-light', stage), brand: token('--mw-water', stage), dark: token('--mw-water-deep', stage), accent: token('--accent'),
   };
 
   // ---------------------------------------------------------------- renderer
@@ -73,7 +73,7 @@ async function boot() {
   const camera = new THREE.PerspectiveCamera(24, 2, 0.3, 500);
   // The stills are rendered at these aspect ratios; the camera fits like object-fit: contain.
   const STILL_ASPECT = PHONE ? 0.75 : 1.2;
-  const FOV0 = PHONE ? 41 : 34;
+  const FOV0 = PHONE ? 36 : 34;
 
   const M = await json('meta.json');
   const EX = M.exag, W = M.W / 1000, H = M.H / 1000;
@@ -379,11 +379,10 @@ async function boot() {
     const L = { el, cls, group, p: new THREE.Vector3(x, y ?? groundY(x, z) + 0.01, z), prio, w: 80, h: 40, on: false, o: 0 };
     LBL.push(L); return L;
   }
-  const KEY_PEAKS = ['Le Morne Brabant', 'Pieter Both', 'Le Pouce', 'Piton de la Petite Rivière Noire'];
   for (const l of M.labels) {
     const x = l.x / 1000, z = l.z / 1000;
+    if (l.k === 'village') continue;
     if (l.t === 'place') addLabel(l.k, '<b>' + l.n + '</b>', x, z, l.k === 'city' ? 90 : l.k === 'town' ? 70 : 10, 'place').dupe = ZONES.some((zn) => zn.name === l.n);
-    else addLabel('peak', l.n + ' <i>' + Math.round(l.e) + ' m</i>', x, z, KEY_PEAKS.includes(l.n) ? 85 - KEY_PEAKS.indexOf(l.n) : 40 + l.e / 100, 'place');
   }
   RES.forEach((r, i) => {
     const level = r.level === null ? 'level not published' : r.level + '% on ' + r.row.date;
@@ -396,10 +395,10 @@ async function boot() {
   function placeLabels() {
     const placed = []; let count = 0; const w = canvas.clientWidth, h = canvas.clientHeight;
     // Labels keep clear of the readout in the top right corner.
-    const rl = w - readout.offsetWidth - 48, rb = readout.offsetTop + readout.offsetHeight + 8;
+    const rl = w - readout.offsetWidth - 48, rb = readout.offsetTop + (year >= 0 ? readout.offsetHeight : readoutText.offsetTop + readoutText.offsetHeight) + 8;
     for (const L of LBL) {
       let ok = false, sx = 0, sy = 0;
-      if (show[L.group] && !L.hide && !((L.dupe || L.cls === 'peak' || L.cls === 'village') && show.zone) && count < 14) {
+      if (show[L.group] && !L.hide && !(L.dupe && show.zone) && count < 14) {
         pv.copy(L.p).project(camera); sx = (pv.x * 0.5 + 0.5) * w; sy = (-pv.y * 0.5 + 0.5) * h;
         if (pv.z < 1 && sx > 50 && sx < w - 50 && sy > (PHONE ? 150 : 70) && sy < h - 56 && !(sx + L.w / 2 > rl && sy - L.h - 20 < rb)) {
           for (const o of L.cls === 'res' || L.cls === 'zone' ? [0, 26, 52] : [0]) {
@@ -418,7 +417,7 @@ async function boot() {
   function measureLabels() { for (const L of LBL) { const r = L.el.firstChild.getBoundingClientRect(); L.w = r.width; L.h = r.height - 20 - L.o; } }
 
   // ---------------------------------------------------------------- overlay
-  const readout = stage.querySelector('.mw-readout'), readoutNum = stage.querySelector('.mw-readout-num');
+  const readout = stage.querySelector('.mw-readout'), readoutNum = stage.querySelector('.mw-readout-num'), readoutText = stage.querySelector('.mw-readout-text');
   const dial = stage.querySelector('.mw-dial'), dialNote = stage.querySelector('.mw-dial-note'), dialBig = stage.querySelector('.mw-dial-big');
   const captionEl = stage.querySelector('.mw-caption');
   const pipes = document.getElementById('mw-pipes').dataset;
@@ -433,7 +432,7 @@ async function boot() {
 
   // ---------------------------------------------------------------- first frame
   const KEYS = [
-    [0, -8, 11.5, 222, 62.5, 64], [7, -7.5, 10.5, 219, 61, 58], [12, -4, 10.5, 208, 52, 33], [17, -1, 5, 200, 51, 54], [24, -4, 9.5, 204, 57, 80],
+    [0, -8, 11.5, 222, 62.5, 78], [7, -7.5, 10.5, 219, 61, 68], [12, -4, 10.5, 208, 52, 33], [17, -1, 5, 200, 51, 54], [24, -4, 9.5, 204, 57, 80],
     [30, -4, 9.5, 207, 58, 84], [42, -4, 10, 213, 58.5, 84], [52, -3, 9.5, 218, 58, 83], [58, 16.5, -2, 176, 54, 36], [64, 17, -2.5, 182, 56, 33], [68, -6, 10.5, 204, 56, 85], [70, -6, 10.5, 205, 56, 85],
   ];
   const TOUR_END = KEYS[KEYS.length - 1][0];
@@ -733,8 +732,7 @@ async function boot() {
     const east = t >= T_EAST + 1.5 && t < T_REST;
     if ((selected === EAST) !== east) select(east ? EAST : -1);
     S.districts.target = t >= T_EAST + 4 && t < T_REST + 1 ? 1 : 0;
-    const sc = t >= T_EAST + 6 && t < T_REST + 0.5 ? 10 : 0;
-    if (sc !== scenario) setScenario(sc);
+    if (scenario) setScenario(0);
     ui.readout = t >= T_LOSS + 0.6;
     ui.captionWant = t < 7 ? -1 : t < 17 ? 0 : t < 30 ? 1 : t < 42 ? 2 : t < 52 ? 3 : t < 58 ? 4 : t < 64 ? 5 : 6;
   }
