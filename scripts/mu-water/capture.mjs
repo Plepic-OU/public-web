@@ -27,7 +27,7 @@ const stageClip = (page) => page.evaluate(() => { const r = document.getElementB
 if (mode === 'stills') {
   // Each still is the canvas box at its real size, so the scene takes over with no jump.
   // Pixels of the paper ground become transparent: a lossy still would otherwise show as a rectangle on the page.
-  const hide = (page, sel) => page.addStyleTag({ content: `${sel} { display: none !important; }` });
+  const hide = (page, sel) => page.addStyleTag({ content: `${sel} { display: none !important; } .mw-canvas { -webkit-mask-image: none !important; mask-image: none !important; }` });
   const webp = async (page, name, quality) => {
     const clip = await page.evaluate(() => { const r = document.querySelector('.mw-canvas').getBoundingClientRect(); return { x: r.x, y: r.y + scrollY, width: r.width, height: r.height }; });
     const png = await page.screenshot({ clip, fullPage: true });
@@ -45,7 +45,7 @@ if (mode === 'stills') {
   };
   for (const [tag, width, height, scale] of [['1440', 1440, 900, 1.5], ['390', 390, 844, 2]]) {
     const page = await open(width, height, scale);
-    await hide(page, '.mw-controls, .mw-legend, .mw-caption, .mw-notice, .mw-still, .header');
+    await hide(page, '.mw-controls, .mw-legend, .mw-story, .mw-notice, .mw-still, .header');
     await page.evaluate(() => { document.querySelector('.mw-readout').style.visibility = 'hidden'; window.__tour.seek(0); });
     await webp(page, `still-${tag}.webp`, 0.82);
     if (tag === '1440') {

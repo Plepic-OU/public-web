@@ -72,8 +72,8 @@ async function boot() {
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(24, 2, 0.3, 500);
   // The stills are rendered at these aspect ratios; the camera fits like object-fit: contain.
-  const STILL_ASPECT = PHONE ? 0.75 : 1.9;
-  const FOV0 = PHONE ? 47 : 25.4;
+  const STILL_ASPECT = PHONE ? 0.75 : 1.2;
+  const FOV0 = PHONE ? 41 : 34;
 
   const M = await json('meta.json');
   const EX = M.exag, W = M.W / 1000, H = M.H / 1000;
@@ -395,11 +395,13 @@ async function boot() {
   const pv = new THREE.Vector3();
   function placeLabels() {
     const placed = []; let count = 0; const w = canvas.clientWidth, h = canvas.clientHeight;
+    // Labels keep clear of the readout in the top right corner.
+    const rl = w - readout.offsetWidth - 48, rb = readout.offsetTop + readout.offsetHeight + 8;
     for (const L of LBL) {
       let ok = false, sx = 0, sy = 0;
-      if (show[L.group] && !L.hide && !(L.dupe && show.zone) && count < 14) {
+      if (show[L.group] && !L.hide && !((L.dupe || L.cls === 'peak' || L.cls === 'village') && show.zone) && count < 14) {
         pv.copy(L.p).project(camera); sx = (pv.x * 0.5 + 0.5) * w; sy = (-pv.y * 0.5 + 0.5) * h;
-        if (pv.z < 1 && sx > 50 && sx < w - 50 && sy > (PHONE ? 150 : 70) && sy < h - 56 && !(sy > h - 130 && Math.abs(sx - w / 2) < 340)) {
+        if (pv.z < 1 && sx > 50 && sx < w - 50 && sy > (PHONE ? 150 : 70) && sy < h - 56 && !(sx + L.w / 2 > rl && sy - L.h - 20 < rb)) {
           for (const o of L.cls === 'res' || L.cls === 'zone' ? [0, 26, 52] : [0]) {
             const box = [sx - L.w / 2, sy - L.h - 20 - o, sx + L.w / 2, sy - 20 - o];
             const hit = box[1] < 4 || box[0] < 4 || box[2] > w - 4 || placed.some((b) => (box[0] < b[2] + 6 && box[2] > b[0] - 6 && box[1] < b[3] + 4 && box[3] > b[1] - 4)
@@ -425,7 +427,7 @@ async function boot() {
   const ISLAND_LOSS = +document.getElementById('mw-facts').dataset.loss;
   const dialItems = YEARS.map((y) => { const li = document.createElement('li'); li.textContent = y; dial.appendChild(li); return li; });
   let bare = false;
-  const captions = [...stage.querySelectorAll('.mw-captions li')].map((li) => li.textContent);
+  const captions = [...stage.querySelectorAll('.mw-captions li')].map((li) => li.innerHTML);
   const ui = { counter: -1, year: -2, caption: -2, captionWant: -1, readout: false };
   function setText(el, key, value, text) { if (ui[key] !== value) { ui[key] = value; el.textContent = text; } }
 
@@ -721,7 +723,7 @@ async function boot() {
     W_U.uLeakRel.value = tour0 + T_LOSS;
     ZONES.forEach((z, i) => { S.col[i].target = t >= T_LOSS + 1.2 + i * 0.5 && !(i !== EAST && t >= T_EAST + 1.5 && t < T_REST) ? 1 : 0; });
     show.zone = t >= T_LOSS + 2 ? 1 : 0;
-    show.place = t >= T_FLOW + 4 && t < T_LOSS + 1 ? 1 : t >= T_EAST + 2 ? 1 : 0;
+    show.place = t >= T_FLOW + 4 && t < T_LOSS + 1 ? 1 : 0;
     const y = t >= T_PIPES && t < T_EAST ? Math.min(4, Math.floor((t - T_PIPES) / 2)) : -1;
     if (y !== year) setYear(y);
     S.counter.target = t < T_LOSS + 0.6 ? 0 : y >= 0 ? YEAR_LOSS[y] : ISLAND_LOSS;
@@ -743,7 +745,7 @@ async function boot() {
     W_U.uLeakRel.value = Math.min(W_U.uLeakRel.value, simT);
     W_U.uPulseA.value = -1; W_U.uPulseB.value.x = -1; if (year !== -1) setYear(-1);
     if (W_U.uParticles.value > 0) W_U.uParticles.value = 1;
-    for (const k in show) show[k] = 1;
+    for (const k in show) show[k] = k === 'zone' ? 1 : 0;
     ui.readout = true; ui.captionWant = -1;
   }
   function endTour() {
@@ -797,7 +799,7 @@ async function boot() {
     setText(readoutNum, 'counter', n, n + '%');
     readout.classList.toggle('is-on', ui.readout);
     if (ui.year !== year) { ui.year = year; dial.classList.toggle('is-on', year >= 0); dialItems.forEach((li, k) => li.classList.toggle('is-on', k === year)); dialNote.textContent = year >= 0 ? YEAR_KM[year] + ' km of pipe renewed through major contractors' : ''; dialBig.classList.toggle('is-on', year >= 3); }
-    if (ui.caption !== ui.captionWant) { ui.caption = ui.captionWant; captionEl.textContent = captions[ui.caption] || ''; captionEl.classList.toggle('is-on', ui.caption >= 0); }
+    if (ui.caption !== ui.captionWant) { ui.caption = ui.captionWant; const next = ui.caption === 6; if (!next) captionEl.innerHTML = captions[ui.caption] || ''; captionEl.classList.toggle('is-on', ui.caption >= 0 && !next); stage.classList.toggle('is-next', next); }
   }
   const frameTimes = [];
   let last = 0, visible = true, manual = false, acc = 0, running = false, quality = 0, slow = 0;

@@ -83,24 +83,25 @@
     @media (min-width: 1024px) {
       .mw-hero-after { grid-template-columns: 1fr 1fr; }
     }
-    .mw-notice { display: none; position: absolute; left: var(--space-xl); top: var(--space-md); max-width: 24rem; margin: 0; padding: 0 0.4rem; font: 400 0.8rem/1.45 var(--font-body); color: var(--text-2); background: rgb(from var(--bg) r g b / 0.88); }
+    .mw-notice { display: none; position: absolute; left: var(--sl); top: var(--space-md); max-width: 24rem; margin: 0; padding: 0 0.4rem; font: 400 0.8rem/1.45 var(--font-body); color: var(--text-2); background: rgb(from var(--bg) r g b / 0.88); }
     .mw-stage.is-static .mw-notice-static { display: block; }
     @media (prefers-reduced-motion: reduce) { .mw-stage:not(.is-static) .mw-notice-motion { display: block; } }
-    .mw-stage { position: relative; container-type: size; height: clamp(520px, calc(100svh - var(--header-height) - 5.2rem), 880px); overflow: hidden; background: var(--bg); }
-    .mw-still, .mw-still img, .mw-canvas { position: absolute; inset: 0; width: 100cqi; height: 100cqb; }
+    .mw-stage { --sl: max(var(--space-xl), calc((100cqi - var(--max-width)) / 2 + var(--space-xl))); --story: calc(var(--sl) + clamp(15rem, 26cqi, 25rem)); --cw: calc(100cqi - var(--story)); position: relative; container-type: size; height: clamp(520px, calc(100svh - var(--header-height) - 5.2rem), 880px); overflow: hidden; background: var(--bg); }
+    .mw-still, .mw-canvas, .mw-labels { position: absolute; top: 0; left: var(--story); width: var(--cw); height: 100cqb; }
+    .mw-still img { position: absolute; inset: 0; width: var(--cw); height: 100cqb; }
     .mw-still img { object-fit: contain; }
     .mw-still { transition: opacity var(--dur-settle) var(--ease-settle); }
-    .mw-canvas { opacity: 0; transition: opacity var(--dur-settle) var(--ease-settle); touch-action: pan-y; outline-offset: -3px; cursor: grab; }
+    .mw-canvas { -webkit-mask-image: linear-gradient(to right, transparent, #000 5rem); mask-image: linear-gradient(to right, transparent, #000 5rem); opacity: 0; transition: opacity var(--dur-settle) var(--ease-settle); touch-action: pan-y; outline-offset: -3px; cursor: grab; }
     .mw-stage.is-live .mw-canvas { opacity: 1; }
     .mw-stage.is-live .mw-still { opacity: 0; }
-    .mw-labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-    .mw-lb { position: absolute; left: 0; top: 0; width: 0; height: 0; display: flex; justify-content: center; align-items: flex-end; white-space: nowrap; font: 500 12px/1.2 var(--font-body); color: var(--text); opacity: 0; transition: opacity var(--dur-settle) var(--ease-settle); }
+    .mw-labels { pointer-events: none; overflow: hidden; }
+    .mw-lb { position: absolute; left: 0; top: 0; width: 0; height: 0; display: flex; justify-content: center; align-items: flex-end; white-space: nowrap; font: 500 14px/1.2 var(--font-body); color: var(--text); opacity: 0; transition: opacity var(--dur-settle) var(--ease-settle); }
     .mw-lb.is-on { opacity: 1; }
     .mw-lb span { display: block; --lead: 20px; position: relative; flex: none; padding-bottom: calc(var(--lead) + 2px); text-align: center; text-shadow: 0 0 2px var(--bg), 0 0 3px var(--bg), 0 0 5px var(--bg); }
     .mw-lb span::after { content: ''; position: absolute; left: 0; right: 0; margin-inline: auto; bottom: 0; width: 1px; height: var(--lead); background: var(--text); opacity: 0.5; }
     .mw-lb b { font-weight: 600; }
-    .mw-lb i { display: block; font: 400 10.5px/1.3 var(--font-mono); font-style: normal; color: var(--text-2); }
-    .mw-lb-city b { font-size: 13.5px; font-weight: 700; }
+    .mw-lb i { display: block; font: 400 12px/1.3 var(--font-mono); font-style: normal; color: var(--text-2); }
+    .mw-lb-city b { font-size: 15.5px; font-weight: 700; }
     .mw-lb-peak i { display: inline; }
     .mw-lb-village { color: var(--text-2); }
     .mw-lb-res span, .mw-lb-zone span { text-shadow: none; }
@@ -111,15 +112,28 @@
     .mw-readout { position: absolute; top: var(--space-lg); right: var(--space-xl); display: grid; justify-items: end; text-align: right; opacity: 0; transition: opacity var(--dur-settle) var(--ease-settle); pointer-events: none; }
     .mw-readout.is-on { opacity: 1; }
     .mw-readout-num { font: 700 clamp(2.6rem, 2rem + 2.6vw, 4.4rem)/1 var(--font-mono); letter-spacing: -0.03em; color: var(--accent); }
-    .mw-readout-text { font: 500 0.95rem/1.4 var(--font-body); color: var(--text-2); }
+    .mw-readout-text { font: 500 1.15rem/1.4 var(--font-body); color: var(--text-2); }
     .mw-readout-text, .mw-dial, .mw-dial-note, .mw-dial-big { padding: 0 0.4rem; background: rgb(from var(--bg) r g b / 0.88); }
-    .mw-dial { display: flex; gap: var(--space-md); list-style: none; margin: var(--space-sm) 0 0; padding: 0; font: 400 0.85rem/1.4 var(--font-mono); color: var(--text-3); opacity: 0; transition: opacity var(--dur-base) var(--ease-settle); }
+    .mw-dial { display: flex; gap: var(--space-md); list-style: none; margin: var(--space-sm) 0 0; padding: 0; font: 400 1rem/1.4 var(--font-mono); color: var(--text-3); opacity: 0; transition: opacity var(--dur-base) var(--ease-settle); }
     .mw-dial.is-on { opacity: 1; }
     .mw-dial li.is-on { color: var(--text); font-weight: 700; box-shadow: 0 2px 0 var(--text); }
-    .mw-dial-note, .mw-dial-big { font: 400 0.85rem/1.4 var(--font-body); color: var(--text-2); max-width: 22rem; }
+    .mw-dial-note, .mw-dial-big { font: 400 1rem/1.4 var(--font-body); color: var(--text-2); max-width: 22rem; }
     .mw-dial-big { opacity: 0; transition: opacity var(--dur-base) var(--ease-settle); }
     .mw-dial-big.is-on { opacity: 1; }
-    .mw-caption { position: absolute; left: 0; right: 0; bottom: 4.4rem; width: fit-content; margin: 0 auto; padding: var(--space-xs) var(--space-md); max-width: min(40rem, 100cqi - 2rem); text-align: center; font: 500 1.05rem/1.4 var(--font-body); color: var(--text); background: rgb(from var(--bg) r g b / 0.88); opacity: 0; transition: opacity var(--dur-settle) var(--ease-settle); pointer-events: none; }
+    .mw-story { position: absolute; left: var(--sl); top: 0; bottom: 3rem; width: calc(var(--story) - var(--sl) - var(--space-sm)); display: grid; align-content: center; pointer-events: none; }
+    .mw-caption, .mw-next { grid-area: 1 / 1; margin: 0; opacity: 0; transition: opacity var(--dur-settle) var(--ease-settle); }
+    .mw-caption { align-self: center; font: 600 clamp(1.6rem, 1.1rem + 1.5vw, 2.4rem)/1.18 var(--font-display); letter-spacing: -0.01em; color: var(--text); }
+    .mw-caption span { display: block; margin-top: var(--space-sm); font: 400 1.1rem/1.45 var(--font-body); letter-spacing: 0; color: var(--text-2); }
+    .mw-next { align-self: center; visibility: hidden; }
+    .mw-stage.is-next .mw-next, .mw-stage.is-free .mw-next, .mw-stage.is-static .mw-next { opacity: 1; visibility: visible; pointer-events: auto; }
+    .mw-stage.is-free .mw-caption, .mw-stage.is-static .mw-caption { opacity: 0; }
+    .mw-next .label { margin: 0 0 var(--space-xs); }
+    .mw-next-title { margin: 0 0 var(--space-md); font: 700 clamp(1.6rem, 1.1rem + 1.5vw, 2.4rem)/1.15 var(--font-display); letter-spacing: -0.01em; color: var(--text); }
+    .mw-next ol { list-style: none; margin: 0 0 var(--space-md); padding: 0; counter-reset: mw-next; display: grid; gap: var(--space-sm); }
+    .mw-next li { counter-increment: mw-next; display: grid; grid-template-columns: 2rem 1fr; font: 400 1.05rem/1.4 var(--font-body); color: var(--text-2); }
+    .mw-next li::before { content: counter(mw-next); font: 700 1.25rem/1.25 var(--font-mono); color: var(--text); }
+    .mw-next li b { display: block; font: 600 1.2rem/1.25 var(--font-body); color: var(--text); }
+    .mw-next a { font: 600 1.05rem/1.4 var(--font-body); }
     .mw-caption.is-on { opacity: 1; }
     .mw-controls { position: absolute; right: var(--space-xl); bottom: var(--space-md); display: flex; align-items: flex-end; gap: var(--space-lg); opacity: 0; transition: opacity var(--dur-settle) var(--ease-settle); }
     .mw-stage.is-live .mw-controls { opacity: 1; }
@@ -141,16 +155,24 @@
     .mw-stage.is-static .mw-canvas, .mw-stage.is-static .mw-controls, .mw-stage.is-static .mw-readout, .mw-stage.is-static .mw-labels { display: none; }
     .mw-stage.is-seek * { transition: none !important; }
     .mw-stage.is-bare > :not(.mw-canvas) { display: none; }
+    .mw-stage.is-bare .mw-canvas { -webkit-mask-image: none; mask-image: none; }
     @media (max-width: 700px) {
-      .mw-stage { --band: 12.5rem; height: calc(clamp(360px, 52svh, 480px) + var(--band)); }
+      .mw-stage { --band: 28.5rem; --story: 0px; --sl: var(--space-md); height: calc(clamp(300px, 42svh, 390px) + var(--band)); }
       .mw-still, .mw-still img, .mw-canvas, .mw-labels { height: calc(100cqb - var(--band)); }
+      .mw-canvas { -webkit-mask-image: none; mask-image: none; }
+      .mw-story { left: var(--space-md); right: var(--space-md); width: auto; top: calc(100cqb - var(--band) + 0.4rem); bottom: auto; height: 18.6rem; align-content: start; }
+      .mw-caption, .mw-next { align-self: start; }
+      .mw-caption { font-size: 1.45rem; }
+      .mw-caption span, .mw-next li { font-size: 1rem; }
+      .mw-next-title { font-size: 1.45rem; margin-bottom: var(--space-sm); }
+      .mw-next li b { font-size: 1.08rem; }
+      .mw-next ol { gap: var(--space-xs); margin-bottom: var(--space-sm); }
       .mw-lb-village, .mw-lb-peak, .mw-lb-res:not(.is-hot) { display: none; }
       .mw-readout { top: var(--space-xs); right: var(--space-md); }
       .mw-readout-num { font-size: 2.2rem; }
-      .mw-readout-text, .mw-dial-note, .mw-dial-big { font-size: 0.72rem; max-width: 13rem; }
+      .mw-readout-text, .mw-dial-note, .mw-dial-big { font-size: 0.85rem; max-width: 13rem; }
       .mw-dial { gap: var(--space-sm); font-size: 0.72rem; }
-      .mw-caption { bottom: calc(var(--band) + 0.4rem); font-size: 0.88rem; }
-      .mw-controls { left: var(--space-md); right: var(--space-md); top: calc(100cqb - var(--band) + 0.4rem); bottom: auto; align-items: flex-start; justify-content: space-between; gap: var(--space-sm); }
+      .mw-controls { left: var(--space-md); right: var(--space-md); top: calc(100cqb - var(--band) + 19.4rem); bottom: auto; align-items: flex-start; justify-content: space-between; gap: var(--space-sm); }
       .mw-whatif { flex: 1; gap: 0 var(--space-sm); }
       .mw-whatif output { font-size: 0.72rem; }
       .mw-whatif legend span { display: block; margin: 0; }
@@ -160,7 +182,7 @@
       .mw-buttons button { min-width: 44px; min-height: 44px; }
       .mw-legend { left: var(--space-md); bottom: 0; }
       .mw-legend summary { padding: 0.7rem 0.5rem; }
-      .mw-lb { font-size: 11px; }
+      .mw-lb { font-size: 12.5px; }
     }
     @media (prefers-reduced-motion: reduce) { .mw-replay { display: none; } }
 
@@ -277,8 +299,8 @@
       </div>
       <div id="mw-stage" class="mw-stage">
         <picture class="mw-still">
-          <source media="(max-width: 700px)" srcset="/mu/water/still-390.webp" width="780" height="876" data-rest="/mu/water/rest-390.webp">
-          <img src="/mu/water/still-1440.webp" width="2160" height="1128" data-rest="/mu/water/rest-1440.webp" alt="Relief model of Mauritius cut from paper, seen from the south-west under a low sun." fetchpriority="high">
+          <source media="(max-width: 700px)" srcset="/mu/water/still-390.webp" width="780" height="708" data-rest="/mu/water/rest-390.webp">
+          <img src="/mu/water/still-1440.webp" width="1310" height="1128" data-rest="/mu/water/rest-1440.webp" alt="Relief model of Mauritius cut from paper, seen from the south-west under a low sun." fetchpriority="high">
         </picture>
         <canvas class="mw-canvas" tabindex="0" role="img" aria-label="Interactive relief model of Mauritius. Drag to turn it, use the buttons to zoom. The zone table below selects each zone."></canvas>
         <div class="mw-labels" aria-hidden="true"></div>
@@ -291,15 +313,27 @@
         </div>
         <p class="mw-notice mw-notice-motion">Motion is reduced: the model shows its settled view, and every figure is in the page below.</p>
         <p class="mw-notice mw-notice-static">This browser cannot draw the 3D model; every figure is in the page below.</p>
-        <p class="mw-caption" aria-live="polite"></p>
+        <div class="mw-story">
+          <p class="mw-caption" aria-live="polite"></p>
+          <div class="mw-next">
+            <p class="label">Proposal, to be checked with CWA</p>
+            <p class="mw-next-title">A 100-day water sprint</p>
+            <ol>
+              <li><span><b>Your best engineers, one team.</b> Mauritian engineers working alongside CWA.</span></li>
+              <li><span><b>Measure before digging.</b> Water balance, bulk meters, night flow and the map, all at once.</span></li>
+              <li><span><b>Show where to start.</b> One open model that ranks the East zone, district by district.</span></li>
+            </ol>
+            <a href="#first-step">The first step for each ministry</a>
+          </div>
+        </div>
         <ol class="mw-captions" hidden>
-          <li>Seven reservoirs, filled to their levels of 30 October 2026.</li>
-          <li>Water leaves the sources in proportion to each zone&rsquo;s daily production.</li>
-          <li>60% produced, not billed: 200.5 million m&sup3; in 2025.</li>
+          <li>Seven reservoirs feed the island. <span>Filled to their levels of 30 October 2026.</span></li>
+          <li>The water leaves for six zones. <span>In proportion to each zone&rsquo;s daily production.</span></li>
+          <li>60% is produced and not billed. <span>200.5 million m&sup3; in 2025.</span></li>
           <li>New pipe went in. The loss did not fall.</li>
-          <li>East zone, highest loss: 71% in 2024. Districts are illustrative.</li>
-        <li>Scenario, not a forecast: the East zone loss 10 points lower.</li>
-          <li>Proposal: measure first, starting in the East zone.</li>
+          <li>The East loses most: 71%. <span>So the measuring starts there. Districts are illustrative.</span></li>
+          <li>Measure each district. <span>Night flow, pressure, bursts and meters. Scenario, not a forecast: the East 10 points lower.</span></li>
+          <li>Proposal: a 100-day water sprint.</li>
         </ol>
         <div class="mw-controls">
           <fieldset id="mw-whatif" class="mw-whatif">
@@ -598,7 +632,7 @@
           <p>A study is already due there. In October 2026, Singapore Cooperation Enterprise was asked to study loss reduction in the East zone: where losses are highest, meter reliability, pipe renewal and the introduction of technological solutions. A team of nine experts was mobilised, and the work also covers a national strategy to reduce these losses. Its report is due by the end of December 2026. Phase one could complement it, if CWA wishes.</p>
         </div>
         <figure class="mw-east-figure">
-          <img src="/mu/water/east.webp" width="2160" height="1128" alt="The East zone in the relief model, divided into illustrative metered districts that follow the roads, each with a logger marker at its inlet." loading="lazy">
+          <img src="/mu/water/east.webp" width="1310" height="1128" alt="The East zone in the relief model, divided into illustrative metered districts that follow the roads, each with a logger marker at its inlet." loading="lazy">
           <figcaption>Illustrative: how metered districts could divide the East zone. The cells follow the roads; they are not CWA&rsquo;s districts.</figcaption>
         </figure>
         <button type="button" id="mw-show-east" class="btn btn-outline btn-sm">Show this view in the model</button>
@@ -678,12 +712,12 @@
     <section id="first-step" class="mw-section">
       <div class="container">
         <p class="label">One ask per ministry</p>
-        <h2>The first step: <span class="highlight">a 100-day water data sprint</span></h2>
+        <h2>The first step: <span class="highlight">a 100-day water sprint</span></h2>
         <div class="mw-grid">
           <div class="panel-white mw-card">
             <span class="badge badge-default"><span class="badge-dot"></span>Proposal</span>
             <p class="panel-header">The ICT ministry</p>
-            <p>Sponsor a 100-day &ldquo;water data sprint&rdquo;. A small team of Mauritian engineers, trained in agentic engineering, builds the open model and the dashboard with CWA&rsquo;s data, alongside CWA&rsquo;s own loss-reduction and mapping teams.</p>
+            <p>Sponsor a 100-day &ldquo;water sprint&rdquo;. A small team of Mauritian engineers, trained in agentic engineering, builds the open model and the dashboard with CWA&rsquo;s data, alongside CWA&rsquo;s own loss-reduction and mapping teams.</p>
           </div>
           <div class="panel-white mw-card">
             <span class="badge badge-default"><span class="badge-dot"></span>Proposal</span>
@@ -934,7 +968,7 @@
     </section>
 
     <div class="container">
-      <p class="mw-build">Built in <span id="mw-build-hours">4.5</span> hours by one engineer directing agents.</p>
+      <p class="mw-build">Built in <span id="mw-build-hours">5.7</span> hours by one engineer directing agents.</p>
     </div>
 
   </main>
