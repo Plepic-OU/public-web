@@ -51,8 +51,8 @@
    ],
    "area_km2": 220.9,
    "centre": [
-    -3471,
-    4172
+    129,
+    -2828
    ],
    "label": [
     -5730,
@@ -82,7 +82,7 @@
    ],
    "parts": [
     "Black River except Albion, the Pointe aux Sables coast",
-    "Plaines Wilhems: Beau Bassin-Rose Hill (Source B p.66 lists Coromandel and Boundary Road, on its border with Quatre Bornes, under MAV-Lower)",
+    "Plaines Wilhems: Beau Bassin-Rose Hill (Source B p.66 lists Coromandel, which OSM places in Beau Bassin-Rose Hill, under MAV-Lower)",
     "Moka: Pailles (no village council area; Source B p.66 lists Pailles under MAV-Lower)"
    ]
   },
@@ -103,7 +103,7 @@
    ],
    "parts": [
     "Flacq except St Julien d'Hotman",
-    "Moka: Lalmatie (west part), Melrose, Montagne Blanche (west part), Médine Camp de Masque (west part), Providence, Quartier Militaire, St Julien (west part) (Source B p.66 lists Bonne Veine, in Quartier Militaire, under East; village areas split by the district line go with their Flacq half; Providence and Melrose join them to Quartier Militaire)"
+    "Moka: Lalmatie (west part), Melrose, Montagne Blanche (west part), Médine Camp de Masque (west part), Providence, Quartier Militaire, St Julien (west part) (Source B p.66 lists Bonne Veine under East, and OSM places Camp Bonne Veine Road in Quartier Militaire; village areas split by the district line go with their Flacq half; Providence and Melrose join them to Quartier Militaire)"
    ]
   },
   {

@@ -38,13 +38,13 @@ DISTRICT_ORDER = ['Port Louis', 'Pamplemousses', 'Riviere du Rempart', 'Plaine W
 MOVES = [
     ('portlouis', ['Albion VCA'], 'Source B p.65 lists works at Albion under Port Louis'),
     ('mavlower', ['Beau Bassin / Rose Hill'],
-     'Source B p.66 lists Coromandel and Boundary Road, on its border with Quatre Bornes, under MAV-Lower'),
+     'Source B p.66 lists Coromandel, which OSM places in Beau Bassin-Rose Hill, under MAV-Lower'),
     ('mavupper', ['St. Julien d’Hotman VCA', 'St. Julien d’Hotman VCA, East', 'St. Julien d’Hotman VCA, West'],
      "Source B p.68 lists St Julien d'Hotman under MAV (Upper)"),
     ('east', ['Quartier Militaire VCA', 'Providence VCA', 'Melrose VCA', 'Médine Camp de Masque VCA, West',
               'Montagne Blanche VCA, West', 'St. Julien VCA, West', 'Lalmatie VCA, West'],
-     'Source B p.66 lists Bonne Veine, in Quartier Militaire, under East; village areas split by the district line '
-     'go with their Flacq half; Providence and Melrose join them to Quartier Militaire'),
+     'Source B p.66 lists Bonne Veine under East, and OSM places Camp Bonne Veine Road in Quartier Militaire; village '
+     'areas split by the district line go with their Flacq half; Providence and Melrose join them to Quartier Militaire'),
 ]
 # Land that OSM gives no village council area, by district.
 GAP_ZONE = dict(DISTRICT_ZONE, **{'Black River': 'portlouis', 'Moka': 'mavlower'})
@@ -524,7 +524,7 @@ def height(x, z):
 
 
 reservoirs_all = shapely.union_all(list(res_geom.values()))
-towns = shapely.points([(s['x'], s['z']) for s in settlements if s['place'] in ('city', 'town')])
+towns = shapely.points([(s['x'], s['z']) for s in settlements if s['place'] in ('city', 'town', 'suburb')])
 columns, labels = [], {}
 for z, _ in ZONES:
     poly = zone_polys[z][0]
@@ -546,6 +546,7 @@ for z, _ in ZONES:
           & (np.hypot(gx - lp.x, gz - lp.y) >= 2000))
     calm = ok & (shapely.distance(pts, shapely.multipoints(towns)) >= 1000)
     pick = calm if calm.any() else ok
+    assert pick.any(), z
     score = np.where(pick, np.minimum(inner, 2500) - 100 * slope, -np.inf)
     i = int(np.argmax(score))
     columns.append((gx[i], gz[i]))
@@ -571,7 +572,7 @@ sources_out = [{'zone': s['zone'], 'name': s['name'], 'kind': s['kind'], 'p': ip
                for s in sources]
 settlements_out = [{'zone': s['zone'], 'name': s['name'], 'p': ipt(*XY[s['node']]), 'weight': int(s['weight'])}
                    for s in settlements if s.get('used')]
-assert len({(s['zone'], s['name']) for s in settlements_out}) == len(settlements_out)
+assert len({s['name'] for s in settlements_out}) == len(settlements_out)
 for r in routes:
     r['w'] = round(r['w'], 6)
 notes = {

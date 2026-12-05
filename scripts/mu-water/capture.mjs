@@ -45,7 +45,7 @@ if (mode === 'stills') {
     await webp(page, `still-${tag}.webp`, 0.82);
     if (tag === '1440') {
       // No lost-water particles in a still: a frozen ember dot on a road would read as a leak location.
-      await page.evaluate(() => { window.__tour.seek(63.5); window.__water.particles(false); });
+      await page.evaluate(() => { window.__tour.seek(57.9); window.__water.particles(false); });
       await webp(page, 'east.webp', 0.84);
     }
     await page.evaluate(() => window.__tour.rest());

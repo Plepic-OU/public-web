@@ -379,7 +379,7 @@ async function boot() {
   const KEY_PEAKS = ['Le Morne Brabant', 'Pieter Both', 'Le Pouce', 'Piton de la Petite Rivière Noire'];
   for (const l of M.labels) {
     const x = l.x / 1000, z = l.z / 1000;
-    if (l.t === 'place') addLabel(l.k, '<b>' + l.n + '</b>', x, z, l.k === 'city' ? 90 : l.k === 'town' ? 70 : 10, 'place');
+    if (l.t === 'place') addLabel(l.k, '<b>' + l.n + '</b>', x, z, l.k === 'city' ? 90 : l.k === 'town' ? 70 : 10, 'place').dupe = ZONES.some((zn) => zn.name === l.n);
     else addLabel('peak', l.n + ' <i>' + Math.round(l.e) + ' m</i>', x, z, KEY_PEAKS.includes(l.n) ? 85 - KEY_PEAKS.indexOf(l.n) : 40 + l.e / 100, 'place');
   }
   RES.forEach((r, i) => {
@@ -394,7 +394,7 @@ async function boot() {
     const placed = []; let count = 0; const w = canvas.clientWidth, h = canvas.clientHeight;
     for (const L of LBL) {
       let ok = false, sx = 0, sy = 0;
-      if (show[L.group] && count < 14) {
+      if (show[L.group] && !L.hide && !(L.dupe && show.zone) && count < 14) {
         pv.copy(L.p).project(camera); sx = (pv.x * 0.5 + 0.5) * w; sy = (-pv.y * 0.5 + 0.5) * h;
         if (pv.z < 1 && sx > 50 && sx < w - 50 && sy > (PHONE ? 150 : 70) && sy < h - 56 && !(sy > h - 130 && Math.abs(sx - w / 2) < 340)) {
           for (const o of L.cls === 'res' || L.cls === 'zone' ? [0, 26, 52] : [0]) {
@@ -689,7 +689,7 @@ async function boot() {
   function setScenario(points) {
     scenario = points; S.lossEast.target = points / 100;
     whatif.forEach((r) => { r.checked = +r.value === points; });
-    columns[EAST].label.el.querySelector('i').textContent = Math.round(ZONES[EAST].loss * 100 - points) + (points ? '% not billed in this scenario' : '% not billed');
+    columns[EAST].label.el.querySelector('i').textContent = Math.round(ZONES[EAST].loss * 100 - points) + (points ? '% if the loss falls ' + points + ' points' : '% not billed');
     const prod = ZONES[EAST].production.toLocaleString('en-GB');
     whatifOut.textContent = points ? `Returned: about ${(Math.round(ZONES[EAST].production * points / 1000) * 10).toLocaleString('en-GB')} m³ a day (${prod} m³ × ${points} points)` : 'Today: the East zone at its 2024 loss rate';
   }
@@ -716,7 +716,7 @@ async function boot() {
     REL_ORDER.forEach((zi, j) => { const tr = T_FLOW + j * 1.6; W_U.uRel.value[zi] = tour0 + tr; S.town[zi].target = t > tr + 5 ? 1 : 0; });
     S.routesOn.target = t >= T_FLOW ? 1 : 0;
     W_U.uLeakRel.value = tour0 + T_LOSS;
-    ZONES.forEach((z, i) => { S.col[i].target = t >= T_LOSS + 1.2 + i * 0.5 ? 1 : 0; });
+    ZONES.forEach((z, i) => { S.col[i].target = t >= T_LOSS + 1.2 + i * 0.5 && !(i !== EAST && t >= T_EAST + 1.5 && t < T_REST) ? 1 : 0; });
     show.zone = t >= T_LOSS + 2 ? 1 : 0;
     show.place = t >= T_FLOW + 4 && t < T_LOSS + 1 ? 1 : t >= T_EAST + 2 ? 1 : 0;
     const y = t >= T_PIPES && t < T_EAST ? Math.min(4, Math.floor((t - T_PIPES) / 2)) : -1;
@@ -731,7 +731,7 @@ async function boot() {
     const sc = t >= T_EAST + 6 && t < T_REST + 0.5 ? 10 : 0;
     if (sc !== scenario) setScenario(sc);
     ui.readout = t >= T_LOSS + 0.6;
-    ui.captionWant = t < 7 ? -1 : t < 17 ? 0 : t < 30 ? 1 : t < 42 ? 2 : t < 52 ? 3 : t < 64 ? 4 : 5;
+    ui.captionWant = t < 7 ? -1 : t < 17 ? 0 : t < 30 ? 1 : t < 42 ? 2 : t < 52 ? 3 : t < 58 ? 4 : t < 64 ? 5 : 6;
   }
   function settle() { // the state the tour ends in; also where an interrupted tour goes
     S.res.forEach((s) => { s.target = 1; }); S.col.forEach((s) => { s.target = 1; }); S.town.forEach((s) => { s.target = 1; });
@@ -786,7 +786,7 @@ async function boot() {
       const rise = S.col[i].x, loss = i === EAST ? lossNow[EAST] : ZONES[i].loss, hG = c.full * (1 - loss) * rise, hE = c.full * loss * rise;
       c.green.visible = c.ember.visible = !bare && rise > 0.002;
       c.green.scale.y = Math.max(hG, 1e-4); c.ember.scale.y = Math.max(hE, 1e-4); c.ember.position.y = c.base + hG;
-      c.label.p.y = c.base + hG + hE + 0.05;
+      c.label.p.y = c.base + hG + hE + 0.05; c.label.hide = rise < 0.5;
     });
     markers.material.uniforms.uWells.value = S.routesOn.x; markers.material.uniforms.uLoggers.value = Math.max(0, (S.districts.x - 0.45) / 0.5) * NET.districts.length;
     districtMesh.material.uniforms.uCells.value = S.districts.x / 0.6 * NET.districts.length;
