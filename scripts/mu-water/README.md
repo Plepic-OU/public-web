@@ -34,3 +34,21 @@ A ring has positive area when sum(x[i] z[i+1] - x[i+1] z[i]) > 0. On a north-up 
 - Elevation: Copernicus DEM GLO-30 Public, two tiles from the `copernicus-dem-30m` bucket. Its readme says the data is "available on a free basis for the general public" under the Copernicus DEM licence: https://spacedata.copernicus.eu/en/web/guest/collections/copernicus-digital-elevation-model/#Licencing. UNVERIFIED: the exact credit text the licence requires. Copy it from that page.
 - Coastline, roads, rivers, reef, reservoirs, buildings, land cover, places and peaks: © OpenStreetMap contributors, Open Database License (ODbL), through the Overpass API.
 - District borders (used by `network.py`): HDX COD-AB Mauritius, CC BY-IGO.
+## Scene, checks and offline copy
+- `node scripts/mu-water/capture.mjs stills <base>` renders the stills beside the page. `frames <base> <dir>` writes one frame for each half second of the tour.
+- `node scripts/mu-water/checks.mjs <base> <dir> [--tour]` runs the measurable checks and writes `report.json`.
+- `node scripts/mu-water/offline.mjs <out.html>` writes the offline copy. Do not commit it.
+## Quality tiers
+The scene measures its frame time and steps down one tier when the median stays above budget: full, no haze, half the particles, half the buildings, then half the heightmap at pixel ratio 1. Depth of field is not built: the design system allows no blur.
+
+Measured cost of one full draw at 2880 x 1504 pixels on an Apple M5 Pro, with the GPU flushed after each draw:
+
+| Draw | ms |
+|---|---|
+| All layers | 3.6 |
+| Without terrain | 2.1 |
+| Without buildings | 3.4 |
+| Without particles | 3.4 |
+| Without routes | 3.5 |
+| Without markers or districts | 3.6 |
+| Lowest tier | 1.6 |
