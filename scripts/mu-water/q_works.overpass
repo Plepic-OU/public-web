@@ -1,8 +1,6 @@
 [out:json][timeout:120];
 (
-  nwr["man_made"="water_works"](-20.55,57.28,-19.95,57.83);
-  nwr["name"~"treatment|WTP|water works|filtration|CWA|Central Water",i](-20.55,57.28,-19.95,57.83);
-  nwr["operator"~"CWA|Central Water",i](-20.55,57.28,-19.95,57.83);
-  nwr["name"~"Nicoli|Pailles|Bagatelle|Mont Blanc|Piton du Milieu|Bois Ch",i]["name"!~"^(Rue|Avenue|Road|Royal|Morc|Allée|Chemin|Impasse|Lane)",i](-20.55,57.28,-19.95,57.83);
+  way["name"="La Marie Water Treatment Plant"](-20.55,57.28,-19.95,57.83);
+  node["place"="hamlet"]["name"="Mont Blanc"](-20.55,57.28,-19.95,57.83);
 );
 out tags center;
