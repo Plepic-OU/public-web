@@ -1,0 +1,71 @@
+#!/usr/bin/env node
+// Renders the scene headless. Serve the site root first: npx serve -l 8080 .
+//
+//   node scripts/mu-water/capture.mjs stills http://localhost:8080
+//     writes mu/water/still-1440.webp, still-390.webp, rest-1440.webp, rest-390.webp, east.webp
+//   node scripts/mu-water/capture.mjs frames http://localhost:8080 <outDir>
+//     writes one JPEG of the stage every half second of the tour
+//
+// Plain headless Chromium has no WebGL, hence channel 'chromium'.
+import { chromium } from 'playwright';
+import { writeFileSync, mkdirSync } from 'node:fs';
+import { join, resolve, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const [mode, base, outDir] = process.argv.slice(2);
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
+const browser = await chromium.launch({ channel: 'chromium', args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] });
+
+async function open(width, height, scale) {
+  const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: scale });
+  await page.goto(base + '/mu/water/');
+  await page.waitForFunction(() => window.__tour, null, { timeout: 60000 });
+  return page;
+}
+const stageClip = (page) => page.evaluate(() => { const r = document.getElementById('mw-stage').getBoundingClientRect(); return { x: r.x, y: r.y + scrollY, width: r.width, height: r.height }; });
+
+if (mode === 'stills') {
+  // The stage is forced to the aspect ratio the scene's camera assumes for each still.
+  const chrome = '.mw-controls, .mw-legend, .mw-readout, .mw-caption, .header { display: none !important; }';
+  const webp = async (page, name, quality) => {
+    const png = await page.screenshot({ clip: await stageClip(page), fullPage: true });
+    const data = await page.evaluate(async ([b64, q]) => {
+      const img = new Image(); img.src = 'data:image/png;base64,' + b64; await img.decode();
+      const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; c.getContext('2d').drawImage(img, 0, 0);
+      return c.toDataURL('image/webp', q).split(',')[1];
+    }, [png.toString('base64'), quality]);
+    writeFileSync(join(ROOT, 'mu/water', name), Buffer.from(data, 'base64'));
+    console.log(name, Math.round(data.length * 0.75 / 1024) + ' KB');
+  };
+  for (const [tag, width, height, stageH, scale] of [['1440', 1440, 900, 758, 1.5], ['390', 390, 844, 520, 2]]) {
+    const page = await open(width, height, scale);
+    await page.addStyleTag({ content: `#mw-stage { height: ${stageH}px !important; } ${chrome}` });
+    await page.waitForTimeout(300);
+    await page.evaluate(() => window.__tour.seek(0));
+    await webp(page, `still-${tag}.webp`, 0.82);
+    await page.evaluate(() => window.__tour.rest());
+    await webp(page, `rest-${tag}.webp`, 0.82);
+    if (tag === '1440') {
+      // No lost-water particles in a still: a frozen ember dot on a road would read as a leak location.
+      await page.evaluate(() => { window.__tour.seek(63.5); window.__water.particles(false); });
+      await webp(page, 'east.webp', 0.84);
+    }
+    await page.close();
+  }
+}
+
+if (mode === 'frames') {
+  mkdirSync(outDir, { recursive: true });
+  const page = await open(1440, 900, 1);
+  const clip = await stageClip(page);
+  const log = [];
+  for (let i = 0; i <= 140; i++) {
+    const state = await page.evaluate((t) => window.__tour.seek(t), i / 2);
+    await page.screenshot({ path: join(outDir, `f-${String(i).padStart(3, '0')}.jpg`), type: 'jpeg', quality: 88, clip, fullPage: true });
+    log.push(state);
+  }
+  writeFileSync(join(outDir, 'frames.json'), JSON.stringify(log, null, 1));
+  console.log('141 frames in', outDir);
+}
+
+await browser.close();
