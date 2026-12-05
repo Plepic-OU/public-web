@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
 
   <!-- Site styles -->
-  <link rel="stylesheet" href="css/styles.css?v=a19423ca">
+  <link rel="stylesheet" href="css/styles.css">
 
   <!-- Pinned, import-mapped Three.js. No addons, no build step.
        three.module.min.js ~ 87 KB gzipped over the wire; the scene module
@@ -20,7 +20,7 @@
   <script type="importmap">
     {
       "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.min.js?v=86bcee24"
+        "three": "https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.min.js"
       }
     }
   </script>
@@ -259,7 +259,7 @@
       !document.createElement('canvas').getContext('webgl2');
 
     if (!skip) {
-      const { init } = await import('./js/crystalline-metamorphosis.js?v=95463e35');
+      const { init } = await import('./js/crystalline-metamorphosis.js');
       let choreoOn = true;
       const hero = init(stage, {
         onLive() { stage.classList.add('is-live'); replayBtn.hidden = false; },

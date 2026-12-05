@@ -11,7 +11,7 @@
   <title>Claude Code training from practicing engineers | Plepic</title>
 
   <!-- Google Analytics + Google Ads -->
-  <script src="/scripts/tracking.js?v=b2d0c6c0"></script>
+  <script src="/scripts/tracking.js"></script>
 
   <meta name="description" content="Claude Code course for dev teams: 6 weeks with senior engineers, capstone project on your own codebase. €2,520 per developer. Estonian employers reclaim 80% via Töötukassa.">
 
@@ -167,7 +167,7 @@
   <link rel="preload" href="fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- Styles -->
-  <link rel="stylesheet" href="css/styles.css?v=a19423ca">
+  <link rel="stylesheet" href="css/styles.css">
   <!-- Entrance gate: hold .hero-entrance until webfonts are in (1.5s cap) so
        the Bitter/Hanken glyph swap never repaints mid-rise. -->
   <script>(function(g){document.fonts.ready.then(g);setTimeout(g,1500)})(function(){document.documentElement.classList.add('fonts-in')});</script>
@@ -180,7 +180,7 @@
   <script type="importmap">
     {
       "imports": {
-        "three": "/vendor/three.module.min.js?v=86bcee24"
+        "three": "/vendor/three.module.min.js"
       }
     }
   </script>
@@ -1273,8 +1273,8 @@
     }));
     cvDialog.addEventListener('click', (event) => { if (event.target === cvDialog) cvDialog.close(); });
   </script>
-  <script type="module" src="/js/plepic-mark.js?v=a0a2393f"></script>
-  <script type="module" src="/js/tabletop.js?v=e2e4e1c0"></script>
+  <script type="module" src="/js/plepic-mark.js"></script>
+  <script type="module" src="/js/tabletop.js"></script>
 
   <!-- Metamorphosis hero: the crystalline caterpillar -> butterfly arc, with
        the agent-loop snippet evolving alongside it ("The Refactor"). Gated
@@ -1295,7 +1295,7 @@
         !document.createElement('canvas').getContext('webgl2');
 
       if (!skip) {
-        const { init } = await import('/js/crystalline-metamorphosis.js?v=95463e35');
+        const { init } = await import('/js/crystalline-metamorphosis.js');
         let choreoOn = true;
         // Mark framing. One source for two consumers: the module's camera and
         // the replay hit-box below, which must land on the same pixels.
