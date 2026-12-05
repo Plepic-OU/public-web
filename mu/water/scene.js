@@ -11,7 +11,7 @@ const ZONES = zoneRows.map((tr) => ({
   loss: +tr.dataset.loss / 100, production: +tr.dataset.production,
 }));
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const PHONE = matchMedia('(max-width: 900px)').matches;
+const PHONE = matchMedia('(max-width: 1100px)').matches;
 
 let selected = -1;
 let onSelect = () => {};
