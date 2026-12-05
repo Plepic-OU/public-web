@@ -384,7 +384,7 @@ async function boot() {
   }
   RES.forEach((r, i) => {
     const level = r.level === null ? 'level not published' : r.level + '% on ' + r.row.date;
-    const prev = r.prev === null ? '' : '<i class="mw-lb-prev">' + r.prev + '% on ' + r.row.prevDate + '</i>';
+    const prev = r.prev === null ? '' : '<i class="mw-lb-prev">' + r.prev + '%, ' + r.row.prevDate + '</i>';
     r.label = addLabel('res', '<b>' + r.name + '</b><i>' + level + '</i>' + prev, r.c[0] / 1000, r.c[1] / 1000, 100, 'res' + i, yOf(r.full) + 0.01);
   });
   const show = { place: 0, zone: 0 };
@@ -421,14 +421,15 @@ async function boot() {
   const INHOUSE_KM = +pipes.inhouseKm;
   const ISLAND_LOSS = +document.getElementById('mw-facts').dataset.loss;
   const dialItems = YEARS.map((y) => { const li = document.createElement('li'); li.textContent = y; dial.appendChild(li); return li; });
+  let bare = false;
   const captions = [...stage.querySelectorAll('.mw-captions li')].map((li) => li.textContent);
   const ui = { counter: -1, year: -2, caption: -2, captionWant: -1, readout: false };
   function setText(el, key, value, text) { if (ui[key] !== value) { ui[key] = value; el.textContent = text; } }
 
   // ---------------------------------------------------------------- first frame
   const KEYS = [
-    [0, -8, 10, 222, 62.5, 71], [7, -7.5, 9.5, 220, 62, 66], [12, -4, 9, 208, 52, 31], [17, -2, 7.5, 200, 50, 36], [24, -4, 6, 204, 57, 68],
-    [30, -4, 6, 207, 58, 71], [42, -4, 6.5, 213, 58.5, 71], [52, -3, 6, 218, 58, 70], [58, 17, -3, 176, 55, 21], [64, 17.5, -3.5, 182, 57, 19], [70, -6, 8.5, 205, 56, 80],
+    [0, -8, 10, 222, 62.5, 71], [7, -7.5, 9.5, 220, 62, 66], [12, -4, 9, 208, 52, 31], [17, -2, 7.5, 200, 50, 36], [24, -4, 7.5, 204, 57, 75],
+    [30, -4, 7.5, 207, 58, 78], [42, -4, 8, 213, 58.5, 78], [52, -3, 7.5, 218, 58, 77], [58, 16.5, -2, 176, 54, 36], [64, 17, -2.5, 182, 56, 33], [70, -6, 8.5, 205, 56, 80],
   ];
   const TOUR_END = KEYS[KEYS.length - 1][0];
   function track(col, scale = 1) {
@@ -553,6 +554,15 @@ async function boot() {
   const want = routes.map((r) => ZONES[r.zone].production / prodTotal * r.w * r.T);
   const wantSum = want.reduce((a, b) => a + b, 0);
   const perRoute = want.map((w) => Math.max(1, Math.round(w / wantSum * N_SLOTS)));
+  // Rounding favours short routes. Each zone's emission rate is trued up on its longest routes, where one slot is the smallest step.
+  ZONES.forEach((z, zi) => {
+    const mine = routes.map((r, k) => k).filter((k) => routes[k].zone === zi).sort((a, b) => routes[b].T - routes[a].T);
+    const rate = z.production / prodTotal * N_SLOTS / wantSum;
+    for (const k of mine) {
+      const err = rate - mine.reduce((a, j) => a + perRoute[j] / routes[j].T, 0);
+      perRoute[k] = Math.max(1, perRoute[k] + Math.round(err * routes[k].T));
+    }
+  });
   const N = perRoute.reduce((a, b) => a + b, 0);
   let seed = 20261205;
   const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
@@ -762,21 +772,21 @@ async function boot() {
     applyCamera();
     U.uSim.value = simT; U.uTime.value = simT; U.uLCOn.value = S.lcOn.x; U.uBldOn.value = S.bldOn.x;
     U.uLight.value = 1 + 0.018 * Math.sin(simT * 0.11);
-    RES.forEach((r, i) => { r.mesh.position.y = r.yEmpty + (r.yLevel - r.yEmpty) * S.res[i].x; r.mesh.visible = r.level !== null && S.res[i].x > 0.004; U.uResOn.value[i] = S.res[i].x; });
+    RES.forEach((r, i) => { r.mesh.position.y = r.yEmpty + (r.yLevel - r.yEmpty) * S.res[i].x; r.mesh.visible = !bare && r.level !== null && S.res[i].x > 0.004; U.uResOn.value[i] = S.res[i].x; });
     const tA = U.uTownA.value, tB = U.uTownB.value;
     tA.set(S.town[0].x, S.town[1].x, S.town[2].x); tB.set(S.town[3].x, S.town[4].x, S.town[5].x);
     U.uSelA.value.set(+(selected === 0), +(selected === 1), +(selected === 2)); U.uSelB.value.set(+(selected === 3), +(selected === 4), +(selected === 5));
     S.selAmt.target = selected >= 0 ? 1 : 0; U.uSelAmt.value = S.selAmt.x;
-    W_U.uLoss.value[EAST] = lossNow[EAST]; W_U.uRoutesOn.value = S.routesOn.x; W_U.uPx.value = PHONE ? 1.5 : 1.7;
+    W_U.uLoss.value[EAST] = lossNow[EAST]; W_U.uRoutesOn.value = S.routesOn.x; W_U.uPx.value = PHONE ? 1.1 : Math.max(0.95, Math.min(1.7, 1.7 - 0.016 * (S.d.x - 22)));
     columns.forEach((c, i) => {
       const rise = S.col[i].x, loss = i === EAST ? lossNow[EAST] : ZONES[i].loss, hG = c.full * (1 - loss) * rise, hE = c.full * loss * rise;
-      c.green.visible = c.ember.visible = rise > 0.002;
+      c.green.visible = c.ember.visible = !bare && rise > 0.002;
       c.green.scale.y = Math.max(hG, 1e-4); c.ember.scale.y = Math.max(hE, 1e-4); c.ember.position.y = c.base + hG;
       c.label.p.y = c.base + hG + hE + 0.05;
     });
     markers.material.uniforms.uWells.value = S.routesOn.x; markers.material.uniforms.uLoggers.value = Math.max(0, (S.districts.x - 0.45) / 0.5) * NET.districts.length;
     districtMesh.material.uniforms.uCells.value = S.districts.x / 0.6 * NET.districts.length;
-    const n = Math.round(S.counter.x);
+    const n = year >= 0 ? YEAR_LOSS[year] : Math.round(S.counter.x);
     setText(readoutNum, 'counter', n, n + '%');
     readout.classList.toggle('is-on', ui.readout);
     if (ui.year !== year) { ui.year = year; dial.classList.toggle('is-on', year >= 0); dialItems.forEach((li, k) => li.classList.toggle('is-on', k === year)); dialNote.textContent = year >= 0 ? YEAR_KM[year] + ' km of pipe renewed through major contractors' : ''; dialBig.classList.toggle('is-on', year >= 3); }
@@ -1014,7 +1024,7 @@ async function boot() {
     gl: gl.getParameter(gl.getExtension('WEBGL_debug_renderer_info').UNMASKED_RENDERER_WEBGL),
     counts: () => ({ buildings: buildings.count, routes: R, slots: N, labels: LBL.length, reservoirs: RES.map((r) => ({ id: r.id, level: r.level, x: r.c[0], z: r.c[1] })) }),
     layer(name, on) { ({ terrain, particles, routes: routeMesh, buildings, markers, districts: districtMesh })[name].visible = on; draw(); },
-    terrainOnly(on) { scene.children.forEach((c) => { c.visible = !on || c === terrain; }); lroot.style.display = on ? 'none' : ''; draw(); },
+    terrainOnly(on) { bare = on; scene.children.forEach((c) => { c.visible = !on || c === terrain; }); stage.classList.toggle('is-bare', on); draw(); },
     select, zoneAt, draw,
   };
 }

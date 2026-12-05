@@ -17,7 +17,7 @@ import shapefile
 import shapely
 import tifffile
 from shapely.geometry import LineString, Point, Polygon
-from shapely.ops import nearest_points, polygonize
+from shapely.ops import nearest_points, polygonize, polylabel
 
 from common import OUT, RAW, lonlat_to_xz, pack_lines, unpack_lines, xz_to_lonlat
 
@@ -42,9 +42,9 @@ MOVES = [
     ('mavupper', ['St. Julien d’Hotman VCA', 'St. Julien d’Hotman VCA, East', 'St. Julien d’Hotman VCA, West'],
      "Source B p.68 lists St Julien d'Hotman under MAV (Upper)"),
     ('east', ['Quartier Militaire VCA', 'Providence VCA', 'Melrose VCA', 'Médine Camp de Masque VCA, West',
-              'Montagne Blanche VCA, West', 'St. Julien VCA, West', 'Lalmatie VCA, West', 'Dubreuil VCA, Part'],
-     'Source B p.66 lists Bonne Veine, in Quartier Militaire, under East; Dubreuil holds Piton du Milieu, which '
-     'Source A p.32 gives to the East; village areas split by the district line go with their Flacq half'),
+              'Montagne Blanche VCA, West', 'St. Julien VCA, West', 'Lalmatie VCA, West'],
+     'Source B p.66 lists Bonne Veine, in Quartier Militaire, under East; village areas split by the district line '
+     'go with their Flacq half; Providence and Melrose join them to Quartier Militaire'),
 ]
 # Land that OSM gives no village council area, by district.
 GAP_ZONE = dict(DISTRICT_ZONE, **{'Black River': 'portlouis', 'Moka': 'mavlower'})
@@ -78,7 +78,8 @@ SOURCES = [
      'Source A p.32 gives La Ferme the coverage "West". Source B names no works for this zone.'),
     ('east', 'Piton du Milieu WTP', 'works', ('reservoir', 'Piton du Milieu'),
      'Source B p.53 (33,000 m3/day). Source A p.32 gives Piton du Milieu the coverage "East"; Source B p.68 files '
-     'its plant upgrade under South with Mont Blanc. Source A followed. Not in OSM: placed at the reservoir.'),
+     'its plant upgrade under South with Mont Blanc. Source A followed. Not in OSM: placed at the reservoir, '
+     'which lies just outside the East zone.'),
     ('south', 'Mont Blanc WTP', 'works', ('place', 'Mont Blanc'),
      'Source B p.53 (11,000 m3/day) and p.68 (zone South). Not in OSM: placed at the Mont Blanc locality node.'),
     ('south', 'Rivière du Poste WTP', 'works', ('place', 'Rivière du Poste'),
@@ -94,12 +95,12 @@ ROUTE_CLASS_COST = {'motorway': 1.0, 'motorway_link': 1.0, 'trunk': 1.0, 'trunk_
                     'tertiary_link': 1.15, 'unclassified': 1.3, 'residential': 1.5, 'living_street': 1.5}
 SETTLED_CLASSES = {'residential', 'living_street', 'unclassified'}
 CELL_CLASSES = {'motorway', 'trunk', 'primary', 'secondary', 'tertiary', 'unclassified'}
-MAX_ROUTES, MIN_ROUTES = 9, 5
+MAX_ROUTES, MIN_ROUTES, TOP_ROUTES = 9, 5, 3
 SURFACE_SHARE, WELL_SHARE = 0.45, 0.55
 WELL_MIN_M, WELL_MAX_M, WELL_GAP_M = 800, 4000, 300
 WEIGHT_RADIUS_M = 1500
 N_CELLS = 14
-SEED_ROUTE_M = 600
+FACE_SPLIT_M2 = 2e6
 SEED = 7
 
 
@@ -145,11 +146,11 @@ for u in units:
     u['g'] = u['g'].difference(taken).intersection(land)
     taken = taken.union(u['g'])
     u['district'] = max(districts, key=lambda d: districts[d].intersection(u['g']).area)
+move_of = {n: (z, why) for z, names, why in MOVES for n in names}
+assert set(move_of) <= {u['name'] for u in units}
 units = [u for u in units if u['g'].area > 0]
 gap = land.difference(taken)
 
-move_of = {n: (z, why) for z, names, why in MOVES for n in names}
-assert set(move_of) <= {u['name'] for u in units}
 for u in units:
     u['zone'] = move_of[u['name']][0] if u['name'] in move_of else DISTRICT_ZONE[u['district']]
 pieces = units + [{'name': None, 'district': d, 'zone': GAP_ZONE[d], 'g': gap.intersection(g)} for d, g in districts.items()]
@@ -191,8 +192,8 @@ def zone_parts(z):
 # ---- settled land: near residential roads, not forest
 roads = [e for e in json.load(open(os.path.join(RAW, 'osm_netroads.json')))['elements']
          if e['tags']['highway'] in ROUTE_CLASS_COST]
-settled_lines = shapely.union_all([LineString(xz_of(e['geometry'])).simplify(10) for e in roads
-                                   if e['tags']['highway'] in SETTLED_CLASSES])
+settled_lines = shapely.line_merge(shapely.union_all([LineString(xz_of(e['geometry'])) for e in roads
+                                                     if e['tags']['highway'] in SETTLED_CLASSES]))
 forest = []
 for e in json.load(open(os.path.join(RAW, 'osm_lc.json')))['elements']:
     t = e['tags']
@@ -203,8 +204,10 @@ for e in json.load(open(os.path.join(RAW, 'osm_lc.json')))['elements']:
     else:
         outer = [LineString(xz_of(m['geometry'])) for m in e['members'] if m.get('geometry') and m['role'] == 'outer']
         forest += list(polygonize(shapely.union_all(outer)))
-forest = shapely.union_all(forest)
-settled = settled_lines.buffer(SETTLED_M, quad_segs=4).difference(forest).intersection(land)
+forest = shapely.union_all(forest).simplify(25)
+# One buffer per road and a cascaded union: buffering the merged network as one geometry takes minutes.
+near = shapely.union_all(shapely.buffer(np.array(shapely.simplify(settled_lines, 25).geoms), SETTLED_M, quad_segs=3))
+settled = near.difference(forest).intersection(land)
 
 zone_polys = {}
 for z, _ in ZONES:
@@ -348,26 +351,34 @@ for z, name, kind, (where, ref), basis in SOURCES:
                     'stub': float(np.hypot(*(XY[node] - p)))})
 source_tree = {s['name']: dijkstra({s['node']: s['name']}, 2) for s in sources}
 
-# ---- surface routes: each zone's largest settlements, spread across the zone, from the cheapest source
+# ---- surface routes: the zone's largest settlements first, then each time the settlement that adds most reach,
+# scored sqrt(weight) x distance to the routes drawn so far; each from the cheapest source of the zone
 routes, route_lines = [], []
 for z, _ in ZONES:
-    area = sum(p.area for p in zone_polys[z])
-    sep = 0.5 * math.sqrt(area / MAX_ROUTES)
-    chosen = []
-    for s in sorted((s for s in settlements if s.get('zone') == z), key=lambda s: -s['weight']):
-        if len(chosen) < MAX_ROUTES and all(math.hypot(s['x'] - c['x'], s['z'] - c['z']) >= sep for c in chosen):
-            chosen.append(s)
-    assert len(chosen) >= MIN_ROUTES, (z, len(chosen))
-    total = sum(s['weight'] for s in chosen)
+    cand = sorted((s for s in settlements if s.get('zone') == z), key=lambda s: -s['weight'])
     zsrc = [s for s in sources if s['zone'] == z]
-    for s in chosen:
+    sep = 0.5 * math.sqrt(sum(p.area for p in zone_polys[z]) / MAX_ROUTES)
+    top = []
+    for s in cand:
+        if len(top) < TOP_ROUTES and all(math.hypot(s['x'] - c['x'], s['z'] - c['z']) >= sep for c in top):
+            top.append(s)
+    chosen, drawn = [], []
+    while len(chosen) < min(MAX_ROUTES, len(cand)):
+        s = top[len(chosen)] if len(chosen) < len(top) else max(
+            (s for s in cand if s not in chosen),
+            key=lambda s: math.sqrt(s['weight']) * min(L.distance(Point(s['x'], s['z'])) for L in drawn))
         src = min(zsrc, key=lambda q: source_tree[q['name']][0][s['node']])
-        nodes = walk(source_tree[src['name']][1], s['node'])[::-1]
-        P = line_of(nodes, head=src['p'])
+        P = line_of(walk(source_tree[src['name']][1], s['node'])[::-1], head=src['p'])
+        chosen.append(s)
+        drawn.append(LineString(P))
         s['used'] = True
         routes.append({'line': len(route_lines), 'zone': z, 'kind': 'surface', 'from': src['name'], 'to': s['name'],
-                       'len_m': round(LineString(P).length), 'w': SURFACE_SHARE * s['weight'] / total})
+                       'len_m': round(LineString(P).length), 'w': s['weight']})
         route_lines.append(P)
+    assert len(chosen) >= MIN_ROUTES, (z, len(chosen))
+    total = sum(s['weight'] for s in chosen)
+    for r in routes[-len(chosen):]:
+        r['w'] = SURFACE_SHARE * r['w'] / total
 
 # ---- well routes: illustrative points along roads near each zone's settlements
 rng = random.Random(SEED)
@@ -407,26 +418,35 @@ for z, _ in ZONES:
             r['w'] = WELL_SHARE / placed
     print(f'wells {z}: {placed} of {n}')
 
-# ---- East-zone districts: road faces grouped by road distance to seed settlements along the trunk routes
+# ---- East-zone districts: road faces grouped by road distance to seed settlements
 east = zone_polys['east'][0]
 east_routes = [LineString(route_lines[r['line']]) for r in routes if r['zone'] == 'east' and r['kind'] == 'surface']
-near_route = [s for s in settlements if s.get('zone') == 'east'
-              and min(L.distance(Point(s['x'], s['z'])) for L in east_routes) < SEED_ROUTE_M]
-sep = 0.5 * math.sqrt(east.area / N_CELLS)
-seeds = []
-for s in sorted(near_route, key=lambda s: -s['weight']):
-    if len(seeds) < N_CELLS and all(math.hypot(s['x'] - c['x'], s['z'] - c['z']) >= sep for c in seeds):
-        seeds.append(s)
+# Seeds spread like a farthest-point sample, nudged toward larger places.
+cand = [s for s in settlements if s.get('zone') == 'east']
+seeds = [max(cand, key=lambda s: s['weight'])]
+while len(seeds) < N_CELLS:
+    seeds.append(max((s for s in cand if s not in seeds), key=lambda s: s['weight'] ** 0.25 * min(
+        math.hypot(s['x'] - c['x'], s['z'] - c['z']) for c in seeds)))
 _, _, owner = dijkstra({s['node']: i for i, s in enumerate(seeds)}, 1)
-cell_lines = [east.exterior] + [LineString(xz_of(e['geometry'])) for e in roads if e['tags']['highway'] in CELL_CLASSES]
-faces = [f for f in polygonize(shapely.union_all(cell_lines).intersection(east)) if f.area > 1]
+cell_roads = shapely.union_all([LineString(xz_of(e['geometry'])) for e in roads
+                               if e['tags']['highway'] in CELL_CLASSES]).intersection(east)
+faces = [f for f in polygonize(shapely.union_all([east.exterior, cell_roads])) if f.area > 1]
 reached = np.array(list(owner))
 east_nodes = reached[shapely.contains_xy(east, XY[reached, 0], XY[reached, 1])]
-face_owner = []
+node_owner = np.array([owner[int(v)] for v in east_nodes])
+# Where roads are sparse a face is too big for one cell: it splits where its nearest road node changes owner.
+voronoi = shapely.voronoi_polygons(shapely.multipoints(XY[east_nodes]), extend_to=east, ordered=True).geoms
+nearest_area = {i: shapely.union_all([v for v, o in zip(voronoi, node_owner) if o == i]) for i in set(node_owner)}
+pieces_by = {}
 for f in faces:
-    c = f.representative_point()
-    face_owner.append(owner[int(east_nodes[np.argmin(np.hypot(XY[east_nodes, 0] - c.x, XY[east_nodes, 1] - c.y))])])
-cells = {i: shapely.union_all([f for f, o in zip(faces, face_owner) if o == i]) for i in set(face_owner)}
+    if f.area > FACE_SPLIT_M2:
+        for i, g in nearest_area.items():
+            pieces_by.setdefault(i, []).append(f.intersection(g))
+    else:
+        c = f.representative_point()
+        pieces_by.setdefault(owner[int(east_nodes[np.argmin(np.hypot(XY[east_nodes, 0] - c.x, XY[east_nodes, 1] - c.y))])], []).append(f)
+cells = {i: shapely.union_all(v) for i, v in pieces_by.items()}
+cells = {i: g for i, g in cells.items() if g.area > 0}
 # A cell must be one ring: a stray piece joins the neighbour it shares the longest border with,
 # and a cell enclosed by another joins it.
 changed = True
@@ -452,6 +472,7 @@ cell_geoms = shapely.coverage_simplify([cells[i] for i in ids], CELL_SIMPLIFY_M,
 assert N_CELLS - 2 <= len(cell_geoms) <= N_CELLS + 2, len(cell_geoms)
 
 districts_out, district_lines = [], []
+fed_by_road = 0
 for k, cell in enumerate(cell_geoms):
     entry = None
     for L in east_routes:
@@ -462,7 +483,13 @@ for k, cell in enumerate(cell_geoms):
             d = L.project(Point(part.coords[0]))
             if entry is None or d < entry[0]:
                 entry = (d, part.coords[0])
-    assert entry is not None, f'cell {k} has no trunk route'
+    if entry is None:
+        # No trunk route crosses this cell: its inlet is where a road crosses into it nearest a trunk route.
+        on_road = cell.exterior.intersection(cell_roads)
+        cross = shapely.get_coordinates(on_road)
+        trunk = shapely.union_all(east_routes)
+        entry = (None, tuple(min(cross, key=lambda c: trunk.distance(Point(c)))))
+        fed_by_road += 1
     districts_out.append({'line': k, 'id': f'E{k + 1:02d}', 'logger': ipt(*entry[1])})
     district_lines.append(np.array(cell.exterior.coords))
 
@@ -487,7 +514,7 @@ towns = shapely.points([(s['x'], s['z']) for s in settlements if s['place'] in (
 columns, labels = [], {}
 for z, _ in ZONES:
     poly = zone_polys[z][0]
-    lp = shapely.polylabel(poly, 50)
+    lp = polylabel(poly, 50)
     labels[z] = ipt(lp.x, lp.y)
     x0, z0, x1, z1 = poly.bounds
     gx, gz = np.meshgrid(np.arange(x0, x1, 200.0), np.arange(z0, z1, 200.0))
@@ -555,8 +582,10 @@ notes = {
     'routes': ('Shortest paths on the OpenStreetMap road graph, motorway to living street; service roads and tracks are '
                'not in the graph. Cost is length times a class factor: ' +
                ', '.join(f'{k} {v}' for k, v in ROUTE_CLASS_COST.items() if not k.endswith('_link')) +
-               f'. Each route runs from the cheapest source of its zone to one of up to {MAX_ROUTES} settlements, '
-               f'the heaviest first, at least half of sqrt(zone area / {MAX_ROUTES}) apart. Simplified to {ROUTE_SIMPLIFY_M} m.'),
+               f'. Each route runs from the cheapest source of its zone to one of up to {MAX_ROUTES} settlements: the '
+               f'{TOP_ROUTES} heaviest first (at least half of sqrt(zone area / {MAX_ROUTES}) apart), then each time '
+               'the settlement with the largest sqrt(weight) x distance to the routes already drawn. Simplified to '
+               f'{ROUTE_SIMPLIFY_M} m.'),
     'wells': ('Illustrative well points: borehole positions are not published. Counts per zone from Source B pp.54-59: '
               + ', '.join(str(BOREHOLES[z]) for z, _ in ZONES) + f' = {sum(BOREHOLES.values())}. Source B p.53 has a '
               'different table: 17, 59, 20, 70, 29, 36 = 231. Not reconciled. Points are seeded at random along roads, '
@@ -572,8 +601,9 @@ notes = {
                           'nodes; a suburb counts apart from its town. Building counts are not used: OpenStreetMap '
                           'building coverage is uneven (Triolet: 24 buildings within 1.5 km for 23,386 people).'),
     'districts': ('Illustrative: how metered districts could divide the East zone. Cells grow by road distance from '
-                  f'{len(seeds)} seed settlements that lie within {SEED_ROUTE_M} m of a trunk route, and follow '
-                  'OpenStreetMap roads (unclassified and above). A logger sits where a trunk route first enters its cell.'),
+                  f'{len(seeds)} seed settlements spread across the zone, and follow OpenStreetMap roads (unclassified '
+                  'and above). A logger sits where a trunk route first enters its cell; in a cell no trunk route '
+                  f'crosses ({fed_by_road} of {len(districts_out)}), where a road crosses into it nearest a trunk route.'),
     'credits': ['OpenStreetMap contributors (ODbL): roads, places, reservoirs, forest, village council areas',
                 'HDX COD-AB Mauritius, Statistics Mauritius (CC BY-IGO): districts'],
 }
@@ -590,7 +620,7 @@ for z, name in ZONES:
           f'w {sum(r["w"] for r in rs):.4f}')
 for s in sources:
     print(f'source {s["name"]}: stub {s["stub"]:.0f} m')
-print('districts', len(districts_out), 'seeds', len(seeds), 'cell km2',
+print('districts', len(districts_out), 'seeds', len(seeds), 'fed by road', fed_by_road, 'cell km2',
       sorted(round(c.area / 1e6, 1) for c in cell_geoms))
 for f in list(blobs) + ['network.json']:
     print('BYTES', f, os.path.getsize(os.path.join(OUT, f)))

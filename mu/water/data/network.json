@@ -1,0 +1,3794 @@
+{
+ "zones": [
+  {
+   "id": "portlouis",
+   "name": "Port Louis",
+   "rings": [
+    0,
+    1
+   ],
+   "area_km2": 50.2,
+   "centre": [
+    -5190,
+    -8704
+   ],
+   "label": [
+    -3562,
+    -10061
+   ],
+   "parts": [
+    "Port Louis (whole district)",
+    "Black River: Albion, the Pointe aux Sables coast (Source B p.65 lists works at Albion under Port Louis; no village council area; it adjoins the city)"
+   ]
+  },
+  {
+   "id": "north",
+   "name": "North",
+   "rings": [
+    2
+   ],
+   "area_km2": 294.2,
+   "centre": [
+    4444,
+    -17413
+   ],
+   "label": [
+    3778,
+    -19920
+   ],
+   "parts": [
+    "Pamplemousses (whole district)",
+    "Rivière du Rempart (whole district)"
+   ]
+  },
+  {
+   "id": "mavupper",
+   "name": "Upper Mare aux Vacoas",
+   "rings": [
+    3,
+    4,
+    5
+   ],
+   "area_km2": 220.9,
+   "centre": [
+    -3471,
+    4172
+   ],
+   "label": [
+    -5730,
+    4146
+   ],
+   "parts": [
+    "Plaines Wilhems except Beau Bassin / Rose Hill",
+    "Moka except Lalmatie, Melrose, Montagne Blanche, Médine Camp de Masque, Pailles, Providence, Quartier Militaire, St Julien",
+    "Flacq: St Julien d'Hotman (Source B p.68 lists St Julien d'Hotman under MAV (Upper))"
+   ]
+  },
+  {
+   "id": "mavlower",
+   "name": "Lower Mare aux Vacoas",
+   "rings": [
+    6,
+    7
+   ],
+   "area_km2": 149.2,
+   "centre": [
+    -16168,
+    2425
+   ],
+   "label": [
+    -10823,
+    -1463
+   ],
+   "parts": [
+    "Plaines Wilhems: Beau Bassin / Rose Hill (Source B p.66 lists Coromandel and Boundary Road, on its border with Quatre Bornes, under MAV-Lower)",
+    "Moka: Pailles (no village council area; Source B p.66 lists Pailles under MAV-Lower)",
+    "Black River except Albion, the Pointe aux Sables coast"
+   ]
+  },
+  {
+   "id": "east",
+   "name": "East",
+   "rings": [
+    8
+   ],
+   "area_km2": 255.0,
+   "centre": [
+    21106,
+    -1582
+   ],
+   "label": [
+    16679,
+    829
+   ],
+   "parts": [
+    "Moka: Lalmatie (west part), Melrose, Montagne Blanche (west part), Médine Camp de Masque (west part), Providence, Quartier Militaire, St Julien (west part) (Source B p.66 lists Bonne Veine, in Quartier Militaire, under East; village areas split by the district line go with their Flacq half; Providence and Melrose join them to Quartier Militaire)",
+    "Flacq except St Julien d'Hotman"
+   ]
+  },
+  {
+   "id": "south",
+   "name": "South",
+   "rings": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "area_km2": 279.2,
+   "centre": [
+    3277,
+    18153
+   ],
+   "label": [
+    6387,
+    21263
+   ],
+   "parts": [
+    "Grand Port (whole district)",
+    "Savanne (whole district)"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "zone": "portlouis",
+   "name": "Bagatelle WTP",
+   "kind": "works",
+   "p": [
+    -3622,
+    500
+   ],
+   "basis": "Source B p.53 names Bagatelle WTP (40,000 m3/day) without a zone; Source A p.32 gives Bagatelle Dam the coverage \"Plaine Wilhems/Port Louis\". Not in OSM: placed at Bagatelle Dam, outside the Port Louis zone."
+  },
+  {
+   "zone": "north",
+   "name": "La Nicolière WTP",
+   "kind": "works",
+   "p": [
+    7100,
+    -9747
+   ],
+   "basis": "Source B p.53 (100,000 m3/day) and p.68 (zone North). Not in OSM: placed at La Nicolière reservoir, whose coverage Source A p.32 gives as North."
+  },
+  {
+   "zone": "mavupper",
+   "name": "La Marie WTP",
+   "kind": "works",
+   "p": [
+    -6784,
+    9736
+   ],
+   "basis": "Source B p.53 (130,000 m3/day) and p.68 (zone MAV Upper). OSM polygon by name."
+  },
+  {
+   "zone": "mavlower",
+   "name": "Pailles WTP",
+   "kind": "works",
+   "p": [
+    -6581,
+    -6787
+   ],
+   "basis": "Source B p.53 names Pailles WTP (80,000 m3/day) without a zone; p.66 lists Pailles under MAV-Lower. Not in OSM: placed at the Pailles locality node."
+  },
+  {
+   "zone": "mavlower",
+   "name": "La Ferme",
+   "kind": "reservoir",
+   "p": [
+    -13381,
+    1041
+   ],
+   "basis": "Source A p.32 gives La Ferme the coverage \"West\". Source B names no works for this zone."
+  },
+  {
+   "zone": "east",
+   "name": "Piton du Milieu WTP",
+   "kind": "works",
+   "p": [
+    2394,
+    5355
+   ],
+   "basis": "Source B p.53 (33,000 m3/day). Source A p.32 gives Piton du Milieu the coverage \"East\"; Source B p.68 files its plant upgrade under South with Mont Blanc. Source A followed. Not in OSM: placed at the reservoir, which lies just outside the East zone."
+  },
+  {
+   "zone": "south",
+   "name": "Mont Blanc WTP",
+   "kind": "works",
+   "p": [
+    -6495,
+    24393
+   ],
+   "basis": "Source B p.53 (11,000 m3/day) and p.68 (zone South). Not in OSM: placed at the Mont Blanc locality node."
+  },
+  {
+   "zone": "south",
+   "name": "Rivière du Poste WTP",
+   "kind": "works",
+   "p": [
+    1886,
+    19550
+   ],
+   "basis": "Source B p.53 (21,000 m3/day) without a zone; p.66 lists Rivière du Poste under South. Not in OSM: placed at the Rivière du Poste locality node."
+  },
+  {
+   "zone": "south",
+   "name": "Bois Chéri WTP",
+   "kind": "works",
+   "p": [
+    -1810,
+    19656
+   ],
+   "basis": "Source B p.53 (3,500 m3/day) without a zone; p.67 lists Bois Chéri under East, but it lies in Savanne, South on the locator map. Not in OSM: placed at the Bois Chéri locality node."
+  }
+ ],
+ "settlements": [
+  {
+   "zone": "portlouis",
+   "name": "Port Louis",
+   "p": [
+    -5458,
+    -9687
+   ],
+   "weight": 147688
+  },
+  {
+   "zone": "mavupper",
+   "name": "Quatre Bornes",
+   "p": [
+    -7883,
+    1613
+   ],
+   "weight": 81773
+  },
+  {
+   "zone": "south",
+   "name": "Mahébourg",
+   "p": [
+    15787,
+    17807
+   ],
+   "weight": 15500
+  },
+  {
+   "zone": "mavlower",
+   "name": "Tamarin",
+   "p": [
+    -18516,
+    8757
+   ],
+   "weight": 10763
+  },
+  {
+   "zone": "south",
+   "name": "Plaine Magnien",
+   "p": [
+    11065,
+    20130
+   ],
+   "weight": 8924
+  },
+  {
+   "zone": "portlouis",
+   "name": "Albion",
+   "p": [
+    -14706,
+    -4722
+   ],
+   "weight": 5200
+  },
+  {
+   "zone": "east",
+   "name": "Trou d'Eau Douce",
+   "p": [
+    24039,
+    -1191
+   ],
+   "weight": 5700
+  },
+  {
+   "zone": "mavupper",
+   "name": "Vacoas-Phoenix",
+   "p": [
+    -5941,
+    4793
+   ],
+   "weight": 107678
+  },
+  {
+   "zone": "mavlower",
+   "name": "Flic en Flac",
+   "p": [
+    -19404,
+    3225
+   ],
+   "weight": 13914
+  },
+  {
+   "zone": "east",
+   "name": "Quartier Militaire",
+   "p": [
+    4402,
+    -395
+   ],
+   "weight": 7000
+  },
+  {
+   "zone": "mavlower",
+   "name": "Bambous",
+   "p": [
+    -14338,
+    779
+   ],
+   "weight": 15300
+  },
+  {
+   "zone": "north",
+   "name": "Notre Dame",
+   "p": [
+    387,
+    -11688
+   ],
+   "weight": 6978
+  },
+  {
+   "zone": "north",
+   "name": "Long Mountain",
+   "p": [
+    1808,
+    -10943
+   ],
+   "weight": 8886
+  },
+  {
+   "zone": "north",
+   "name": "D’Epinay",
+   "p": [
+    4108,
+    -13236
+   ],
+   "weight": 5452
+  },
+  {
+   "zone": "north",
+   "name": "Rivière du Rempart",
+   "p": [
+    14392,
+    -15684
+   ],
+   "weight": 10800
+  },
+  {
+   "zone": "east",
+   "name": "Grande Retraite",
+   "p": [
+    13528,
+    -8975
+   ],
+   "weight": 4974
+  },
+  {
+   "zone": "north",
+   "name": "Amaury",
+   "p": [
+    11840,
+    -12661
+   ],
+   "weight": 5567
+  },
+  {
+   "zone": "east",
+   "name": "Laventure",
+   "p": [
+    13752,
+    -11335
+   ],
+   "weight": 5785
+  },
+  {
+   "zone": "north",
+   "name": "Belle Vue Maurel",
+   "p": [
+    11807,
+    -13994
+   ],
+   "weight": 6571
+  },
+  {
+   "zone": "north",
+   "name": "Grand Baie",
+   "p": [
+    3083,
+    -26218
+   ],
+   "weight": 11900
+  },
+  {
+   "zone": "north",
+   "name": "Piton",
+   "p": [
+    8371,
+    -17061
+   ],
+   "weight": 5448
+  },
+  {
+   "zone": "north",
+   "name": "Pamplemousses",
+   "p": [
+    1975,
+    -15388
+   ],
+   "weight": 9300
+  },
+  {
+   "zone": "north",
+   "name": "Triolet",
+   "p": [
+    -291,
+    -21280
+   ],
+   "weight": 23386
+  },
+  {
+   "zone": "mavupper",
+   "name": "Nouvelle Découverte",
+   "p": [
+    3543,
+    -6903
+   ],
+   "weight": 3350
+  },
+  {
+   "zone": "mavupper",
+   "name": "Saint-Julien d’Hotman",
+   "p": [
+    9240,
+    -2276
+   ],
+   "weight": 5223
+  },
+  {
+   "zone": "east",
+   "name": "Bon Accueil",
+   "p": [
+    12068,
+    -8340
+   ],
+   "weight": 14109
+  },
+  {
+   "zone": "east",
+   "name": "St. Julien",
+   "p": [
+    12750,
+    -4899
+   ],
+   "weight": 6791
+  },
+  {
+   "zone": "east",
+   "name": "Centre de Flacq",
+   "p": [
+    17508,
+    -6101
+   ],
+   "weight": 16000
+  },
+  {
+   "zone": "east",
+   "name": "Montagne Blanche",
+   "p": [
+    11134,
+    4018
+   ],
+   "weight": 6347
+  },
+  {
+   "zone": "east",
+   "name": "Écroignard",
+   "p": [
+    19620,
+    -2403
+   ],
+   "weight": 7470
+  },
+  {
+   "zone": "north",
+   "name": "Trou aux Biches",
+   "p": [
+    -1884,
+    -22738
+   ],
+   "weight": 9321
+  },
+  {
+   "zone": "north",
+   "name": "Pointe aux Piments",
+   "p": [
+    -3659,
+    -20546
+   ],
+   "weight": 9000
+  },
+  {
+   "zone": "north",
+   "name": "Baie du Tombeau",
+   "p": [
+    -5790,
+    -14476
+   ],
+   "weight": 12011
+  },
+  {
+   "zone": "mavlower",
+   "name": "La Gaulette",
+   "p": [
+    -20373,
+    19628
+   ],
+   "weight": 5399
+  },
+  {
+   "zone": "portlouis",
+   "name": "Pointe aux Sables",
+   "p": [
+    -11423,
+    -8564
+   ],
+   "weight": 12929
+  },
+  {
+   "zone": "mavlower",
+   "name": "Beau Bassin-Rose Hill",
+   "p": [
+    -8943,
+    -1726
+   ],
+   "weight": 96000
+  },
+  {
+   "zone": "mavlower",
+   "name": "La Preneuse",
+   "p": [
+    -19780,
+    11559
+   ],
+   "weight": 10276
+  },
+  {
+   "zone": "north",
+   "name": "Grand Gaube",
+   "p": [
+    11875,
+    -26808
+   ],
+   "weight": 10050
+  },
+  {
+   "zone": "north",
+   "name": "Goodlands",
+   "p": [
+    10262,
+    -23418
+   ],
+   "weight": 20712
+  },
+  {
+   "zone": "north",
+   "name": "Petit Raffray",
+   "p": [
+    7461,
+    -25488
+   ],
+   "weight": 18737
+  },
+  {
+   "zone": "north",
+   "name": "Espérance Trébuchet",
+   "p": [
+    9890,
+    -19712
+   ],
+   "weight": 6145
+  },
+  {
+   "zone": "north",
+   "name": "Cottage",
+   "p": [
+    8380,
+    -20570
+   ],
+   "weight": 5893
+  },
+  {
+   "zone": "north",
+   "name": "Cap Malheureux",
+   "p": [
+    7115,
+    -29126
+   ],
+   "weight": 6970
+  },
+  {
+   "zone": "east",
+   "name": "Poste de Flacq",
+   "p": [
+    18911,
+    -9322
+   ],
+   "weight": 8450
+  },
+  {
+   "zone": "north",
+   "name": "Roche Terre",
+   "p": [
+    10190,
+    -25445
+   ],
+   "weight": 16730
+  },
+  {
+   "zone": "north",
+   "name": "Roches Noires",
+   "p": [
+    17067,
+    -15340
+   ],
+   "weight": 5700
+  },
+  {
+   "zone": "south",
+   "name": "L’Escalier",
+   "p": [
+    6741,
+    24642
+   ],
+   "weight": 6176
+  },
+  {
+   "zone": "south",
+   "name": "Rose Belle",
+   "p": [
+    4912,
+    16905
+   ],
+   "weight": 12000
+  },
+  {
+   "zone": "east",
+   "name": "Camp de Masque",
+   "p": [
+    11985,
+    -1080
+   ],
+   "weight": 7202
+  },
+  {
+   "zone": "east",
+   "name": "Médine Camp de Masque",
+   "p": [
+    9771,
+    -589
+   ],
+   "weight": 9417
+  },
+  {
+   "zone": "east",
+   "name": "Lalmatie",
+   "p": [
+    11759,
+    -6518
+   ],
+   "weight": 13239
+  },
+  {
+   "zone": "north",
+   "name": "Plaine des Papayes",
+   "p": [
+    2705,
+    -20652
+   ],
+   "weight": 7600
+  },
+  {
+   "zone": "north",
+   "name": "Morcellement Saint-André",
+   "p": [
+    930,
+    -19052
+   ],
+   "weight": 5750
+  },
+  {
+   "zone": "east",
+   "name": "Sébastopol",
+   "p": [
+    14408,
+    4514
+   ],
+   "weight": 5085
+  },
+  {
+   "zone": "south",
+   "name": "Trois Boutiques",
+   "p": [
+    9602,
+    22335
+   ],
+   "weight": 5780
+  },
+  {
+   "zone": "south",
+   "name": "Rivière des Anguilles",
+   "p": [
+    363,
+    26595
+   ],
+   "weight": 9437
+  },
+  {
+   "zone": "south",
+   "name": "Saint-Martin",
+   "p": [
+    -17036,
+    27556
+   ],
+   "weight": 2886
+  },
+  {
+   "zone": "south",
+   "name": "Bois Chéri",
+   "p": [
+    -1826,
+    19660
+   ],
+   "weight": 6112
+  },
+  {
+   "zone": "south",
+   "name": "Grand Bois",
+   "p": [
+    -354,
+    18628
+   ],
+   "weight": 8079
+  },
+  {
+   "zone": "mavlower",
+   "name": "Grande Rivière Noire",
+   "p": [
+    -18926,
+    12380
+   ],
+   "weight": 11220
+  },
+  {
+   "zone": "mavupper",
+   "name": "Curepipe",
+   "p": [
+    -3560,
+    7174
+   ],
+   "weight": 81600
+  },
+  {
+   "zone": "east",
+   "name": "Bonne Mère",
+   "p": [
+    15511,
+    -4170
+   ],
+   "weight": 4653
+  },
+  {
+   "zone": "east",
+   "name": "Quatre Cocos",
+   "p": [
+    22503,
+    -4478
+   ],
+   "weight": 5900
+  },
+  {
+   "zone": "east",
+   "name": "Bel Air Rivière Sèche",
+   "p": [
+    21102,
+    650
+   ],
+   "weight": 17600
+  },
+  {
+   "zone": "east",
+   "name": "Bramsthan",
+   "p": [
+    18960,
+    -4191
+   ],
+   "weight": 11241
+  },
+  {
+   "zone": "south",
+   "name": "Grand Sable",
+   "p": [
+    22368,
+    8308
+   ],
+   "weight": 2200
+  },
+  {
+   "zone": "south",
+   "name": "Souillac",
+   "p": [
+    -3384,
+    29740
+   ],
+   "weight": 12433
+  },
+  {
+   "zone": "south",
+   "name": "Surinam",
+   "p": [
+    -4734,
+    28997
+   ],
+   "weight": 10500
+  },
+  {
+   "zone": "south",
+   "name": "Rivière des Créoles",
+   "p": [
+    14612,
+    15567
+   ],
+   "weight": 5969
+  },
+  {
+   "zone": "north",
+   "name": "Poudre d’Or Hamlet",
+   "p": [
+    10590,
+    -18930
+   ],
+   "weight": 5989
+  },
+  {
+   "zone": "north",
+   "name": "Fond du Sac",
+   "p": [
+    3264,
+    -22542
+   ],
+   "weight": 5200
+  },
+  {
+   "zone": "north",
+   "name": "Union Daruty",
+   "p": [
+    5115,
+    -24344
+   ],
+   "weight": 12190
+  },
+  {
+   "zone": "south",
+   "name": "Camp Diable",
+   "p": [
+    3227,
+    23971
+   ],
+   "weight": 5000
+  },
+  {
+   "zone": "east",
+   "name": "Vuillemin",
+   "p": [
+    3830,
+    835
+   ],
+   "weight": 4629
+  },
+  {
+   "zone": "north",
+   "name": "Khoyratty",
+   "p": [
+    -183,
+    -14074
+   ],
+   "weight": 7853
+  },
+  {
+   "zone": "south",
+   "name": "Chemin Grenier",
+   "p": [
+    -8734,
+    26760
+   ],
+   "weight": 12200
+  },
+  {
+   "zone": "mavlower",
+   "name": "Richelieu",
+   "p": [
+    -10002,
+    -6472
+   ],
+   "weight": 8880
+  },
+  {
+   "zone": "north",
+   "name": "Plaines des Roches",
+   "p": [
+    14945,
+    -14632
+   ],
+   "weight": 4000
+  },
+  {
+   "zone": "south",
+   "name": "Mare d’Albert",
+   "p": [
+    8015,
+    19176
+   ],
+   "weight": 10778
+  },
+  {
+   "zone": "east",
+   "name": "Camp de Masque Pavé",
+   "p": [
+    13307,
+    -32
+   ],
+   "weight": 6328
+  },
+  {
+   "zone": "north",
+   "name": "Azuri Village",
+   "p": [
+    15924,
+    -17136
+   ],
+   "weight": 3462
+  },
+  {
+   "zone": "mavupper",
+   "name": "Midlands",
+   "p": [
+    1500,
+    9958
+   ],
+   "weight": 4046
+  },
+  {
+   "zone": "east",
+   "name": "Melrose",
+   "p": [
+    8765,
+    2508
+   ],
+   "weight": 4589
+  },
+  {
+   "zone": "south",
+   "name": "Saint-Aubin",
+   "p": [
+    -549,
+    27035
+   ],
+   "weight": 6449
+  },
+  {
+   "zone": "south",
+   "name": "Union Park",
+   "p": [
+    2355,
+    14803
+   ],
+   "weight": 8242
+  },
+  {
+   "zone": "south",
+   "name": "Pont Colville",
+   "p": [
+    1116,
+    15039
+   ],
+   "weight": 7044
+  },
+  {
+   "zone": "east",
+   "name": "Deux Frères",
+   "p": [
+    23418,
+    4464
+   ],
+   "weight": 5415
+  },
+  {
+   "zone": "south",
+   "name": "Petit Bel Air",
+   "p": [
+    14701,
+    16628
+   ],
+   "weight": 15562
+  },
+  {
+   "zone": "south",
+   "name": "New Grove",
+   "p": [
+    6654,
+    17946
+   ],
+   "weight": 11000
+  },
+  {
+   "zone": "south",
+   "name": "Grand Bel Air",
+   "p": [
+    13159,
+    17577
+   ],
+   "weight": 6679
+  },
+  {
+   "zone": "east",
+   "name": "Brisée Verdière",
+   "p": [
+    10447,
+    -8997
+   ],
+   "weight": 9774
+  },
+  {
+   "zone": "north",
+   "name": "Amitié",
+   "p": [
+    12174,
+    -15213
+   ],
+   "weight": 4568
+  },
+  {
+   "zone": "north",
+   "name": "Saint-François",
+   "p": [
+    9158,
+    -27229
+   ],
+   "weight": 11080
+  },
+  {
+   "zone": "north",
+   "name": "The Vale",
+   "p": [
+    4140,
+    -24239
+   ],
+   "weight": 10688
+  },
+  {
+   "zone": "north",
+   "name": "Morcellement Choisy",
+   "p": [
+    433,
+    -24624
+   ],
+   "weight": 12498
+  },
+  {
+   "zone": "north",
+   "name": "Arsenal",
+   "p": [
+    -1495,
+    -15853
+   ],
+   "weight": 5455
+  },
+  {
+   "zone": "north",
+   "name": "Terre Rouge",
+   "p": [
+    -1949,
+    -13625
+   ],
+   "weight": 16025
+  },
+  {
+   "zone": "north",
+   "name": "Le Hochet",
+   "p": [
+    -2772,
+    -12935
+   ],
+   "weight": 18602
+  },
+  {
+   "zone": "north",
+   "name": "Calebasses",
+   "p": [
+    691,
+    -15040
+   ],
+   "weight": 7148
+  },
+  {
+   "zone": "north",
+   "name": "Crève Coeur",
+   "p": [
+    1058,
+    -7450
+   ],
+   "weight": 4135
+  },
+  {
+   "zone": "north",
+   "name": "Beau Plan",
+   "p": [
+    2882,
+    -16700
+   ],
+   "weight": 7911
+  },
+  {
+   "zone": "mavupper",
+   "name": "Palma",
+   "p": [
+    -10682,
+    3509
+   ],
+   "weight": 20912
+  },
+  {
+   "zone": "portlouis",
+   "name": "Roche Bois",
+   "p": [
+    -4217,
+    -11519
+   ],
+   "weight": 25958
+  },
+  {
+   "zone": "mavupper",
+   "name": "Saint-Jean",
+   "p": [
+    -7324,
+    1003
+   ],
+   "weight": 27009
+  },
+  {
+   "zone": "mavupper",
+   "name": "Petit Verger",
+   "p": [
+    -3046,
+    -3904
+   ],
+   "weight": 10852
+  },
+  {
+   "zone": "mavupper",
+   "name": "Mesnil",
+   "p": [
+    -4146,
+    4605
+   ],
+   "weight": 21001
+  },
+  {
+   "zone": "mavupper",
+   "name": "Tres bon",
+   "p": [
+    -6844,
+    7260
+   ],
+   "weight": 23667
+  },
+  {
+   "zone": "mavupper",
+   "name": "Floréal",
+   "p": [
+    -4351,
+    6734
+   ],
+   "weight": 28410
+  },
+  {
+   "zone": "mavupper",
+   "name": "Castel",
+   "p": [
+    -3787,
+    4991
+   ],
+   "weight": 21722
+  },
+  {
+   "zone": "mavupper",
+   "name": "Solferino",
+   "p": [
+    -7993,
+    4266
+   ],
+   "weight": 24398
+  },
+  {
+   "zone": "mavupper",
+   "name": "La Source",
+   "p": [
+    -9514,
+    2492
+   ],
+   "weight": 26249
+  },
+  {
+   "zone": "mavupper",
+   "name": "Sodnac",
+   "p": [
+    -7033,
+    2104
+   ],
+   "weight": 22150
+  },
+  {
+   "zone": "mavupper",
+   "name": "Candos",
+   "p": [
+    -8686,
+    2754
+   ],
+   "weight": 30916
+  },
+  {
+   "zone": "mavlower",
+   "name": "Stanley",
+   "p": [
+    -9458,
+    -331
+   ],
+   "weight": 36932
+  },
+  {
+   "zone": "mavlower",
+   "name": "Plaisance",
+   "p": [
+    -9708,
+    -939
+   ],
+   "weight": 40754
+  },
+  {
+   "zone": "mavlower",
+   "name": "Camp Levieux",
+   "p": [
+    -10544,
+    -953
+   ],
+   "weight": 29941
+  },
+  {
+   "zone": "mavupper",
+   "name": "Belle Rose",
+   "p": [
+    -7460,
+    -5
+   ],
+   "weight": 21839
+  },
+  {
+   "zone": "mavlower",
+   "name": "Roches Brunes",
+   "p": [
+    -9963,
+    -1553
+   ],
+   "weight": 36091
+  },
+  {
+   "zone": "mavlower",
+   "name": "Montréal",
+   "p": [
+    -9138,
+    -5363
+   ],
+   "weight": 17124
+  },
+  {
+   "zone": "mavlower",
+   "name": "Barkly",
+   "p": [
+    -10044,
+    -3088
+   ],
+   "weight": 23297
+  },
+  {
+   "zone": "portlouis",
+   "name": "Vallée Pitot",
+   "p": [
+    -3910,
+    -9172
+   ],
+   "weight": 23149
+  },
+  {
+   "zone": "portlouis",
+   "name": "Vallée des Prêtres",
+   "p": [
+    -1926,
+    -9102
+   ],
+   "weight": 8730
+  },
+  {
+   "zone": "portlouis",
+   "name": "Cité la Cure",
+   "p": [
+    -2181,
+    -10093
+   ],
+   "weight": 15397
+  },
+  {
+   "zone": "portlouis",
+   "name": "Sainte-Croix",
+   "p": [
+    -2964,
+    -11119
+   ],
+   "weight": 28347
+  },
+  {
+   "zone": "portlouis",
+   "name": "Mer Rouge",
+   "p": [
+    -6374,
+    -11642
+   ],
+   "weight": 7467
+  },
+  {
+   "zone": "portlouis",
+   "name": "Plaine Verte",
+   "p": [
+    -4427,
+    -9970
+   ],
+   "weight": 27300
+  },
+  {
+   "zone": "mavlower",
+   "name": "Pailles",
+   "p": [
+    -6572,
+    -6770
+   ],
+   "weight": 10618
+  },
+  {
+   "zone": "mavupper",
+   "name": "Ébène",
+   "p": [
+    -7600,
+    -904
+   ],
+   "weight": 20710
+  },
+  {
+   "zone": "mavupper",
+   "name": "Vacoas",
+   "p": [
+    -6498,
+    5412
+   ],
+   "weight": 26336
+  },
+  {
+   "zone": "mavlower",
+   "name": "Beau Bassin",
+   "p": [
+    -9099,
+    -2614
+   ],
+   "weight": 32969
+  },
+  {
+   "zone": "mavlower",
+   "name": "Rose Hill",
+   "p": [
+    -8466,
+    -1025
+   ],
+   "weight": 32081
+  },
+  {
+   "zone": "mavlower",
+   "name": "Coromandel",
+   "p": [
+    -8968,
+    -5947
+   ],
+   "weight": 17320
+  },
+  {
+   "zone": "south",
+   "name": "Beau Vallon",
+   "p": [
+    15650,
+    18874
+   ],
+   "weight": 6900
+  },
+  {
+   "zone": "mavlower",
+   "name": "Chebel",
+   "p": [
+    -9238,
+    -3926
+   ],
+   "weight": 23500
+  }
+ ],
+ "routes": [
+  {
+   "line": 0,
+   "zone": "portlouis",
+   "kind": "surface",
+   "from": "Bagatelle WTP",
+   "to": "Port Louis",
+   "len_m": 16699,
+   "w": 0.24179
+  },
+  {
+   "line": 1,
+   "zone": "portlouis",
+   "kind": "surface",
+   "from": "Bagatelle WTP",
+   "to": "Sainte-Croix",
+   "len_m": 20001,
+   "w": 0.046409
+  },
+  {
+   "line": 2,
+   "zone": "portlouis",
+   "kind": "surface",
+   "from": "Bagatelle WTP",
+   "to": "Roche Bois",
+   "len_m": 19238,
+   "w": 0.042498
+  },
+  {
+   "line": 3,
+   "zone": "portlouis",
+   "kind": "surface",
+   "from": "Bagatelle WTP",
+   "to": "Albion",
+   "len_m": 15586,
+   "w": 0.008513
+  },
+  {
+   "line": 4,
+   "zone": "portlouis",
+   "kind": "surface",
+   "from": "Bagatelle WTP",
+   "to": "Pointe aux Sables",
+   "len_m": 17932,
+   "w": 0.021167
+  },
+  {
+   "line": 5,
+   "zone": "portlouis",
+   "kind": "surface",
+   "from": "Bagatelle WTP",
+   "to": "Vallée des Prêtres",
+   "len_m": 21558,
+   "w": 0.014292
+  },
+  {
+   "line": 6,
+   "zone": "portlouis",
+   "kind": "surface",
+   "from": "Bagatelle WTP",
+   "to": "Vallée Pitot",
+   "len_m": 18836,
+   "w": 0.037899
+  },
+  {
+   "line": 7,
+   "zone": "portlouis",
+   "kind": "surface",
+   "from": "Bagatelle WTP",
+   "to": "Mer Rouge",
+   "len_m": 19638,
+   "w": 0.012225
+  },
+  {
+   "line": 8,
+   "zone": "portlouis",
+   "kind": "surface",
+   "from": "Bagatelle WTP",
+   "to": "Cité la Cure",
+   "len_m": 20987,
+   "w": 0.025207
+  },
+  {
+   "line": 9,
+   "zone": "north",
+   "kind": "surface",
+   "from": "La Nicolière WTP",
+   "to": "Triolet",
+   "len_m": 18279,
+   "w": 0.080745
+  },
+  {
+   "line": 10,
+   "zone": "north",
+   "kind": "surface",
+   "from": "La Nicolière WTP",
+   "to": "Goodlands",
+   "len_m": 20316,
+   "w": 0.071512
+  },
+  {
+   "line": 11,
+   "zone": "north",
+   "kind": "surface",
+   "from": "La Nicolière WTP",
+   "to": "Petit Raffray",
+   "len_m": 20765,
+   "w": 0.064693
+  },
+  {
+   "line": 12,
+   "zone": "north",
+   "kind": "surface",
+   "from": "La Nicolière WTP",
+   "to": "Le Hochet",
+   "len_m": 13259,
+   "w": 0.064227
+  },
+  {
+   "line": 13,
+   "zone": "north",
+   "kind": "surface",
+   "from": "La Nicolière WTP",
+   "to": "Rivière du Rempart",
+   "len_m": 12191,
+   "w": 0.037289
+  },
+  {
+   "line": 14,
+   "zone": "north",
+   "kind": "surface",
+   "from": "La Nicolière WTP",
+   "to": "Grand Baie",
+   "len_m": 22880,
+   "w": 0.041087
+  },
+  {
+   "line": 15,
+   "zone": "north",
+   "kind": "surface",
+   "from": "La Nicolière WTP",
+   "to": "Crève Coeur",
+   "len_m": 14595,
+   "w": 0.014277
+  },
+  {
+   "line": 16,
+   "zone": "north",
+   "kind": "surface",
+   "from": "La Nicolière WTP",
+   "to": "Grand Gaube",
+   "len_m": 25415,
+   "w": 0.0347
+  },
+  {
+   "line": 17,
+   "zone": "north",
+   "kind": "surface",
+   "from": "La Nicolière WTP",
+   "to": "Baie du Tombeau",
+   "len_m": 17827,
+   "w": 0.04147
+  },
+  {
+   "line": 18,
+   "zone": "mavupper",
+   "kind": "surface",
+   "from": "La Marie WTP",
+   "to": "Vacoas-Phoenix",
+   "len_m": 5900,
+   "w": 0.144025
+  },
+  {
+   "line": 19,
+   "zone": "mavupper",
+   "kind": "surface",
+   "from": "La Marie WTP",
+   "to": "Quatre Bornes",
+   "len_m": 8817,
+   "w": 0.109376
+  },
+  {
+   "line": 20,
+   "zone": "mavupper",
+   "kind": "surface",
+   "from": "La Marie WTP",
+   "to": "Curepipe",
+   "len_m": 5714,
+   "w": 0.109144
+  },
+  {
+   "line": 21,
+   "zone": "mavupper",
+   "kind": "surface",
+   "from": "La Marie WTP",
+   "to": "Saint-Julien d’Hotman",
+   "len_m": 24297,
+   "w": 0.006986
+  },
+  {
+   "line": 22,
+   "zone": "mavupper",
+   "kind": "surface",
+   "from": "La Marie WTP",
+   "to": "Petit Verger",
+   "len_m": 16747,
+   "w": 0.014515
+  },
+  {
+   "line": 23,
+   "zone": "mavupper",
+   "kind": "surface",
+   "from": "La Marie WTP",
+   "to": "Palma",
+   "len_m": 9522,
+   "w": 0.027971
+  },
+  {
+   "line": 24,
+   "zone": "mavupper",
+   "kind": "surface",
+   "from": "La Marie WTP",
+   "to": "Nouvelle Découverte",
+   "len_m": 22839,
+   "w": 0.004481
+  },
+  {
+   "line": 25,
+   "zone": "mavupper",
+   "kind": "surface",
+   "from": "La Marie WTP",
+   "to": "Midlands",
+   "len_m": 9545,
+   "w": 0.005412
+  },
+  {
+   "line": 26,
+   "zone": "mavupper",
+   "kind": "surface",
+   "from": "La Marie WTP",
+   "to": "Mesnil",
+   "len_m": 7627,
+   "w": 0.02809
+  },
+  {
+   "line": 27,
+   "zone": "mavlower",
+   "kind": "surface",
+   "from": "Pailles WTP",
+   "to": "Beau Bassin-Rose Hill",
+   "len_m": 7739,
+   "w": 0.170641
+  },
+  {
+   "line": 28,
+   "zone": "mavlower",
+   "kind": "surface",
+   "from": "Pailles WTP",
+   "to": "Chebel",
+   "len_m": 5684,
+   "w": 0.041772
+  },
+  {
+   "line": 29,
+   "zone": "mavlower",
+   "kind": "surface",
+   "from": "La Ferme",
+   "to": "Bambous",
+   "len_m": 1698,
+   "w": 0.027196
+  },
+  {
+   "line": 30,
+   "zone": "mavlower",
+   "kind": "surface",
+   "from": "La Ferme",
+   "to": "La Gaulette",
+   "len_m": 26104,
+   "w": 0.009597
+  },
+  {
+   "line": 31,
+   "zone": "mavlower",
+   "kind": "surface",
+   "from": "La Ferme",
+   "to": "Flic en Flac",
+   "len_m": 8662,
+   "w": 0.024732
+  },
+  {
+   "line": 32,
+   "zone": "mavlower",
+   "kind": "surface",
+   "from": "La Ferme",
+   "to": "Camp Levieux",
+   "len_m": 9016,
+   "w": 0.05322
+  },
+  {
+   "line": 33,
+   "zone": "mavlower",
+   "kind": "surface",
+   "from": "Pailles WTP",
+   "to": "Stanley",
+   "len_m": 9749,
+   "w": 0.065647
+  },
+  {
+   "line": 34,
+   "zone": "mavlower",
+   "kind": "surface",
+   "from": "Pailles WTP",
+   "to": "Richelieu",
+   "len_m": 7361,
+   "w": 0.015784
+  },
+  {
+   "line": 35,
+   "zone": "mavlower",
+   "kind": "surface",
+   "from": "Pailles WTP",
+   "to": "Barkly",
+   "len_m": 7325,
+   "w": 0.041411
+  },
+  {
+   "line": 36,
+   "zone": "east",
+   "kind": "surface",
+   "from": "Piton du Milieu WTP",
+   "to": "Bel Air Rivière Sèche",
+   "len_m": 31838,
+   "w": 0.092842
+  },
+  {
+   "line": 37,
+   "zone": "east",
+   "kind": "surface",
+   "from": "Piton du Milieu WTP",
+   "to": "Centre de Flacq",
+   "len_m": 27494,
+   "w": 0.084402
+  },
+  {
+   "line": 38,
+   "zone": "east",
+   "kind": "surface",
+   "from": "Piton du Milieu WTP",
+   "to": "Bon Accueil",
+   "len_m": 26628,
+   "w": 0.074427
+  },
+  {
+   "line": 39,
+   "zone": "east",
+   "kind": "surface",
+   "from": "Piton du Milieu WTP",
+   "to": "Quatre Cocos",
+   "len_m": 34255,
+   "w": 0.031123
+  },
+  {
+   "line": 40,
+   "zone": "east",
+   "kind": "surface",
+   "from": "Piton du Milieu WTP",
+   "to": "Deux Frères",
+   "len_m": 37205,
+   "w": 0.028565
+  },
+  {
+   "line": 41,
+   "zone": "east",
+   "kind": "surface",
+   "from": "Piton du Milieu WTP",
+   "to": "Montagne Blanche",
+   "len_m": 20143,
+   "w": 0.033481
+  },
+  {
+   "line": 42,
+   "zone": "east",
+   "kind": "surface",
+   "from": "Piton du Milieu WTP",
+   "to": "Poste de Flacq",
+   "len_m": 30781,
+   "w": 0.044575
+  },
+  {
+   "line": 43,
+   "zone": "east",
+   "kind": "surface",
+   "from": "Piton du Milieu WTP",
+   "to": "Laventure",
+   "len_m": 31361,
+   "w": 0.030517
+  },
+  {
+   "line": 44,
+   "zone": "east",
+   "kind": "surface",
+   "from": "Piton du Milieu WTP",
+   "to": "Trou d'Eau Douce",
+   "len_m": 36001,
+   "w": 0.030068
+  },
+  {
+   "line": 45,
+   "zone": "south",
+   "kind": "surface",
+   "from": "Rivière du Poste WTP",
+   "to": "Petit Bel Air",
+   "len_m": 18616,
+   "w": 0.086311
+  },
+  {
+   "line": 46,
+   "zone": "south",
+   "kind": "surface",
+   "from": "Mont Blanc WTP",
+   "to": "Souillac",
+   "len_m": 7390,
+   "w": 0.068956
+  },
+  {
+   "line": 47,
+   "zone": "south",
+   "kind": "surface",
+   "from": "Mont Blanc WTP",
+   "to": "Chemin Grenier",
+   "len_m": 4115,
+   "w": 0.067664
+  },
+  {
+   "line": 48,
+   "zone": "south",
+   "kind": "surface",
+   "from": "Rivière du Poste WTP",
+   "to": "Grand Sable",
+   "len_m": 35900,
+   "w": 0.012202
+  },
+  {
+   "line": 49,
+   "zone": "south",
+   "kind": "surface",
+   "from": "Rivière du Poste WTP",
+   "to": "Rivière des Anguilles",
+   "len_m": 8198,
+   "w": 0.05234
+  },
+  {
+   "line": 50,
+   "zone": "south",
+   "kind": "surface",
+   "from": "Mont Blanc WTP",
+   "to": "Saint-Martin",
+   "len_m": 14498,
+   "w": 0.016006
+  },
+  {
+   "line": 51,
+   "zone": "south",
+   "kind": "surface",
+   "from": "Rivière du Poste WTP",
+   "to": "Union Park",
+   "len_m": 7551,
+   "w": 0.045712
+  },
+  {
+   "line": 52,
+   "zone": "south",
+   "kind": "surface",
+   "from": "Rivière du Poste WTP",
+   "to": "L’Escalier",
+   "len_m": 10593,
+   "w": 0.034254
+  },
+  {
+   "line": 53,
+   "zone": "south",
+   "kind": "surface",
+   "from": "Rivière du Poste WTP",
+   "to": "Rose Belle",
+   "len_m": 8738,
+   "w": 0.066555
+  },
+  {
+   "line": 54,
+   "zone": "portlouis",
+   "kind": "well",
+   "from": "well",
+   "to": "Port Louis",
+   "len_m": 1212,
+   "w": 0.032353
+  },
+  {
+   "line": 55,
+   "zone": "portlouis",
+   "kind": "well",
+   "from": "well",
+   "to": "Port Louis",
+   "len_m": 1847,
+   "w": 0.032353
+  },
+  {
+   "line": 56,
+   "zone": "portlouis",
+   "kind": "well",
+   "from": "well",
+   "to": "Port Louis",
+   "len_m": 966,
+   "w": 0.032353
+  },
+  {
+   "line": 57,
+   "zone": "portlouis",
+   "kind": "well",
+   "from": "well",
+   "to": "Port Louis",
+   "len_m": 1853,
+   "w": 0.032353
+  },
+  {
+   "line": 58,
+   "zone": "portlouis",
+   "kind": "well",
+   "from": "well",
+   "to": "Port Louis",
+   "len_m": 1465,
+   "w": 0.032353
+  },
+  {
+   "line": 59,
+   "zone": "portlouis",
+   "kind": "well",
+   "from": "well",
+   "to": "Port Louis",
+   "len_m": 1942,
+   "w": 0.032353
+  },
+  {
+   "line": 60,
+   "zone": "portlouis",
+   "kind": "well",
+   "from": "well",
+   "to": "Port Louis",
+   "len_m": 1644,
+   "w": 0.032353
+  },
+  {
+   "line": 61,
+   "zone": "portlouis",
+   "kind": "well",
+   "from": "well",
+   "to": "Port Louis",
+   "len_m": 2726,
+   "w": 0.032353
+  },
+  {
+   "line": 62,
+   "zone": "portlouis",
+   "kind": "well",
+   "from": "well",
+   "to": "Sainte-Croix",
+   "len_m": 3904,
+   "w": 0.032353
+  },
+  {
+   "line": 63,
+   "zone": "portlouis",
+   "kind": "well",
+   "from": "well",
+   "to": "Sainte-Croix",
+   "len_m": 3101,
+   "w": 0.032353
+  },
+  {
+   "line": 64,
+   "zone": "portlouis",
+   "kind": "well",
+   "from": "well",
+   "to": "Plaine Verte",
+   "len_m": 2471,
+   "w": 0.032353
+  },
+  {
+   "line": 65,
+   "zone": "portlouis",
+   "kind": "well",
+   "from": "well",
+   "to": "Plaine Verte",
+   "len_m": 2465,
+   "w": 0.032353
+  },
+  {
+   "line": 66,
+   "zone": "portlouis",
+   "kind": "well",
+   "from": "well",
+   "to": "Roche Bois",
+   "len_m": 3527,
+   "w": 0.032353
+  },
+  {
+   "line": 67,
+   "zone": "portlouis",
+   "kind": "well",
+   "from": "well",
+   "to": "Vallée Pitot",
+   "len_m": 1634,
+   "w": 0.032353
+  },
+  {
+   "line": 68,
+   "zone": "portlouis",
+   "kind": "well",
+   "from": "well",
+   "to": "Cité la Cure",
+   "len_m": 2949,
+   "w": 0.032353
+  },
+  {
+   "line": 69,
+   "zone": "portlouis",
+   "kind": "well",
+   "from": "well",
+   "to": "Pointe aux Sables",
+   "len_m": 1460,
+   "w": 0.032353
+  },
+  {
+   "line": 70,
+   "zone": "portlouis",
+   "kind": "well",
+   "from": "well",
+   "to": "Vallée des Prêtres",
+   "len_m": 3488,
+   "w": 0.032353
+  },
+  {
+   "line": 71,
+   "zone": "north",
+   "kind": "well",
+   "from": "well",
+   "to": "Triolet",
+   "len_m": 3517,
+   "w": 0.009322
+  },
+  {
+   "line": 72,
+   "zone": "north",
+   "kind": "well",
+   "from": "well",
+   "to": "Triolet",
+   "len_m": 1216,
+   "w": 0.009322
+  },
+  {
+   "line": 73,
+   "zone": "north",
+   "kind": "well",
+   "from": "well",
+   "to": "Triolet",
+   "len_m": 3212,
+   "w": 0.009322
+  },
+  {
+   "line": 74,
+   "zone": "north",
+   "kind": "well",
+   "from": "well",
+   "to": "Triolet",
+   "len_m": 3359,
+   "w": 0.009322
+  },
+  {
+   "line": 75,
+   "zone": "north",
+   "kind": "well",
+   "from": "well",
+   "to": "Goodlands",
+   "len_m": 3676,
+   "w": 0.009322
+  },
+  {
+   "line": 76,
+   "zone": "north",
+   "kind": "well",
+   "from": "well",
+   "to": "Goodlands",
+   "len_m": 3045,
+   "w": 0.009322
+  },
+  {
+   "line": 77,
+   "zone": "north",
+   "kind": "well",
+   "from": "well",
+   "to": "Goodlands",
+   "len_m": 902,
+   "w": 0.009322
+  },
+  {
+   "line": 78,
+   "zone": "north",
+   "kind": "well",
+   "from": "well",
+   "to": "Petit Raffray",
+   "len_m": 3862,
+   "w": 0.009322
+  },
+  {
+   "line": 79,
+   "zone": "north",
+   "kind": "well",
+   "from": "well",
+   "to": "Petit Raffray",
+   "len_m": 3494,
+   "w": 0.009322
+  },
+  {
+   "line": 80,
+   "zone": "north",
+   "kind": "well",
+   "from": "well",
+   "to": "Petit Raffray",
+   "len_m": 1980,
+   "w": 0.009322
+  },
+  {
+   "line": 81,
+   "zone": "north",
+   "kind": "well",
+   "from": "well",
+   "to": "Le Hochet",
+   "len_m": 3390,
+   "w": 0.009322
+  },
+  {
+   "line": 82,
+   "zone": "north",
+   "kind": "well",
+   "from": "well",
+   "to": "Le Hochet",
+   "len_m": 2119,
+   "w": 0.009322
+  },
+  {
+   "line": 83,
+   "zone": "north",
+   "kind": "well",
+   "from": "well",
+   "to": "Le Hochet",
+   "len_m": 1089,
+   "w": 0.009322
+  },
+  {
+   "line": 84,
+   "zone": "north",
+   "kind": "well",
+   "from": "well",
+   "to": "Roche Terre",
+   "len_m": 1529,
+   "w": 0.009322
+  },
+  {
+   "line": 85,
+   "zone": "north",
+   "kind": "well",
+   "from": "well",
+   "to": "Roche Terre",
+   "len_m": 3099,
+   "w": 0.009322
+  },
+  {
+   "line": 86,
+   "zone": "north",
+   "kind": "well",
+   "from": "well",
+   "to": "Roche Terre",
+   "len_m": 3567,
+   "w": 0.009322
+  },
+  {
+   "line": 87,
+   "zone": "north",
+   "kind": "well",
+   "from": "well",
+   "to": "Terre Rouge",
+   "len_m": 3804,
+   "w": 0.009322
+  },
+  {
+   "line": 88,
+   "zone": "north",
+   "kind": "well",
+   "from": "well",
+   "to": "Terre Rouge",
+   "len_m": 2466,
+   "w": 0.009322
+  },
+  {
+   "line": 89,
+   "zone": "north",
+   "kind": "well",
+   "from": "well",
+   "to": "Morcellement Choisy",
+   "len_m": 2453,
+   "w": 0.009322
+  },
+  {
+   "line": 90,
+   "zone": "north",
+   "kind": "well",
+   "from": "well",
+   "to": "Morcellement Choisy",
+   "len_m": 3208,
+   "w": 0.009322
+  },
+  {
+   "line": 91,
+   "zone": "north",
+   "kind": "well",
+   "from": "well",
+   "to": "Union Daruty",
+   "len_m": 1899,
+   "w": 0.009322
+  },
+  {
+   "line": 92,
+   "zone": "north",
+   "kind": "well",
+   "from": "well",
+   "to": "Union Daruty",
+   "len_m": 3903,
+   "w": 0.009322
+  },
+  {
+   "line": 93,
+   "zone": "north",
+   "kind": "well",
+   "from": "well",
+   "to": "Baie du Tombeau",
+   "len_m": 2274,
+   "w": 0.009322
+  },
+  {
+   "line": 94,
+   "zone": "north",
+   "kind": "well",
+   "from": "well",
+   "to": "Baie du Tombeau",
+   "len_m": 1026,
+   "w": 0.009322
+  },
+  {
+   "line": 95,
+   "zone": "north",
+   "kind": "well",
+   "from": "well",
+   "to": "Grand Baie",
+   "len_m": 3301,
+   "w": 0.009322
+  },
+  {
+   "line": 96,
+   "zone": "north",
+   "kind": "well",
+   "from": "well",
+   "to": "Grand Baie",
+   "len_m": 2370,
+   "w": 0.009322
+  },
+  {
+   "line": 97,
+   "zone": "north",
+   "kind": "well",
+   "from": "well",
+   "to": "Saint-François",
+   "len_m": 2326,
+   "w": 0.009322
+  },
+  {
+   "line": 98,
+   "zone": "north",
+   "kind": "well",
+   "from": "well",
+   "to": "Saint-François",
+   "len_m": 2859,
+   "w": 0.009322
+  },
+  {
+   "line": 99,
+   "zone": "north",
+   "kind": "well",
+   "from": "well",
+   "to": "Rivière du Rempart",
+   "len_m": 1871,
+   "w": 0.009322
+  },
+  {
+   "line": 100,
+   "zone": "north",
+   "kind": "well",
+   "from": "well",
+   "to": "Rivière du Rempart",
+   "len_m": 3056,
+   "w": 0.009322
+  },
+  {
+   "line": 101,
+   "zone": "north",
+   "kind": "well",
+   "from": "well",
+   "to": "The Vale",
+   "len_m": 2159,
+   "w": 0.009322
+  },
+  {
+   "line": 102,
+   "zone": "north",
+   "kind": "well",
+   "from": "well",
+   "to": "The Vale",
+   "len_m": 3685,
+   "w": 0.009322
+  },
+  {
+   "line": 103,
+   "zone": "north",
+   "kind": "well",
+   "from": "well",
+   "to": "Grand Gaube",
+   "len_m": 1410,
+   "w": 0.009322
+  },
+  {
+   "line": 104,
+   "zone": "north",
+   "kind": "well",
+   "from": "well",
+   "to": "Grand Gaube",
+   "len_m": 3498,
+   "w": 0.009322
+  },
+  {
+   "line": 105,
+   "zone": "north",
+   "kind": "well",
+   "from": "well",
+   "to": "Trou aux Biches",
+   "len_m": 1867,
+   "w": 0.009322
+  },
+  {
+   "line": 106,
+   "zone": "north",
+   "kind": "well",
+   "from": "well",
+   "to": "Pamplemousses",
+   "len_m": 813,
+   "w": 0.009322
+  },
+  {
+   "line": 107,
+   "zone": "north",
+   "kind": "well",
+   "from": "well",
+   "to": "Pointe aux Piments",
+   "len_m": 1093,
+   "w": 0.009322
+  },
+  {
+   "line": 108,
+   "zone": "north",
+   "kind": "well",
+   "from": "well",
+   "to": "Long Mountain",
+   "len_m": 3781,
+   "w": 0.009322
+  },
+  {
+   "line": 109,
+   "zone": "north",
+   "kind": "well",
+   "from": "well",
+   "to": "Beau Plan",
+   "len_m": 1291,
+   "w": 0.009322
+  },
+  {
+   "line": 110,
+   "zone": "north",
+   "kind": "well",
+   "from": "well",
+   "to": "Khoyratty",
+   "len_m": 1423,
+   "w": 0.009322
+  },
+  {
+   "line": 111,
+   "zone": "north",
+   "kind": "well",
+   "from": "well",
+   "to": "Plaine des Papayes",
+   "len_m": 3446,
+   "w": 0.009322
+  },
+  {
+   "line": 112,
+   "zone": "north",
+   "kind": "well",
+   "from": "well",
+   "to": "Calebasses",
+   "len_m": 3917,
+   "w": 0.009322
+  },
+  {
+   "line": 113,
+   "zone": "north",
+   "kind": "well",
+   "from": "well",
+   "to": "Notre Dame",
+   "len_m": 2568,
+   "w": 0.009322
+  },
+  {
+   "line": 114,
+   "zone": "north",
+   "kind": "well",
+   "from": "well",
+   "to": "Cap Malheureux",
+   "len_m": 1370,
+   "w": 0.009322
+  },
+  {
+   "line": 115,
+   "zone": "north",
+   "kind": "well",
+   "from": "well",
+   "to": "Belle Vue Maurel",
+   "len_m": 908,
+   "w": 0.009322
+  },
+  {
+   "line": 116,
+   "zone": "north",
+   "kind": "well",
+   "from": "well",
+   "to": "Espérance Trébuchet",
+   "len_m": 2718,
+   "w": 0.009322
+  },
+  {
+   "line": 117,
+   "zone": "north",
+   "kind": "well",
+   "from": "well",
+   "to": "Poudre d’Or Hamlet",
+   "len_m": 3715,
+   "w": 0.009322
+  },
+  {
+   "line": 118,
+   "zone": "north",
+   "kind": "well",
+   "from": "well",
+   "to": "Cottage",
+   "len_m": 1475,
+   "w": 0.009322
+  },
+  {
+   "line": 119,
+   "zone": "north",
+   "kind": "well",
+   "from": "well",
+   "to": "Morcellement Saint-André",
+   "len_m": 2619,
+   "w": 0.009322
+  },
+  {
+   "line": 120,
+   "zone": "north",
+   "kind": "well",
+   "from": "well",
+   "to": "Roches Noires",
+   "len_m": 3939,
+   "w": 0.009322
+  },
+  {
+   "line": 121,
+   "zone": "north",
+   "kind": "well",
+   "from": "well",
+   "to": "Amaury",
+   "len_m": 939,
+   "w": 0.009322
+  },
+  {
+   "line": 122,
+   "zone": "north",
+   "kind": "well",
+   "from": "well",
+   "to": "Arsenal",
+   "len_m": 3550,
+   "w": 0.009322
+  },
+  {
+   "line": 123,
+   "zone": "north",
+   "kind": "well",
+   "from": "well",
+   "to": "D’Epinay",
+   "len_m": 2727,
+   "w": 0.009322
+  },
+  {
+   "line": 124,
+   "zone": "north",
+   "kind": "well",
+   "from": "well",
+   "to": "Piton",
+   "len_m": 2978,
+   "w": 0.009322
+  },
+  {
+   "line": 125,
+   "zone": "north",
+   "kind": "well",
+   "from": "well",
+   "to": "Fond du Sac",
+   "len_m": 3616,
+   "w": 0.009322
+  },
+  {
+   "line": 126,
+   "zone": "north",
+   "kind": "well",
+   "from": "well",
+   "to": "Amitié",
+   "len_m": 3920,
+   "w": 0.009322
+  },
+  {
+   "line": 127,
+   "zone": "north",
+   "kind": "well",
+   "from": "well",
+   "to": "Crève Coeur",
+   "len_m": 1573,
+   "w": 0.009322
+  },
+  {
+   "line": 128,
+   "zone": "north",
+   "kind": "well",
+   "from": "well",
+   "to": "Plaines des Roches",
+   "len_m": 2542,
+   "w": 0.009322
+  },
+  {
+   "line": 129,
+   "zone": "north",
+   "kind": "well",
+   "from": "well",
+   "to": "Azuri Village",
+   "len_m": 2930,
+   "w": 0.009322
+  },
+  {
+   "line": 130,
+   "zone": "mavupper",
+   "kind": "well",
+   "from": "well",
+   "to": "Vacoas-Phoenix",
+   "len_m": 3424,
+   "w": 0.0275
+  },
+  {
+   "line": 131,
+   "zone": "mavupper",
+   "kind": "well",
+   "from": "well",
+   "to": "Vacoas-Phoenix",
+   "len_m": 3337,
+   "w": 0.0275
+  },
+  {
+   "line": 132,
+   "zone": "mavupper",
+   "kind": "well",
+   "from": "well",
+   "to": "Vacoas-Phoenix",
+   "len_m": 2966,
+   "w": 0.0275
+  },
+  {
+   "line": 133,
+   "zone": "mavupper",
+   "kind": "well",
+   "from": "well",
+   "to": "Quatre Bornes",
+   "len_m": 3886,
+   "w": 0.0275
+  },
+  {
+   "line": 134,
+   "zone": "mavupper",
+   "kind": "well",
+   "from": "well",
+   "to": "Quatre Bornes",
+   "len_m": 2582,
+   "w": 0.0275
+  },
+  {
+   "line": 135,
+   "zone": "mavupper",
+   "kind": "well",
+   "from": "well",
+   "to": "Curepipe",
+   "len_m": 1969,
+   "w": 0.0275
+  },
+  {
+   "line": 136,
+   "zone": "mavupper",
+   "kind": "well",
+   "from": "well",
+   "to": "Curepipe",
+   "len_m": 2369,
+   "w": 0.0275
+  },
+  {
+   "line": 137,
+   "zone": "mavupper",
+   "kind": "well",
+   "from": "well",
+   "to": "Candos",
+   "len_m": 1342,
+   "w": 0.0275
+  },
+  {
+   "line": 138,
+   "zone": "mavupper",
+   "kind": "well",
+   "from": "well",
+   "to": "Floréal",
+   "len_m": 3012,
+   "w": 0.0275
+  },
+  {
+   "line": 139,
+   "zone": "mavupper",
+   "kind": "well",
+   "from": "well",
+   "to": "Saint-Jean",
+   "len_m": 3830,
+   "w": 0.0275
+  },
+  {
+   "line": 140,
+   "zone": "mavupper",
+   "kind": "well",
+   "from": "well",
+   "to": "Vacoas",
+   "len_m": 3956,
+   "w": 0.0275
+  },
+  {
+   "line": 141,
+   "zone": "mavupper",
+   "kind": "well",
+   "from": "well",
+   "to": "La Source",
+   "len_m": 1448,
+   "w": 0.0275
+  },
+  {
+   "line": 142,
+   "zone": "mavupper",
+   "kind": "well",
+   "from": "well",
+   "to": "Solferino",
+   "len_m": 3660,
+   "w": 0.0275
+  },
+  {
+   "line": 143,
+   "zone": "mavupper",
+   "kind": "well",
+   "from": "well",
+   "to": "Tres bon",
+   "len_m": 3309,
+   "w": 0.0275
+  },
+  {
+   "line": 144,
+   "zone": "mavupper",
+   "kind": "well",
+   "from": "well",
+   "to": "Sodnac",
+   "len_m": 2787,
+   "w": 0.0275
+  },
+  {
+   "line": 145,
+   "zone": "mavupper",
+   "kind": "well",
+   "from": "well",
+   "to": "Belle Rose",
+   "len_m": 3439,
+   "w": 0.0275
+  },
+  {
+   "line": 146,
+   "zone": "mavupper",
+   "kind": "well",
+   "from": "well",
+   "to": "Castel",
+   "len_m": 3374,
+   "w": 0.0275
+  },
+  {
+   "line": 147,
+   "zone": "mavupper",
+   "kind": "well",
+   "from": "well",
+   "to": "Mesnil",
+   "len_m": 3869,
+   "w": 0.0275
+  },
+  {
+   "line": 148,
+   "zone": "mavupper",
+   "kind": "well",
+   "from": "well",
+   "to": "Palma",
+   "len_m": 3554,
+   "w": 0.0275
+  },
+  {
+   "line": 149,
+   "zone": "mavupper",
+   "kind": "well",
+   "from": "well",
+   "to": "Ébène",
+   "len_m": 2062,
+   "w": 0.0275
+  },
+  {
+   "line": 150,
+   "zone": "mavlower",
+   "kind": "well",
+   "from": "well",
+   "to": "Beau Bassin-Rose Hill",
+   "len_m": 3269,
+   "w": 0.0125
+  },
+  {
+   "line": 151,
+   "zone": "mavlower",
+   "kind": "well",
+   "from": "well",
+   "to": "Beau Bassin-Rose Hill",
+   "len_m": 1227,
+   "w": 0.0125
+  },
+  {
+   "line": 152,
+   "zone": "mavlower",
+   "kind": "well",
+   "from": "well",
+   "to": "Beau Bassin-Rose Hill",
+   "len_m": 2360,
+   "w": 0.0125
+  },
+  {
+   "line": 153,
+   "zone": "mavlower",
+   "kind": "well",
+   "from": "well",
+   "to": "Beau Bassin-Rose Hill",
+   "len_m": 2275,
+   "w": 0.0125
+  },
+  {
+   "line": 154,
+   "zone": "mavlower",
+   "kind": "well",
+   "from": "well",
+   "to": "Beau Bassin-Rose Hill",
+   "len_m": 2459,
+   "w": 0.0125
+  },
+  {
+   "line": 155,
+   "zone": "mavlower",
+   "kind": "well",
+   "from": "well",
+   "to": "Beau Bassin-Rose Hill",
+   "len_m": 1174,
+   "w": 0.0125
+  },
+  {
+   "line": 156,
+   "zone": "mavlower",
+   "kind": "well",
+   "from": "well",
+   "to": "Beau Bassin-Rose Hill",
+   "len_m": 3553,
+   "w": 0.0125
+  },
+  {
+   "line": 157,
+   "zone": "mavlower",
+   "kind": "well",
+   "from": "well",
+   "to": "Beau Bassin-Rose Hill",
+   "len_m": 2888,
+   "w": 0.0125
+  },
+  {
+   "line": 158,
+   "zone": "mavlower",
+   "kind": "well",
+   "from": "well",
+   "to": "Beau Bassin-Rose Hill",
+   "len_m": 1191,
+   "w": 0.0125
+  },
+  {
+   "line": 159,
+   "zone": "mavlower",
+   "kind": "well",
+   "from": "well",
+   "to": "Plaisance",
+   "len_m": 1224,
+   "w": 0.0125
+  },
+  {
+   "line": 160,
+   "zone": "mavlower",
+   "kind": "well",
+   "from": "well",
+   "to": "Plaisance",
+   "len_m": 1851,
+   "w": 0.0125
+  },
+  {
+   "line": 161,
+   "zone": "mavlower",
+   "kind": "well",
+   "from": "well",
+   "to": "Plaisance",
+   "len_m": 2483,
+   "w": 0.0125
+  },
+  {
+   "line": 162,
+   "zone": "mavlower",
+   "kind": "well",
+   "from": "well",
+   "to": "Plaisance",
+   "len_m": 3454,
+   "w": 0.0125
+  },
+  {
+   "line": 163,
+   "zone": "mavlower",
+   "kind": "well",
+   "from": "well",
+   "to": "Stanley",
+   "len_m": 2893,
+   "w": 0.0125
+  },
+  {
+   "line": 164,
+   "zone": "mavlower",
+   "kind": "well",
+   "from": "well",
+   "to": "Stanley",
+   "len_m": 2834,
+   "w": 0.0125
+  },
+  {
+   "line": 165,
+   "zone": "mavlower",
+   "kind": "well",
+   "from": "well",
+   "to": "Stanley",
+   "len_m": 1441,
+   "w": 0.0125
+  },
+  {
+   "line": 166,
+   "zone": "mavlower",
+   "kind": "well",
+   "from": "well",
+   "to": "Roches Brunes",
+   "len_m": 2310,
+   "w": 0.0125
+  },
+  {
+   "line": 167,
+   "zone": "mavlower",
+   "kind": "well",
+   "from": "well",
+   "to": "Roches Brunes",
+   "len_m": 2246,
+   "w": 0.0125
+  },
+  {
+   "line": 168,
+   "zone": "mavlower",
+   "kind": "well",
+   "from": "well",
+   "to": "Roches Brunes",
+   "len_m": 3889,
+   "w": 0.0125
+  },
+  {
+   "line": 169,
+   "zone": "mavlower",
+   "kind": "well",
+   "from": "well",
+   "to": "Beau Bassin",
+   "len_m": 3547,
+   "w": 0.0125
+  },
+  {
+   "line": 170,
+   "zone": "mavlower",
+   "kind": "well",
+   "from": "well",
+   "to": "Beau Bassin",
+   "len_m": 3769,
+   "w": 0.0125
+  },
+  {
+   "line": 171,
+   "zone": "mavlower",
+   "kind": "well",
+   "from": "well",
+   "to": "Beau Bassin",
+   "len_m": 1734,
+   "w": 0.0125
+  },
+  {
+   "line": 172,
+   "zone": "mavlower",
+   "kind": "well",
+   "from": "well",
+   "to": "Rose Hill",
+   "len_m": 2541,
+   "w": 0.0125
+  },
+  {
+   "line": 173,
+   "zone": "mavlower",
+   "kind": "well",
+   "from": "well",
+   "to": "Rose Hill",
+   "len_m": 3411,
+   "w": 0.0125
+  },
+  {
+   "line": 174,
+   "zone": "mavlower",
+   "kind": "well",
+   "from": "well",
+   "to": "Rose Hill",
+   "len_m": 3056,
+   "w": 0.0125
+  },
+  {
+   "line": 175,
+   "zone": "mavlower",
+   "kind": "well",
+   "from": "well",
+   "to": "Camp Levieux",
+   "len_m": 1045,
+   "w": 0.0125
+  },
+  {
+   "line": 176,
+   "zone": "mavlower",
+   "kind": "well",
+   "from": "well",
+   "to": "Camp Levieux",
+   "len_m": 1164,
+   "w": 0.0125
+  },
+  {
+   "line": 177,
+   "zone": "mavlower",
+   "kind": "well",
+   "from": "well",
+   "to": "Camp Levieux",
+   "len_m": 2709,
+   "w": 0.0125
+  },
+  {
+   "line": 178,
+   "zone": "mavlower",
+   "kind": "well",
+   "from": "well",
+   "to": "Chebel",
+   "len_m": 3858,
+   "w": 0.0125
+  },
+  {
+   "line": 179,
+   "zone": "mavlower",
+   "kind": "well",
+   "from": "well",
+   "to": "Chebel",
+   "len_m": 3503,
+   "w": 0.0125
+  },
+  {
+   "line": 180,
+   "zone": "mavlower",
+   "kind": "well",
+   "from": "well",
+   "to": "Barkly",
+   "len_m": 2805,
+   "w": 0.0125
+  },
+  {
+   "line": 181,
+   "zone": "mavlower",
+   "kind": "well",
+   "from": "well",
+   "to": "Barkly",
+   "len_m": 3920,
+   "w": 0.0125
+  },
+  {
+   "line": 182,
+   "zone": "mavlower",
+   "kind": "well",
+   "from": "well",
+   "to": "Coromandel",
+   "len_m": 3074,
+   "w": 0.0125
+  },
+  {
+   "line": 183,
+   "zone": "mavlower",
+   "kind": "well",
+   "from": "well",
+   "to": "Coromandel",
+   "len_m": 2457,
+   "w": 0.0125
+  },
+  {
+   "line": 184,
+   "zone": "mavlower",
+   "kind": "well",
+   "from": "well",
+   "to": "Montréal",
+   "len_m": 2697,
+   "w": 0.0125
+  },
+  {
+   "line": 185,
+   "zone": "mavlower",
+   "kind": "well",
+   "from": "well",
+   "to": "Montréal",
+   "len_m": 3177,
+   "w": 0.0125
+  },
+  {
+   "line": 186,
+   "zone": "mavlower",
+   "kind": "well",
+   "from": "well",
+   "to": "Bambous",
+   "len_m": 3615,
+   "w": 0.0125
+  },
+  {
+   "line": 187,
+   "zone": "mavlower",
+   "kind": "well",
+   "from": "well",
+   "to": "Flic en Flac",
+   "len_m": 2019,
+   "w": 0.0125
+  },
+  {
+   "line": 188,
+   "zone": "mavlower",
+   "kind": "well",
+   "from": "well",
+   "to": "Grande Rivière Noire",
+   "len_m": 3984,
+   "w": 0.0125
+  },
+  {
+   "line": 189,
+   "zone": "mavlower",
+   "kind": "well",
+   "from": "well",
+   "to": "Tamarin",
+   "len_m": 3888,
+   "w": 0.0125
+  },
+  {
+   "line": 190,
+   "zone": "mavlower",
+   "kind": "well",
+   "from": "well",
+   "to": "Pailles",
+   "len_m": 3503,
+   "w": 0.0125
+  },
+  {
+   "line": 191,
+   "zone": "mavlower",
+   "kind": "well",
+   "from": "well",
+   "to": "La Preneuse",
+   "len_m": 3488,
+   "w": 0.0125
+  },
+  {
+   "line": 192,
+   "zone": "mavlower",
+   "kind": "well",
+   "from": "well",
+   "to": "Richelieu",
+   "len_m": 3468,
+   "w": 0.0125
+  },
+  {
+   "line": 193,
+   "zone": "mavlower",
+   "kind": "well",
+   "from": "well",
+   "to": "La Gaulette",
+   "len_m": 1170,
+   "w": 0.0125
+  },
+  {
+   "line": 194,
+   "zone": "east",
+   "kind": "well",
+   "from": "well",
+   "to": "Bel Air Rivière Sèche",
+   "len_m": 1361,
+   "w": 0.02037
+  },
+  {
+   "line": 195,
+   "zone": "east",
+   "kind": "well",
+   "from": "well",
+   "to": "Bel Air Rivière Sèche",
+   "len_m": 1382,
+   "w": 0.02037
+  },
+  {
+   "line": 196,
+   "zone": "east",
+   "kind": "well",
+   "from": "well",
+   "to": "Centre de Flacq",
+   "len_m": 1611,
+   "w": 0.02037
+  },
+  {
+   "line": 197,
+   "zone": "east",
+   "kind": "well",
+   "from": "well",
+   "to": "Centre de Flacq",
+   "len_m": 2049,
+   "w": 0.02037
+  },
+  {
+   "line": 198,
+   "zone": "east",
+   "kind": "well",
+   "from": "well",
+   "to": "Bon Accueil",
+   "len_m": 1015,
+   "w": 0.02037
+  },
+  {
+   "line": 199,
+   "zone": "east",
+   "kind": "well",
+   "from": "well",
+   "to": "Bon Accueil",
+   "len_m": 2031,
+   "w": 0.02037
+  },
+  {
+   "line": 200,
+   "zone": "east",
+   "kind": "well",
+   "from": "well",
+   "to": "Lalmatie",
+   "len_m": 1932,
+   "w": 0.02037
+  },
+  {
+   "line": 201,
+   "zone": "east",
+   "kind": "well",
+   "from": "well",
+   "to": "Lalmatie",
+   "len_m": 3486,
+   "w": 0.02037
+  },
+  {
+   "line": 202,
+   "zone": "east",
+   "kind": "well",
+   "from": "well",
+   "to": "Bramsthan",
+   "len_m": 940,
+   "w": 0.02037
+  },
+  {
+   "line": 203,
+   "zone": "east",
+   "kind": "well",
+   "from": "well",
+   "to": "Brisée Verdière",
+   "len_m": 2446,
+   "w": 0.02037
+  },
+  {
+   "line": 204,
+   "zone": "east",
+   "kind": "well",
+   "from": "well",
+   "to": "Médine Camp de Masque",
+   "len_m": 3835,
+   "w": 0.02037
+  },
+  {
+   "line": 205,
+   "zone": "east",
+   "kind": "well",
+   "from": "well",
+   "to": "Poste de Flacq",
+   "len_m": 3913,
+   "w": 0.02037
+  },
+  {
+   "line": 206,
+   "zone": "east",
+   "kind": "well",
+   "from": "well",
+   "to": "Écroignard",
+   "len_m": 3873,
+   "w": 0.02037
+  },
+  {
+   "line": 207,
+   "zone": "east",
+   "kind": "well",
+   "from": "well",
+   "to": "Camp de Masque",
+   "len_m": 3931,
+   "w": 0.02037
+  },
+  {
+   "line": 208,
+   "zone": "east",
+   "kind": "well",
+   "from": "well",
+   "to": "Quartier Militaire",
+   "len_m": 1396,
+   "w": 0.02037
+  },
+  {
+   "line": 209,
+   "zone": "east",
+   "kind": "well",
+   "from": "well",
+   "to": "St. Julien",
+   "len_m": 3237,
+   "w": 0.02037
+  },
+  {
+   "line": 210,
+   "zone": "east",
+   "kind": "well",
+   "from": "well",
+   "to": "Montagne Blanche",
+   "len_m": 868,
+   "w": 0.02037
+  },
+  {
+   "line": 211,
+   "zone": "east",
+   "kind": "well",
+   "from": "well",
+   "to": "Camp de Masque Pavé",
+   "len_m": 2571,
+   "w": 0.02037
+  },
+  {
+   "line": 212,
+   "zone": "east",
+   "kind": "well",
+   "from": "well",
+   "to": "Quatre Cocos",
+   "len_m": 2020,
+   "w": 0.02037
+  },
+  {
+   "line": 213,
+   "zone": "east",
+   "kind": "well",
+   "from": "well",
+   "to": "Laventure",
+   "len_m": 1013,
+   "w": 0.02037
+  },
+  {
+   "line": 214,
+   "zone": "east",
+   "kind": "well",
+   "from": "well",
+   "to": "Trou d'Eau Douce",
+   "len_m": 912,
+   "w": 0.02037
+  },
+  {
+   "line": 215,
+   "zone": "east",
+   "kind": "well",
+   "from": "well",
+   "to": "Deux Frères",
+   "len_m": 3675,
+   "w": 0.02037
+  },
+  {
+   "line": 216,
+   "zone": "east",
+   "kind": "well",
+   "from": "well",
+   "to": "Sébastopol",
+   "len_m": 1131,
+   "w": 0.02037
+  },
+  {
+   "line": 217,
+   "zone": "east",
+   "kind": "well",
+   "from": "well",
+   "to": "Grande Retraite",
+   "len_m": 2590,
+   "w": 0.02037
+  },
+  {
+   "line": 218,
+   "zone": "east",
+   "kind": "well",
+   "from": "well",
+   "to": "Bonne Mère",
+   "len_m": 2992,
+   "w": 0.02037
+  },
+  {
+   "line": 219,
+   "zone": "east",
+   "kind": "well",
+   "from": "well",
+   "to": "Vuillemin",
+   "len_m": 1606,
+   "w": 0.02037
+  },
+  {
+   "line": 220,
+   "zone": "east",
+   "kind": "well",
+   "from": "well",
+   "to": "Melrose",
+   "len_m": 1038,
+   "w": 0.02037
+  },
+  {
+   "line": 221,
+   "zone": "south",
+   "kind": "well",
+   "from": "well",
+   "to": "Petit Bel Air",
+   "len_m": 2663,
+   "w": 0.023913
+  },
+  {
+   "line": 222,
+   "zone": "south",
+   "kind": "well",
+   "from": "well",
+   "to": "Petit Bel Air",
+   "len_m": 3500,
+   "w": 0.023913
+  },
+  {
+   "line": 223,
+   "zone": "south",
+   "kind": "well",
+   "from": "well",
+   "to": "Mahébourg",
+   "len_m": 2485,
+   "w": 0.023913
+  },
+  {
+   "line": 224,
+   "zone": "south",
+   "kind": "well",
+   "from": "well",
+   "to": "Mahébourg",
+   "len_m": 2417,
+   "w": 0.023913
+  },
+  {
+   "line": 225,
+   "zone": "south",
+   "kind": "well",
+   "from": "well",
+   "to": "Souillac",
+   "len_m": 2903,
+   "w": 0.023913
+  },
+  {
+   "line": 226,
+   "zone": "south",
+   "kind": "well",
+   "from": "well",
+   "to": "Chemin Grenier",
+   "len_m": 1428,
+   "w": 0.023913
+  },
+  {
+   "line": 227,
+   "zone": "south",
+   "kind": "well",
+   "from": "well",
+   "to": "Rose Belle",
+   "len_m": 1137,
+   "w": 0.023913
+  },
+  {
+   "line": 228,
+   "zone": "south",
+   "kind": "well",
+   "from": "well",
+   "to": "New Grove",
+   "len_m": 3223,
+   "w": 0.023913
+  },
+  {
+   "line": 229,
+   "zone": "south",
+   "kind": "well",
+   "from": "well",
+   "to": "Mare d’Albert",
+   "len_m": 3926,
+   "w": 0.023913
+  },
+  {
+   "line": 230,
+   "zone": "south",
+   "kind": "well",
+   "from": "well",
+   "to": "Surinam",
+   "len_m": 1601,
+   "w": 0.023913
+  },
+  {
+   "line": 231,
+   "zone": "south",
+   "kind": "well",
+   "from": "well",
+   "to": "Rivière des Anguilles",
+   "len_m": 3002,
+   "w": 0.023913
+  },
+  {
+   "line": 232,
+   "zone": "south",
+   "kind": "well",
+   "from": "well",
+   "to": "Plaine Magnien",
+   "len_m": 3431,
+   "w": 0.023913
+  },
+  {
+   "line": 233,
+   "zone": "south",
+   "kind": "well",
+   "from": "well",
+   "to": "Union Park",
+   "len_m": 2881,
+   "w": 0.023913
+  },
+  {
+   "line": 234,
+   "zone": "south",
+   "kind": "well",
+   "from": "well",
+   "to": "Grand Bois",
+   "len_m": 2421,
+   "w": 0.023913
+  },
+  {
+   "line": 235,
+   "zone": "south",
+   "kind": "well",
+   "from": "well",
+   "to": "Pont Colville",
+   "len_m": 1793,
+   "w": 0.023913
+  },
+  {
+   "line": 236,
+   "zone": "south",
+   "kind": "well",
+   "from": "well",
+   "to": "Beau Vallon",
+   "len_m": 2703,
+   "w": 0.023913
+  },
+  {
+   "line": 237,
+   "zone": "south",
+   "kind": "well",
+   "from": "well",
+   "to": "Grand Bel Air",
+   "len_m": 2853,
+   "w": 0.023913
+  },
+  {
+   "line": 238,
+   "zone": "south",
+   "kind": "well",
+   "from": "well",
+   "to": "Saint-Aubin",
+   "len_m": 3211,
+   "w": 0.023913
+  },
+  {
+   "line": 239,
+   "zone": "south",
+   "kind": "well",
+   "from": "well",
+   "to": "L’Escalier",
+   "len_m": 1830,
+   "w": 0.023913
+  },
+  {
+   "line": 240,
+   "zone": "south",
+   "kind": "well",
+   "from": "well",
+   "to": "Bois Chéri",
+   "len_m": 2838,
+   "w": 0.023913
+  },
+  {
+   "line": 241,
+   "zone": "south",
+   "kind": "well",
+   "from": "well",
+   "to": "Rivière des Créoles",
+   "len_m": 2907,
+   "w": 0.023913
+  },
+  {
+   "line": 242,
+   "zone": "south",
+   "kind": "well",
+   "from": "well",
+   "to": "Trois Boutiques",
+   "len_m": 3746,
+   "w": 0.023913
+  },
+  {
+   "line": 243,
+   "zone": "south",
+   "kind": "well",
+   "from": "well",
+   "to": "Camp Diable",
+   "len_m": 860,
+   "w": 0.023913
+  }
+ ],
+ "districts": [
+  {
+   "line": 0,
+   "id": "E01",
+   "logger": [
+    13540,
+    -8684
+   ]
+  },
+  {
+   "line": 1,
+   "id": "E02",
+   "logger": [
+    17432,
+    -8111
+   ]
+  },
+  {
+   "line": 2,
+   "id": "E03",
+   "logger": [
+    12413,
+    -3455
+   ]
+  },
+  {
+   "line": 3,
+   "id": "E04",
+   "logger": [
+    14385,
+    -3365
+   ]
+  },
+  {
+   "line": 4,
+   "id": "E05",
+   "logger": [
+    20060,
+    -5248
+   ]
+  },
+  {
+   "line": 5,
+   "id": "E06",
+   "logger": [
+    18527,
+    -4386
+   ]
+  },
+  {
+   "line": 6,
+   "id": "E07",
+   "logger": [
+    21833,
+    -1988
+   ]
+  },
+  {
+   "line": 7,
+   "id": "E08",
+   "logger": [
+    7063,
+    -415
+   ]
+  },
+  {
+   "line": 8,
+   "id": "E09",
+   "logger": [
+    3085,
+    390
+   ]
+  },
+  {
+   "line": 9,
+   "id": "E10",
+   "logger": [
+    11860,
+    -788
+   ]
+  },
+  {
+   "line": 10,
+   "id": "E11",
+   "logger": [
+    16681,
+    1651
+   ]
+  },
+  {
+   "line": 11,
+   "id": "E12",
+   "logger": [
+    7849,
+    1726
+   ]
+  },
+  {
+   "line": 12,
+   "id": "E13",
+   "logger": [
+    22839,
+    2719
+   ]
+  },
+  {
+   "line": 13,
+   "id": "E14",
+   "logger": [
+    20889,
+    3748
+   ]
+  }
+ ],
+ "notes": {
+  "layer": "Illustrative: CWA's network map is not published as open data.",
+  "zones": "Approximate. Source B pp.54-59 shows each zone on a locator map that highlights whole districts. Districts are split into OpenStreetMap village council areas (admin level 8) where Source B pp.65-69 place a locality in another zone. Each zone is then cut to settled land: within 600 m of an OpenStreetMap residential, unclassified or living-street road, minus OpenStreetMap forest and wood, closed by 250 m, holes filled, pieces under 1 km2 dropped, simplified to 20 m. The 600 m is a round value at which the computed areas fall in the same order as Source B's.",
+  "zone_areas_km2": {
+   "portlouis": {
+    "computed": 50.2,
+    "source_b": 100
+   },
+   "north": {
+    "computed": 294.2,
+    "source_b": 340
+   },
+   "mavupper": {
+    "computed": 220.9,
+    "source_b": 220
+   },
+   "mavlower": {
+    "computed": 149.2,
+    "source_b": 200
+   },
+   "east": {
+    "computed": 255.0,
+    "source_b": 230
+   },
+   "south": {
+    "computed": 279.2,
+    "source_b": 235
+   }
+  },
+  "zone_conflicts": [
+   "Source B p.65 lists works at Piton and Poudre d'Or under Port Louis. Both lie in Rivière du Rempart and stay in North.",
+   "Source B p.67 lists works at Bois Chéri, Mare d'Albert and Batimarais under East. All three lie in Savanne or Grand Port and stay in South.",
+   "Source B p.69 has a Port Louis borehole supplying Coromandel, which p.66 lists under MAV-Lower. Coromandel stays in Lower."
+  ],
+  "sources": "Source B's zone pages name no facility. Each source's zone comes from Source B p.53 (treatment plants and output), p.68 (zone of four plants), its locality lists pp.65-67, or Source A p.32 (coverage of each dam). Only La Marie WTP is in OpenStreetMap by name; the others stand at their reservoir or locality.",
+  "not_route_sources": "Midlands Dam, Mare aux Vacoas and Mare Longue start no route: no source ties them to one zone (Source A p.32: \"MAV System\"; p.35: interconnections Midlands - Piton du Milieu - La Nicolière and Mare aux Vacoas - Arnaud - Mare Longue - Rivière du Poste).",
+  "routes": "Shortest paths on the OpenStreetMap road graph, motorway to living street; service roads and tracks are not in the graph. Cost is length times a class factor: motorway 1.0, trunk 1.0, primary 1.0, secondary 1.0, tertiary 1.15, unclassified 1.3, residential 1.5, living_street 1.5. Each route runs from the cheapest source of its zone to one of up to 9 settlements: the 3 heaviest first (at least half of sqrt(zone area / 9) apart), then each time the settlement with the largest sqrt(weight) x distance to the routes already drawn. Simplified to 5 m.",
+  "wells": "Illustrative well points: borehole positions are not published. Counts per zone from Source B pp.54-59: 17, 59, 20, 44, 27, 23 = 190. Source B p.53 has a different table: 17, 59, 20, 70, 29, 36 = 231. Not reconciled. Points are seeded at random along roads, 800 to 4000 m by road from the settlement each serves, at least 300 m apart, allocated in proportion to settlement weight.",
+  "well_scale": 1.0,
+  "weights": "The 55% is Source B's island figure (p.53); the per-zone split is not published. Within each zone the surface routes share 0.45 in proportion to settlement weight and the well routes share 0.55 equally.",
+  "settlement_weight": "OpenStreetMap population tag where present; otherwise residential road length within 1500 m times the median people per road km of the tagged places (358). Settlements are OpenStreetMap city, town, village and suburb nodes; a suburb counts apart from its town. Building counts are not used: OpenStreetMap building coverage is uneven (Triolet: 24 buildings within 1.5 km for 23,386 people).",
+  "districts": "Illustrative: how metered districts could divide the East zone. Cells grow by road distance from 14 seed settlements spread across the zone, and follow OpenStreetMap roads (unclassified and above). A logger sits where a trunk route first enters its cell; in a cell no trunk route crosses (1 of 14), where a road crosses into it nearest a trunk route.",
+  "credits": [
+   "OpenStreetMap contributors (ODbL): roads, places, reservoirs, forest, village council areas",
+   "HDX COD-AB Mauritius, Statistics Mauritius (CC BY-IGO): districts"
+  ]
+ }
+}
