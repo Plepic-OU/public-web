@@ -1,0 +1,6 @@
+[out:json][timeout:180];
+(
+  way["building"]["height"](-20.55,57.28,-19.95,57.83);
+  way["building"]["building:levels"](-20.55,57.28,-19.95,57.83);
+);
+out tags;

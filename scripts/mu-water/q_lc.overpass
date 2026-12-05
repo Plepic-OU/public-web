@@ -1,0 +1,8 @@
+[out:json][timeout:240];
+(
+  way["landuse"~"^(forest|farmland|residential)$"](-20.55,57.28,-19.95,57.83);
+  relation["landuse"~"^(forest|farmland|residential)$"](-20.55,57.28,-19.95,57.83);
+  way["natural"="wood"](-20.55,57.28,-19.95,57.83);
+  relation["natural"="wood"](-20.55,57.28,-19.95,57.83);
+);
+out geom qt;

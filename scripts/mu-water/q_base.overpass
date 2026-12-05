@@ -1,0 +1,10 @@
+[out:json][timeout:180];
+(
+  way["natural"="coastline"](-20.55,57.28,-19.95,57.83);
+  way["highway"~"^(motorway|trunk|primary|secondary)$"](-20.55,57.28,-19.95,57.83);
+  way["natural"="water"]["water"="reservoir"](-20.55,57.28,-19.95,57.83);
+  relation["natural"="water"]["water"="reservoir"](-20.55,57.28,-19.95,57.83);
+  way(id:22882588,422499557,158605915,22907630,422876973,461155021,507755283);
+  node["place"~"^(city|town)$"](-20.55,57.28,-19.95,57.83);
+);
+out body geom;
