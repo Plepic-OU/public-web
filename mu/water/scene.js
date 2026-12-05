@@ -394,13 +394,11 @@ async function boot() {
   const pv = new THREE.Vector3();
   function placeLabels() {
     const placed = []; let count = 0; const w = canvas.clientWidth, h = canvas.clientHeight;
-    // Labels keep clear of the readout in the top right corner.
-    const rl = w - readout.offsetWidth - 48, rb = readout.offsetTop + (year >= 0 ? readout.offsetHeight : readoutText.offsetTop + readoutText.offsetHeight) + 8;
     for (const L of LBL) {
       let ok = false, sx = 0, sy = 0;
       if (show[L.group] && !L.hide && !(L.dupe && show.zone) && count < 14) {
         pv.copy(L.p).project(camera); sx = (pv.x * 0.5 + 0.5) * w; sy = (-pv.y * 0.5 + 0.5) * h;
-        if (pv.z < 1 && sx > 50 && sx < w - 50 && sy > (PHONE ? 150 : 70) && sy < h - 56 && !(sx + L.w / 2 > rl && sy - L.h - 20 < rb)) {
+        if (pv.z < 1 && sx > 50 && sx < w - 50 && sy > 70 && sy < h - 56) {
           for (const o of L.cls === 'res' || L.cls === 'zone' ? [0, 26, 52] : [0]) {
             const box = [sx - L.w / 2, sy - L.h - 20 - o, sx + L.w / 2, sy - 20 - o];
             const hit = box[1] < 4 || box[0] < 4 || box[2] > w - 4 || placed.some((b) => (box[0] < b[2] + 6 && box[2] > b[0] - 6 && box[1] < b[3] + 4 && box[3] > b[1] - 4)
@@ -417,7 +415,7 @@ async function boot() {
   function measureLabels() { for (const L of LBL) { const r = L.el.firstChild.getBoundingClientRect(); L.w = r.width; L.h = r.height - 20 - L.o; } }
 
   // ---------------------------------------------------------------- overlay
-  const readout = stage.querySelector('.mw-readout'), readoutNum = stage.querySelector('.mw-readout-num'), readoutText = stage.querySelector('.mw-readout-text');
+  const readout = stage.querySelector('.mw-readout'), readoutNum = stage.querySelector('.mw-readout-num');
   const dial = stage.querySelector('.mw-dial'), dialNote = stage.querySelector('.mw-dial-note'), dialBig = stage.querySelector('.mw-dial-big');
   const captionEl = stage.querySelector('.mw-caption');
   const pipes = document.getElementById('mw-pipes').dataset;
@@ -733,7 +731,7 @@ async function boot() {
     if ((selected === EAST) !== east) select(east ? EAST : -1);
     S.districts.target = t >= T_EAST + 4 && t < T_REST + 1 ? 1 : 0;
     if (scenario) setScenario(0);
-    ui.readout = t >= T_LOSS + 0.6;
+    ui.readout = t >= T_LOSS + 0.6 && t < T_EAST;
     ui.captionWant = t < 7 ? -1 : t < 17 ? 0 : t < 30 ? 1 : t < 42 ? 2 : t < 52 ? 3 : t < 58 ? 4 : t < 64 ? 5 : 6;
   }
   function settle() { // the state the tour ends in; also where an interrupted tour goes
@@ -744,7 +742,7 @@ async function boot() {
     W_U.uPulseA.value = -1; W_U.uPulseB.value.x = -1; if (year !== -1) setYear(-1);
     if (W_U.uParticles.value > 0) W_U.uParticles.value = 1;
     for (const k in show) show[k] = k === 'zone' ? 1 : 0;
-    ui.readout = true; ui.captionWant = -1;
+    ui.readout = false; ui.captionWant = -1;
   }
   function endTour() {
     if (mode !== 'tour') return;

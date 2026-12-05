@@ -9,7 +9,7 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="robots" content="noindex">
 
-  <title>Exploring Mauritius water: where does it go? | Plepic</title>
+  <title>Exploring Mauritius water losses | Plepic</title>
 
   <!-- Google Analytics + Google Ads -->
   <script src="/scripts/tracking.js"></script>
@@ -17,7 +17,7 @@
   <meta name="description" content="Mauritius loses 60% of the water it produces. An outside look, from public data, at where the water goes and what measuring it would show.">
 
   <!-- Open Graph -->
-  <meta property="og:title" content="Exploring Mauritius water: where does it go? | Plepic">
+  <meta property="og:title" content="Exploring Mauritius water losses | Plepic">
   <meta property="og:description" content="Mauritius loses 60% of the water it produces. An outside look, from public data, at where the water goes and what measuring it would show.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://plepic.com/mu/water/">
@@ -36,7 +36,7 @@
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Exploring Mauritius water: where does it go? | Plepic">
+  <meta name="twitter:title" content="Exploring Mauritius water losses | Plepic">
   <meta name="twitter:description" content="Mauritius loses 60% of the water it produces. An outside look, from public data, at where the water goes and what measuring it would show.">
   <meta name="twitter:image" content="https://plepic.com/images/plepic-og.png">
 
@@ -91,7 +91,7 @@
       .mw-stage .mw-story { top: 13.5rem; align-content: start; }
       .mw-stage .mw-caption, .mw-stage .mw-next { align-self: start; }
     }
-    .mw-notice { display: none; position: absolute; left: var(--sl); top: var(--space-md); max-width: 24rem; margin: 0; padding: 0 0.4rem; font: 400 0.8rem/1.45 var(--font-body); color: var(--text-2); background: rgb(from var(--bg) r g b / 0.88); }
+    .mw-notice { display: none; position: absolute; left: var(--sl); bottom: 3rem; max-width: 24rem; margin: 0; padding: 0 0.4rem; font: 400 0.8rem/1.45 var(--font-body); color: var(--text-2); background: rgb(from var(--bg) r g b / 0.88); }
     .mw-stage.is-static .mw-notice-static { display: block; }
     @media (prefers-reduced-motion: reduce) { .mw-stage:not(.is-static) .mw-notice-motion { display: block; } }
     .mw-stage { --mw-water: #2a6fb0; --mw-water-light: #3f8fdb; --mw-water-deep: #1c4f82; --sl: max(var(--space-xl), calc((100cqi - var(--max-width)) / 2 + var(--space-xl))); --story: calc(var(--sl) + clamp(15rem, 26cqi, 25rem)); --cw: calc(100cqi - var(--story)); position: relative; container-type: size; height: clamp(560px, calc(100svh - var(--header-height)), 900px); overflow: hidden; background: var(--bg); }
@@ -117,19 +117,18 @@
     .mw-lb-res b { color: var(--mw-water-deep); }
     .mw-lb-prev { display: none !important; }
     .mw-lb.is-hot .mw-lb-prev { display: table !important; }
-    .mw-readout { position: absolute; top: var(--space-sm); right: var(--space-xl); display: grid; justify-items: end; text-align: right; opacity: 0; transition: opacity var(--dur-settle) var(--ease-settle); pointer-events: none; }
-    .mw-readout.is-on { opacity: 1; }
-    .mw-readout-num { font: 700 clamp(2.6rem, 2rem + 2.6vw, 4.4rem)/1 var(--font-mono); letter-spacing: -0.03em; color: var(--accent); }
-    .mw-readout-text { font: 500 1.15rem/1.4 var(--font-body); color: var(--text-2); }
-    .mw-readout-text, .mw-dial, .mw-dial-note, .mw-dial-big { padding: 0 0.4rem; background: rgb(from var(--bg) r g b / 0.88); }
-    .mw-dial { display: flex; gap: var(--space-md); list-style: none; margin: var(--space-sm) 0 0; padding: 0; font: 400 1rem/1.4 var(--font-mono); color: var(--text-3); opacity: 0; transition: opacity var(--dur-base) var(--ease-settle); }
-    .mw-dial.is-on { opacity: 1; }
+    .mw-readout { grid-area: 1 / 1; display: none; justify-items: start; margin-bottom: var(--space-md); }
+    .mw-readout.is-on { display: grid; }
+    .mw-readout-num { font: 700 clamp(3.4rem, 2.4rem + 3.4vw, 5.6rem)/1 var(--font-mono); letter-spacing: -0.03em; color: var(--accent); }
+    .mw-readout-text { font: 600 clamp(1.3rem, 1rem + 0.9vw, 1.7rem)/1.25 var(--font-display); color: var(--text); margin-top: var(--space-xs); }
+    .mw-dial { display: none; gap: var(--space-md); list-style: none; margin: var(--space-md) 0 0; padding: 0; font: 400 1rem/1.4 var(--font-mono); color: var(--text-3); }
+    .mw-dial.is-on { display: flex; }
     .mw-dial li.is-on { color: var(--text); font-weight: 700; box-shadow: 0 2px 0 var(--text); }
-    .mw-dial-note, .mw-dial-big { font: 400 1rem/1.4 var(--font-body); color: var(--text-2); max-width: 22rem; }
-    .mw-dial-big { opacity: 0; transition: opacity var(--dur-base) var(--ease-settle); }
-    .mw-dial-big.is-on { opacity: 1; }
+    .mw-dial-note, .mw-dial-big { font: 400 1rem/1.4 var(--font-body); color: var(--text-2); }
+    .mw-dial-big { display: none; }
+    .mw-dial-big.is-on { display: block; }
     .mw-story { position: absolute; left: var(--sl); top: 0; bottom: 3rem; width: calc(var(--story) - var(--sl) - var(--space-sm)); display: grid; align-content: center; pointer-events: none; }
-    .mw-caption, .mw-next { grid-area: 1 / 1; margin: 0; opacity: 0; transition: opacity var(--dur-settle) var(--ease-settle); }
+    .mw-caption, .mw-next { grid-area: 2 / 1; margin: 0; opacity: 0; transition: opacity var(--dur-settle) var(--ease-settle); }
     .mw-caption { align-self: center; font: 600 clamp(1.6rem, 1.1rem + 1.5vw, 2.4rem)/1.18 var(--font-display); letter-spacing: -0.01em; color: var(--text); }
     .mw-caption span { display: block; margin-top: var(--space-sm); font: 400 1.1rem/1.45 var(--font-body); letter-spacing: 0; color: var(--text-2); }
     .mw-next { align-self: center; visibility: hidden; }
@@ -161,7 +160,7 @@
     .mw-legend ul { list-style: none; margin: var(--space-xs) 0 0; padding: var(--space-sm) var(--space-md); background: var(--bg); border: 1px solid var(--border); border-radius: var(--rounded-sm); }
     .mw-legend li + li { margin-top: var(--space-xs); }
     .mw-legend b { font: 400 0.72rem/1 var(--font-mono); text-transform: uppercase; letter-spacing: 0.12em; color: var(--text); margin-right: var(--space-xs); }
-    .mw-stage.is-static .mw-canvas, .mw-stage.is-static .mw-controls, .mw-stage.is-static .mw-readout, .mw-stage.is-static .mw-labels { display: none; }
+    .mw-stage.is-static .mw-canvas, .mw-stage.is-static .mw-controls, .mw-stage.is-static .mw-labels { display: none; }
     .mw-stage.is-seek * { transition: none !important; }
     .mw-stage.is-bare > :not(.mw-canvas) { display: none; }
     .mw-stage.is-bare .mw-canvas { -webkit-mask-image: none; mask-image: none; }
@@ -178,16 +177,15 @@
       .mw-next li b { font-size: 1.08rem; }
       .mw-next ol { gap: var(--space-xs); margin-bottom: var(--space-sm); }
       .mw-lb-village, .mw-lb-peak, .mw-lb-res:not(.is-hot) { display: none; }
-      .mw-readout { top: var(--space-xs); right: var(--space-md); }
-      .mw-readout-num { font-size: 2.2rem; }
-      .mw-readout-text, .mw-dial-note, .mw-dial-big { font-size: 0.85rem; max-width: 13rem; }
-      .mw-dial { gap: var(--space-sm); font-size: 0.72rem; }
+      .mw-readout { margin-bottom: var(--space-sm); }
+      .mw-readout-num { font-size: 3rem; }
+      .mw-dial { margin-top: var(--space-sm); font-size: 0.9rem; }
       .mw-controls { left: var(--space-md); right: var(--space-md); top: calc(100cqb - var(--band) + 22.8rem); bottom: auto; align-items: flex-start; justify-content: space-between; gap: var(--space-sm); }
       .mw-whatif { flex: 1; gap: 0 var(--space-sm); }
       .mw-whatif output { font-size: 0.72rem; }
       .mw-whatif legend span { display: block; margin: 0; }
       .mw-whatif label { min-height: 44px; }
-      .mw-notice { top: auto; bottom: calc(var(--band) + 0.4rem); left: var(--space-md); right: var(--space-md); max-width: none; }
+      .mw-notice { bottom: calc(var(--band) + 0.4rem); left: var(--space-md); right: var(--space-md); max-width: none; }
       .mw-replay { display: none; }
       .mw-buttons button { min-width: 44px; min-height: 44px; }
       .mw-legend { left: var(--space-md); bottom: 0; }
@@ -305,7 +303,7 @@
       <div class="container">
         <div class="mw-hero-copy">
           <p class="label">An outside view from public data &middot; not commissioned by CWA</p>
-          <h1>Exploring Mauritius water: <span class="highlight">where does it go?</span></h1>
+          <h1>Exploring Mauritius <span class="highlight">water losses</span></h1>
         </div>
       </div>
       <div id="mw-stage" class="mw-stage">
@@ -315,16 +313,16 @@
         </picture>
         <canvas class="mw-canvas" tabindex="0" role="img" aria-label="Interactive relief model of Mauritius. Drag to turn it, use the buttons to zoom. The zone table below selects each zone."></canvas>
         <div class="mw-labels" aria-hidden="true"></div>
-        <div class="mw-readout" aria-hidden="true">
-          <span class="mw-readout-num">60%</span>
-          <span class="mw-readout-text">of the water produced is not billed</span>
-          <ol class="mw-dial"></ol>
-          <span class="mw-dial-note"></span>
-          <span class="mw-dial-big">Plus 385 km laid in-house and by small contractors, 2023 to December 2024</span>
-        </div>
         <p class="mw-notice mw-notice-motion">Motion is reduced: the model shows its settled view, and every figure is in the page below.</p>
         <p class="mw-notice mw-notice-static">This browser cannot draw the 3D model; every figure is in the page below.</p>
         <div class="mw-story">
+          <div class="mw-readout" aria-hidden="true">
+            <span class="mw-readout-num">60%</span>
+            <span class="mw-readout-text">of the water produced is not billed</span>
+            <ol class="mw-dial"></ol>
+            <span class="mw-dial-note"></span>
+            <span class="mw-dial-big">Plus 385 km laid in-house and by small contractors, 2023 to December 2024</span>
+          </div>
           <p class="mw-caption" aria-live="polite"></p>
           <div class="mw-next">
             <p class="label">A proposal, to be checked with CWA</p>
@@ -341,8 +339,8 @@
         <ol class="mw-captions" hidden>
           <li>Seven reservoirs feed the island. <span>Their levels are public. These are from 30 October 2026.</span></li>
           <li>The water leaves for six zones. <span>In proportion to each zone&rsquo;s daily production.</span></li>
-          <li>60% is produced and not billed. <span>200.5 million m&sup3; in 2025. This much is well known.</span></li>
-          <li>New pipe went in. The loss stayed near 60%. <span>The national audit found no effect on the loss.</span></li>
+          <li><span>200.5 million m&sup3; in 2025. This much is well known.</span></li>
+          <li><span>New pipe went in. The national audit found no effect on the loss.</span></li>
           <li>The East loses most: 71%. Why there? <span>Nobody can yet say. Half of the bulk meters surveyed in 2021 were defective.</span></li>
           <li>What would measuring show? <span>Where the water goes at night, district by district, and which pipes matter most. Districts are illustrative.</span></li>
           <li>Proposal: a 100-day water sprint.</li>
@@ -1005,7 +1003,7 @@
     </section>
 
     <div class="container">
-      <p class="mw-build">Built in <span id="mw-build-hours">6.1</span> hours by one engineer directing agents.</p>
+      <p class="mw-build">Built in <span id="mw-build-hours">6.9</span> hours by one engineer directing agents.</p>
     </div>
 
   </main>

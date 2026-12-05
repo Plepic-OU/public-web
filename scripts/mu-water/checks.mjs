@@ -147,8 +147,8 @@ await page.context().close();
   const { page: p, log, context } = await open(1440, 900, { reducedMotion: 'reduce' });
   await ready(p); await p.waitForTimeout(1200);
   await p.screenshot({ path: join(outDir, 'reduced-motion.png') });
-  const state = await p.evaluate(() => ({ counter: document.querySelector('.mw-readout-num').textContent, readoutOn: document.querySelector('.mw-readout').classList.contains('is-on'), zoneRows: document.querySelectorAll('#mw-zones tr[data-zone]').length }));
-  report.reducedMotion = { ...state, errors: log.errors, result: expect(state.counter === '60%' && state.readoutOn && log.errors.length === 0, 'reduced motion') };
+  const state = await p.evaluate(() => ({ counter: document.querySelector('.mw-readout-num').textContent, proposalOn: getComputedStyle(document.querySelector('.mw-next')).opacity === '1', zoneRows: document.querySelectorAll('#mw-zones tr[data-zone]').length }));
+  report.reducedMotion = { ...state, errors: log.errors, result: expect(state.counter === '60%' && state.proposalOn && log.errors.length === 0, 'reduced motion') };
   await context.close();
 }
 {
