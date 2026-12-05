@@ -133,31 +133,39 @@
     .mw-buttons { display: flex; gap: var(--space-xs); }
     .mw-buttons button { font: 500 0.85rem/normal var(--font-body); color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: var(--rounded-sm); padding: 0.4rem 0.7rem; cursor: pointer; transition: background var(--dur-fast) ease, border-color var(--dur-fast) ease; }
     .mw-buttons button:hover { background: var(--green-surface); border-color: var(--green-dark); }
-    .mw-legend { position: absolute; left: var(--space-xl); bottom: var(--space-md); max-width: min(34rem, calc(100cqi - 4rem)); font: 400 0.8rem/1.45 var(--font-body); color: var(--text-2); }
+    .mw-legend { z-index: 2; position: absolute; left: var(--space-xl); bottom: var(--space-md); max-width: min(34rem, calc(100cqi - 4rem)); font: 400 0.8rem/1.45 var(--font-body); color: var(--text-2); }
     .mw-legend summary { cursor: pointer; width: fit-content; padding: 0.1rem 0.5rem; font: 400 0.75rem/1.4 var(--font-mono); color: var(--text-2); background: rgb(from var(--bg) r g b / 0.88); }
-    .mw-legend ul { list-style: none; margin: var(--space-xs) 0 0; padding: var(--space-sm) var(--space-md); background: rgb(from var(--bg) r g b / 0.94); border: 1px solid var(--border); border-radius: var(--rounded-sm); }
+    .mw-legend ul { list-style: none; margin: var(--space-xs) 0 0; padding: var(--space-sm) var(--space-md); background: var(--bg); border: 1px solid var(--border); border-radius: var(--rounded-sm); }
     .mw-legend li + li { margin-top: var(--space-xs); }
     .mw-legend b { font: 400 0.72rem/1 var(--font-mono); text-transform: uppercase; letter-spacing: 0.12em; color: var(--text); margin-right: var(--space-xs); }
     .mw-stage.is-static .mw-canvas, .mw-stage.is-static .mw-controls, .mw-stage.is-static .mw-readout, .mw-stage.is-static .mw-labels { display: none; }
     .mw-stage.is-seek * { transition: none !important; }
     .mw-stage.is-bare > :not(.mw-canvas) { display: none; }
     @media (max-width: 700px) {
-      .mw-stage { height: clamp(400px, 60svh, 540px); }
+      .mw-stage { --band: 12.5rem; height: calc(clamp(360px, 52svh, 480px) + var(--band)); }
+      .mw-still, .mw-still img, .mw-canvas, .mw-labels { height: calc(100cqb - var(--band)); }
       .mw-lb-village, .mw-lb-peak, .mw-lb-res:not(.is-hot) { display: none; }
-      .mw-buttons button { min-width: 44px; min-height: 44px; }
-      .mw-legend summary { padding: 0.7rem 0.5rem; }
-      .mw-dial { gap: var(--space-sm); font-size: 0.75rem; }
-      .mw-readout { top: var(--space-sm); right: var(--space-md); }
-      .mw-readout-text, .mw-dial-note, .mw-dial-big { font-size: 0.78rem; max-width: 12rem; }
-      .mw-controls { left: var(--space-md); right: var(--space-md); bottom: 2.2rem; justify-content: space-between; }
+      .mw-readout { top: var(--space-xs); right: var(--space-md); }
+      .mw-readout-num { font-size: 2.2rem; }
+      .mw-readout-text, .mw-dial-note, .mw-dial-big { font-size: 0.72rem; max-width: 13rem; }
+      .mw-dial { gap: var(--space-sm); font-size: 0.72rem; }
+      .mw-caption { bottom: calc(var(--band) + 0.4rem); font-size: 0.88rem; }
+      .mw-controls { left: var(--space-md); right: var(--space-md); top: calc(100cqb - var(--band) + 0.4rem); bottom: auto; align-items: flex-start; justify-content: space-between; gap: var(--space-sm); }
+      .mw-whatif { flex: 1; gap: 0 var(--space-sm); }
+      .mw-whatif output { font-size: 0.72rem; }
       .mw-whatif legend span { display: block; margin: 0; }
+      .mw-whatif label { min-height: 44px; }
       .mw-replay { display: none; }
-      .mw-legend { left: var(--space-md); bottom: var(--space-xs); }
-      .mw-caption { bottom: 7.4rem; font-size: 0.92rem; }
+      .mw-buttons button { min-width: 44px; min-height: 44px; }
+      .mw-legend { left: var(--space-md); bottom: 0; }
+      .mw-legend summary { padding: 0.7rem 0.5rem; }
       .mw-lb { font-size: 11px; }
     }
     @media (prefers-reduced-motion: reduce) { .mw-replay { display: none; } }
 
+    #mw-zone-parts dl { max-width: 46rem; margin: var(--space-md) 0 0; font-size: 1rem; line-height: 1.6; }
+    #mw-zone-parts dt { font-weight: 600; color: var(--text); margin-top: var(--space-sm); }
+    #mw-zone-parts dd { margin: 0; color: var(--text-2); }
     .mw-prose { max-width: 44rem; margin-bottom: var(--space-md); }
     .mw-note { font-size: 1rem; line-height: 1.6; color: var(--text-2); max-width: 44rem; }
     .mw-list { margin: 0; padding-left: 1.2rem; max-width: 46rem; }
@@ -287,7 +295,7 @@
           <li>Seven reservoirs, filled to their levels of 30 October 2026.</li>
           <li>Water leaves the sources in proportion to each zone&rsquo;s daily production.</li>
           <li>60% produced, not billed: 200.5 million m&sup3; in 2025.</li>
-          <li>385 km of new pipe in 2023 and 2024. Loss: still 60%.</li>
+          <li>New pipe went in. The loss stayed at 60%.</li>
           <li>East zone, highest loss: 71% in 2024. Districts are illustrative.</li>
           <li>Proposal: measure first, starting in the East zone.</li>
         </ol>
@@ -295,8 +303,8 @@
           <fieldset id="mw-whatif" class="mw-whatif">
             <legend>East zone loss <span>Proposal scenario, not a forecast</span></legend>
             <label><input type="radio" name="mw-whatif" value="0" checked> Today</label>
-            <label><input type="radio" name="mw-whatif" value="10"> East &minus;10 points</label>
-            <label><input type="radio" name="mw-whatif" value="20"> East &minus;20 points</label>
+            <label><input type="radio" name="mw-whatif" value="10"> &minus;10 points</label>
+            <label><input type="radio" name="mw-whatif" value="20"> &minus;20 points</label>
             <output id="mw-whatif-out" for="mw-whatif"></output>
           </fieldset>
           <div class="mw-buttons">
@@ -409,7 +417,7 @@
         <p class="label">2000 to 2026</p>
         <h2>New pipe went in, <span class="highlight">and the loss stayed at 60%</span></h2>
         <div class="mw-prose">
-          <p>The audit names &ldquo;old and ageing pipelines&rdquo; as the main cause of the loss, and puts the notional cost of losses from defective pipes at some Rs&nbsp;3.6&nbsp;billion in 2024-25. So money was voted and pipes were laid. From April 2023 to December 2024, CWA&rsquo;s own teams and small contractors replaced 385&nbsp;km of pipe, against a target of 265&nbsp;km. Some in-house works were not yet complete in December 2024. The auditor found: &ldquo;The new pipes laid have had no effect in reducing NRW.&rdquo;</p>
+          <p>The audit names &ldquo;old and ageing pipelines&rdquo; as the main cause of the loss, and puts the notional cost of losses from defective pipes at some Rs&nbsp;3.6&nbsp;billion in 2024-25. Money was voted and pipes were laid. From April 2023 to December 2024, CWA&rsquo;s own teams and small contractors replaced 385&nbsp;km of pipe, against a target of 265&nbsp;km. Some in-house works were not yet complete in December 2024. The auditor found: &ldquo;The new pipes laid have had no effect in reducing NRW.&rdquo;</p>
           <p>In a separate finding, the audit records that defective bulk and customer meters &ldquo;hindered the ability to obtain accurate data&rdquo;, and that &ldquo;the CWA has not been in a position to gauge the magnitude of the water balance components.&rdquo; Our reading: pipes matter, and the question is which ones. Without measurement, no one can see where the water goes, or what a new pipe changed.</p>
         </div>
 
@@ -436,7 +444,7 @@
           </div>
         </div>
 
-        <h3>Every attempt, and what came of it</h3>
+        <h3>What has been tried, and the published result</h3>
         <p class="mw-note">Quoted words are the National Audit Office&rsquo;s unless another source is named.</p>
         <ol class="mw-timeline">
           <li>
@@ -525,7 +533,7 @@
         <h2>Phase one: <span class="highlight">measure first</span></h2>
         <div class="mw-prose">
           <p>This is an outside engineer&rsquo;s proposal. It is not a government plan, and CWA did not commission it.</p>
-          <p>The first phase is not pipes. It is measurement and mapping: data work, which is where agentic engineering is fast. Every target below comes from a published source, and the derivation is shown. The timelines are indicative and depend on data access and procurement.</p>
+          <p>The first phase is not pipes. It is measurement and mapping: data work, the kind that engineers directing agents can do quickly. Every target below comes from a published source, and the derivation is shown. The timelines are indicative and depend on data access and procurement.</p>
         </div>
         <div class="mw-grid">
           <div class="panel-white mw-card">
@@ -573,7 +581,7 @@
             <li>33.26&nbsp;million m&sup3; &divide; 365 days = about 91,000 m&sup3; a day (computed).</li>
             <li>The East zone alone: 159,399 m&sup3; a day &times; 10 points = about 15,940 m&sup3; a day (computed).</li>
           </ol>
-          <p class="mw-note">These are scenarios, not forecasts. A cut in physical leaks saves water; a cut in meter and billing errors recovers revenue for water already delivered. Phase one delivers its first results, a water balance and a dashboard, within 100 days. How fast the loss then falls is what phase one starts to measure. At the past pace, renewing the old pipes alone would take &ldquo;several decades&rdquo;.</p>
+          <p class="mw-note">These are scenarios, not forecasts. A cut in physical leaks saves water; a cut in meter and billing errors recovers revenue for water already delivered. Phase one aims for its first results, a water balance and a dashboard, within 100 days of data access. How fast the loss then falls is what phase one starts to measure. At the past pace, renewing the old pipes alone would take &ldquo;several decades&rdquo;.</p>
         </div>
       </div>
     </section>
@@ -588,7 +596,7 @@
           <p>A study is already due there. In October 2026, Singapore Cooperation Enterprise was asked to study loss reduction in the East zone: where losses are highest, meter reliability, pipe renewal and the introduction of technological solutions. A team of nine experts was mobilised, and the work also covers a national strategy to reduce these losses. Its report is due by the end of December 2026. Phase one could complement it, if CWA wishes.</p>
         </div>
         <figure class="mw-east-figure">
-          <img src="/mu/water/east.webp" width="1440" height="900" alt="The East zone in the relief model, divided into illustrative metered districts that follow the roads, each with a logger marker at its inlet." loading="lazy">
+          <img src="/mu/water/east.webp" width="2160" height="1137" alt="The East zone in the relief model, divided into illustrative metered districts that follow the roads, each with a logger marker at its inlet." loading="lazy">
           <figcaption>Illustrative: how metered districts could divide the East zone. The cells follow the roads; they are not CWA&rsquo;s districts.</figcaption>
         </figure>
         <button type="button" id="mw-show-east" class="btn btn-outline btn-sm">Show this view in the model</button>
