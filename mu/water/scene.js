@@ -678,7 +678,8 @@ async function boot() {
   function setScenario(points) {
     scenario = points; S.lossEast.target = points / 100;
     whatif.forEach((r) => { r.checked = +r.value === points; });
-    whatifOut.textContent = points ? Math.round(ZONES[EAST].production * points / 100).toLocaleString('en-GB') + ' m³ a day returned in the East zone' : 'East zone at its audited loss rate';
+    const prod = ZONES[EAST].production.toLocaleString('en-GB');
+    whatifOut.textContent = points ? `Returned: about ${(Math.round(ZONES[EAST].production * points / 1000) * 10).toLocaleString('en-GB')} m³ a day (${prod} m³ × ${points} points)` : 'Returned: 0 m³ a day';
   }
   whatif.forEach((r) => r.addEventListener('change', () => { endTour(); setScenario(+r.value); }));
 
