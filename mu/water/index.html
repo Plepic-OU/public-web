@@ -155,6 +155,7 @@
       .mw-whatif output { font-size: 0.72rem; }
       .mw-whatif legend span { display: block; margin: 0; }
       .mw-whatif label { min-height: 44px; }
+      .mw-notice { top: auto; bottom: calc(var(--band) + 0.4rem); left: var(--space-md); right: var(--space-md); max-width: none; }
       .mw-replay { display: none; }
       .mw-buttons button { min-width: 44px; min-height: 44px; }
       .mw-legend { left: var(--space-md); bottom: 0; }
@@ -276,8 +277,8 @@
       </div>
       <div id="mw-stage" class="mw-stage">
         <picture class="mw-still">
-          <source media="(max-width: 700px)" srcset="/mu/water/still-390.webp" width="780" height="1040">
-          <img src="/mu/water/still-1440.webp" width="1440" height="720" alt="Relief model of Mauritius cut from paper, seen from the south-west under a low sun." fetchpriority="high">
+          <source media="(max-width: 700px)" srcset="/mu/water/still-390.webp" width="780" height="876" data-rest="/mu/water/rest-390.webp">
+          <img src="/mu/water/still-1440.webp" width="2160" height="1128" data-rest="/mu/water/rest-1440.webp" alt="Relief model of Mauritius cut from paper, seen from the south-west under a low sun." fetchpriority="high">
         </picture>
         <canvas class="mw-canvas" tabindex="0" role="img" aria-label="Interactive relief model of Mauritius. Drag to turn it, use the buttons to zoom. The zone table below selects each zone."></canvas>
         <div class="mw-labels" aria-hidden="true"></div>
@@ -597,7 +598,7 @@
           <p>A study is already due there. In October 2026, Singapore Cooperation Enterprise was asked to study loss reduction in the East zone: where losses are highest, meter reliability, pipe renewal and the introduction of technological solutions. A team of nine experts was mobilised, and the work also covers a national strategy to reduce these losses. Its report is due by the end of December 2026. Phase one could complement it, if CWA wishes.</p>
         </div>
         <figure class="mw-east-figure">
-          <img src="/mu/water/east.webp" width="2160" height="1137" alt="The East zone in the relief model, divided into illustrative metered districts that follow the roads, each with a logger marker at its inlet." loading="lazy">
+          <img src="/mu/water/east.webp" width="2160" height="1128" alt="The East zone in the relief model, divided into illustrative metered districts that follow the roads, each with a logger marker at its inlet." loading="lazy">
           <figcaption>Illustrative: how metered districts could divide the East zone. The cells follow the roads; they are not CWA&rsquo;s districts.</figcaption>
         </figure>
         <button type="button" id="mw-show-east" class="btn btn-outline btn-sm">Show this view in the model</button>
@@ -652,6 +653,7 @@
       <div class="container">
         <p class="label">Roles</p>
         <h2>Three owners, <span class="highlight">one shared model</span></h2>
+        <p class="mw-note">This split of roles is a proposal. CWA&rsquo;s data stays CWA&rsquo;s; who may see and publish it is for CWA and its ministry to decide.</p>
         <div class="mw-grid">
           <div class="panel-white mw-card">
             <p class="panel-header">Public utilities and CWA</p>
@@ -681,7 +683,7 @@
           <div class="panel-white mw-card">
             <span class="badge badge-default"><span class="badge-dot"></span>Proposal</span>
             <p class="panel-header">The ICT ministry</p>
-            <p>Sponsor a 100-day &ldquo;water data sprint&rdquo;. A small team of Mauritian engineers, trained in agentic engineering, builds the open model and the dashboard with CWA&rsquo;s data.</p>
+            <p>Sponsor a 100-day &ldquo;water data sprint&rdquo;. A small team of Mauritian engineers, trained in agentic engineering, builds the open model and the dashboard with CWA&rsquo;s data, alongside CWA&rsquo;s own loss-reduction and mapping teams.</p>
           </div>
           <div class="panel-white mw-card">
             <span class="badge badge-default"><span class="badge-dot"></span>Proposal</span>
@@ -895,7 +897,8 @@
                 <tr><td>365 days; about 91,000 m³ a day</td><td>plan derivation</td><td>computed: 33.26 million m³ ÷ 365</td></tr>
                 <tr><td>about 15,940 m³ a day</td><td>plan derivation</td><td>computed: 159,399 × 10 points</td></tr>
                 <tr><td>about 31,880 m³ a day</td><td>the model</td><td>computed: 159,399 × 20 points</td></tr>
-                <tr><td>10 points; 20 points; 0 m³ (today)</td><td>the model</td><td>proposal</td></tr>
+                <tr><td>10 points; 20 points</td><td>the model</td><td>proposal</td></tr>
+                <tr><td>61% (East zone, loss 10 points lower)</td><td>the model</td><td>computed: 71% minus 10 points; 71% is <a href="https://nao.govmu.org/nao/wp-content/uploads/2026/02/water_report.pdf">A</a>, Table 2</td></tr>
                 <tr><td>seven reservoirs</td><td>reservoir table; scene caption beat 2</td><td><a href="https://fr.allafrica.com/stories/202611030488.html">E</a></td></tr>
                 <tr><td>69% and 72% (East, 2020-2024)</td><td>East section</td><td><a href="https://nao.govmu.org/nao/wp-content/uploads/2026/02/water_report.pdf">A</a>, Table 2</td></tr>
                 <tr><td>350 km (2023 and 2024, of the 500 km critical)</td><td>plan phase three</td><td><a href="https://nao.govmu.org/nao/wp-content/uploads/2026/02/water_report.pdf">A</a>, section 2.4</td></tr>

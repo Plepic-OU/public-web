@@ -27,7 +27,10 @@ ZONES.forEach((z, i) => z.btn.addEventListener('click', () => {
 
 const gl = canvas.getContext('webgl2', { antialias: true, powerPreference: 'high-performance' });
 if (gl && !(navigator.connection && navigator.connection.saveData)) boot();
-else stage.classList.add('is-static');
+else {
+  stage.classList.add('is-static');
+  for (const el of stage.querySelectorAll('.mw-still [data-rest]')) el[el.tagName === 'IMG' ? 'src' : 'srcset'] = el.dataset.rest;
+}
 
 async function boot() {
   // ---------------------------------------------------------------- data
@@ -428,7 +431,7 @@ async function boot() {
 
   // ---------------------------------------------------------------- first frame
   const KEYS = [
-    [0, -8, 11.5, 222, 62.5, 64], [7, -7.5, 10.5, 219, 61, 58], [12, -4, 10.5, 208, 52, 33], [17, -2, 9, 200, 50, 38], [24, -4, 9.5, 204, 57, 80],
+    [0, -8, 11.5, 222, 62.5, 64], [7, -7.5, 10.5, 219, 61, 58], [12, -4, 10.5, 208, 52, 33], [17, -1, 5, 200, 51, 54], [24, -4, 9.5, 204, 57, 80],
     [30, -4, 9.5, 207, 58, 84], [42, -4, 10, 213, 58.5, 84], [52, -3, 9.5, 218, 58, 83], [58, 16.5, -2, 176, 54, 36], [64, 17, -2.5, 182, 56, 33], [68, -6, 10.5, 204, 56, 85], [70, -6, 10.5, 205, 56, 85],
   ];
   const TOUR_END = KEYS[KEYS.length - 1][0];
