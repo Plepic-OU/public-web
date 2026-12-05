@@ -1,0 +1,12 @@
+[out:json][timeout:180];
+(
+  way["waterway"="river"](-20.55,57.28,-19.95,57.83);
+  node["natural"="peak"]["name"](-20.55,57.28,-19.95,57.83);
+  node["place"~"^(city|town|village)$"](-20.55,57.28,-19.95,57.83);
+  way["natural"="reef"](-20.55,57.28,-19.95,57.83);
+  relation["natural"="reef"](-20.55,57.28,-19.95,57.83);
+  way["name"~"Mare aux Vacoas|Mare Longue|Nicoli|Midlands|La Ferme|Piton du Milieu|Bagatelle"]["natural"="water"](-20.55,57.28,-19.95,57.83);
+  relation["name"~"Mare aux Vacoas|Mare Longue|Nicoli|Midlands|La Ferme|Piton du Milieu|Bagatelle"]["natural"="water"](-20.55,57.28,-19.95,57.83);
+  way["name"~"Mare aux Vacoas|Mare Longue|Nicoli|Midlands|La Ferme|Piton du Milieu|Bagatelle"]["landuse"="reservoir"](-20.55,57.28,-19.95,57.83);
+);
+out body geom;
