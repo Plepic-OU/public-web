@@ -123,7 +123,8 @@ USAGE = {
     "wingbeat-dur": "The wing beat a card's mark plays on hover, on top of the breath.",
     "ease-settle": "Arriving: every hover, lift, reveal and entrance. Fast off the mark, long settle.",
     "ease-calm": "Idling: perpetual loops (the breath, the bob, the antennae). Symmetrical, so a loop has no beginning.",
-    "max-width": "The content track. The container never grows past it; emptiness is vertical.",
+    "max-width": "The reading track. Interior pages never grow past it.",
+    "max-width-wide": "The wide track: the header, the footer and the homepage. Edge to edge up to a 1920px viewport, centred beyond.",
     "header-height": "The fixed header. Anchors pad by this plus space-3xl.",
 }
 
@@ -145,7 +146,7 @@ def family_of(name, value):
         return "duration"
     if name.startswith("ease-"):
         return "easing"
-    if name in ("max-width", "header-height"):
+    if name in ("max-width", "max-width-wide", "header-height"):
         return "size"
     return None
 
@@ -198,7 +199,7 @@ TYPE = {
     "groups": [
         {"name": "Display", "family": "display", "note": "Bitter carries every heading, always ink.", "styles": [
             style("display-hero", HERO_H1, rule(".hero h1", "line-height"), HEADING_W,
-                  "Practitioners, not trainers", "The hero headline only.", rule(".hero h1", "letter-spacing")),
+                  "We make engineers agentic", "The hero headline only.", rule(".hero h1", "letter-spacing")),
             style("display-h1", rule("h1", "font-size"), HEADING_LH, HEADING_W,
                   "Agentic Engineering & Claude Code", "An interior page's h1. Never the hero ramp.", HEADING_LS),
             style("heading-h2", VALUE["fs-h2"], HEADING_LH, HEADING_W,

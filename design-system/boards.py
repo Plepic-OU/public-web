@@ -82,7 +82,7 @@ TOKEN_NAMES = [
     "--card-shadow-hover", "--photo-grade", "--tilt-x", "--tilt-y",
     "--lift-height", "--tilt-dur", "--tilt-perspective",
     "--dur-fast", "--dur-base", "--dur-settle", "--dur-entrance",
-    "--ease-settle", "--ease-calm", "--max-width", "--header-height",
+    "--ease-settle", "--ease-calm", "--max-width", "--max-width-wide", "--header-height",
     "--transition-fast", "--transition-base", "--transition-smooth",
     "--breath-period", "--breath-open", "--breath-offset", "--breath-bob",
     "--wingbeat-dur", "--wingbeat-open",
@@ -736,12 +736,12 @@ voice_body = """  <div class="board">
     <div class="pair">
       <div class="say">
         <h3>This</h3>
-        <p class="ex"><em>Practitioners</em>, not trainers</p>
+        <p class="ex">We make engineers <em>agentic</em></p>
         <p class="why">Green marks what the page is about; ink carries the rest. Remove the green and the heading still reads.</p>
       </div>
       <div class="dont">
         <h3>Never this</h3>
-        <p class="ex ex-all">Practitioners, not trainers</p>
+        <p class="ex ex-all">We make engineers agentic</p>
         <p class="why">A fully green heading emphasises nothing and leaves the next green phrase nothing to earn.</p>
       </div>
     </div>
@@ -1253,7 +1253,7 @@ BREAKS = [
     ("640px", "Below: the type ramp bottoms out"),
     ("768px", "Below: one column, nav collapses to the toggle"),
     ("900px", "Below: the hero's butterfly stage is hidden entirely"),
-    ("901 to 1014px", "Two hero columns while narrower than the container; the headline ramps"),
+    ("1280px", "Below: the homepage sections run one column"),
 ]
 
 layout_css = """    .sp { display: grid; grid-template-columns: 130px 92px 1fr 320px;
@@ -1289,14 +1289,14 @@ layout_css = """    .sp { display: grid; grid-template-columns: 130px 92px 1fr 3
 layout_body = """  <div class="board">
     <p class="eyebrow">Plepic &middot; Design system</p>
     <h1>Layout</h1>
-    <p class="lede">One scale, one container, one rhythm. Vertical space separates most blocks, so the scale does more work than any component.</p>
+    <p class="lede">One scale, two tracks, one rhythm. Vertical space separates most blocks, so the scale does more work than any component.</p>
 
     <h2 class="sec">The space scale</h2>
     <p class="sec-note">Eight steps, each about a third larger. A value off this list is a mistake. Group tight, separate generously; even spacing everywhere reads as an unfinished wireframe.</p>
 %s
     <hr class="rule">
     <h2 class="sec">The container</h2>
-    <p class="sec-note">%s wide at most, with a 2rem gutter that never collapses. When a page feels empty, the emptiness is vertical.</p>
+    <p class="sec-note">Interior pages read in a %s track. The header, the footer and the homepage take the wide track: edge to edge with the same 2rem gutter up to a 1920px viewport, centred beyond. A wider track never means a wider measure; prose stays under 75 characters.</p>
     <div class="cont"><div class="cont-inner" style="width: 79.4%%">%s content track &middot; 2rem gutter either side</div></div>
 
     <hr class="rule">
@@ -1363,7 +1363,7 @@ if len(HERO_CTA) != 2:
 
 hero_css = """    .hgrid { display: grid; grid-template-columns: 1.4fr 0.6fr; gap: 2rem;
              align-items: end; padding: 26px 0 10px; }
-    .htext { max-width: 580px; }
+    .htext { max-width: 50rem; }
     .hh1 { font-family: var(--font-display); font-weight: 700; font-size: 4.8rem;
            line-height: 1.05; letter-spacing: -0.025em; margin: 0 0 2rem;
            color: var(--text); }
@@ -1439,9 +1439,9 @@ hero_body = """  <div class="board">
     <hr class="rule">
     <h2 class="sec">What the composition fixes</h2>
     <p class="sec-note">Every number is in the stylesheet. The hero overrides the type scale, so check these first when it looks wrong.</p>
-    <div class="anno"><b>grid</b><span>1.4fr / 0.6fr, 2rem gap, aligned to the bottom, so headline and butterfly share a baseline and read as one object.</span></div>
-    <div class="anno"><b>h1</b><span>clamp(3rem, 2.5rem + 3.5vw, 4.8rem) at -0.025em and 1.05. Its own ramp; the break after the comma is markup, never a wrap.</span></div>
-    <div class="anno"><b>text track</b><span>580px, the sentence 480px. Below 1015px the headline ramps, because the 440px stage would collide with it.</span></div>
+    <div class="anno"><b>grid</b><span>1.4fr / 0.6fr on the wide track, 2rem gap, aligned to the bottom: the headline sits under the logo, the butterfly under the nav button, on one baseline.</span></div>
+    <div class="anno"><b>h1</b><span>clamp(3rem, 2.5rem + 3.5vw, 4.8rem) below 901px; from there 12%% of the text track, up to 6rem. -0.025em and 1.05. The break is markup, never a wrap.</span></div>
+    <div class="anno"><b>text track</b><span>50rem, the sentence 34rem. The headline is sized from this track, so it holds two lines and never reaches the 440px stage.</span></div>
     <div class="anno"><b>stage</b><span>440px, gone below 900px: the page loses the butterfly rather than shrink it.</span></div>
     <div class="anno"><b>accent</b><span>The body CTA spends the viewport&rsquo;s accent. The nav CTA is an ink outline, and no urgency badge shares the view.</span></div>
     <div class="anno"><b>entrance</b><span>A settle: content starts 6px low and fully legible, and rises over 600ms once the fonts land. Nothing load-bearing starts invisible.</span></div>
