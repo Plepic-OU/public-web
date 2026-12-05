@@ -11,6 +11,7 @@ import tifffile
 import common as C
 from common import EXAG, H_M, HM_H, HM_W, SH_H, SH_W, W_M
 
+PNG = imagecodecs.PNG
 RES = [
     ('mare-aux-vacoas', 'Mare aux Vacoas', 22882588),
     ('midlands-dam', 'Midlands Dam', 422499557),
@@ -111,6 +112,11 @@ def coast_rings(base):
 def ring_area(P):
     """Signed area in m2: positive when sum(x[i] * z[i+1] - x[i+1] * z[i]) > 0."""
     return 0.5 * float(np.sum(P[:, 0] * np.roll(P[:, 1], -1) - np.roll(P[:, 0], -1) * P[:, 1]))
+
+
+def packed_area(P):
+    """Signed area of the ring as packed, after rounding to decimetres."""
+    return ring_area(C._quantise(P, True) / 10.0)
 
 
 def centroid(P):
@@ -278,7 +284,8 @@ def main():
 
     # ---- heightmaps: 0 = sea, else 1 + height in 0.1 m
     for k, f in (('hm', 'hm.png'), ('hs', 'hm-s.png')):
-        write(f, imagecodecs.png_encode(np.where(land[k], 1 + np.round(H[k] * 10), 0).astype(np.uint16), level=9))
+        write(f, imagecodecs.png_encode(np.where(land[k], 1 + np.round(H[k] * 10), 0).astype(np.uint16), level=9,
+                                        filter=PNG.FILTER.PAETH, strategy=PNG.STRATEGY.RLE))
 
     # ---- shading: normals smoothed over ~36 m (sigma), occlusion, sun shadow; alpha = land
     cell = W_M / SH_W
@@ -304,11 +311,17 @@ def main():
 
     # ---- distance to the coast for the waterlines: exact on the 31.25 m mask, then 2 x 2 mean
     d = np.minimum(edt(land['sh'], math.ceil(DIST_MAX / cell)) * cell, DIST_MAX)
-    write('dist.png', imagecodecs.png_encode(d.reshape(HM_H, 2, HM_W, 2).mean((1, 3)).round().astype(np.uint16), level=9))
+    write('dist.png', imagecodecs.png_encode(d.reshape(HM_H, 2, HM_W, 2).mean((1, 3)).round().astype(np.uint16), level=9,
+                                             filter=PNG.FILTER.UP, strategy=PNG.STRATEGY.FILTERED))
 
     # ---- line layers
-    coast = sorted((simplify(P, COAST_TOL) for P in rings), key=lambda P: -ring_area(P))
-    n_walls = sum(ring_area(P) >= 0.5e6 for P in coast)
+    coast = []
+    for P in rings:
+        S = simplify(P, COAST_TOL)
+        # Simplifying an islet a few metres wide leaves fewer than three vertices, so such an islet keeps its surveyed ring.
+        coast.append(S if len(C._quantise(S, True)) >= 3 else P)
+    coast.sort(key=lambda P: -packed_area(P))
+    n_walls = sum(packed_area(P) >= 0.5e6 for P in coast)
     counts['coast'] = line_layer('coast', coast, closed=True)
     hw = lambda *k: [simplify(xz(lonlat(e['geometry'])), LINE_TOL) for e in base if tags(e).get('highway') in k]
     counts['roads_main'] = line_layer('roads_main', hw('motorway', 'trunk', 'primary'))
@@ -325,24 +338,18 @@ def main():
     # ---- buildings: true footprints, largest first
     ways, rels = osm('bld'), osm('bldrel')
     btags = {e['id']: e['tags'] for e in osm('bldtags')}
-    rel_outer = {m['ref'] for r in rels for m in r['members'] if m['role'] == 'outer'}
-    drop = {'relation_outer_way': 0, 'open_relation': 0, 'degenerate': 0, 'outside_extent': 0, 'off_land': 0}
-    items = []
-    for e in ways:
-        if e['id'] in rel_outer:
-            drop['relation_outer_way'] += 1
-            continue
-        items.append((('w', e['id'], 0), xz(lonlat(e['geometry']))[:-1], [], btags.get(e['id'], {})))
+    drop = {'degenerate': 0, 'outside_extent': 0, 'off_land': 0}
+    items = [(('w', e['id'], 0), xz(lonlat(e['geometry']))[:-1], [], btags.get(e['id'], {})) for e in ways]
     for r in rels:
         pieces = lambda role: [xz(g)[:-1] for g in stitch(lonlat(m['geometry']) for m in r['members'] if m['role'] == role)]
-        outers, inners = pieces('outer'), pieces('inner')
-        drop['open_relation'] += not outers
-        for k, O in enumerate(outers):
+        inners = pieces('inner')
+        for k, O in enumerate(pieces('outer')):
             items.append((('r', r['id'], k), O, [I for I in inners if inside(I[0], O)], r['tags']))
     blds = []
     for key, O, holes, t in items:
         holes = [I for I in holes if len(C._quantise(I, True)) >= 3]
         cx, cz = centroid(O)
+        # pack_buildings skips a ring that rounds to fewer than three points, which would shift bld-s.bin against bld.bin.
         if len(C._quantise(O, True)) < 3:
             drop['degenerate'] += 1
         elif abs(cx) >= W_M / 2 or abs(cz) >= H_M / 2:
@@ -354,8 +361,9 @@ def main():
             h, tagged = height(t, area)
             O = O if ring_area(O) > 0 else O[::-1]
             holes = [I if ring_area(I) < 0 else I[::-1] for I in holes]
-            blds.append({'key': key, 'rings': [O] + holes, 'h': h, 'tagged': tagged, 'area': area, 'c': (cx, cz)})
-    blds.sort(key=lambda b: (-b['area'], b['key']))
+            blds.append({'key': key, 'rings': [O] + holes, 'h': h, 'tagged': tagged, 'area': area, 'c': (cx, cz),
+                         'packed_area': sum(packed_area(R) for R in [O] + holes)})
+    blds.sort(key=lambda b: (-b['packed_area'], b['key']))
     write('bld.bin', C.pack_buildings(blds))
     rect = np.array([min_rect(b['rings'][0]) for b in blds])
     pk = np.zeros((len(blds), 7), np.uint8)
@@ -405,7 +413,7 @@ def main():
     write('lc.webp', b)
     blocks = lambda a: a.reshape(HM_H, 2, HM_W, 2).transpose(0, 2, 1, 3).reshape(HM_H, HM_W, 4)
     first = np.argmax(blocks(FA), axis=2)[..., None]
-    write('lca.png', imagecodecs.png_encode(np.take_along_axis(blocks(ANG), first, 2)[..., 0], level=9))
+    write('lca.png', imagecodecs.png_encode(np.take_along_axis(blocks(ANG), first, 2)[..., 0], level=9, filter=PNG.FILTER.NONE))
 
     # ---- building contact shadow and town density from true footprint areas
     cov = np.zeros((SH_H, SH_W), np.float64)
