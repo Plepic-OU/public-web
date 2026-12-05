@@ -159,34 +159,36 @@ territory = {z: shapely.union_all([p['g'] for p in pieces if p['zone'] == z]) fo
 
 def unit_label(name):
     head, _, side = name.replace(' VCA', '').partition(', ')
-    return head.replace('St. ', 'St ').replace('’', "'") + (f' ({side.lower()} part)' if side and side != 'Part' else '')
+    head = head.replace('St. ', 'St ').replace('’', "'").replace(' / ', '-')
+    return head + (f' ({side.lower()} part)' if side and side != 'Part' else '')
+
+
+def names_of(ps):
+    """Labels of pieces; when a village area appears whole or in several parts, only its name."""
+    heads = {}
+    for label in sorted({GAP_PART[p['district']][0] if p['name'] is None else unit_label(p['name']) for p in ps}):
+        heads.setdefault(label.split(' (')[0], []).append(label)
+    return [h if len(v) > 1 or v[0] == h else v[0] for h, v in heads.items()]
 
 
 def zone_parts(z):
-    out = []
+    home, added = [], []
     for d in DISTRICT_ORDER:
         mine = [p for p in pieces if p['district'] == d and p['g'].area > 1e5]
-        dname = DISTRICT_NAME.get(d, d)
         inside = [p for p in mine if p['zone'] == z]
+        dname = DISTRICT_NAME.get(d, d)
         if not inside:
             continue
         if len(inside) == len(mine):
-            out.append(f'{dname} (whole district)')
-            continue
-        if DISTRICT_ZONE[d] == z:
-            away = sorted({GAP_PART[d][0] if p['name'] is None else unit_label(p['name']).split(' (')[0]
-                           for p in mine if p['zone'] != z})
-            out.append(f'{dname} except {", ".join(away)}')
-            continue
-        whys, names = [], []
-        for p in inside:
-            name, why = GAP_PART[d] if p['name'] is None else (unit_label(p['name']), move_of[p['name']][1])
-            names.append(name)
-            whys.append(why)
-        heads = sorted({n.split(' (')[0] for n in names})
-        names = heads if len(heads) < len(names) else sorted(names)
-        out.append(f'{dname}: {", ".join(names)} ({"; ".join(dict.fromkeys(whys))})')
-    return out
+            home.append(f'{dname} (whole district)')
+        elif DISTRICT_ZONE[d] == z:
+            home.append(f'{dname} except {", ".join(names_of([p for p in mine if p["zone"] != z]))}')
+        else:
+            groups = {}
+            for p in inside:
+                groups.setdefault(GAP_PART[d][1] if p['name'] is None else move_of[p['name']][1], []).append(p)
+            added.append(f'{dname}: ' + ' and '.join(f'{", ".join(names_of(ps))} ({why})' for why, ps in groups.items()))
+    return home + added
 
 
 # ---- settled land: near residential roads, not forest
@@ -376,8 +378,17 @@ for z, _ in ZONES:
                        'len_m': round(LineString(P).length), 'w': s['weight']})
         route_lines.append(P)
     assert len(chosen) >= MIN_ROUTES, (z, len(chosen))
+    zone_routes = routes[-len(chosen):]
+    for q in zsrc:
+        if not any(r['from'] == q['name'] for r in zone_routes):
+            # A source that feeds no route takes the chosen settlement it reaches most cheaply.
+            r, s = min(zip(zone_routes, chosen), key=lambda rs: source_tree[q['name']][0][rs[1]['node']])
+            P = line_of(walk(source_tree[q['name']][1], s['node'])[::-1], head=q['p'])
+            route_lines[r['line']] = P
+            r['from'], r['len_m'] = q['name'], round(LineString(P).length)
+    assert all(any(r['from'] == q['name'] for r in zone_routes) for q in zsrc)
     total = sum(s['weight'] for s in chosen)
-    for r in routes[-len(chosen):]:
+    for r in zone_routes:
         r['w'] = SURFACE_SHARE * r['w'] / total
 
 # ---- well routes: illustrative points along roads near each zone's settlements
@@ -469,6 +480,9 @@ while changed:
             changed = True
 ids = sorted(cells, key=lambda i: (cells[i].centroid.y, cells[i].centroid.x))
 cell_geoms = shapely.coverage_simplify([cells[i] for i in ids], CELL_SIMPLIFY_M, simplify_boundary=False)
+# The containers store decimetres; snapping first removes zero-width spikes that rounding would turn into crossings.
+cell_geoms = [shapely.set_precision(g, 0.1) for g in cell_geoms]
+assert all(g.geom_type == 'Polygon' and not g.interiors for g in cell_geoms)
 assert N_CELLS - 2 <= len(cell_geoms) <= N_CELLS + 2, len(cell_geoms)
 
 districts_out, district_lines = [], []
@@ -546,6 +560,7 @@ blobs = {'zones.bin': pack_lines(zone_rings, closed=True), 'routes.bin': pack_li
          'districts.bin': pack_lines(district_lines, closed=True)}
 for f, b in blobs.items():
     open(os.path.join(OUT, f), 'wb').write(b)
+assert all(Polygon(r).is_valid for f in ('zones.bin', 'districts.bin') for r in unpack_lines(blobs[f]))
 back = unpack_lines(blobs['zones.bin'])
 area = {z: sum(ring_area(back[i]) for i in zone_index[z]) / 1e6 for z, _ in ZONES}
 assert sorted(area, key=area.get) == sorted(SOURCE_B_AREA, key=SOURCE_B_AREA.get), area
@@ -584,7 +599,8 @@ notes = {
                ', '.join(f'{k} {v}' for k, v in ROUTE_CLASS_COST.items() if not k.endswith('_link')) +
                f'. Each route runs from the cheapest source of its zone to one of up to {MAX_ROUTES} settlements: the '
                f'{TOP_ROUTES} heaviest first (at least half of sqrt(zone area / {MAX_ROUTES}) apart), then each time '
-               'the settlement with the largest sqrt(weight) x distance to the routes already drawn. Simplified to '
+               'the settlement with the largest sqrt(weight) x distance to the routes already drawn. A source that '
+               'would feed no route takes the chosen settlement it reaches most cheaply. Simplified to '
                f'{ROUTE_SIMPLIFY_M} m.'),
     'wells': ('Illustrative well points: borehole positions are not published. Counts per zone from Source B pp.54-59: '
               + ', '.join(str(BOREHOLES[z]) for z, _ in ZONES) + f' = {sum(BOREHOLES.values())}. Source B p.53 has a '

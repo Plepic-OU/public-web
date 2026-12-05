@@ -70,7 +70,7 @@ async function boot() {
   const camera = new THREE.PerspectiveCamera(24, 2, 0.3, 500);
   // The stills are rendered at these aspect ratios; the camera fits like object-fit: contain.
   const STILL_ASPECT = PHONE ? 0.75 : 1.9;
-  const FOV0 = PHONE ? 58 : 25.4;
+  const FOV0 = PHONE ? 43 : 25.4;
 
   const M = await json('meta.json');
   const EX = M.exag, W = M.W / 1000, H = M.H / 1000;
@@ -194,7 +194,7 @@ async function boot() {
           L *= 1.0 - 0.26*bd.g*farT*(1.0 - lit);
           col = mix(col, cSurf, 0.5*bd.g*farT*lit);
           vec3 warm = cBorder / dot(cBorder, vec3(1.0/3.0));
-          col = col * L * pow(warm, vec3(1.0 + 0.8*(1.0 - min(L, 1.0))));
+          col = col * L * pow(warm, vec3(1.3 + 1.1*(1.0 - min(L, 1.0))));
           col /= max(1.0, max(col.r, max(col.g, col.b)));
           vec2 sp = vW.xz / 0.028; vec2 sid = floor(sp); vec2 sj = fract(sin(vec2(dot(sid, vec2(127.1, 311.7)), dot(sid, vec2(269.5, 183.3))))*43758.5453);
           float saa = fwidth(sp.x);
@@ -429,7 +429,7 @@ async function boot() {
   // ---------------------------------------------------------------- first frame
   const KEYS = [
     [0, -8, 10, 222, 62.5, 71], [7, -7.5, 9.5, 220, 62, 66], [12, -4, 9, 208, 52, 31], [17, -2, 7.5, 200, 50, 36], [24, -4, 7.5, 204, 57, 75],
-    [30, -4, 7.5, 207, 58, 78], [42, -4, 8, 213, 58.5, 78], [52, -3, 7.5, 218, 58, 77], [58, 16.5, -2, 176, 54, 36], [64, 17, -2.5, 182, 56, 33], [70, -6, 8.5, 205, 56, 80],
+    [30, -4, 7.5, 207, 58, 78], [42, -4, 8, 213, 58.5, 78], [52, -3, 7.5, 218, 58, 77], [58, 16.5, -2, 176, 54, 36], [64, 17, -2.5, 182, 56, 33], [68, -6, 8.5, 204, 56, 80], [70, -6, 8.5, 205, 56, 80],
   ];
   const TOUR_END = KEYS[KEYS.length - 1][0];
   function track(col, scale = 1) {
@@ -541,11 +541,11 @@ async function boot() {
     vextra: `uniform sampler2D uRS; uniform float uPulseA; uniform vec2 uPulseB; varying float vPulse;
       float inPulse(float d0, float d1, float len, float pos, float km){ float c = pos*(len + km) - km*0.5; float m = (d0 + d1)*0.5; return step(abs(m - c), km*0.5)*step(0.001, km); }
       //MAIN float pk = texelFetch(uRS, ivec2(int(aF.y), 0), 0).r;
-      vPulse = max(inPulse(aD.x, aD.y, aF.x, uPulseA, pk), inPulse(aD.x, aD.y, aF.x, uPulseB.x, uPulseB.y*aF.x)); wpx = uW + 2.4*vPulse;`,
+      vPulse = max(inPulse(aD.x, aD.y, aF.x, uPulseA, pk), inPulse(aD.x, aD.y, aF.x, uPulseB.x, uPulseB.y*aF.x)); wpx = uW + 3.4*vPulse;`,
     decl: 'uniform float uRel[6]; uniform float uRoutesOn; varying float vPulse;',
     extra: `int zi = int(vE.z + 0.5); float front = (uSim - uRel[zi]) * vE.w;
-      if ((vE.x + vE.y)*0.5 > front) discard; if (fract(vd/0.42) > 0.56) discard;
-      a *= uRoutesOn * mix(1.0, 1.25, vPulse); col = mix(uC, cBrand, vPulse);`,
+      if ((vE.x + vE.y)*0.5 > front) discard; if (vPulse < 0.5 && fract(vd/0.42) > 0.56) discard;
+      a *= uRoutesOn * mix(1.0, 1.25, vPulse); col = mix(uC, cInk, vPulse);`,
   });
 
   // slots: flux times travel time gives the number of particles in transit on a route
@@ -593,7 +593,7 @@ async function boot() {
           float T = aP.y, cyc = uSim/T + aP.z, c = floor(cyc), f = cyc - c, tStart = (c - aP.z)*T; int zi = int(aQ.x + 0.5);
           float u = fract(aP.w + c*${GOLD}), fl = row(aP.x*2.0 + 1.0, 0.03 + 0.94*hash(aQ.y + c*0.173)).x, tLeak = tStart + fl*T;
           bool leak = u < uLoss[zi] && tLeak >= uLeakRel && f >= fl;
-          float age = uSim - tLeak, dt = 0.11/T;
+          float age = uSim - tLeak, dt = 0.07/T;
           vec3 p1, p0; float alpha = 0.92, rad = uPx; vEmber = 0.0;
           if (leak) {
             vec3 base = row(aP.x*2.0, fl).xyz; float an = hash(aQ.y*7.1 + c)*6.2831853, reach = 0.22 + 0.013*uCamDist;
@@ -602,9 +602,10 @@ async function boot() {
             alpha = 0.95*(1.0 - smoothstep(0.55, 1.0, age)); rad = uPx*1.25; vEmber = 1.0;
           } else {
             p1 = row(aP.x*2.0, f).xyz; p0 = row(aP.x*2.0, max(f - dt, 0.0)).xyz;
-            float arrive = smoothstep(1.0 - 0.4/T, 1.0, f); rad = uPx*(1.0 + 0.9*arrive); alpha *= smoothstep(0.0, 0.25/T, f);
+            float arrive = smoothstep(1.0 - 0.4/T, 1.0, f); rad = uPx*(1.0 + 0.9*arrive); alpha *= smoothstep(0.0, 0.25/T, f)*mix(0.16, 1.0, pow(hash(aQ.y*3.7 + 0.31), 3.0));
           }
-          if (tStart < uRel[zi] || alpha <= 0.0 || uParticles < 0.5) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
+          alpha *= uParticles;
+          if (tStart < uRel[zi] || alpha <= 0.0) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
           vec4 a = projectionMatrix*viewMatrix*vec4(p0, 1.0), b = projectionMatrix*viewMatrix*vec4(p1, 1.0);
           vec2 sa = a.xy/a.w*uView*0.5, sb = b.xy/b.w*uView*0.5; float len = length(sb - sa); vec2 dir2 = len > 1e-4 ? (sb - sa)/len : vec2(1.0, 0.0), nrm = vec2(-dir2.y, dir2.x);
           float along = mix(-rad - 1.0, len + rad + 1.0, position.x), side = position.y*(rad + 1.0);
@@ -664,7 +665,7 @@ async function boot() {
   });
 
   // ---------------------------------------------------------------- ledger columns
-  const COL_H = 5.6 / Math.max(...ZONES.map((z) => z.production)), COL_W = PHONE ? 0.8 : 0.5;
+  const COL_H = 4.4 / Math.max(...ZONES.map((z) => z.production)), COL_W = PHONE ? 0.8 : 0.5;
   const columns = ZONES.map((z, i) => {
     const base = groundY(z.centre[0], z.centre[1]);
     const part = (color) => {
@@ -688,6 +689,7 @@ async function boot() {
   function setScenario(points) {
     scenario = points; S.lossEast.target = points / 100;
     whatif.forEach((r) => { r.checked = +r.value === points; });
+    columns[EAST].label.el.querySelector('i').textContent = Math.round(ZONES[EAST].loss * 100 - points) + (points ? '% not billed in this scenario' : '% not billed');
     const prod = ZONES[EAST].production.toLocaleString('en-GB');
     whatifOut.textContent = points ? `Returned: about ${(Math.round(ZONES[EAST].production * points / 1000) * 10).toLocaleString('en-GB')} m³ a day (${prod} m³ × ${points} points)` : 'Returned: 0 m³ a day';
   }
@@ -720,12 +722,13 @@ async function boot() {
     const y = t >= T_PIPES && t < T_EAST ? Math.min(4, Math.floor((t - T_PIPES) / 2)) : -1;
     if (y !== year) setYear(y);
     S.counter.target = t < T_LOSS + 0.6 ? 0 : y >= 0 ? YEAR_LOSS[y] : ISLAND_LOSS;
+    W_U.uParticles.value = 1 - 0.72 * smooth((t - T_PIPES) / 1.2) * (1 - smooth((t - T_EAST + 0.6) / 1.2));
     W_U.uPulseA.value = y >= 0 ? smooth((t - T_PIPES - 2 * y - 0.15) / 1.7) : -1;
     W_U.uPulseB.value.set(t >= T_PIPES + 6 && t < T_EAST ? smooth((t - T_PIPES - 6.2) / 3.6) : -1, INHOUSE_KM / totalRouteKm);
     const east = t >= T_EAST + 1.5 && t < T_REST;
     if ((selected === EAST) !== east) select(east ? EAST : -1);
     S.districts.target = t >= T_EAST + 4 && t < T_REST + 1 ? 1 : 0;
-    const sc = t >= T_EAST + 8.5 && t < T_REST + 0.5 ? 10 : 0;
+    const sc = t >= T_EAST + 6 && t < T_REST + 0.5 ? 10 : 0;
     if (sc !== scenario) setScenario(sc);
     ui.readout = t >= T_LOSS + 0.6;
     ui.captionWant = t < 7 ? -1 : t < 17 ? 0 : t < 30 ? 1 : t < 42 ? 2 : t < 52 ? 3 : t < 64 ? 4 : 5;
@@ -736,6 +739,7 @@ async function boot() {
     for (let i = 0; i < ZONES.length; i++) W_U.uRel.value[i] = Math.min(W_U.uRel.value[i], simT);
     W_U.uLeakRel.value = Math.min(W_U.uLeakRel.value, simT);
     W_U.uPulseA.value = -1; W_U.uPulseB.value.x = -1; if (year !== -1) setYear(-1);
+    if (W_U.uParticles.value > 0) W_U.uParticles.value = 1;
     for (const k in show) show[k] = 1;
     ui.readout = true; ui.captionWant = -1;
   }
@@ -777,7 +781,7 @@ async function boot() {
     tA.set(S.town[0].x, S.town[1].x, S.town[2].x); tB.set(S.town[3].x, S.town[4].x, S.town[5].x);
     U.uSelA.value.set(+(selected === 0), +(selected === 1), +(selected === 2)); U.uSelB.value.set(+(selected === 3), +(selected === 4), +(selected === 5));
     S.selAmt.target = selected >= 0 ? 1 : 0; U.uSelAmt.value = S.selAmt.x;
-    W_U.uLoss.value[EAST] = lossNow[EAST]; W_U.uRoutesOn.value = S.routesOn.x; W_U.uPx.value = PHONE ? 1.1 : Math.max(0.95, Math.min(1.7, 1.7 - 0.016 * (S.d.x - 22)));
+    W_U.uLoss.value[EAST] = lossNow[EAST]; W_U.uRoutesOn.value = S.routesOn.x; W_U.uPx.value = PHONE ? 1.0 : Math.max(0.8, Math.min(1.7, 1.7 - 0.02 * (S.d.x - 22)));
     columns.forEach((c, i) => {
       const rise = S.col[i].x, loss = i === EAST ? lossNow[EAST] : ZONES[i].loss, hG = c.full * (1 - loss) * rise, hE = c.full * loss * rise;
       c.green.visible = c.ember.visible = !bare && rise > 0.002;
@@ -1011,7 +1015,7 @@ async function boot() {
       draw(); draw();
       return { t, mode, counter: readoutNum.textContent, year: year >= 0 ? YEARS[year] : null, note: dialNote.textContent };
     },
-    rest() { manual = true; stage.classList.add('is-seek'); reset(); mode = 'still'; settle(); for (const s of springs) { s.x = s.target; s.v = 0; } snapCamera(REST); W_U.uParticles.value = 0; draw(); draw(); },
+    rest() { manual = true; stage.classList.add('is-seek'); reset(); stage.classList.add('is-free'); mode = 'still'; settle(); for (const s of springs) { s.x = s.target; s.v = 0; } snapCamera(REST); W_U.uParticles.value = 0; draw(); draw(); },
     play() { seekT = -1; reset(); frameTimes.length = 0; manual = false; stage.classList.remove('is-seek'); wake(); },
   };
   window.__water = {

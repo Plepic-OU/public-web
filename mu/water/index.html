@@ -142,7 +142,11 @@
     .mw-stage.is-seek * { transition: none !important; }
     .mw-stage.is-bare > :not(.mw-canvas) { display: none; }
     @media (max-width: 700px) {
-      .mw-stage { height: clamp(460px, 68svh, 620px); }
+      .mw-stage { height: clamp(400px, 60svh, 540px); }
+      .mw-lb-village, .mw-lb-peak, .mw-lb-res:not(.is-hot) { display: none; }
+      .mw-buttons button { min-width: 44px; min-height: 44px; }
+      .mw-legend summary { padding: 0.7rem 0.5rem; }
+      .mw-dial { gap: var(--space-sm); font-size: 0.75rem; }
       .mw-readout { top: var(--space-sm); right: var(--space-md); }
       .mw-readout-text, .mw-dial-note, .mw-dial-big { font-size: 0.78rem; max-width: 12rem; }
       .mw-controls { left: var(--space-md); right: var(--space-md); bottom: 2.2rem; justify-content: space-between; }

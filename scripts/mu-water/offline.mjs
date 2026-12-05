@@ -20,6 +20,7 @@ let html = read('mu/water/index.html').toString();
 html = html.replace(/<meta http-equiv="Content-Security-Policy"[^>]*>/,
   `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' data:; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">`);
 html = html.replace(/\s*<script src="\/scripts\/tracking\.js"><\/script>/, '');
+html = html.replace(/\s*<link rel="(?:preload|manifest|canonical|alternate)"[^>]*>/g, '');
 
 const css = read('css/styles.css').toString().replace(/url\((['"]?)\.\.\/(fonts\/[^'")]+)\1\)/g, (_m, _q, rel) => `url(${dataUri(rel)})`);
 html = html.replace(/<link rel="stylesheet" href="\/css\/styles\.css">/, () => `<style>${css}</style>`);

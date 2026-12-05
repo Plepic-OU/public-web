@@ -18,7 +18,7 @@
    ],
    "parts": [
     "Port Louis (whole district)",
-    "Black River: Albion, the Pointe aux Sables coast (Source B p.65 lists works at Albion under Port Louis; no village council area; it adjoins the city)"
+    "Black River: Albion (Source B p.65 lists works at Albion under Port Louis) and the Pointe aux Sables coast (no village council area; it adjoins the city)"
    ]
   },
   {
@@ -59,8 +59,8 @@
     4146
    ],
    "parts": [
-    "Plaines Wilhems except Beau Bassin / Rose Hill",
-    "Moka except Lalmatie, Melrose, Montagne Blanche, Médine Camp de Masque, Pailles, Providence, Quartier Militaire, St Julien",
+    "Plaines Wilhems except Beau Bassin-Rose Hill",
+    "Moka except Lalmatie (west part), Melrose, Montagne Blanche (west part), Médine Camp de Masque (west part), Pailles, Providence, Quartier Militaire, St Julien (west part)",
     "Flacq: St Julien d'Hotman (Source B p.68 lists St Julien d'Hotman under MAV (Upper))"
    ]
   },
@@ -81,9 +81,9 @@
     -1463
    ],
    "parts": [
-    "Plaines Wilhems: Beau Bassin / Rose Hill (Source B p.66 lists Coromandel and Boundary Road, on its border with Quatre Bornes, under MAV-Lower)",
-    "Moka: Pailles (no village council area; Source B p.66 lists Pailles under MAV-Lower)",
-    "Black River except Albion, the Pointe aux Sables coast"
+    "Black River except Albion, the Pointe aux Sables coast",
+    "Plaines Wilhems: Beau Bassin-Rose Hill (Source B p.66 lists Coromandel and Boundary Road, on its border with Quatre Bornes, under MAV-Lower)",
+    "Moka: Pailles (no village council area; Source B p.66 lists Pailles under MAV-Lower)"
    ]
   },
   {
@@ -102,8 +102,8 @@
     829
    ],
    "parts": [
-    "Moka: Lalmatie (west part), Melrose, Montagne Blanche (west part), Médine Camp de Masque (west part), Providence, Quartier Militaire, St Julien (west part) (Source B p.66 lists Bonne Veine, in Quartier Militaire, under East; village areas split by the district line go with their Flacq half; Providence and Melrose join them to Quartier Militaire)",
-    "Flacq except St Julien d'Hotman"
+    "Flacq except St Julien d'Hotman",
+    "Moka: Lalmatie (west part), Melrose, Montagne Blanche (west part), Médine Camp de Masque (west part), Providence, Quartier Militaire, St Julien (west part) (Source B p.66 lists Bonne Veine, in Quartier Militaire, under East; village areas split by the district line go with their Flacq half; Providence and Melrose join them to Quartier Militaire)"
    ]
   },
   {
@@ -1896,9 +1896,9 @@
    "line": 51,
    "zone": "south",
    "kind": "surface",
-   "from": "Rivière du Poste WTP",
+   "from": "Bois Chéri WTP",
    "to": "Union Park",
-   "len_m": 7551,
+   "len_m": 8105,
    "w": 0.045712
   },
   {
@@ -3667,15 +3667,15 @@
    "line": 4,
    "id": "E05",
    "logger": [
-    20060,
-    -5248
+    19782,
+    -5436
    ]
   },
   {
    "line": 5,
    "id": "E06",
    "logger": [
-    18527,
+    18526,
     -4386
    ]
   },
@@ -3731,15 +3731,15 @@
    "line": 12,
    "id": "E13",
    "logger": [
-    22839,
-    2719
+    22835,
+    2699
    ]
   },
   {
    "line": 13,
    "id": "E14",
    "logger": [
-    20889,
+    20888,
     3748
    ]
   }
@@ -3780,7 +3780,7 @@
   ],
   "sources": "Source B's zone pages name no facility. Each source's zone comes from Source B p.53 (treatment plants and output), p.68 (zone of four plants), its locality lists pp.65-67, or Source A p.32 (coverage of each dam). Only La Marie WTP is in OpenStreetMap by name; the others stand at their reservoir or locality.",
   "not_route_sources": "Midlands Dam, Mare aux Vacoas and Mare Longue start no route: no source ties them to one zone (Source A p.32: \"MAV System\"; p.35: interconnections Midlands - Piton du Milieu - La Nicolière and Mare aux Vacoas - Arnaud - Mare Longue - Rivière du Poste).",
-  "routes": "Shortest paths on the OpenStreetMap road graph, motorway to living street; service roads and tracks are not in the graph. Cost is length times a class factor: motorway 1.0, trunk 1.0, primary 1.0, secondary 1.0, tertiary 1.15, unclassified 1.3, residential 1.5, living_street 1.5. Each route runs from the cheapest source of its zone to one of up to 9 settlements: the 3 heaviest first (at least half of sqrt(zone area / 9) apart), then each time the settlement with the largest sqrt(weight) x distance to the routes already drawn. Simplified to 5 m.",
+  "routes": "Shortest paths on the OpenStreetMap road graph, motorway to living street; service roads and tracks are not in the graph. Cost is length times a class factor: motorway 1.0, trunk 1.0, primary 1.0, secondary 1.0, tertiary 1.15, unclassified 1.3, residential 1.5, living_street 1.5. Each route runs from the cheapest source of its zone to one of up to 9 settlements: the 3 heaviest first (at least half of sqrt(zone area / 9) apart), then each time the settlement with the largest sqrt(weight) x distance to the routes already drawn. A source that would feed no route takes the chosen settlement it reaches most cheaply. Simplified to 5 m.",
   "wells": "Illustrative well points: borehole positions are not published. Counts per zone from Source B pp.54-59: 17, 59, 20, 44, 27, 23 = 190. Source B p.53 has a different table: 17, 59, 20, 70, 29, 36 = 231. Not reconciled. Points are seeded at random along roads, 800 to 4000 m by road from the settlement each serves, at least 300 m apart, allocated in proportion to settlement weight.",
   "well_scale": 1.0,
   "weights": "The 55% is Source B's island figure (p.53); the per-zone split is not published. Within each zone the surface routes share 0.45 in proportion to settlement weight and the well routes share 0.55 equally.",
