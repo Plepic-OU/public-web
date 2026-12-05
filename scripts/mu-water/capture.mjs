@@ -45,7 +45,7 @@ if (mode === 'stills') {
   };
   for (const [tag, width, height, scale] of [['1440', 1440, 900, 1.5], ['390', 390, 844, 2]]) {
     const page = await open(width, height, scale);
-    await hide(page, '.mw-controls, .mw-legend, .mw-story, .mw-notice, .mw-still, .header');
+    await hide(page, '.mw-controls, .mw-legend, .mw-story, .mw-total, .mw-notice, .mw-still, .header, .mw-hero-copy');
     await page.evaluate(() => { document.querySelector('.mw-readout').style.visibility = 'hidden'; window.__tour.seek(0); });
     await webp(page, `still-${tag}.webp`, 0.82);
     if (tag === '1440') {

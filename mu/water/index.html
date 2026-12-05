@@ -9,7 +9,7 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="robots" content="noindex">
 
-  <title>Exploring Mauritius water losses | Plepic</title>
+  <title>Exploring Mauritius water leakage | Plepic</title>
 
   <!-- Google Analytics + Google Ads -->
   <script src="/scripts/tracking.js"></script>
@@ -17,7 +17,7 @@
   <meta name="description" content="Mauritius loses 60% of the water it produces. An outside look, from public data, at where the water goes and what measuring it would show.">
 
   <!-- Open Graph -->
-  <meta property="og:title" content="Exploring Mauritius water losses | Plepic">
+  <meta property="og:title" content="Exploring Mauritius water leakage | Plepic">
   <meta property="og:description" content="Mauritius loses 60% of the water it produces. An outside look, from public data, at where the water goes and what measuring it would show.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://plepic.com/mu/water/">
@@ -36,7 +36,7 @@
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Exploring Mauritius water losses | Plepic">
+  <meta name="twitter:title" content="Exploring Mauritius water leakage | Plepic">
   <meta name="twitter:description" content="Mauritius loses 60% of the water it produces. An outside look, from public data, at where the water goes and what measuring it would show.">
   <meta name="twitter:image" content="https://plepic.com/images/plepic-og.png">
 
@@ -85,7 +85,8 @@
     }
     @media (min-width: 901px) {
       .mw-hero { position: relative; padding-top: var(--header-height); }
-      .mw-hero > .container:first-child { position: absolute; z-index: 2; left: 0; right: 0; top: calc(var(--header-height) + var(--space-lg)); pointer-events: none; }
+      .header-inner { max-width: none; }
+      .mw-hero > .container:first-child { max-width: none; position: absolute; z-index: 2; left: 0; right: 0; top: calc(var(--header-height) + var(--space-lg)); pointer-events: none; }
       .mw-hero-copy { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; gap: var(--space-sm); max-width: 25rem; padding: 0; }
       .mw-hero-copy h1 { font-size: 2.2rem; line-height: 1.15; }
       .mw-stage .mw-story { top: 13.5rem; align-content: start; }
@@ -94,7 +95,7 @@
     .mw-notice { display: none; position: absolute; left: var(--sl); bottom: 3rem; max-width: 24rem; margin: 0; padding: 0 0.4rem; font: 400 0.8rem/1.45 var(--font-body); color: var(--text-2); background: rgb(from var(--bg) r g b / 0.88); }
     .mw-stage.is-static .mw-notice-static { display: block; }
     @media (prefers-reduced-motion: reduce) { .mw-stage:not(.is-static) .mw-notice-motion { display: block; } }
-    .mw-stage { --mw-water: #2a6fb0; --mw-water-light: #3f8fdb; --mw-water-deep: #1c4f82; --sl: max(var(--space-xl), calc((100cqi - var(--max-width)) / 2 + var(--space-xl))); --story: calc(var(--sl) + clamp(15rem, 26cqi, 25rem)); --cw: calc(100cqi - var(--story)); position: relative; container-type: size; height: clamp(560px, calc(100svh - var(--header-height)), 900px); overflow: hidden; background: var(--bg); }
+    .mw-stage { --mw-water: #2a6fb0; --mw-water-light: #3f8fdb; --mw-water-deep: #1c4f82; --sl: var(--space-xl); --story: calc(var(--sl) + clamp(15rem, 26cqi, 25rem)); --cw: calc(100cqi - var(--story)); position: relative; container-type: size; height: clamp(560px, calc(100svh - var(--header-height)), 900px); overflow: hidden; background: var(--bg); }
     .mw-still, .mw-canvas, .mw-labels { position: absolute; top: 0; left: var(--story); width: var(--cw); height: 100cqb; }
     .mw-still img { position: absolute; inset: 0; width: var(--cw); height: 100cqb; }
     .mw-still img { object-fit: contain; }
@@ -117,6 +118,10 @@
     .mw-lb-res b { color: var(--mw-water-deep); }
     .mw-lb-prev { display: none !important; }
     .mw-lb.is-hot .mw-lb-prev { display: table !important; }
+    .mw-total { position: absolute; top: var(--space-sm); right: var(--space-xl); display: grid; justify-items: end; text-align: right; opacity: 0; transition: opacity var(--dur-settle) var(--ease-settle); pointer-events: none; }
+    .mw-stage.is-free .mw-total, .mw-stage.is-next .mw-total, .mw-stage.is-static .mw-total { opacity: 1; }
+    .mw-total b { font: 700 clamp(2.6rem, 2rem + 2.6vw, 4.4rem)/1 var(--font-mono); letter-spacing: -0.03em; color: var(--accent); }
+    .mw-total span { font: 500 1.15rem/1.4 var(--font-body); color: var(--text-2); }
     .mw-readout { grid-area: 1 / 1; display: none; justify-items: start; margin-bottom: var(--space-md); }
     .mw-readout.is-on { display: grid; }
     .mw-readout-num { font: 700 clamp(3.4rem, 2.4rem + 3.4vw, 5.6rem)/1 var(--font-mono); letter-spacing: -0.03em; color: var(--accent); }
@@ -178,6 +183,9 @@
       .mw-next ol { gap: var(--space-xs); margin-bottom: var(--space-sm); }
       .mw-lb-village, .mw-lb-peak, .mw-lb-res:not(.is-hot) { display: none; }
       .mw-readout { margin-bottom: var(--space-sm); }
+      .mw-total { top: var(--space-xs); right: var(--space-md); }
+      .mw-total b { font-size: 2.2rem; }
+      .mw-total span { font-size: 0.85rem; max-width: 13rem; }
       .mw-readout-num { font-size: 3rem; }
       .mw-dial { margin-top: var(--space-sm); font-size: 0.9rem; }
       .mw-controls { left: var(--space-md); right: var(--space-md); top: calc(100cqb - var(--band) + 22.8rem); bottom: auto; align-items: flex-start; justify-content: space-between; gap: var(--space-sm); }
@@ -303,18 +311,19 @@
       <div class="container">
         <div class="mw-hero-copy">
           <p class="label">An outside view from public data &middot; not commissioned by CWA</p>
-          <h1>Exploring Mauritius <span class="highlight">water losses</span></h1>
+          <h1>Exploring Mauritius <span class="highlight">water leakage</span></h1>
         </div>
       </div>
       <div id="mw-stage" class="mw-stage">
         <picture class="mw-still">
           <source media="(max-width: 900px)" srcset="/mu/water/still-390.webp" width="780" height="708" data-rest="/mu/water/rest-390.webp">
-          <img src="/mu/water/still-1440.webp" width="1310" height="1254" data-rest="/mu/water/rest-1440.webp" alt="Relief model of Mauritius cut from paper, seen from the south-west under a low sun." fetchpriority="high">
+          <img src="/mu/water/still-1440.webp" width="1550" height="1254" data-rest="/mu/water/rest-1440.webp" alt="Relief model of Mauritius cut from paper, seen from the south-west under a low sun." fetchpriority="high">
         </picture>
         <canvas class="mw-canvas" tabindex="0" role="img" aria-label="Interactive relief model of Mauritius. Drag to turn it, use the buttons to zoom. The zone table below selects each zone."></canvas>
         <div class="mw-labels" aria-hidden="true"></div>
         <p class="mw-notice mw-notice-motion">Motion is reduced: the model shows its settled view, and every figure is in the page below.</p>
         <p class="mw-notice mw-notice-static">This browser cannot draw the 3D model; every figure is in the page below.</p>
+        <p class="mw-total" aria-hidden="true"><b>60%</b><span>of the water produced is not billed</span></p>
         <div class="mw-story">
           <div class="mw-readout" aria-hidden="true">
             <span class="mw-readout-num">60%</span>
@@ -326,14 +335,14 @@
           <p class="mw-caption" aria-live="polite"></p>
           <div class="mw-next">
             <p class="label">A proposal, to be checked with CWA</p>
-            <p class="mw-next-title">A 100-day water sprint to find out</p>
+            <p class="mw-next-title">A 100-day measuring sprint</p>
             <ol>
-              <li><span><b>Mauritian engineers, with CWA.</b> A small team beside the people who run the network.</span></li>
-              <li><span><b>Measure before digging.</b> Water balance, bulk meters, night flow and the map, side by side.</span></li>
-              <li><span><b>Then decide what to fix first.</b> On evidence, district by district.</span></li>
+              <li><span><b>A public dashboard.</b> Produced, billed and lost, per zone, for anyone to explore.</span></li>
+              <li><span><b>An open model.</b> The network map, the zone figures and the audit tables in one place.</span></li>
+              <li><span><b>Meters and loggers where they tell most.</b> Starting in the East.</span></li>
             </ol>
-            <p class="mw-next-note">Built from public data only. CWA&rsquo;s engineers know what this model cannot.</p>
-            <a href="#first-step">The first step for each ministry</a>
+            <p class="mw-next-note">CWA already plans much of this. The proposal is to do it sooner, with agentic engineering.</p>
+            <a href="#plan">How the 100 days could run</a>
           </div>
         </div>
         <ol class="mw-captions" hidden>
@@ -343,7 +352,7 @@
           <li><span>New pipe went in. The national audit found no effect on the loss.</span></li>
           <li>The East loses most: 71%. Why there? <span>Nobody can yet say. Half of the bulk meters surveyed in 2021 were defective.</span></li>
           <li>What would measuring show? <span>Where the water goes at night, district by district, and which pipes matter most. Districts are illustrative.</span></li>
-          <li>Proposal: a 100-day water sprint.</li>
+          <li>Proposal: a 100-day measuring sprint.</li>
         </ol>
         <div class="mw-controls">
           <fieldset id="mw-whatif" class="mw-whatif">
@@ -600,59 +609,42 @@
     <!-- 4. Phase one: measure first. -->
     <section id="plan" class="mw-section">
       <div class="container">
-        <p class="label">Proposal, to be checked with CWA</p>
-        <h2>Phase one: <span class="highlight">measure first</span></h2>
+        <p class="label">A proposal, to be checked with CWA</p>
+        <h2>The proposal: <span class="highlight">a 100-day measuring sprint</span></h2>
         <div class="mw-prose">
-          <p>This is an outside engineer&rsquo;s proposal. It is not a government plan, and CWA did not commission it.</p>
-          <p>The first phase is not pipes. It is measurement and mapping: data work, the kind where agents help engineers most. Every target below comes from a published source, and the derivation is shown. The timelines are indicative and depend on data access and procurement.</p>
+          <p>CWA already plans much of this. Its network is mapped in ArcGIS, with maps &ldquo;already published with dashboards&rdquo; and a target &ldquo;to be fully operational by 2029&rdquo;, and 300 bulk meters are being replaced with AFD financing. The proposal is to bring the measuring forward and to make it public.</p>
+          <p>The national audit names the gap itself: CWA &ldquo;did not plan to leverage the power of IT and AI-powered solutions in managing NRW&rdquo;. Agentic engineering is one way to close it. Engineers direct software agents through the data and software work, and check what the agents produce.</p>
         </div>
         <div class="mw-grid">
           <div class="panel-white mw-card">
-            <p class="panel-header">First 100 days</p>
-            <h3>Phase one: measure</h3>
-            <p>No excavation.</p>
-            <ul class="mw-list">
-              <li>Fill in a first IWA water balance for all six zones from the data CWA already holds, with its uncertainty stated. The audit found the water balance and KPI components missing.</li>
-              <li>Put the network map, the zone figures and the audit tables into one open model. CWA already maps its network in ArcGIS: maps are &ldquo;already published with dashboards&rdquo;, with a target &ldquo;to be fully operational by 2029&rdquo;.</li>
-              <li>Rank every part of the East zone by expected loss per kilometre, from whichever records CWA holds: pipe age, burst history, pressure, and night flow where a logger exists.</li>
-              <li>Finish replacing or repairing the defective bulk meters first; 300 are being replaced with AFD financing.</li>
-              <li>Publish one dashboard, if CWA and the ministry choose to: produced, billed and lost, per zone, per month.</li>
-            </ul>
-            <p class="mw-result">Intended result: a first six-zone water balance, a ranked list of East-zone areas and a public dashboard.</p>
+            <p class="panel-header">Result one</p>
+            <h3>A public dashboard</h3>
+            <p>Produced, billed and lost, per zone, per month, beside the reservoir levels the press already reports. Anyone can explore it.</p>
+            <p>CWA and the ministry decide what is published.</p>
           </div>
           <div class="panel-white mw-card">
-            <p class="panel-header">Months 4 to 12</p>
-            <h3>Phase two: quick wins in the East</h3>
-            <ul class="mw-list">
-              <li>Establish which metered districts exist in the East zone, then check, update and complete them. Measure night flow in each. A 2016 World Bank project already refers to existing district metering areas.</li>
-              <li>Manage pressure. Find and repair leaks in the worst districts first. CWA&rsquo;s teams already use leak detection equipment and step tests.</li>
-              <li>Fix commercial loss: defective customer meters (50,959 at the end of 2024) and illegal connections.</li>
-              <li>Report each month what each action saved, in m&sup3; and in rupees.</li>
-            </ul>
-            <p>Valves, meters and tenders take the time they take; agents do not shorten them.</p>
-            <p class="mw-result">Intended result: a monthly, measured account of what each action saved.</p>
+            <p class="panel-header">Result two</p>
+            <h3>An open model</h3>
+            <p>The network map, the zone figures and the audit tables in one model, starting from the one on this page.</p>
+            <p>It carries a first IWA water balance for all six zones, with its uncertainty stated.</p>
           </div>
           <div class="panel-white mw-card">
-            <p class="panel-header">Years 2 to 4</p>
-            <h3>Phase three: scale</h3>
-            <ul class="mw-list">
-              <li>The other five zones in order of loss: Lower Mare aux Vacoas (65%), Port Louis (60%), Upper Mare aux Vacoas (59%), then North and South (53% each).</li>
-              <li>Replace pipes where the measurements say so, starting with what remains of the some 500&nbsp;km that CWA marked as critical through GIS mapping. In 2023 and 2024 CWA set out to replace 350&nbsp;km of them.</li>
-            </ul>
-            <p class="mw-result">Intended result: each zone&rsquo;s loss measured each month against the audit&rsquo;s recommended path.</p>
+            <p class="panel-header">Result three</p>
+            <h3>Measurement hardware</h3>
+            <p>Bulk meters and night-flow loggers, placed first where the model says a reading tells the most, starting in the East zone.</p>
+            <p>The sprint does not shorten procurement or installation. It decides where the first devices go, and shows their readings from the day they arrive.</p>
           </div>
         </div>
 
         <div class="mw-derive">
-          <h3>The scale of a 10-point cut</h3>
-          <p class="mw-note">The audit recommends cutting the loss &ldquo;from an average 60 to 50 per cent in the first 5 years starting as from 2026&rdquo;. That is 10 points.</p>
+          <h3>How the 100 days could run</h3>
           <ol class="mw-steps">
-            <li>Produced in 2025: 332.6&nbsp;million m&sup3; (annual report, p. 88).</li>
-            <li>10% of 332.6&nbsp;million m&sup3; = 33.26&nbsp;million m&sup3;, about 33&nbsp;million m&sup3; a year (computed, at constant production).</li>
-            <li>33.26&nbsp;million m&sup3; &divide; 365 days = about 91,000 m&sup3; a day (computed).</li>
-            <li>The East zone alone: 159,399 m&sup3; a day &times; 10 points = about 15,940 m&sup3; a day (computed).</li>
+            <li><b>Access and team.</b> Read access to CWA&rsquo;s map, bulk meter readings and billing totals, on CWA&rsquo;s terms. A small team of Mauritian engineers works beside CWA&rsquo;s loss-reduction and mapping staff.</li>
+            <li><b>Model and dashboard, first version.</b> Everything already published goes in first. Then CWA&rsquo;s own data, and a first water balance per zone.</li>
+            <li><b>Hardware where it counts.</b> The model ranks the points in the East zone where a meter or a logger tells the most. CWA&rsquo;s crews fit the devices that are available there first.</li>
+            <li><b>First readings and handover.</b> Night-flow readings reach the dashboard. The East zone gets a ranked list of districts. CWA&rsquo;s team runs the model from here.</li>
           </ol>
-          <p class="mw-note">These are scenarios, not forecasts. A cut in physical leaks saves water; a cut in meter and billing errors recovers revenue for water already delivered. Phase one aims for its first results, a water balance and a dashboard, within 100 days of data access. How fast the loss then falls is what phase one starts to measure. At the past pace, renewing the old pipes alone would take &ldquo;several decades&rdquo;.</p>
+          <p class="mw-note">The order is this proposal&rsquo;s. The pace depends on data access and on procurement.</p>
         </div>
       </div>
     </section>
@@ -667,7 +659,7 @@
           <p>A study is already due there. In October 2026, Singapore Cooperation Enterprise was asked to study loss reduction in the East zone: where losses are highest, meter reliability, pipe renewal and the introduction of technological solutions. A team of nine experts was mobilised, and the work also covers a national strategy to reduce these losses. Its report is due by the end of December 2026. Phase one could complement it, if CWA wishes.</p>
         </div>
         <figure class="mw-east-figure">
-          <img src="/mu/water/east.webp" width="1310" height="1254" alt="The East zone in the relief model, divided into illustrative metered districts that follow the roads, each with a logger marker at its inlet." loading="lazy">
+          <img src="/mu/water/east.webp" width="1550" height="1254" alt="The East zone in the relief model, divided into illustrative metered districts that follow the roads, each with a logger marker at its inlet." loading="lazy">
           <figcaption>Illustrative: how metered districts could divide the East zone. The cells follow the roads; they are not CWA&rsquo;s districts.</figcaption>
         </figure>
         <button type="button" id="mw-show-east" class="btn btn-outline btn-sm">Show this view in the model</button>
@@ -747,12 +739,12 @@
     <section id="first-step" class="mw-section">
       <div class="container">
         <p class="label">One ask per ministry</p>
-        <h2>The first step: <span class="highlight">a 100-day water sprint</span></h2>
+        <h2>The first step: <span class="highlight">a 100-day measuring sprint</span></h2>
         <div class="mw-grid">
           <div class="panel-white mw-card">
             <span class="badge badge-default"><span class="badge-dot"></span>Proposal</span>
             <p class="panel-header">The ICT ministry</p>
-            <p>Sponsor a 100-day &ldquo;water sprint&rdquo;. A small team of Mauritian engineers, trained in agentic engineering, builds the open model and the dashboard with CWA&rsquo;s data, alongside CWA&rsquo;s own loss-reduction and mapping teams.</p>
+            <p>Sponsor the 100-day measuring sprint. A small team of Mauritian engineers, trained in agentic engineering, builds the open model and the dashboard with CWA&rsquo;s data, alongside CWA&rsquo;s own loss-reduction and mapping teams.</p>
           </div>
           <div class="panel-white mw-card">
             <span class="badge badge-default"><span class="badge-dot"></span>Proposal</span>
@@ -890,8 +882,8 @@
                 <tr><td>200.5 million m³ (2025)</td><td>hero sentence</td><td><a href="https://cwa.govmu.org/cwa/wp-content/uploads/2026/09/CWA_Annual-Report-2024-2025.pdf">B</a>, p. 88</td></tr>
                 <tr><td>132.1 million m³</td><td>the model</td><td><a href="https://cwa.govmu.org/cwa/wp-content/uploads/2026/09/CWA_Annual-Report-2024-2025.pdf">B</a>, p. 88</td></tr>
                 <tr><td>50 to 60%</td><td>hero definition (physical leaks share of non-revenue water)</td><td><a href="https://nao.govmu.org/nao/wp-content/uploads/2026/02/water_report.pdf">A</a>, section 2.3</td></tr>
-                <tr><td>six zones</td><td>zones intro; plan phase one</td><td><a href="https://nao.govmu.org/nao/wp-content/uploads/2026/02/water_report.pdf">A</a>, section 1.1</td></tr>
-                <tr><td>53% (North, South, 2024); 71% (East, 2024)</td><td>zones intro; zone table; phase three; East section</td><td><a href="https://nao.govmu.org/nao/wp-content/uploads/2026/02/water_report.pdf">A</a>, Table 2</td></tr>
+                <tr><td>six zones</td><td>zones intro</td><td><a href="https://nao.govmu.org/nao/wp-content/uploads/2026/02/water_report.pdf">A</a>, section 1.1</td></tr>
+                <tr><td>53% (North, South, 2024); 71% (East, 2024)</td><td>zones intro; zone table; East section</td><td><a href="https://nao.govmu.org/nao/wp-content/uploads/2026/02/water_report.pdf">A</a>, Table 2</td></tr>
                 <tr><td>1.5 years; 2024-25</td><td>zones intro</td><td><a href="https://nao.govmu.org/nao/wp-content/uploads/2026/02/water_report.pdf">A</a>, executive summary</td></tr>
                 <tr><td>Port Louis: 60% (2024); 59,58,56,60,60 (2020-2024)</td><td>the model</td><td><a href="https://nao.govmu.org/nao/wp-content/uploads/2026/02/water_report.pdf">A</a>, Table 2</td></tr>
                 <tr><td>North: 53%; 53,58,58,55,53</td><td>zone table row and data attributes</td><td><a href="https://nao.govmu.org/nao/wp-content/uploads/2026/02/water_report.pdf">A</a>, Table 2</td></tr>
@@ -940,14 +932,14 @@
                 <tr><td>July 2013 to June 2015; Rs 800 million</td><td>timeline</td><td><a href="https://nao.govmu.org/nao/wp-content/uploads/2026/02/water_report.pdf">A</a>, Appendix VI</td></tr>
                 <tr><td>2015 to 2024; 247 km; 25 km a year; 2022</td><td>timeline</td><td><a href="https://nao.govmu.org/nao/wp-content/uploads/2026/02/water_report.pdf">A</a>, section 2.4</td></tr>
                 <tr><td>1,500 kilometres</td><td>timeline quote</td><td><a href="https://nao.govmu.org/nao/wp-content/uploads/2026/02/water_report.pdf">A</a>, executive summary</td></tr>
-                <tr><td>February 2016; 15-year; 2019</td><td>timeline (World Bank affermage); phase two</td><td><a href="https://nao.govmu.org/nao/wp-content/uploads/2026/02/water_report.pdf">A</a>, Appendix VI</td></tr>
+                <tr><td>February 2016; 15-year; 2019</td><td>timeline (World Bank affermage)</td><td><a href="https://nao.govmu.org/nao/wp-content/uploads/2026/02/water_report.pdf">A</a>, Appendix VI</td></tr>
                 <tr><td>September 2020; 16 posts; 2 staff (May 2024); 6 staff (May 2025)</td><td>timeline; owners</td><td><a href="https://nao.govmu.org/nao/wp-content/uploads/2026/02/water_report.pdf">A</a>, Table 5</td></tr>
                 <tr><td>2021; 666 meters; 50 per cent</td><td>timeline</td><td><a href="https://nao.govmu.org/nao/wp-content/uploads/2026/02/water_report.pdf">A</a>, section 2.6</td></tr>
                 <tr><td>241 meters; since 2022; November 2026</td><td>timeline</td><td><a href="https://fr.allafrica.com/stories/202611110538.html">C</a></td></tr>
-                <tr><td>December 2023; 30 staff by 2027; 300 bulk meters</td><td>timeline; plan phase one; owners</td><td><a href="https://nao.govmu.org/nao/wp-content/uploads/2026/02/water_report.pdf">A</a>, sections 2.4, 2.6, 4.2.6</td></tr>
+                <tr><td>December 2023; 30 staff by 2027; 300 bulk meters</td><td>timeline; proposal intro; owners</td><td><a href="https://nao.govmu.org/nao/wp-content/uploads/2026/02/water_report.pdf">A</a>, sections 2.4, 2.6, 4.2.6</td></tr>
                 <tr><td>30 June 2025; Rs 2 billion</td><td>timeline</td><td><a href="https://cwa.govmu.org/cwa/wp-content/uploads/2026/09/CWA_Annual-Report-2024-2025.pdf">B</a>, p. 88</td></tr>
                 <tr><td>December 2025</td><td>timeline; sources list</td><td><a href="https://nao.govmu.org/nao/wp-content/uploads/2026/02/water_report.pdf">A</a>, cover</td></tr>
-                <tr><td>60 to 50 per cent; first 5 years; 2026; 10 points</td><td>timeline; plan derivation</td><td><a href="https://nao.govmu.org/nao/wp-content/uploads/2026/02/water_report.pdf">A</a>, recommendation 3</td></tr>
+                <tr><td>60 to 50 per cent; first 5 years; 2026; 10 points</td><td>timeline</td><td><a href="https://nao.govmu.org/nao/wp-content/uploads/2026/02/water_report.pdf">A</a>, recommendation 3</td></tr>
                 <tr><td>2026; 115 km; two phases; 43.6 km; Rs 1.08 billion</td><td>timeline</td><td><a href="https://fr.allafrica.com/stories/202601050345.html">D</a></td></tr>
                 <tr><td>October 2026; end of December 2026</td><td>timeline; East section</td><td><a href="https://fr.allafrica.com/stories/202611110538.html">C</a></td></tr>
                 <tr><td>195 million m³ (2024-25)</td><td>zones intro</td><td><a href="https://nao.govmu.org/nao/wp-content/uploads/2026/02/water_report.pdf">A</a>, executive summary</td></tr>
@@ -955,22 +947,15 @@
                 <tr><td>330 defective or non-operational meters (2021 survey)</td><td>timeline 2021</td><td><a href="https://fr.allafrica.com/stories/202611110538.html">C</a></td></tr>
                 <tr><td>January 2023 to February 2025 (CRIDF, North zone)</td><td>timeline</td><td><a href="https://fr.allafrica.com/stories/202611110538.html">C</a></td></tr>
                 <tr><td>nine experts</td><td>East section</td><td><a href="https://fr.allafrica.com/stories/202611110538.html">C</a></td></tr>
-                <tr><td>100 days; months 4 to 12; years 2 to 4; 100-day sprint</td><td>plan phases; first step heading and ICT ask; derivation note</td><td>proposal</td></tr>
-                <tr><td>2029</td><td>plan phase one (GIS)</td><td><a href="https://cwa.govmu.org/cwa/wp-content/uploads/2026/09/CWA_Annual-Report-2024-2025.pdf">B</a>, p. 14</td></tr>
-                <tr><td>2016 (World Bank, district metering areas)</td><td>plan phase two</td><td><a href="https://nao.govmu.org/nao/wp-content/uploads/2026/02/water_report.pdf">A</a>, Appendix VI</td></tr>
-                <tr><td>50,959; end of 2024</td><td>plan phase two</td><td><a href="https://nao.govmu.org/nao/wp-content/uploads/2026/02/water_report.pdf">A</a>, Table 8</td></tr>
-                <tr><td>65%, 60%, 59%, 53% (phase three order)</td><td>plan phase three</td><td><a href="https://nao.govmu.org/nao/wp-content/uploads/2026/02/water_report.pdf">A</a>, Table 2</td></tr>
-                <tr><td>500 km</td><td>plan phase three</td><td><a href="https://nao.govmu.org/nao/wp-content/uploads/2026/02/water_report.pdf">A</a>, section 2.3</td></tr>
-                <tr><td>10%</td><td>plan derivation</td><td>computed</td></tr>
-                <tr><td>33.26 million m³; about 33 million m³ a year</td><td>plan derivation</td><td>computed: 10% × 332.6 million m³</td></tr>
-                <tr><td>365 days; about 91,000 m³ a day</td><td>plan derivation</td><td>computed: 33.26 million m³ ÷ 365</td></tr>
-                <tr><td>about 15,940 m³ a day</td><td>plan derivation</td><td>computed: 159,399 × 10 points</td></tr>
+                <tr><td>100 days; 100-day sprint</td><td>proposal section; first step heading and ICT ask</td><td>proposal</td></tr>
+                <tr><td>2029</td><td>proposal intro (GIS)</td><td><a href="https://cwa.govmu.org/cwa/wp-content/uploads/2026/09/CWA_Annual-Report-2024-2025.pdf">B</a>, p. 14</td></tr>
+                <tr><td>50,959; end of 2024</td><td>why section; timeline</td><td><a href="https://nao.govmu.org/nao/wp-content/uploads/2026/02/water_report.pdf">A</a>, Table 8</td></tr>
+                <tr><td>about 15,940 m³ a day</td><td>what-if control</td><td>computed: 159,399 × 10 points</td></tr>
                 <tr><td>about 31,880 m³ a day</td><td>the model</td><td>computed: 159,399 × 20 points</td></tr>
                 <tr><td>10 points; 20 points</td><td>the model</td><td>proposal</td></tr>
                 <tr><td>61% (East zone, loss 10 points lower)</td><td>the model</td><td>computed: 71% minus 10 points; 71% is <a href="https://nao.govmu.org/nao/wp-content/uploads/2026/02/water_report.pdf">A</a>, Table 2</td></tr>
                 <tr><td>seven reservoirs</td><td>reservoir table; scene caption beat 2</td><td><a href="https://fr.allafrica.com/stories/202611030488.html">E</a></td></tr>
                 <tr><td>69% and 72% (East, 2020-2024)</td><td>East section</td><td><a href="https://nao.govmu.org/nao/wp-content/uploads/2026/02/water_report.pdf">A</a>, Table 2</td></tr>
-                <tr><td>350 km (2023 and 2024, of the 500 km critical)</td><td>plan phase three</td><td><a href="https://nao.govmu.org/nao/wp-content/uploads/2026/02/water_report.pdf">A</a>, section 2.4</td></tr>
                 <tr><td>about 113,000 m³ a day</td><td>East section</td><td>computed: 159,399 × 71%</td></tr>
                 <tr><td>2025; 69 queries; 56-81%; over 90%</td><td>agents section</td><td><a href="https://arxiv.org/abs/2503.16191">I</a></td></tr>
                 <tr><td>4.7×; 61 of 71</td><td>agents section</td><td><a href="https://plepic.com/training/">J</a></td></tr>
@@ -1003,7 +988,7 @@
     </section>
 
     <div class="container">
-      <p class="mw-build">Built in <span id="mw-build-hours">6.9</span> hours by one engineer directing agents.</p>
+      <p class="mw-build">Built in <span id="mw-build-hours">7.3</span> hours by one engineer directing agents.</p>
     </div>
 
   </main>
