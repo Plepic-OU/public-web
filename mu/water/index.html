@@ -118,6 +118,7 @@
     .mw-lb-res b { color: var(--mw-water-deep); }
     .mw-lb-prev { display: none !important; }
     .mw-lb.is-hot .mw-lb-prev { display: table !important; }
+    .mw-side { display: grid; justify-items: end; gap: var(--space-sm); }
     .mw-total { display: grid; justify-items: end; margin: 0; visibility: hidden; }
     .mw-stage.is-free .mw-total, .mw-stage.is-next .mw-total { visibility: visible; }
     .mw-total b { font: 700 2.8rem/1 var(--font-mono); letter-spacing: -0.03em; color: var(--accent); }
@@ -184,8 +185,7 @@
       .mw-lb-village, .mw-lb-peak, .mw-lb-res:not(.is-hot) { display: none; }
       .mw-readout { margin-bottom: var(--space-sm); }
       .mw-controls { flex-wrap: wrap; }
-      .mw-total { order: -2; flex: 1; justify-items: start; }
-      .mw-buttons { order: -1; }
+      .mw-side { order: -1; flex-basis: 100cqi; grid-template-columns: 1fr auto; align-items: end; justify-items: start; }
       .mw-whatif { flex-basis: 100cqi; }
       .mw-readout-num { font-size: 3rem; }
       .mw-dial { margin-top: var(--space-sm); font-size: 0.9rem; }
@@ -369,11 +369,13 @@
             <label><input type="radio" name="mw-whatif" value="20"> &minus;20 points</label>
             <output id="mw-whatif-out" for="mw-whatif"></output>
           </fieldset>
+          <div class="mw-side">
           <p class="mw-total" aria-hidden="true"><b>60%</b><span>lost</span></p>
           <div class="mw-buttons">
             <button type="button" class="mw-replay">Replay tour</button>
             <button type="button" class="mw-zoom-out" aria-label="Zoom out">&minus;</button>
             <button type="button" class="mw-zoom-in" aria-label="Zoom in">+</button>
+          </div>
           </div>
         </div>
         <details class="mw-legend">
@@ -997,7 +999,7 @@
     </section>
 
     <div class="container">
-      <p class="mw-build">Built in <span id="mw-build-hours">7.8</span> hours by one engineer directing agents.</p>
+      <p class="mw-build">Built in <span id="mw-build-hours">8.0</span> hours by one engineer directing agents.</p>
     </div>
 
   </main>
