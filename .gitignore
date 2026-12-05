@@ -35,3 +35,8 @@ design-system/build/
 
 # agent worktrees nested in this checkout
 .claude/worktrees/
+
+# Mauritius water page: raw downloads and offline build never enter the repo
+scripts/mu-water/raw
+scripts/mu-water/__pycache__
+mauritius-water-offline.html
