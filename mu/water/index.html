@@ -70,10 +70,6 @@
 
     .mw-section a:not(.btn) { text-decoration: underline; text-underline-offset: 3px; }
     .label { font-weight: 400; letter-spacing: 0.16em; color: var(--text-2); }
-    /* The label is set under the numeral, not inside it, so the numeral keeps to row 1; the shared .chapter-num spans 20 rows. */
-    .chapter-num { grid-row: 1; }
-    .chapter-head > .label { grid-column: 1 / 4; grid-row: 2; max-width: 16em; margin: 1.75rem 0 0; line-height: 1.5; }
-    .chapter-head > h2 { grid-row: 1 / span 2; }
     .chapter h3 { margin: var(--space-2xl) 0 var(--space-md); font-size: 1.45rem; font-weight: 600; line-height: 1.25; }
     #zones .mw-prose + .mw-note,
     #history h3 + .mw-note,
@@ -312,10 +308,6 @@
       .mw-build { grid-column: 1 / -1; }
       .mw-lead, .mw-def { grid-row: auto; }
       .mw-def { margin-top: var(--space-md); }
-      .chapter-head { grid-template-columns: auto minmax(0, 1fr); column-gap: 1rem; align-items: baseline; }
-      .chapter-num { grid-column: 1; }
-      .chapter-head > .label { grid-column: 2; grid-row: 1; margin: 0; max-width: none; }
-      .chapter-head > h2 { grid-column: 1 / -1; grid-row: 2; }
       .mw-grid, .mw-bench { grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); column-gap: var(--gutter); }
       .mw-card, .mw-bench li { grid-column: auto; }
       .mw-east-figure { display: block; }
@@ -434,8 +426,7 @@
     <section id="why" class="mw-section chapter" data-chapter="I">
       <div class="book-grid">
         <header class="chapter-head">
-        <p class="chapter-num" aria-hidden="true">I</p>
-        <p class="label">What I found, and what I did not</p>
+        <p class="chapter-num"><span aria-hidden="true">I</span><span class="label">What I found, and what I did not</span></p>
         <h2>Why is it hard to say <span class="highlight">where the water goes?</span></h2>
         </header>
         <div class="mw-grid">
@@ -462,8 +453,7 @@
     <section id="zones" class="mw-section chapter" data-chapter="II">
       <div class="book-grid">
         <header class="chapter-head">
-        <p class="chapter-num" aria-hidden="true">II</p>
-        <p class="label">Six supply zones</p>
+        <p class="chapter-num"><span aria-hidden="true">II</span><span class="label">Six supply zones</span></p>
         <h2>Where the water goes: <span class="highlight">every zone loses more than half</span></h2>
         </header>
         <div class="mw-prose">
@@ -542,8 +532,7 @@
     <section id="history" class="mw-section chapter" data-chapter="III">
       <div class="book-grid">
         <header class="chapter-head">
-        <p class="chapter-num" aria-hidden="true">III</p>
-        <p class="label">2000 to 2026</p>
+        <p class="chapter-num"><span aria-hidden="true">III</span><span class="label">2000 to 2026</span></p>
         <h2>New pipe went in, <span class="highlight">and the loss stayed at 60%</span></h2>
         </header>
         <div class="mw-prose">
@@ -660,8 +649,7 @@
     <section id="east" class="mw-section chapter" data-chapter="IV">
       <div class="book-grid">
         <header class="chapter-head">
-        <p class="chapter-num" aria-hidden="true">IV</p>
-        <p class="label">The zone with the highest loss</p>
+        <p class="chapter-num"><span aria-hidden="true">IV</span><span class="label">The zone with the highest loss</span></p>
         <h2>A closer look at the <span class="highlight">East zone</span></h2>
         </header>
         <div class="mw-prose">
@@ -680,8 +668,7 @@
     <section id="elsewhere" class="mw-section chapter" data-chapter="V">
       <div class="book-grid">
         <header class="chapter-head">
-        <p class="chapter-num" aria-hidden="true">V</p>
-        <p class="label">Elsewhere</p>
+        <p class="chapter-num"><span aria-hidden="true">V</span><span class="label">Elsewhere</span></p>
         <h2>How other utilities <span class="highlight">cut their loss</span></h2>
         </header>
         <p class="mw-note">Three published accounts. In each, the loss fell, and the work started with measurement, pressure and management. I do not know how far they carry over to Mauritius.</p>
@@ -697,8 +684,7 @@
     <section id="questions" class="mw-section chapter" data-chapter="VI">
       <div class="book-grid">
         <header class="chapter-head">
-        <p class="chapter-num" aria-hidden="true">VI</p>
-        <p class="label">Three hypotheses</p>
+        <p class="chapter-num"><span aria-hidden="true">VI</span><span class="label">Three hypotheses</span></p>
         <h2>Why has the loss <span class="highlight">not fallen?</span></h2>
         </header>
         <div class="mw-grid">
@@ -739,8 +725,7 @@
     <section id="sources" class="mw-section chapter" data-chapter="VII">
       <div class="book-grid">
         <header class="chapter-head">
-        <p class="chapter-num" aria-hidden="true">VII</p>
-        <p class="label">Sources</p>
+        <p class="chapter-num"><span aria-hidden="true">VII</span><span class="label">Sources</span></p>
         <h2>Sources, and <span class="highlight">what is real</span></h2>
         </header>
         <div class="mw-prose">

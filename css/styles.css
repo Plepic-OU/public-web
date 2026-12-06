@@ -4557,6 +4557,7 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
 }
 .chapter-num .label {
   display: block;
+  max-width: 16em;
   margin: 1.75rem 0 0;
   font-size: 0.75rem;
   font-weight: 400;
