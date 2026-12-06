@@ -67,37 +67,174 @@
     .mw-no-js .mw-stage,
     .mw-no-js #mw-show-east { display: none; }
 
-    .mw-section { padding: var(--space-3xl) 0; scroll-margin-top: var(--header-height); }
-    .mw-section + .mw-section { border-top: 1px solid var(--border); }
-    .mw-section h2 { margin-bottom: var(--space-lg); max-width: 46rem; }
-    .mw-section h3 { font-size: var(--fs-h4); margin: var(--space-2xl) 0 var(--space-md); }
-    .mw-section a:not(.btn) { text-decoration: underline; text-underline-offset: 3px; }
-
-    .mw-hero { padding: calc(var(--header-height) + var(--space-md)) 0 var(--space-2xl); }
-    .mw-hero-copy { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-xs) var(--space-xl); padding-bottom: var(--space-sm); }
-    .mw-hero-copy h1 { margin: 0; font-size: var(--fs-h2); order: -1; }
-    .mw-hero-copy .label { margin: 0; }
-    .mw-hero-after { display: grid; gap: var(--space-sm) var(--space-2xl); padding-top: var(--space-lg); }
-    .mw-lead { font-size: var(--fs-body-lg); line-height: 1.45; color: var(--text); margin: 0; }
-    .mw-def { font-size: 1rem; line-height: 1.6; color: var(--text-2); margin: 0; }
-    @media (min-width: 1024px) {
-      .mw-hero-after { grid-template-columns: 1fr 1fr; }
-    }
+    /* The Book: duplicated from index.html until css/styles.css carries these rules. */
     @media (min-width: 1101px) {
-      html { font-size: clamp(16px, min(1.3889vw, 2.2857vh), 32px); }
-      :root { --header-height: 4rem; }
+      html { font-size: clamp(1rem, min(1.3889vw, 2.2857vh), 2rem); }
+    }
+    .book-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--gutter);
+      padding-inline: var(--pm);
+    }
+    .header {
+      height: var(--header-height);
+      padding: 0;
+      border-bottom: 0;
+    }
+    .header-inner {
+      max-width: none;
+      height: var(--header-height);
+      margin: 0 var(--pm);
+      padding: 0;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      column-gap: var(--gutter);
+      border-bottom: 1px solid var(--border);
+    }
+    .header .logo-lockup { zoom: 1.25; }
+    .header .logo-butterfly { width: 1.875rem; height: 1.75rem; }
+    .header .logo-tagline { display: none; }
+    .running-head {
+      grid-column: 2;
+      justify-self: stretch;
+      margin: 0;
+      overflow: hidden;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 0.9rem;
+      line-height: normal;
+      color: var(--text-3);
+      text-align: center;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      opacity: 0;
+      transition: opacity var(--dur-base) var(--ease-settle);
+      display: none;
+    }
+    .running-head.is-on { opacity: 1; }
+    .rh-num {
+      font-style: normal;
+      margin-right: 0.75em;
+      color: var(--text);
+    }
+    .nav { grid-column: 3; gap: 1.75rem; }
+    .nav a { font-size: 1rem; }
+    .menu-toggle { grid-column: 3; justify-self: end; }
+    @media (min-width: 1100px) {
+      .header .logo-tagline { display: block; }
+    }
+    @media (min-width: 1280px) {
+      .running-head { display: block; }
+    }
+    .chapter {
+      padding: 6.5rem 0;
+      background: var(--bg);
+      scroll-margin-top: var(--header-height);
+    }
+    .chapter-head {
+      position: relative;
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: subgrid;
+      align-items: start;
+      padding-top: 1.25rem;
+      margin-bottom: 3.5rem;
+    }
+    .chapter-head::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      border-top: var(--rule);
+    }
+    .chapter-num {
+      grid-column: 1 / 4;
+      margin: 0;
+      padding-top: 0.15rem;
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(3rem, 0.5rem + 8vw, 7.7rem);
+      line-height: 0.8;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .chapter-head > :not(.chapter-num) { grid-column: 4 / -1; }
+    .chapter h2 {
+      max-width: 17em;
+      margin: 0;
+      font-size: var(--chapter-h);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+    .footer { padding: 0; border-top: 0; }
+    .footer > .container {
+      max-width: none;
+      margin: 0 var(--pm);
+      width: auto;
+      padding: 1.75rem 0 2rem;
+      border-top: var(--rule);
+    }
+    .footer-links a { font-size: 0.95rem; min-height: 2.75rem; }
+    .footer-links svg { width: 1rem; height: 1rem; }
+    .footer-legal { font-size: 0.8rem; }
+    .colophon {
+      margin: 0.35rem 0 0;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      color: var(--text-3);
+      text-align: right;
+    }
+    @media (max-width: 1023px) {
+      .chapter-head { margin-bottom: 2.5rem; }
+      .chapter-num { grid-column: 1 / -1; font-size: 1.5rem; line-height: 1.1; margin-bottom: 0.75rem; padding: 0; }
+      .chapter-head > :not(.chapter-num) { grid-column: 1 / -1; }
+      .colophon { text-align: left; }
+    }
+    @media (max-width: 767px) {
+      .header .logo-lockup { zoom: 1.1; }
+      .chapter { padding: 4.5rem 0; }
+      .footer > .container { padding-bottom: 1.5rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .running-head { transition: none; }
+    }
+
+    .mw-section a:not(.btn) { text-decoration: underline; text-underline-offset: 3px; }
+    .label { font-weight: 400; letter-spacing: 0.16em; color: var(--text-2); }
+    :where(.chapter .book-grid) > * { grid-column: 4 / -1; }
+    .chapter-head > .label { grid-column: 1 / 4; grid-row: 2; max-width: 16em; margin: 1.75rem 0 0; line-height: 1.5; }
+    .chapter-head > h2 { grid-row: 1 / span 2; }
+    .chapter h3 { margin: var(--space-2xl) 0 var(--space-md); font-size: 1.45rem; font-weight: 600; line-height: 1.25; }
+    #zones .mw-prose + .mw-note,
+    #history h3 + .mw-note,
+    #mw-res-h + .mw-note,
+    .mw-def { grid-column: 1 / 4; margin: var(--space-xl) 0 0; padding-right: 2rem; font-style: italic; font-size: 0.95rem; line-height: 1.55; color: var(--text-3); }
+
+    .mw-hero { padding: calc(var(--header-height) + 1.5rem) 0 var(--space-2xl); }
+    .mw-hero-copy { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem; padding-bottom: var(--space-md); }
+    .mw-hero-copy .label { display: flex; align-items: baseline; gap: 1rem; margin: 0; font-size: 0.8rem; line-height: 1.5; }
+    .mw-hero-copy .label::before { content: ""; flex: none; width: 2.5rem; border-top: var(--rule); transform: translateY(-0.3em); }
+    .mw-hero-copy h1 { margin: 0; font-size: var(--chapter-h); line-height: 1.05; letter-spacing: -0.02em; }
+    .mw-hero-after { padding-top: var(--space-xl); }
+    .mw-lead { grid-column: 4 / -1; grid-row: 1; max-width: 22em; margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(1.5rem, 1rem + 1.6vw, 2.4rem); line-height: 1.3; letter-spacing: -0.01em; color: var(--text); text-wrap: balance; }
+    .mw-def { grid-row: 1; margin: 0; }
+    @media (min-width: 1101px) {
       .mw-hero { position: relative; padding-top: var(--header-height); }
-      .header-inner { max-width: none; }
-      .mw-hero > .container:first-child { max-width: none; position: absolute; z-index: 2; left: 0; right: 0; top: calc(var(--header-height) + var(--space-lg)); pointer-events: none; }
-      .mw-hero-copy { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; gap: var(--space-sm); max-width: 25rem; padding: 0; }
-      .mw-hero-copy h1 { font-size: 2.2rem; line-height: 1.15; }
-      .mw-stage .mw-story { top: 13.5rem; align-content: start; }
+      .mw-hero > .book-grid:first-child { position: absolute; z-index: 2; left: 0; right: 0; top: calc(var(--header-height) + 1.25rem); pointer-events: none; }
+      .mw-no-js .mw-hero > .book-grid:first-child { position: static; padding-top: 1.25rem; }
+      .mw-hero-copy { max-width: 25rem; gap: 1rem; padding: 0; }
+      .mw-hero-copy h1 { font-size: 2.75rem; line-height: 1; }
+      .mw-stage .mw-story { top: 11.4rem; align-content: start; }
       .mw-stage .mw-caption, .mw-stage .mw-next { align-self: start; }
     }
     .mw-notice { display: none; position: absolute; left: var(--sl); bottom: 3rem; max-width: 24rem; margin: 0; padding: 0 0.4rem; font: 400 0.8rem/1.45 var(--font-body); color: var(--text-2); background: rgb(from var(--bg) r g b / 0.88); }
     .mw-stage.is-static .mw-notice-static { display: block; }
     @media (prefers-reduced-motion: reduce) { .mw-stage:not(.is-static) .mw-notice-motion { display: block; } }
-    .mw-stage { --mw-water: #2a6fb0; --mw-water-light: #3f8fdb; --mw-water-deep: #1c4f82; --mw-sand: #f1e7cf; --mw-low: #e4dfc2; --mw-mid: #cfcba6; --mw-high: #b8a98c; --mw-sea: #a5d8dc; --sl: var(--space-xl); --story: calc(var(--sl) + clamp(19rem, 26cqi, 25rem)); --cw: calc(100cqi - var(--story)); position: relative; container-type: size; height: clamp(38.75rem, calc(100svh - var(--header-height)), 56.25rem); overflow: hidden; background: var(--bg); }
+    .mw-stage { --mw-water: #2a6fb0; --mw-water-light: #3f8fdb; --mw-water-deep: #1c4f82; --mw-sand: #f1e7cf; --mw-low: #e4dfc2; --mw-mid: #cfcba6; --mw-high: #b8a98c; --mw-sea: #a5d8dc; --sl: var(--pm); --story: calc(var(--sl) + clamp(19rem, 26cqi, 25rem)); --cw: calc(100cqi - var(--story)); position: relative; container-type: size; height: clamp(38.75rem, calc(100svh - var(--header-height)), 56.25rem); overflow: hidden; background: var(--bg); }
     .mw-still, .mw-canvas, .mw-labels { position: absolute; top: 0; left: var(--story); width: var(--cw); height: 100cqb; }
     .mw-still img { position: absolute; inset: 0; width: var(--cw); height: 100cqb; }
     .mw-still img { object-fit: contain; }
@@ -153,7 +290,7 @@
     .mw-next-note { margin: 0 0 var(--space-sm); font: 400 1rem/1.45 var(--font-body); color: var(--text-2); }
     .mw-next a { font: 600 1.05rem/1.4 var(--font-body); }
     .mw-caption.is-on { opacity: 1; }
-    .mw-controls { position: absolute; right: var(--space-xl); bottom: var(--space-md); display: flex; align-items: flex-end; gap: var(--space-lg); opacity: 0; transition: opacity var(--dur-settle) var(--ease-settle); }
+    .mw-controls { position: absolute; right: var(--sl); bottom: var(--space-md); display: flex; align-items: flex-end; gap: var(--space-lg); opacity: 0; transition: opacity var(--dur-settle) var(--ease-settle); }
     .mw-stage.is-live .mw-controls { opacity: 1; }
     .mw-whatif { display: grid; grid-template-columns: repeat(3, auto); align-items: center; gap: var(--space-xs) var(--space-md); margin: 0; padding: 0; border: 0; padding: var(--space-xs) var(--space-md); font: 400 0.85rem/1.4 var(--font-body); color: var(--text); background: rgb(from var(--bg) r g b / 0.92); border: 1px solid var(--border); border-radius: var(--rounded-sm); visibility: hidden; }
     .mw-stage.is-free .mw-whatif { visibility: visible; }
@@ -170,7 +307,8 @@
     .mw-scrollcue svg { animation: mw-cue 0.8s ease-in-out infinite alternate; }
     @keyframes mw-cue { from { transform: translateY(-0.15rem); } to { transform: translateY(0.2rem); } }
     @media (min-width: 1101px) { .mw-scrollcue { display: inline-flex; } }
-    @media (prefers-reduced-motion: reduce) { .mw-scrollcue svg { animation: none; } }
+    .mw-stage.is-static .mw-scrollcue { display: none; }
+    @media (prefers-reduced-motion: reduce) { .mw-stage .mw-scrollcue { display: none; } }
     .mw-legend { z-index: 2; position: absolute; left: var(--sl); bottom: var(--space-md); max-width: min(34rem, calc(100cqi - 4rem)); font: 400 0.8rem/1.45 var(--font-body); color: var(--text-2); }
     .mw-legend summary { cursor: pointer; width: fit-content; padding: 0.1rem 0.5rem; font: 400 0.75rem/1.4 var(--font-mono); color: var(--text-2); background: rgb(from var(--bg) r g b / 0.88); }
     .mw-legend ul { list-style: none; margin: var(--space-xs) 0 0; padding: var(--space-sm) var(--space-md); background: var(--bg); border: 1px solid var(--border); border-radius: var(--rounded-sm); }
@@ -182,10 +320,10 @@
     .mw-stage.is-bare .mw-canvas { -webkit-mask-image: none; mask-image: none; }
     .mw-hero:has(.mw-stage.is-bare) .mw-hero-copy { visibility: hidden; }
     @media (max-width: 1100px) {
-      .mw-stage { --band: 40rem; --story: 0px; --sl: var(--space-md); height: calc(clamp(300px, 42svh, 390px) + var(--band)); }
+      .mw-stage { --band: 40rem; --story: 0px; height: calc(clamp(300px, 42svh, 390px) + var(--band)); }
       .mw-still, .mw-still img, .mw-canvas, .mw-labels { height: calc(100cqb - var(--band)); }
       .mw-canvas { -webkit-mask-image: none; mask-image: none; }
-      .mw-story { left: var(--space-md); right: var(--space-md); width: auto; top: calc(100cqb - var(--band) + 0.4rem); bottom: auto; height: 25.4rem; align-content: start; }
+      .mw-story { left: var(--sl); right: var(--sl); width: auto; top: calc(100cqb - var(--band) + 0.4rem); bottom: auto; height: 25.4rem; align-content: start; }
       .mw-caption, .mw-next { align-self: start; }
       .mw-caption { font-size: 1.45rem; }
       .mw-caption span, .mw-next li { font-size: 1rem; }
@@ -199,21 +337,19 @@
       .mw-whatif { flex-basis: 100cqi; }
       .mw-readout-num { font-size: 3rem; }
       .mw-dial { margin-top: var(--space-sm); font-size: 0.9rem; }
-      .mw-controls { left: var(--space-md); right: var(--space-md); top: calc(100cqb - var(--band) + 26.2rem); bottom: auto; align-items: flex-start; justify-content: space-between; gap: var(--space-sm); }
+      .mw-controls { left: var(--sl); right: var(--sl); top: calc(100cqb - var(--band) + 26.2rem); bottom: auto; align-items: flex-start; justify-content: space-between; gap: var(--space-sm); }
       .mw-whatif { flex: 1; gap: 0 var(--space-sm); }
       .mw-whatif output { font-size: 0.72rem; }
       .mw-whatif legend span { display: block; margin: 0; }
       .mw-whatif label { min-height: 44px; }
-      .mw-notice { bottom: calc(var(--band) + 0.4rem); left: var(--space-md); right: var(--space-md); max-width: none; }
+      .mw-notice { bottom: calc(var(--band) + 0.4rem); left: var(--sl); right: var(--sl); max-width: none; }
       .mw-replay { display: none; }
       .mw-buttons button { min-width: 44px; min-height: 44px; }
-      .mw-legend { left: var(--space-md); bottom: 0; }
+      .mw-legend { left: var(--sl); bottom: 0; }
       .mw-legend summary { padding: 0.7rem 0.5rem; }
       .mw-lb { font-size: 12.5px; }
     }
     @media (min-width: 1101px) {
-      .mw-hero-copy h1 { font-size: 1.8rem; }
-      .mw-stage .mw-story { top: 11rem; }
       .mw-next-title { font-size: 1.7rem; margin-bottom: var(--space-sm); }
       .mw-next ol { gap: var(--space-xs); margin-bottom: var(--space-sm); }
       .mw-next li, .mw-next-note { font-size: 0.95rem; }
@@ -264,7 +400,7 @@
       .mw-zones th:first-child { width: 8.5rem; }
     }
     .mw-pipes-table .mw-mid { vertical-align: middle; }
-    .mw-loss-col { border-left: 2px solid var(--accent); font-weight: 700; color: var(--text); }
+    .mw-loss-col { font-weight: 700; color: var(--text); }
 
     .mw-timeline { list-style: none; margin: var(--space-xl) 0 0; padding: 0; max-width: 46rem; border-left: 1.5px solid var(--text); }
     .mw-timeline li { position: relative; padding: 0 0 var(--space-xl) var(--space-lg); }
@@ -274,23 +410,22 @@
     .mw-what { font-size: 1.05rem; line-height: 1.5; font-weight: 600; color: var(--text); margin: 0; }
     .mw-outcome { font-size: 1rem; line-height: 1.6; color: var(--text-2); margin: var(--space-xs) 0 0; }
 
-    .mw-grid { display: grid; gap: var(--space-lg); grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); margin-top: var(--space-xl); }
-    .mw-card h3 { font-size: var(--fs-h4); margin: 0 0 var(--space-sm); }
-    .mw-card p { font-size: 1rem; line-height: 1.6; color: var(--text-2); }
-    .mw-card .badge { margin-bottom: var(--space-md); }
-    .mw-result { font-size: 0.95rem; line-height: 1.5; color: var(--text); border-top: 1px solid var(--border); padding-top: var(--space-md); margin-top: var(--space-md); }
+    .mw-grid,
+    .mw-bench { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; row-gap: var(--space-2xl); margin: var(--space-xl) 0 0; padding: 0; list-style: none; }
+    .chapter-head + .mw-grid { margin-top: 0; }
+    .mw-card,
+    .mw-bench li { grid-column: span 4; padding-top: 1.1rem; border-top: var(--rule); font-size: 1.1rem; line-height: 1.6; color: var(--text-2); }
+    .mw-card-head,
+    .mw-bench b { display: block; margin: 0 0 0.85rem; font-family: var(--font-display); font-size: 1.45rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; color: var(--text); }
 
     .mw-idea { margin-top: var(--space-2xl); max-width: 46rem; border-top: 1px solid var(--border); padding-top: var(--space-md); }
     .mw-idea summary { cursor: pointer; font: 600 1.05rem/1.4 var(--font-body); color: var(--text-2); }
     .mw-idea .mw-prose { margin-top: var(--space-md); }
 
-    .mw-east-figure { margin: var(--space-xl) 0 var(--space-md); }
-    .mw-east-figure img { border: 1px solid var(--border); border-radius: var(--rounded-lg); background: var(--bg-alt); }
-    .mw-east-figure figcaption { font-size: 0.9rem; line-height: 1.5; color: var(--text-2); margin-top: var(--space-sm); }
-
-    .mw-bench { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-lg); grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); }
-    .mw-bench li { border-top: 1.5px solid var(--text); padding-top: var(--space-md); font-size: 1rem; line-height: 1.6; color: var(--text-2); }
-    .mw-bench b { display: block; font-family: var(--font-display); font-size: var(--fs-h4); line-height: 1.2; color: var(--text); margin-bottom: var(--space-xs); }
+    .mw-east-figure { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: end; margin: var(--space-xl) 0 var(--space-lg); }
+    .mw-east-figure img { grid-column: 4 / -1; grid-row: 1; background: var(--bg-alt); }
+    .mw-east-figure figcaption { grid-column: 1 / 4; grid-row: 1; padding-right: 2rem; font-style: italic; font-size: 0.95rem; line-height: 1.55; color: var(--text-3); }
+    #mw-show-east { justify-self: start; }
 
     .mw-sources { margin: 0; padding-left: 1.4rem; max-width: 52rem; }
     .mw-sources li { font-size: 1rem; line-height: 1.6; color: var(--text-2); margin-bottom: var(--space-md); }
@@ -299,7 +434,28 @@
     .mw-ledger td { font-family: var(--font-body); font-size: 0.9rem; text-align: left; }
     .mw-ledger td:first-child { font-family: var(--font-mono); white-space: nowrap; }
 
-    .mw-build { font-family: var(--font-mono); font-size: 0.85rem; line-height: 1.5; color: var(--text-2); padding: var(--space-xl) 0; border-top: 1px solid var(--border); margin: 0; }
+    .mw-build { grid-column: 4 / 11; position: relative; margin: 0; padding: 1rem 0 4.5rem; font-family: var(--font-mono); font-size: 0.85rem; line-height: 1.5; color: var(--text-2); }
+    .mw-build::before { content: ""; position: absolute; top: 0; left: 0; width: 6rem; border-top: 1px solid var(--text); }
+
+    @media (max-width: 1023px) {
+      :where(.chapter .book-grid) > *,
+      #zones .mw-prose + .mw-note,
+      #history h3 + .mw-note,
+      #mw-res-h + .mw-note,
+      .mw-lead,
+      .mw-def,
+      .mw-build { grid-column: 1 / -1; }
+      .mw-lead, .mw-def { grid-row: auto; }
+      .mw-def { margin-top: var(--space-md); }
+      .chapter-head { grid-template-columns: auto minmax(0, 1fr); column-gap: 1rem; align-items: baseline; }
+      .chapter-num { grid-column: 1; }
+      .chapter-head > .label { grid-column: 2; grid-row: 1; margin: 0; max-width: none; }
+      .chapter-head > h2 { grid-column: 1 / -1; grid-row: 2; }
+      .mw-grid, .mw-bench { grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); column-gap: var(--gutter); }
+      .mw-card, .mw-bench li { grid-column: auto; }
+      .mw-east-figure { display: block; }
+      .mw-east-figure figcaption { margin-top: var(--space-sm); padding: 0; }
+    }
   </style>
 </head>
 <body>
@@ -308,7 +464,8 @@
   <!-- Header -->
   <header class="header" id="header">
     <div class="header-inner">
-      <a href="/" class="logo-lockup" aria-label="Plepic home"><span class="logo-wordmark">Plepic</span><svg class="logo-butterfly" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 280" width="30" height="28" shape-rendering="crispEdges" aria-hidden="true"><polygon points="147,105 110,68 55,48" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="147,105 55,48 20,72" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,105 20,72 15,108" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="147,130 147,105 15,108" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,130 15,108 28,150" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="147,165 147,130 28,150" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,165 28,150 50,178" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="147,178 50,178 82,195" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="147,178 82,195 75,220" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,195 75,220 100,240" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="147,195 100,240 135,232" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,105 190,68 245,48" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,105 245,48 280,72" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,105 280,72 285,108" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="153,130 153,105 285,108" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,130 285,108 272,150" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,165 153,130 272,150" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,165 272,150 250,178" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,178 250,178 218,195" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="153,178 218,195 225,220" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,195 225,220 200,240" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="153,195 200,240 165,232" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><path d="M150,92 C158,120 158,150 150,200 C142,150 142,120 150,92Z" fill="#0d5822"/><path d="M150,86 C146,72 140,55 136,42" fill="none" stroke="#0d5822" stroke-width="1.8" opacity="0.7"/><path d="M150,86 C154,72 160,55 164,42" fill="none" stroke="#0d5822" stroke-width="1.8" opacity="0.7"/><circle cx="136" cy="41" r="3.5" fill="#00c638"/><circle cx="164" cy="41" r="3.5" fill="#00c638"/><circle cx="150" cy="90" r="8" fill="#e26c45" stroke="#e26c45" stroke-width="0.8"/></svg></a>
+      <a href="/" class="logo-lockup" aria-label="Plepic home"><span class="logo-wordmark">Plepic</span><svg class="logo-butterfly" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 280" width="30" height="28" shape-rendering="crispEdges" aria-hidden="true"><polygon points="147,105 110,68 55,48" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="147,105 55,48 20,72" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,105 20,72 15,108" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="147,130 147,105 15,108" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,130 15,108 28,150" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="147,165 147,130 28,150" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,165 28,150 50,178" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="147,178 50,178 82,195" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="147,178 82,195 75,220" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,195 75,220 100,240" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="147,195 100,240 135,232" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,105 190,68 245,48" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,105 245,48 280,72" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,105 280,72 285,108" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="153,130 153,105 285,108" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,130 285,108 272,150" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,165 153,130 272,150" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,165 272,150 250,178" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,178 250,178 218,195" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="153,178 218,195 225,220" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,195 225,220 200,240" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="153,195 200,240 165,232" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><path d="M150,92 C158,120 158,150 150,200 C142,150 142,120 150,92Z" fill="#0d5822"/><path d="M150,86 C146,72 140,55 136,42" fill="none" stroke="#0d5822" stroke-width="1.8" opacity="0.7"/><path d="M150,86 C154,72 160,55 164,42" fill="none" stroke="#0d5822" stroke-width="1.8" opacity="0.7"/><circle cx="136" cy="41" r="3.5" fill="#00c638"/><circle cx="164" cy="41" r="3.5" fill="#00c638"/><circle cx="150" cy="90" r="8" fill="#e26c45" stroke="#e26c45" stroke-width="0.8"/></svg><span class="logo-tagline"><span>Curious <i>pl</i>ay.</span> <span><i>Epic</i> growth.</span></span></a>
+      <p class="running-head" aria-hidden="true"><span class="rh-num"></span><span class="rh-title"></span></p>
       <nav class="nav">
         <a href="/training/">Training</a>
         <a href="/#team">Team</a>
@@ -325,7 +482,7 @@
 
     <!-- 1. The island. The scene builds itself inside #mw-stage. -->
     <section id="island" class="mw-hero mw-section">
-      <div class="container">
+      <div class="book-grid">
         <div class="mw-hero-copy">
           <p class="label">An outside engineer&rsquo;s view from public data</p>
           <h1>Mauritius Water Problem</h1>
@@ -334,7 +491,7 @@
       <div id="mw-stage" class="mw-stage">
         <picture class="mw-still">
           <source media="(max-width: 1100px)" srcset="/mu/water/still-390.webp" width="780" height="708" data-rest="/mu/water/rest-390.webp">
-          <img src="/mu/water/still-1440.webp" width="1529" height="1229" data-rest="/mu/water/rest-1440.webp" alt="Relief model of Mauritius in a stylised map style, seen from the south-west." fetchpriority="high">
+          <img src="/mu/water/still-1440.webp" width="1494" height="1229" data-rest="/mu/water/rest-1440.webp" alt="Relief model of Mauritius in a stylised map style, seen from the south-west." fetchpriority="high">
         </picture>
         <canvas class="mw-canvas" tabindex="0" role="img" aria-label="Interactive relief model of Mauritius. Drag to turn it, use the buttons to zoom. The zone table below selects each zone."></canvas>
         <div class="mw-labels" aria-hidden="true"></div>
@@ -402,30 +559,33 @@
           </ul>
         </details>
       </div>
-      <div class="container mw-hero-after">
+      <div class="book-grid mw-hero-after">
         <p class="mw-lead">Mauritius loses 60% of the water it produces: 200.5&nbsp;million m&sup3; in 2025.</p>
         <p class="mw-def">Lost means non-revenue water: produced and not billed. CWA estimates that physical leaks are some 50 to 60% of it; the rest is meter and billing errors, illegal use and unbilled use.</p>
       </div>
     </section>
 
     <!-- 2. Where the water goes. The scene reads every number from the row attributes. -->
-    <section id="why" class="mw-section">
-      <div class="container">
+    <section id="why" class="mw-section chapter" data-chapter="I">
+      <div class="book-grid">
+        <header class="chapter-head">
+        <p class="chapter-num" aria-hidden="true">I</p>
         <p class="label">What I found, and what I did not</p>
         <h2>Why is it hard to say <span class="highlight">where the water goes?</span></h2>
+        </header>
         <div class="mw-grid">
-          <div class="panel-white mw-card">
-            <p class="panel-header">What everyone can see</p>
+          <div class="mw-card">
+            <p class="mw-card-head">What everyone can see</p>
             <p>The press reports reservoir levels from Water Resources Commission figures: 51.4% across the seven on 30 October 2026. The national audit publishes the loss by zone each year.</p>
             <p>What is not public is where, inside a zone, the water is lost.</p>
           </div>
-          <div class="panel-white mw-card">
-            <p class="panel-header">What makes it hard to measure</p>
+          <div class="mw-card">
+            <p class="mw-card-head">What makes it hard to measure</p>
             <p>The national audit of December 2025 found that of 666 bulk production meters surveyed in 2021, &ldquo;50 per cent were defective&rdquo;, and that 50,959 customer meters were defective at the end of 2024.</p>
             <p>So CWA &ldquo;has not been in a position to gauge the magnitude of the water balance components&rdquo;. The loss-reduction unit was planned with 16 posts and had 6 staff in May 2025.</p>
           </div>
-          <div class="panel-white mw-card">
-            <p class="panel-header">What measuring would give</p>
+          <div class="mw-card">
+            <p class="mw-card-head">What measuring would give</p>
             <p>In the audit&rsquo;s words, a water balance &ldquo;allows a utility gauge the magnitude of its water loss problem and set priorities&rdquo;.</p>
             <p>My reading: how much is leaks and how much is meters and billing, and which districts to work on first.</p>
           </div>
@@ -434,10 +594,13 @@
       </div>
     </section>
 
-    <section id="zones" class="mw-section">
-      <div class="container">
+    <section id="zones" class="mw-section chapter" data-chapter="II">
+      <div class="book-grid">
+        <header class="chapter-head">
+        <p class="chapter-num" aria-hidden="true">II</p>
         <p class="label">Six supply zones</p>
         <h2>Where the water goes: <span class="highlight">every zone loses more than half</span></h2>
+        </header>
         <div class="mw-prose">
           <p>CWA supplies the island through six zones. In 2024 the loss ran from 53% in the North and the South to 71% in the East. The audit puts the total another way: the water lost in 2024-25, some 195&nbsp;million m&sup3; by its count, was &ldquo;some 1.5 years of the annual consumption&rdquo;.</p>
         </div>
@@ -511,10 +674,13 @@
     </section>
 
     <!-- 3. Why new pipes did not help. The scene's pipes beat reads #mw-pipes. -->
-    <section id="history" class="mw-section">
-      <div class="container">
+    <section id="history" class="mw-section chapter" data-chapter="III">
+      <div class="book-grid">
+        <header class="chapter-head">
+        <p class="chapter-num" aria-hidden="true">III</p>
         <p class="label">2000 to 2026</p>
         <h2>New pipe went in, <span class="highlight">and the loss stayed at 60%</span></h2>
+        </header>
         <div class="mw-prose">
           <p>The audit names &ldquo;old and ageing pipelines&rdquo; as the main cause of the loss, and puts the notional cost of losses from defective pipes at some Rs&nbsp;3.6&nbsp;billion in 2024-25. Money was voted and pipes were laid. From April 2023 to December 2024, CWA&rsquo;s own teams and small contractors replaced 385&nbsp;km of pipe, against a target of 265&nbsp;km. Some in-house works were not yet complete in December 2024. The auditor found: &ldquo;The new pipes laid have had no effect in reducing NRW.&rdquo;</p>
           <p>In a separate finding, the audit records that defective bulk and customer meters &ldquo;hindered the ability to obtain accurate data&rdquo;, and that &ldquo;the CWA has not been in a position to gauge the magnitude of the water balance components.&rdquo; My reading: pipes matter, and the question is which ones. Where measurement is incomplete, it is hard to see where the water goes, or what a new pipe changed.</p>
@@ -626,16 +792,19 @@
     </section>
 
     <!-- 5. The East zone, close up. -->
-    <section id="east" class="mw-section">
-      <div class="container">
+    <section id="east" class="mw-section chapter" data-chapter="IV">
+      <div class="book-grid">
+        <header class="chapter-head">
+        <p class="chapter-num" aria-hidden="true">IV</p>
         <p class="label">The zone with the highest loss</p>
         <h2>A closer look at the <span class="highlight">East zone</span></h2>
+        </header>
         <div class="mw-prose">
           <p>The East zone has the highest loss on the island: 71% in 2024, and between 69% and 72% in every year since 2020. It produces 159,399 m&sup3; a day for 52,166 subscribers through 720&nbsp;km of pipe. Computed, about 113,000 m&sup3; of that a day is produced and not billed; treat it as indicative.</p>
           <p>A study is already due there. In October 2026, Singapore Cooperation Enterprise was asked to study loss reduction in the East zone: where losses are highest, meter reliability, pipe renewal and the introduction of technological solutions. A team of nine experts was mobilised, and the work also covers a national strategy to reduce these losses. Its report is due by the end of December 2026.</p>
         </div>
         <figure class="mw-east-figure">
-          <img src="/mu/water/east.webp" width="1529" height="1229" alt="The East zone in the relief model, divided into illustrative metered districts that follow the roads, each with a logger marker at its inlet." loading="lazy">
+          <img src="/mu/water/east.webp" width="1494" height="1229" alt="The East zone in the relief model, divided into illustrative metered districts that follow the roads, each with a logger marker at its inlet." loading="lazy">
           <figcaption>Illustrative: how metered districts could divide the East zone. The cells follow the roads; they are not CWA&rsquo;s districts.</figcaption>
         </figure>
         <button type="button" id="mw-show-east" class="btn btn-outline btn-sm">Show this view in the model</button>
@@ -643,10 +812,13 @@
     </section>
 
     <!-- 6. Other utilities. -->
-    <section id="elsewhere" class="mw-section">
-      <div class="container">
+    <section id="elsewhere" class="mw-section chapter" data-chapter="V">
+      <div class="book-grid">
+        <header class="chapter-head">
+        <p class="chapter-num" aria-hidden="true">V</p>
         <p class="label">Elsewhere</p>
         <h2>How other utilities <span class="highlight">cut their loss</span></h2>
+        </header>
         <p class="mw-note">Three published accounts. In each, the loss fell, and the work started with measurement, pressure and management. I do not know how far they carry over to Mauritius.</p>
         <ul class="mw-bench">
           <li><b>Phnom Penh, Cambodia</b>Loss &ldquo;topped 72%&rdquo; in 1993 and stood at 6% in 2008. The first decision was to restructure management. &ldquo;On the hardware side, we started metering all our connections.&rdquo;</li>
@@ -657,23 +829,26 @@
     </section>
 
     <!-- 7. Questions, and one idea kept closed. -->
-    <section id="questions" class="mw-section">
-      <div class="container">
+    <section id="questions" class="mw-section chapter" data-chapter="VI">
+      <div class="book-grid">
+        <header class="chapter-head">
+        <p class="chapter-num" aria-hidden="true">VI</p>
         <p class="label">The question I keep coming back to</p>
         <h2>What kind of problem <span class="highlight">is this?</span></h2>
+        </header>
         <div class="mw-grid">
-          <div class="panel-white mw-card">
-            <p class="panel-header">An engineering problem?</p>
+          <div class="mw-card">
+            <p class="mw-card-head">An engineering problem?</p>
             <p>Half of the bulk meters surveyed in 2021 were defective, and the audit found that the new pipes &ldquo;have had no effect in reducing NRW&rdquo;.</p>
             <p>Other utilities have cut a loss like this one, so the methods exist.</p>
           </div>
-          <div class="panel-white mw-card">
-            <p class="panel-header">A planning problem?</p>
+          <div class="mw-card">
+            <p class="mw-card-head">A planning problem?</p>
             <p>The 2012 Master Plan assumed the loss would fall to 40% by 2025. The audit: &ldquo;Not achieved&rdquo;.</p>
             <p>My reading: without a water balance, a plan cannot say which pipes to renew first.</p>
           </div>
-          <div class="panel-white mw-card">
-            <p class="panel-header">A governance problem?</p>
+          <div class="mw-card">
+            <p class="mw-card-head">A governance problem?</p>
             <p>Of a 2012 reform study, the audit says: &ldquo;The recommendations were never put into action.&rdquo; A contract recommended in 2016, according to the ministry, &ldquo;was dropped due to lack of adoption&rdquo;.</p>
             <p>The loss-reduction cell had 6 of its 16 approved posts filled in May 2025.</p>
           </div>
@@ -693,16 +868,19 @@
     </section>
 
     <!-- 9. Sources, and what is real. -->
-    <section id="sources" class="mw-section">
-      <div class="container">
+    <section id="sources" class="mw-section chapter" data-chapter="VII">
+      <div class="book-grid">
+        <header class="chapter-head">
+        <p class="chapter-num" aria-hidden="true">VII</p>
         <p class="label">Sources</p>
         <h2>Sources, and <span class="highlight">what is real</span></h2>
+        </header>
         <div class="mw-prose">
           <p>Every number on this page comes from a source I opened, is computed from those numbers with the formula shown, or is marked as an illustration or an idea. The model has three kinds of layer, and each one is labelled.</p>
         </div>
         <div class="mw-grid">
-          <div class="panel-white mw-card">
-            <p class="panel-header">Measured</p>
+          <div class="mw-card">
+            <p class="mw-card-head">Measured</p>
             <ul class="mw-list">
               <li>Terrain: Copernicus GLO-30 elevation. Vertical exaggeration 2.5&times;.</li>
               <li>Coastline, reef, land cover, rivers and roads: OpenStreetMap.</li>
@@ -713,8 +891,8 @@
               <li>Every figure quoted from the sources below.</li>
             </ul>
           </div>
-          <div class="panel-white mw-card">
-            <p class="panel-header">Computed</p>
+          <div class="mw-card">
+            <p class="mw-card-head">Computed</p>
             <ul class="mw-list">
               <li>Contour lines from the terrain, every 50 m and every 250 m.</li>
               <li>Height tint and shading from the terrain. The colours follow height, not land use, and the lagoon is drawn at a fixed width.</li>
@@ -724,8 +902,8 @@
               <li>Daily loss per zone and every scenario figure, with the formula beside it.</li>
             </ul>
           </div>
-          <div class="panel-white mw-card">
-            <p class="panel-header">Illustrative</p>
+          <div class="mw-card">
+            <p class="mw-card-head">Illustrative</p>
             <ul class="mw-list">
               <li>Trunk routes, dashed. Illustrative: CWA&rsquo;s network map is not published as open data. The routes follow the roads from each zone&rsquo;s reservoirs and treatment works to its largest towns.</li>
               <li>Well points. Borehole positions are not published, so the model places them near the towns, as many per zone as its zone page counts, scaled down evenly where needed.</li>
@@ -912,7 +1090,7 @@
       </div>
     </section>
 
-    <div class="container">
+    <div class="book-grid">
       <p class="mw-build">Built in <span id="mw-build-hours">8.5</span> hours by one engineer directing agents.</p>
     </div>
 
@@ -945,6 +1123,7 @@
             </a>
           </div>
           <p class="footer-legal">&copy; 2026 <strong>Plepic <span lang="et">OÜ</span></strong> &middot; <span lang="et">Liivalaia 7, 10118 Tallinn</span> &middot; Reg. code 11275881 &middot; VAT EE102813797 &middot; <a href="/privacy/">Privacy</a></p>
+          <p class="colophon">Set in Bitter, Hanken Grotesk and JetBrains Mono.</p>
         </div>
       </div>
     </div>
@@ -979,6 +1158,28 @@
         menuToggle.focus();
       }
     });
+
+    // Running head, duplicated from index.html: the header names the chapter being read.
+    (() => {
+      const head = document.querySelector('.running-head');
+      const num = head.querySelector('.rh-num');
+      const title = head.querySelector('.rh-title');
+      const chapters = [...document.querySelectorAll('[data-chapter]')];
+      let queued = false;
+      const update = () => {
+        queued = false;
+        const line = header.offsetHeight + 1;
+        let current = null;
+        for (const chapter of chapters) if (chapter.getBoundingClientRect().top <= line) current = chapter;
+        head.classList.toggle('is-on', current !== null);
+        if (current && num.textContent !== current.dataset.chapter) {
+          num.textContent = current.dataset.chapter;
+          title.textContent = current.querySelector('h2').textContent;
+        }
+      };
+      addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+      update();
+    })();
   </script>
   <script type="module" src="/mu/water/scene.js"></script>
 </body>
