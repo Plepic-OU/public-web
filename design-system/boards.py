@@ -323,9 +323,9 @@ type_body = """  <div class="board">
     <p class="lede">Three faces, one job each. Bitter carries every heading, Hanken Grotesk every sentence, JetBrains Mono every label and every line of code. A face never borrows another's job.</p>
 
     <div class="stack">
-      <div><h3>Bitter</h3><p>Display. 400&ndash;700 upright, 400&ndash;500 italic. Headings only, always at &minus;0.01em and 1.15 line height.</p></div>
+      <div><h3>Bitter</h3><p>Display. 400&ndash;700 upright, 400&ndash;500 italic. Headings, chapter numerals, the running head, the colophon and FAQ questions. A plain heading sets &minus;0.01em and 1.15; the chapter and title scales set their own.</p></div>
       <div><h3>Hanken Grotesk</h3><p>Body. 400&ndash;700 upright, 400 italic. Running text at 1.7 line height; UI text at 1.5.</p></div>
-      <div><h3>JetBrains Mono</h3><p>Label and code. Uppercase eyebrows at 0.16em; code at its natural tracking.</p></div>
+      <div><h3>JetBrains Mono</h3><p>Label and code. Uppercase labels at 0.12em to 0.16em; code at its natural tracking.</p></div>
     </div>
 
     <hr class="rule">
@@ -426,7 +426,7 @@ PARTS = [
     ("Seat", ".tt-seat",
      "An unmoving wrapper that owns the hover and the tilt hook, because a transformed card chases its own hover box out from under the pointer."),
     ("Column", ".tt-card",
-     "A flex column at 18px 24px padding that fills the track it is given; the homepage grid caps that track at 300px."),
+     "A flex column at 18px 24px padding that fills the track it is given; the homepage team row pads it wider."),
     ("Sheet", ".tt-card::before",
      "The white surface and its hover shadow live on ::before, because a background would paint under both rules and hide them."),
     ("Standing head", ".tt-type",
@@ -1340,11 +1340,11 @@ layout_body = """  <div class="board">
     <p class="lede">One scale, one grid, one rhythm. Vertical space separates most blocks, so the scale does more work than any component.</p>
 
     <h2 class="sec">The space scale</h2>
-    <p class="sec-note">Eight steps, each about a third larger, for the space inside and between components. Group tight, separate generously; even spacing everywhere reads as an unfinished wireframe. The page's own rhythm is the book's, below.</p>
+    <p class="sec-note">Eight steps, doubling at the small end and growing by a third to a half at the large end, for the space inside and between components. Group tight, separate generously; even spacing everywhere reads as an unfinished wireframe. The page's own rhythm is the book's, below.</p>
 %s
     <hr class="rule">
     <h2 class="sec">The book grid</h2>
-    <p class="sec-note">Every page is set on one type area: %d columns between page margins of %s, with gutters of %s. The header, the footer and every chapter share it, so a lockup, a rule and a numeral line up from page to page. The first %d columns are the margin column, for chapter numerals, margin notes and group titles; text takes the other %d, and plates and wide components the full measure. A wider area never means a wider measure: prose stays under 75 characters.</p>
+    <p class="sec-note">Every page is set on one type area: %d columns between page margins of %s, with gutters of %s. The header and the footer share its page margins and every chapter shares its columns, so a lockup, a rule and a numeral line up from page to page. The first %d columns are the margin column, for chapter numerals, margin notes and group titles; text takes the other %d, and plates and wide components the full measure. A wider area never means a wider measure: prose stays under 75 characters.</p>
     <div class="cols" style="grid-template-columns: repeat(%d, 1fr)">%s</div>
     <div class="cols-cap" style="grid-template-columns: %dfr %dfr"><span>margin column &middot; %d</span><span>text column &middot; %d</span></div>
 
@@ -1581,10 +1581,10 @@ hero_css = hero_css.replace("FP_LEFT", FP["left"]).replace("FP_WIDTH", FP["width
 # plus about five percent: surplus frame is harmless, clipping is not.
 BOARDS = [
     ("Main.dc.html", "Foundations", "Foundations", 1670),
-    ("Type.dc.html", "Type", "Type", 2340),
+    ("Type.dc.html", "Type", "Type", 2390),
     ("Voice.dc.html", "Voice", "Voice", 2510),
     ("Mark.dc.html", "TheMark", "The mark", 2690),
-    ("Layout.dc.html", "Layout", "Layout", 2180),
+    ("Layout.dc.html", "Layout", "Layout", 2520),
     ("Motion.dc.html", "Motion", "Motion", 2530),
     ("Components.dc.html", "Components", "Components", 2670),
     ("Card.dc.html", "TheCard", "The card", 2620),
