@@ -101,6 +101,8 @@
 
     .mw-section a:not(.btn) { text-decoration: underline; text-underline-offset: 3px; }
     .label { font-weight: 400; letter-spacing: 0.16em; color: var(--text-2); }
+    /* The label is set under the numeral, not inside it, so the numeral keeps to row 1; the shared .chapter-num spans 20 rows. */
+    .chapter-num { grid-row: 1; }
     .chapter-head > .label { grid-column: 1 / 4; grid-row: 2; max-width: 16em; margin: 1.75rem 0 0; line-height: 1.5; }
     .chapter-head > h2 { grid-row: 1 / span 2; }
     .chapter h3 { margin: var(--space-2xl) 0 var(--space-md); font-size: 1.45rem; font-weight: 600; line-height: 1.25; }
