@@ -178,10 +178,8 @@ class PlepicMark extends HTMLElement {
   }
 
   measure() {
-    // offsetWidth, not getBoundingClientRect: the rect is the TRANSFORMED box,
-    // and a set glyph rides inside a card that tilts and foreshortens, so the
-    // rect would hand the perspective a width that shrinks as the card turns.
-    // The layout width is the one the hinge was designed against.
+    // offsetWidth, not getBoundingClientRect: a transformed ancestor would
+    // shrink the rect, and the hinge was designed against the layout width.
     const width = this.offsetWidth;
     // Zero width means not laid out yet, or hidden. The :root default holds
     // until the ResizeObserver reports a real box.

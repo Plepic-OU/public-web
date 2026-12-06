@@ -130,7 +130,7 @@
   --green-brand:   #137b30;   /* S73%  L28% — logo, links. AA on cream/white. */
   --green-dark:    #0d5822;   /* S73%  L20% — body text. AAA on cream/white. */
   --green-light:   #c5f6d3;   /* S73%  L87% — light fills, borders */
-  --green-surface: #edfcf1;   /* S73%  L96% — small tints: a badge, a hover fill, a pictogram disc. Never a section or card ground. */
+  --green-surface: #edfcf1;   /* S73%  L96% — small tints: a hover fill, a pictogram disc, a footnote in focus. Never a section or card ground. */
 
   /* Accent — H=15°, S=73% (saturation-matched). One per viewport. */
   --accent: #e26c45;
@@ -172,19 +172,14 @@
   --space-4xl: 6rem;
 
   /* Rounded scale */
-  --rounded-xs: 4px;
   --rounded-sm: 8px;
   --rounded-md: 10px;
   --rounded-lg: 12px;
-  --rounded-xl: 14px;
   --rounded-2xl: 16px;
-  --rounded-badge: 20px 4px 16px;
   --rounded-pill: 99px;
 
   /* Layout */
   --max-width: 1120px;
-  /* Content width of the wide track; its 2rem gutters sit outside, so it runs edge to edge up to a 1920px viewport. */
-  --max-width-wide: 1856px;
 
   /* Instructor CV logos: every mark covers this ink area in px squared, so a
      wide wordmark and a square crest weigh the same. --cv-logo-ratio is a logo's aspect
@@ -201,7 +196,7 @@
 
   /* Motion: durations and the signature easing */
   --dur-fast: 150ms;          /* state response: color, opacity */
-  --dur-base: 300ms;          /* default transition + hover lift */
+  --dur-base: 300ms;          /* default transition */
   --dur-settle: 550ms;        /* crystalline assembly, wing flap */
   --dur-entrance: 700ms;      /* hero choreography */
   --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);  /* signature ease-out-expo: arrives fast, settles soft */
@@ -212,13 +207,8 @@
   --transition-base: var(--dur-base) ease;
   --transition-smooth: var(--dur-base) var(--ease-settle);
 
-  /* The card's hover lift and tilt; the long perspective keeps a tilted face from skewing */
+  /* Under the instructor career page while it is open */
   --card-shadow-hover: 0 1px 2px rgba(28, 28, 26, 0.05), 0 10px 28px rgba(28, 28, 26, 0.08);
-  --tilt-x: 9deg;
-  --tilt-y: 11deg;
-  --lift-height: 0.3125rem;
-  --tilt-dur: 220ms;
-  --tilt-perspective: 1400px;
 
   /* One measured grade for every instructor photograph */
   --photo-grade: saturate(0.58) sepia(0.18) contrast(1.07) brightness(1.04);
@@ -232,12 +222,8 @@
   /* Tooltip edge correction; script sets it per trigger near a screen edge. */
   --tip-dx: 0px;
 
-  /* Runtime channels. js/tabletop.js and js/plepic-mark.js write these per
-     element; they are declared here because every var() must resolve. */
-  --tilt-enabled: 1;
-  --tt-lift: 0px;
-  --tt-rx: 0deg;
-  --tt-ry: 0deg;
+  /* Runtime channels. js/plepic-mark.js writes this per element; declared
+     here because every var() must resolve. */
   --mark-perspective: 90px;
   --capstone-index: 0;   /* training/index.html writes it per capstone line */
 }
@@ -725,45 +711,6 @@ p:last-child {
 }
 
 /* ========================================
-   Badge
-   ======================================== */
-
-.badge-base {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.3rem 0.9rem;
-  background: var(--surface);
-  color: var(--text-2);
-  font-size: 0.85rem;
-  font-weight: 600;
-  line-height: normal;
-  border-radius: 20px 4px 16px;
-  border: 1px solid var(--border);
-  margin-bottom: 0.75rem;
-}
-
-.badge-base::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  background: var(--green-vivid);
-  border-radius: 50%;
-  animation: pulse 2s ease-in-out infinite;
-}
-
-@keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.3; }
-}
-
-/* The badge dot is the only infinite animation inside page content, so reduced
-   motion stops it outright rather than leaving it frozen mid-fade. */
-@media (prefers-reduced-motion: reduce) {
-  .badge-base::before { animation: none; }
-}
-
-/* ========================================
    Panels: a ruled block, never a box
    ======================================== */
 
@@ -1110,11 +1057,8 @@ p:last-child {
    ======================================== */
 
 .big-stat {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: var(--space-xl);
-  text-align: center;
+  padding-top: var(--space-md);
+  border-top: var(--rule);
 }
 
 .big-stat-value {
@@ -1567,7 +1511,7 @@ p:last-child {
 }
 
 /* ========================================
-   Living Tabletop: the breathing mark
+   The breathing mark
    ======================================== */
 
 /* Before js/plepic-mark.js upgrades it, the host renders the locked SVG as it is */
@@ -1581,7 +1525,7 @@ plepic-mark > svg {
   height: auto;
 }
 
-/* The host widths the design system names; the set glyph is on the Card */
+/* The host widths the design system names; the set glyph is on the author page */
 .mark-display { width: 300px; max-width: 100%; }
 .mark-art { width: 120px; }
 .mark-nav { width: 30px; }
@@ -1686,12 +1630,12 @@ plepic-mark > svg {
   /* One wingbeat on hover. The beat must come last: both animations write transform and the later one wins */
   /* Hovering a card beats its set glyph, which is too small to hold a hover of its own */
   .mark-live:hover .mark-layer--left,
-  .tt-seat[data-tilt]:hover .mark-live .mark-layer--left {
+  .tt-seat:hover .mark-live .mark-layer--left {
     animation: mark-wingbeat-left var(--wingbeat-dur) var(--ease-settle) 1;
   }
 
   .mark-live:hover .mark-layer--right,
-  .tt-seat[data-tilt]:hover .mark-live .mark-layer--right {
+  .tt-seat:hover .mark-live .mark-layer--right {
     animation: mark-wingbeat-right var(--wingbeat-dur) var(--ease-settle) 1;
   }
 }
@@ -1707,8 +1651,8 @@ plepic-mark > svg {
   .mark-antenna--r,
   .mark-live:hover .mark-layer--left,
   .mark-live:hover .mark-layer--right,
-  .tt-seat[data-tilt]:hover .mark-live .mark-layer--left,
-  .tt-seat[data-tilt]:hover .mark-live .mark-layer--right {
+  .tt-seat:hover .mark-live .mark-layer--left,
+  .tt-seat:hover .mark-live .mark-layer--right {
     animation: none;
   }
 }
@@ -2340,14 +2284,11 @@ plepic-mark > svg {
   margin-bottom: var(--space-xl);
 }
 
-/* Proposal excerpt (hero) + proposal document (centerpiece): typeset paper,
-   not product UI — no chrome, no buttons, no inputs. Bitter title, mono figures. */
-.proposal-excerpt,
-.proposal-doc {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--rounded-xs);
-  padding: var(--space-xl);
+/* Proposal excerpt (hero) + proposal document (centerpiece): ruled matter
+   on the page; the chapter rule opens the document. Bitter title, mono figures. */
+.proposal-excerpt {
+  padding-top: var(--space-md);
+  border-top: var(--rule);
 }
 
 .proposal-doc-label {
@@ -2398,7 +2339,6 @@ plepic-mark > svg {
 
 .proposal-doc {
   max-width: 45rem;
-  padding: var(--space-2xl);
 }
 
 .proposal-doc .label {
@@ -2506,10 +2446,8 @@ plepic-mark > svg {
 
 .flow-step {
   flex: 1;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: var(--space-xl);
+  padding-top: var(--space-md);
+  border-top: var(--rule);
 }
 
 .flow-step-num {
@@ -2546,16 +2484,14 @@ plepic-mark > svg {
 }
 
 .flow-badge {
-  width: fit-content;
+  max-width: 47.5rem;
   margin: var(--space-2xl) 0 0;
-  padding: 0.6rem 1.4rem;
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--border);
   font-family: var(--font-mono);
   font-size: 0.9rem;
   color: var(--text-2);
-  background: var(--green-surface);
-  border: 1px solid var(--green-light);
-  border-radius: 24px;
-  line-height: normal;
+  line-height: 1.5;
 }
 
 .flow-badge strong { color: var(--green-dark); }
@@ -2701,10 +2637,6 @@ plepic-mark > svg {
   .flow-arrow {
     justify-content: center;
     transform: rotate(90deg);
-  }
-
-  .proposal-doc {
-    padding: var(--space-xl);
   }
 
   .proposal-doc-row {
@@ -3434,19 +3366,15 @@ plepic-mark > svg {
 }
 
 .pricing-card-explainer {
+  margin-top: var(--space-lg);
   font-size: 0.85rem;
   color: var(--text-3);
   line-height: 1.5;
-  margin-bottom: var(--space-xl);
 }
 
 .pricing-card-explainer a {
   color: var(--green-dark);
   text-decoration: underline;
-}
-
-.pricing-card .btn {
-  margin-top: auto;
 }
 
 /* One sentence, not a stat block: the hero facts already carry the figures */
@@ -3494,6 +3422,17 @@ plepic-mark > svg {
 @media (max-width: 768px) {
   .pricing-testimonials {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Both columns share one set of rows, so the two buttons stand on one line. */
+@media (min-width: 768px) {
+  .pricing-cards { grid-template-rows: repeat(7, auto); }
+  .pricing-card {
+    display: grid;
+    grid-row: 1 / span 7;
+    grid-template-rows: subgrid;
+    justify-items: start;
   }
 }
 
@@ -3816,17 +3755,6 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
   }
 }
 
-/* Stat hover lift (Scopeful) */
-.big-stat {
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.big-stat:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 24px rgba(28, 28, 26, 0.06);
-}
-
 /* ========================================
    FAQ Section
    ======================================== */
@@ -3936,49 +3864,6 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
 /* ========================================
    Design-system components
    ======================================== */
-
-/* ── Badges ─────────────────────────────────────────────────── */
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.2rem 0.65rem;
-  font-size: 0.75rem;
-  font-weight: 600;
-  line-height: normal;
-  border-radius: 20px 4px 16px;
-}
-/* Neutral chrome on both variants; the dot alone carries state */
-.badge-default,
-.badge-urgency {
-  background: var(--surface);
-  color: var(--text-2);
-  border: 1px solid var(--border);
-}
-.badge-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--green-vivid);
-  flex-shrink: 0;
-}
-.badge-urgency .badge-dot { background: var(--accent); }
-
-/* ── Code blocks ────────────────────────────────────────────── */
-.code-block {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  line-height: normal;
-  border-radius: 8px;
-  padding: 0.75rem 1rem;
-}
-.code-block-default {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  color: var(--text);
-}
-.code-block-default .comment { color: var(--text-3); }
-.code-block-default .keyword { color: var(--green-brand); }
 
 /* ── Inline link styles ─────────────────────────────────────── */
 .link {

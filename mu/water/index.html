@@ -112,12 +112,11 @@
     .mw-lb i { display: block; font: 400 0.75rem/1.3 var(--font-mono); font-style: normal; color: var(--text-2); }
     .mw-lb-city b { font-size: 0.97rem; font-weight: 700; }
     .mw-lb-res span, .mw-lb-zone span { text-shadow: none; }
-    .mw-lb-res b, .mw-lb-res i, .mw-lb-zone b, .mw-lb-zone i { display: table; margin: 0 auto; padding: 0.05rem 0.45rem; background: rgb(from var(--surface) r g b / 0.94); }
-    .mw-lb-res b, .mw-lb-zone b { border-radius: 0.4rem 0.4rem 0 0; }
-    .mw-lb-res i, .mw-lb-zone i { border-radius: 0.4rem; }
+    .mw-lb-res b, .mw-lb-res i, .mw-lb-zone b, .mw-lb-zone i { display: block; padding: 0.05rem 0.45rem; background: rgb(from var(--bg) r g b / 0.94); }
+    .mw-lb-res b, .mw-lb-zone b { padding-top: 0.2rem; border-top: var(--rule); }
     .mw-lb-res b { color: var(--mw-water-deep); }
     .mw-lb-prev { display: none !important; }
-    .mw-lb.is-hot .mw-lb-prev { display: table !important; }
+    .mw-lb.is-hot .mw-lb-prev { display: block !important; }
     .mw-side { display: grid; justify-items: end; gap: var(--space-sm); }
     .mw-total { display: grid; justify-items: end; margin: 0; visibility: hidden; }
     .mw-stage.is-free .mw-total, .mw-stage.is-next .mw-total { visibility: visible; }

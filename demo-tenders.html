@@ -14,8 +14,7 @@
     body { background: var(--bg); }
 
     .demo-hero {
-      padding: var(--space-4xl) 0 var(--space-2xl);
-      text-align: center;
+      padding-bottom: var(--space-2xl);
     }
     .demo-hero h1 {
       font-size: clamp(2rem, 4vw, 2.8rem);
@@ -30,19 +29,20 @@
     }
     .demo-meta {
       display: flex;
-      gap: var(--space-lg);
-      justify-content: center;
+      gap: var(--space-sm) var(--space-lg);
       flex-wrap: wrap;
-    }
-    .demo-meta .badge-base {
-      font-size: 0.8rem;
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-2);
     }
 
     .filter-bar {
-      background: var(--green-surface);
-      border: 1px solid var(--green-light);
-      border-radius: 12px;
-      padding: var(--space-lg) var(--space-xl);
+      padding-top: var(--space-md);
+      border-top: var(--rule);
       margin-bottom: var(--space-3xl);
     }
     .filter-bar p {
@@ -57,24 +57,13 @@
 
     .tender-grid {
       display: grid;
-      gap: var(--space-xl);
+      gap: var(--space-2xl);
       margin-bottom: var(--space-3xl);
     }
 
     .tender-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: var(--space-2xl);
-      transition: box-shadow var(--transition-base);
-      position: relative;
-    }
-    .tender-card:hover {
-      box-shadow: 0 8px 24px rgba(28, 28, 26, 0.06);
-    }
-    .tender-card.featured {
-      border-color: var(--green-brand);
-      border-width: 2px;
+      padding-top: var(--space-lg);
+      border-top: var(--rule);
     }
 
     .tender-number {
@@ -118,9 +107,8 @@
 
     .tender-description {
       margin-bottom: var(--space-lg);
-      padding: var(--space-md) var(--space-lg);
-      background: var(--bg);
-      border-radius: 8px;
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--border);
       font-size: 0.9rem;
       line-height: 1.7;
       color: var(--text-2);
@@ -171,36 +159,16 @@
       flex-wrap: wrap;
     }
 
-    .tag-lang {
-      display: inline-block;
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      background: var(--green-light);
-      color: var(--green-dark);
-      padding: 3px 10px;
-      border-radius: 4px;
-    }
+    .tag-lang,
     .tag-type {
-      display: inline-block;
       font-family: var(--font-mono);
       font-size: 0.7rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      padding: 3px 10px;
-      border-radius: 4px;
+      color: var(--text-2);
     }
-    .tag-type--open {
-      background: #fef3e0;
-      color: #a85d00;
-    }
-    .tag-type--survey {
-      background: var(--bg-alt);
-      color: var(--text-3);
-    }
+    .tag-lang { color: var(--green-dark); }
 
     .tags-row {
       display: flex;
@@ -208,63 +176,6 @@
       margin-bottom: var(--space-md);
       flex-wrap: wrap;
       align-items: center;
-    }
-
-    /* Company cards section */
-    .company-section {
-      margin-bottom: var(--space-3xl);
-    }
-    .company-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: var(--space-md);
-    }
-    .company-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: var(--space-lg);
-    }
-    .company-card h3 {
-      font-size: 1rem;
-      margin-bottom: var(--space-sm);
-    }
-    .company-stats {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: var(--space-sm);
-      font-size: 0.85rem;
-    }
-    .company-stat {
-      text-align: center;
-    }
-    .company-stat .value {
-      font-family: var(--font-display);
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--green-brand);
-      display: block;
-    }
-    .company-stat .unit {
-      font-size: 0.7rem;
-      color: var(--text-3);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      font-family: var(--font-mono);
-    }
-
-    .iso-row {
-      margin-top: var(--space-sm);
-      font-size: 0.8rem;
-      color: var(--text-3);
-    }
-    .iso-yes {
-      color: var(--green-brand);
-      font-weight: 600;
-    }
-    .iso-maybe {
-      color: var(--accent);
-      font-weight: 500;
     }
 
     .section-label {
@@ -301,44 +212,6 @@
       font-weight: 700;
     }
 
-    .partner-tags {
-      display: flex;
-      gap: var(--space-sm);
-      flex-wrap: wrap;
-      margin-top: var(--space-sm);
-    }
-    .partner-tag {
-      font-family: var(--font-body);
-      font-size: 0.8rem;
-      font-weight: 600;
-      background: var(--green-surface);
-      color: var(--green-dark);
-      padding: 4px 12px;
-      border-radius: 6px;
-      border: 1px solid var(--green-light);
-    }
-
-    .next-steps {
-      background: var(--green-surface);
-      border: 1px solid var(--green-light);
-      border-radius: 16px;
-      padding: var(--space-2xl);
-    }
-    .next-steps h2 {
-      font-size: 1.3rem;
-      margin-bottom: var(--space-md);
-    }
-    .next-steps ol {
-      padding-left: 1.5em;
-      margin: 0;
-    }
-    .next-steps li {
-      margin-bottom: var(--space-sm);
-      font-size: 0.9rem;
-      color: var(--text-2);
-      line-height: 1.6;
-    }
-
     /* Production header needs top padding */
     .demo-hero { padding-top: calc(var(--header-height) + var(--space-3xl)); }
   </style>
@@ -365,9 +238,9 @@
       <h1>4 hanget agentuuridele</h1>
       <p class="subtitle">Scopeful leidis need Eesti ja Soome riigihangetest.<br>Kõik Soome hanked on täielikult ingliskeelsed.</p>
       <div class="demo-meta">
-        <span class="badge-base badge-default">Squad 1 demo</span>
-        <span class="badge-base badge-default">10. aprill 2026</span>
-        <span class="badge-base badge-default">Hilma API + Scopeful</span>
+        <span>Squad 1 demo</span>
+        <span>10. aprill 2026</span>
+        <span>Hilma API + Scopeful</span>
       </div>
     </section>
 
@@ -388,11 +261,11 @@
       <h2 class="section-heading">4 aktiivset hanget</h2>
 
       <div class="tender-grid">
-        <div class="tender-card featured">
+        <div class="tender-card">
           <div class="tender-number">Hange 1 &mdash; Eesti</div>
           <h2>AI/RAG süsteem Eesti riigiasutusele</h2>
           <div class="tags-row">
-            <span class="tag-type tag-type--open">Lihthange</span>
+            <span class="tag-type">Lihthange</span>
             <span class="tag-lang">Eesti keel</span>
           </div>
 
@@ -432,7 +305,7 @@
           <div class="tender-number">Hange 2 &mdash; Soome</div>
           <h2>Veikkaus &mdash; Gamification tool</h2>
           <div class="tags-row">
-            <span class="tag-type tag-type--open">Avatud menetlus</span>
+            <span class="tag-type">Avatud menetlus</span>
             <span class="tag-lang">English</span>
           </div>
 
@@ -470,7 +343,7 @@
           </div>
 
           <div class="tender-links">
-            <a href="https://www.hankintailmoitukset.fi/en/public/procedure/30236/enotice/45336/" target="_blank" rel="noopener" class="btn btn-sm btn-primary">Ava Hilmas</a>
+            <a href="https://www.hankintailmoitukset.fi/en/public/procedure/30236/enotice/45336/" target="_blank" rel="noopener" class="btn btn-sm btn-outline">Ava Hilmas</a>
           </div>
         </div>
 
@@ -479,7 +352,7 @@
           <div class="tender-number">Hange 3 &mdash; Soome</div>
           <h2>Fintraffic &mdash; Lennujuhtimise ressursihaldus (RMS)</h2>
           <div class="tags-row">
-            <span class="tag-type tag-type--open">Avatud menetlus, EU-tase</span>
+            <span class="tag-type">Avatud menetlus, EU-tase</span>
             <span class="tag-lang">English</span>
           </div>
 
@@ -518,7 +391,7 @@
           </div>
 
           <div class="tender-links">
-            <a href="https://www.hankintailmoitukset.fi/en/public/procedure/30684/enotice/46007/" target="_blank" rel="noopener" class="btn btn-sm btn-primary">Ava Hilmas</a>
+            <a href="https://www.hankintailmoitukset.fi/en/public/procedure/30684/enotice/46007/" target="_blank" rel="noopener" class="btn btn-sm btn-outline">Ava Hilmas</a>
           </div>
         </div>
 
@@ -527,7 +400,7 @@
           <div class="tender-number">Hange 4 &mdash; Soome</div>
           <h2>Fintraffic &mdash; Raudtee infrastruktuuri andmeplatvorm</h2>
           <div class="tags-row">
-            <span class="tag-type tag-type--survey">Turu-uuring</span>
+            <span class="tag-type">Turu-uuring</span>
             <span class="tag-lang">English</span>
           </div>
 
@@ -566,14 +439,14 @@
           </div>
 
           <div class="tender-links">
-            <a href="https://www.hankintailmoitukset.fi/en/public/procedure/30710/enotice/46055/" target="_blank" rel="noopener" class="btn btn-sm btn-primary">Ava Hilmas</a>
+            <a href="https://www.hankintailmoitukset.fi/en/public/procedure/30710/enotice/46055/" target="_blank" rel="noopener" class="btn btn-sm btn-outline">Ava Hilmas</a>
           </div>
         </div>
       </div>
     </section>
 
     <!-- CTA -->
-    <section class="container" style="padding-bottom: var(--space-4xl); text-align: center;">
+    <section class="container" style="padding-bottom: var(--space-4xl);">
       <a href="https://calendar.app.google/h5sq5y19e8a11GRQ7" target="_blank" rel="noopener noreferrer" class="btn btn-lg btn-primary">Talk to Kaido</a>
     </section>
 

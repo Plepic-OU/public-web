@@ -43,6 +43,7 @@ function addedLines(paths) {
 // into the Claude Design canvas.
 const INTERNAL_PAGES = new Set([
   'demo-tenders.html',
+  'metamorphosis-hero.html',
 ]);
 
 // Same reasoning as INTERNAL_PAGES, different shape: a directory, not a
