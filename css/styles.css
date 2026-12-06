@@ -4364,7 +4364,7 @@ plepic-mark > svg {
 
 .pricing-cards {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-xl);
   max-width: 45rem;
 }
@@ -4456,15 +4456,16 @@ plepic-mark > svg {
 
 .breakdown-row {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: var(--space-md);
+  gap: 0 var(--space-md);
   font-size: 0.95rem;
   padding: var(--space-xs) 0;
   text-align: left;
   color: var(--text-2);
 }
 
-.breakdown-row > :last-child { text-align: right; white-space: nowrap; }
+.breakdown-row > :last-child { margin-left: auto; text-align: right; }
 
 .breakdown-row .strikethrough {
   text-decoration: line-through;
@@ -4822,7 +4823,11 @@ plepic-mark > svg {
   }
 
   .pricing-cards {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pricing-card {
+    padding: var(--space-xl) var(--space-lg);
   }
 
   .pricing-card-featured {

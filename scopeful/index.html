@@ -425,6 +425,8 @@
       accentTargets.forEach(target => observer.observe(target));
     }
 
+    // Threshold 0: on a short screen a chapter can run taller than any share of
+    // it the viewport could ever show.
     document.documentElement.classList.add('js-reveal');
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
@@ -433,7 +435,7 @@
           revealObserver.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.15 });
+    }, { threshold: 0 });
 
     document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
