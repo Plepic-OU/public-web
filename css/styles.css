@@ -2792,8 +2792,11 @@ plepic-mark > svg {
   text-underline-offset: 3px;
 }
 
-/* The colophon line: what the book is set in. */
+/* The colophon line: what the book is set in. Skipped until near the viewport,
+   so its italic face is not fetched with the first screen's fonts. */
 .colophon {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1.3em;
   margin: 0.35rem 0 0;
   font-family: var(--font-display);
   font-style: italic;
@@ -5583,8 +5586,11 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
 .legal h3 { margin: 2rem 0 0.5rem; }
 .legal ul { margin: 0 0 1rem; padding-left: 1.25em; }
 
-/* A margin note: a quiet aside set in the margin column beside its block. */
+/* A margin note: a quiet aside set in the margin column beside its block,
+   skipped until near the viewport for the same italic face as the colophon. */
 .margin-note {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 4.65em;
   grid-column: 1 / 4;
   margin: 0;
   padding: 1.1rem 2rem 0 0;
