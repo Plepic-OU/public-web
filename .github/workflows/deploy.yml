@@ -35,7 +35,7 @@ jobs:
           # repo hygiene; if a file here gets a real public role, remove
           # it from this list rather than working around the deploy.
           rm -rf playwright-report tests design-system
-          rm -f  demo-tenders.html
+          rm -f  demo-tenders.html metamorphosis-hero.html
           rm -f  claims-receipts.log scripts/check-claims.mjs
           rm -rf docs/training-one-pager
           rm -rf docs/specs
