@@ -78,54 +78,50 @@ PROPS = re.findall(r"^\s*--([a-z0-9-]+):\s*(.+?);", ROOT_BLOCK.group(1), re.M)
 VALUE = dict(PROPS)
 
 USAGE = {
-    "green-vivid": "Facet light and decoration. Never text on bg, bg-alt or surface: about 2 to 1 there, far under AA.",
-    "green-brand": "Text on bg, bg-alt and surface: links and the one green phrase in a heading. The lightest green that clears AA there.",
-    "green-dark": "Body green that needs AAA on bg and surface; the facet shadow, the mark's body, the focus ring.",
+    "green-vivid": "Facet light and decoration. Never text: about 2 to 1 on the grounds, far under AA.",
+    "green-brand": "Links and the one green phrase in a heading. The lightest green that clears AA on the grounds.",
+    "green-dark": "Green that needs AAA: the facet shadow, the mark's body, the focus ring.",
     "green-light": "Quiet fill behind a green statement.",
-    "green-surface": "Small tints only: the hover fill of outline and ghost buttons, a pictogram disc, a footnote in focus. Never a section or card ground.",
+    "green-surface": "Small tints only: a button's hover fill, a pictogram disc, a footnote in focus. Never a ground.",
     "accent": "The ember at the mark's head and one call to action. One accent element per viewport.",
     "bg": "Ground: what the page is made of.",
-    "bg-alt": "Recessed: the closing chapter's ground, and the plate behind a card portrait.",
-    "surface": "Raised: the instructor career page, the one white sheet, and controls. Never a content card: content is ruled on bg.",
-    "text": "Ink: body copy and every heading, on bg, bg-alt and surface.",
-    "text-2": "Quieter ink: the supporting sentence, on bg, bg-alt and surface.",
-    "text-3": "Label ink: eyebrow, caption, token. The floor: nothing lighter carries readable text.",
-    "border": "Hairline: the quiet 1px line. The one heavier line is the 1.5px ink rule, --rule.",
+    "bg-alt": "Recessed: the closing chapter and the portrait plate.",
+    "surface": "Raised: the career page and controls. Never content.",
+    "text": "Ink: body copy and every heading.",
+    "text-2": "Quieter ink: the supporting sentence.",
+    "text-3": "Label ink: eyebrow, caption, token. Nothing lighter carries readable text.",
+    "border": "Hairline: the 1px line between rows. The one heavier line is the ink rule, --rule.",
     "fs-body": "Running text. Does not ramp with the viewport.",
     "fs-body-lg": "The lead paragraph under a section heading.",
     "fs-h2": "An h2 outside a chapter head; ramps with the viewport up to its cap.",
     "fs-h3": "Subsection headings; at its minimum it equals body, so weight carries it.",
     "fs-h4": "Minor headings; same size as body, set apart by Bitter 700.",
     "fs-faq-q": "The question line of an FAQ row.",
-    "space-xs": "A gap inside a chip.",
+    "space-xs": "A gap inside a label row.",
     "space-sm": "Wordmark to mark; label to value.",
-    "space-md": "Paragraph to paragraph.",
+    "space-md": "Paragraph to paragraph; a rule to the matter under it.",
     "space-lg": "A row's padding; the space between grouped blocks.",
-    "space-xl": "A margin label's gap to its text; the gap between the footer's brand and its links.",
+    "space-xl": "A margin label's gap to its text; the footer's brand to its links.",
     "space-2xl": "Heading to the block under it.",
     "space-3xl": "A block to the next block inside a section.",
-    "space-4xl": "The top of the scale. No page rule uses it today: a chapter pads 6.5rem.",
-    "rounded-xs": "A tight corner: the proposal document, the typical-day blocks, the CV's book cover.",
-    "rounded-sm": "Code blocks and the small button.",
+    "space-4xl": "The top of the scale. A chapter sets its own padding.",
+    "rounded-sm": "The small button.",
     "rounded-md": "The default button.",
     "rounded-lg": "The large button.",
-    "rounded-xl": "Retired from plepic.com with the white cards: no rule uses it. Stays published in tokens.css.",
-    "rounded-2xl": "The instructor career page's fore-edge; the cap. Only a pill and the Scopeful flow badge (24px) round further.",
-    "rounded-pill": "Pills.",
+    "rounded-2xl": "The career page's fore-edge. Only a pill rounds further.",
+    "rounded-pill": "Pills: the capstone filter, the session count.",
     "card-shadow-hover": "Under the instructor career page while it is open. Never at rest.",
     "dur-fast": "State response: a colour, an opacity, a link waking up.",
-    "dur-base": "The default transition: a hover lift, a border appearing.",
-    "dur-settle": "Something assembling: the crystalline hero, a wing.",
-    "dur-entrance": "The hero's own arrival, once per page.",
-    "tilt-dur": "A card's tilt following the pointer.",
+    "dur-base": "The default transition.",
+    "dur-settle": "Something assembling: the crystalline device, a wing.",
+    "dur-entrance": "The title page device's own arrival, once per page.",
     "breath-period": "One full breath of the mark's wings at rest.",
     "breath-offset": "The delay between the two wings' breath.",
-    "wingbeat-dur": "The wing beat a card's mark plays on hover, on top of the breath.",
-    "ease-settle": "Arriving: every hover, lift, reveal and entrance. Fast off the mark, long settle.",
-    "ease-calm": "Idling: perpetual loops (the breath, the bob, the antennae). Symmetrical, so a loop has no beginning.",
+    "wingbeat-dur": "The wing beat of an author entry's set glyph on hover.",
+    "ease-settle": "Arriving: every hover, reveal, page turn and entrance. Fast off the mark, long settle.",
+    "ease-calm": "Idling: the breath, the bob, the antennae. Symmetrical, so a loop has no beginning.",
     "max-width": "The reading track of .container. Book pages set their measure on the book grid instead.",
-    "max-width-wide": "Retired from plepic.com: every page sets its measure with the page margin. Stays published in tokens.css.",
-    "header-height": "The fixed header. A chapter scrolls to sit just under it.",
+    "header-height": "The fixed header. A chapter anchor lands just under it.",
 }
 
 
@@ -146,7 +142,7 @@ def family_of(name, value):
         return "duration"
     if name.startswith("ease-"):
         return "easing"
-    if name in ("max-width", "max-width-wide", "header-height"):
+    if name in ("max-width", "header-height"):
         return "size"
     return None
 
@@ -192,7 +188,7 @@ def style(name, size, lh, weight, sample, usage, ls=None):
     return s
 
 
-# The homepage title is the Book's .tp-title in index.html; from 901px it is min(vw, rem), shown at the rem cap.
+# The homepage title is .tp-title in index.html; from 901px it is min(vw, rem), shown at the rem cap.
 HERO_TITLE = re.search(r"\.hero \.tp-title \{([^}]*)\}", INDEX).group(1)
 HERO_SIZE = re.search(r"\.hero \.tp-title \{ font-size: (min\([^,]+,\s*([^)]+)\)); \}", INDEX)
 # Every other title page, and the closing chapter, share one title scale in css/styles.css.
@@ -210,7 +206,7 @@ TYPE = {
     "groups": [
         {"name": "Display", "family": "display", "note": "Bitter carries every heading, always ink.", "styles": [
             style("display-hero", HERO_SIZE.group(2), title_prop("line-height"), HEADING_W,
-                  "We Make Engineers Agentic", "The hero headline only. %s from 901px; shown at its cap." % HERO_SIZE.group(1),
+                  "We Make Engineers Agentic", "The homepage title only. %s from 901px; shown at its cap." % HERO_SIZE.group(1),
                   title_prop("letter-spacing")),
             style("display-title", TITLE_SIZE.group(2), title_prop("line-height", TITLE_RULE), HEADING_W,
                   "Agentic Engineering & Claude Code",
@@ -229,11 +225,12 @@ TYPE = {
                   "Operations software for a logistics company",
                   "An h2 outside a chapter head: a document's title, a legal page's section.", HEADING_LS),
             style("heading-h3", VALUE["fs-h3"], HEADING_LH, HEADING_W,
-                  "Three instructors, one tabletop", "Subsections. Never weight 400.", HEADING_LS),
+                  "What a performance-based price rests on", "Subsections. Never weight 400.", HEADING_LS),
             style("heading-h4", VALUE["fs-h4"], HEADING_LH, HEADING_W,
                   "What a cohort actually covers", "Minor headings.", HEADING_LS),
-            style("card-name", rule(".tt-name", "font-size"), HEADING_LH, HEADING_W,
-                  "Joosep Simm", "The byline on an instructor card.", HEADING_LS),
+            style("author-name", rule(".tt-name", "font-size"), rule(".tt-name", "line-height"),
+                  int(rule(".tt-name", "font-weight")), "Joosep Simm", "An instructor's name on the author page.",
+                  rule(".tt-name", "letter-spacing")),
         ]},
         {"name": "Text", "family": "body", "note": "Hanken Grotesk carries every sentence.", "styles": [
             style("body", VALUE["fs-body"], BODY_LH, 400,
@@ -241,8 +238,8 @@ TYPE = {
                   "Running text."),
             style("body-lg", VALUE["fs-body-lg"], BODY_LH, 400,
                   "In six weeks you build it into how your team works.", "The lead paragraph under a section heading."),
-            style("body-ui", rule(".tt-role", "font-size"), rule(".tt-role", "line-height"), 400,
-                  "Ships code at Gridraven.", "UI text and the card's day-job line, in text-2."),
+            style("author-role", rule(".tt-role", "font-size"), rule(".tt-role", "line-height"), 400,
+                  "Ships code at Gridraven.", "The day-job line under an author's name, in text-2."),
         ]},
         {"name": "Label", "family": "mono", "note": "JetBrains Mono carries every label and every line of code.", "styles": [
             style("label", rule(".label", "font-size"), rule(".label", "line-height"), int(rule(".label", "font-weight")),
@@ -251,11 +248,11 @@ TYPE = {
             style("series-line", rule(".tp-series", "font-size"), rule(".tp-series", "line-height"), 400,
                   "EVERY COHORT SO FAR SOLD OUT", "A title page's series line, after an ink rule, in text-2.",
                   rule(".tp-series", "letter-spacing")),
-            style("card-eyebrow", rule(".tt-type", "font-size"), rule(".tt-type", "line-height"), 400,
-                  "INSTRUCTOR · PRACTITIONER", "The instructor card's standing head, in text-3. Too small for any other use.",
+            style("author-label", rule(".tt-type", "font-size"), rule(".tt-type", "line-height"), 400,
+                  "INSTRUCTOR · PRACTITIONER", "The label over an author's name, in text-3. Too small for any other use.",
                   rule(".tt-type", "letter-spacing")),
-            style("mono-code", rule(".code-block", "font-size"), rule(".code-block", "line-height"), 400,
-                  "claude --resume", "Code blocks, at their natural tracking."),
+            style("mono-code", rule(".hero-code", "font-size"), rule(".hero-code", "line-height"), 400,
+                  "claude --resume", "A line of code, at its natural tracking: the device's code line."),
         ]},
     ],
 }
@@ -280,7 +277,7 @@ if len(SWAPS) != 2:
 if OUT.parent.exists():
     shutil.rmtree(OUT.parent)
 (OUT / "fonts").mkdir(parents=True)
-BOARDS = runpy.run_path(str(HERE / "boards.py"))["BOARDS"]
+BOARDS = runpy.run_path(str(HERE / "boards.py"), init_globals={"USAGE": USAGE})["BOARDS"]
 to_markdown = runpy.run_path(str(HERE / "pagemd.py"))["to_markdown"]
 
 
@@ -339,7 +336,7 @@ for i, (fname, comp, title, height) in enumerate(BOARDS, 1):
     write("%02d-%s.md" % (i, re.sub(r"[^a-z]+", "-", title.lower()).strip("-")), to_markdown(doc))
 
 # Template slots in the README and the component cards: values read at build time.
-SEAT = re.search(r'<div class="tt-seat" data-tilt>.*?</article>\s*</div>', INDEX, re.S).group(0)
+SEAT = re.search(r'<div class="tt-seat">.*?</article>\s*</div>', INDEX, re.S).group(0)
 NAV = re.search(r'<nav class="nav">.*?</nav>', INDEX, re.S).group(0)
 FAQ = "\n".join(re.findall(r'<details class="faq-item".*?</details>', INDEX, re.S)[:2])
 SLOTS = {
@@ -350,7 +347,7 @@ SLOTS = {
     "{{pictograms}}": SPRITE + "".join(
         '<figure><svg class="cpath-icon"><use href="#i-%s"/></svg><figcaption>%s</figcaption></figure>' % (n, n)
         for n, _ in ICONS),
-    "{{card}}": SEAT.replace('src="images/joosep.webp"', 'src="/_blob/%s"' % blob("Portraits/joosep.webp")["blob"]),
+    "{{author}}": SEAT.replace('data-src="images/joosep.webp"', 'src="/_blob/%s"' % blob("Portraits/joosep.webp")["blob"]),
 }
 
 

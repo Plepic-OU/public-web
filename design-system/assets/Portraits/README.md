@@ -1,6 +1,6 @@
 # Portraits
 
-- `joosep.jpg`, `kaido.jpg`, `vootele.jpg`: the graded crops The card page shows.
-- `joosep.webp`: the homepage portrait the Card component uses.
+- `joosep.jpg`, `kaido.jpg`, `vootele.jpg`: the crops The author page shows.
+- `joosep.webp`: the homepage portrait the Author entry card uses.
 
-Every portrait takes the same `--photo-grade`. The card section says why.
+Every portrait takes the same `--photo-grade`. The author page section says why.
