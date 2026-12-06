@@ -25,6 +25,8 @@ test.describe('the breathing mark', () => {
     // own hover once the card under it moves, so the card's hover is what
     // drives its beat. Testing the standalone specimen instead would pass
     // while the shipping mark never beat once.
+    // Below 1024px, because from there the career spread opens over the hovered entry and covers its glyph.
+    await page.setViewportSize({ width: 900, height: 800 });
     await page.goto('/');
     await page.waitForLoadState('networkidle');
     // Scroll the seat, not #team: a section taller than the viewport is
@@ -73,6 +75,8 @@ test.describe('the breathing mark', () => {
     // step, not motion. The fix is structural: span.mark-hinge carries the
     // breath, the svg layer inside it carries the beat, and nested transforms
     // compose. This asserts the composition two ways at once.
+    // Below 1024px, because from there the career spread opens over the hovered entry and covers its glyph.
+    await page.setViewportSize({ width: 900, height: 800 });
     await page.goto('/');
     await page.locator('.tt-seat').first().scrollIntoViewIfNeeded();
     await page.waitForTimeout(800);

@@ -1594,8 +1594,31 @@
       const cv = document.querySelector(`.instructor-cvs .cv[data-instructor="${button.closest('.team-card').dataset.instructor}"]`);
       cvDialog.querySelector('.cv-dialog-body').replaceChildren(cv.cloneNode(true));
       cvDialog.showModal();
+      // A timeline too wide for the page scrolls; it then takes keyboard focus and fades at its far edge.
+      const strip = cvDialog.querySelector('.cv-timeline');
+      if (strip.scrollWidth > strip.clientWidth) {
+        strip.tabIndex = 0;
+        strip.classList.add('is-scrollable');
+        strip.addEventListener('scroll', () => strip.classList.toggle('is-end', strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 1), { passive: true });
+      }
     }));
     cvDialog.addEventListener('click', (event) => { if (event.target === cvDialog) cvDialog.close(); });
+    // Escape closes the open spread until the reader moves to another instructor or leaves the grid.
+    const cvPages = document.querySelector('.instructor-cvs');
+    let cvClosedFor = null;
+    const cvReopen = () => { cvClosedFor = null; delete cvPages.dataset.closed; };
+    addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !cvOnHover.matches) return;
+      const open = cvPages.querySelector('.cv:hover') || document.querySelector('.team-card:hover, .team-card:focus-within');
+      if (!open) return;
+      cvClosedFor = open.dataset.instructor;
+      cvPages.dataset.closed = '';
+    });
+    document.querySelectorAll('.team-card').forEach((card) => {
+      card.addEventListener('pointerenter', () => { if (card.dataset.instructor !== cvClosedFor) cvReopen(); });
+      card.addEventListener('focusin', cvReopen);
+    });
+    document.querySelector('.team-grid').addEventListener('pointerleave', (event) => { if (!event.relatedTarget?.closest('.instructor-cvs')) cvReopen(); });
   </script>
   <script type="module" src="/js/plepic-mark.js"></script>
   <script type="module" src="/js/tabletop.js"></script>
