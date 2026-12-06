@@ -67,34 +67,7 @@
     .mw-no-js .mw-stage,
     .mw-no-js #mw-show-east { display: none; }
 
-    /* The Book: duplicated from index.html until css/styles.css carries these rules. */
-    @media (min-width: 1101px) {
-      html { font-size: clamp(1rem, min(1.3889vw, 2.2857vh), 2rem); }
-    }
-    .book-grid {
-      display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      column-gap: var(--gutter);
-      padding-inline: var(--pm);
-    }
-    .header {
-      height: var(--header-height);
-      padding: 0;
-      border-bottom: 0;
-    }
-    .header-inner {
-      max-width: none;
-      height: var(--header-height);
-      margin: 0 var(--pm);
-      padding: 0;
-      display: grid;
-      grid-template-columns: auto minmax(0, 1fr) auto;
-      column-gap: var(--gutter);
-      border-bottom: 1px solid var(--border);
-    }
-    .header .logo-lockup { zoom: 1.25; }
-    .header .logo-butterfly { width: 1.875rem; height: 1.75rem; }
-    .header .logo-tagline { display: none; }
+    /* The running head, duplicated from index.html: css/styles.css does not carry it. */
     .running-head {
       grid-column: 2;
       justify-self: stretch;
@@ -119,85 +92,8 @@
       margin-right: 0.75em;
       color: var(--text);
     }
-    .nav { grid-column: 3; gap: 1.75rem; }
-    .nav a { font-size: 1rem; }
-    .menu-toggle { grid-column: 3; justify-self: end; }
-    @media (min-width: 1100px) {
-      .header .logo-tagline { display: block; }
-    }
     @media (min-width: 1280px) {
       .running-head { display: block; }
-    }
-    .chapter {
-      padding: 6.5rem 0;
-      background: var(--bg);
-      scroll-margin-top: var(--header-height);
-    }
-    .chapter-head {
-      position: relative;
-      grid-column: 1 / -1;
-      display: grid;
-      grid-template-columns: subgrid;
-      align-items: start;
-      padding-top: 1.25rem;
-      margin-bottom: 3.5rem;
-    }
-    .chapter-head::before {
-      content: "";
-      position: absolute;
-      inset: 0 0 auto;
-      border-top: var(--rule);
-    }
-    .chapter-num {
-      grid-column: 1 / 4;
-      margin: 0;
-      padding-top: 0.15rem;
-      font-family: var(--font-display);
-      font-weight: 400;
-      font-size: clamp(3rem, 0.5rem + 8vw, 7.7rem);
-      line-height: 0.8;
-      letter-spacing: -0.02em;
-      color: var(--text);
-    }
-    .chapter-head > :not(.chapter-num) { grid-column: 4 / -1; }
-    .chapter h2 {
-      max-width: 17em;
-      margin: 0;
-      font-size: var(--chapter-h);
-      line-height: 1.05;
-      letter-spacing: -0.02em;
-      text-wrap: balance;
-    }
-    .footer { padding: 0; border-top: 0; }
-    .footer > .container {
-      max-width: none;
-      margin: 0 var(--pm);
-      width: auto;
-      padding: 1.75rem 0 2rem;
-      border-top: var(--rule);
-    }
-    .footer-links a { font-size: 0.95rem; min-height: 2.75rem; }
-    .footer-links svg { width: 1rem; height: 1rem; }
-    .footer-legal { font-size: 0.8rem; }
-    .colophon {
-      margin: 0.35rem 0 0;
-      font-family: var(--font-display);
-      font-style: italic;
-      font-size: 0.85rem;
-      line-height: 1.5;
-      color: var(--text-3);
-      text-align: right;
-    }
-    @media (max-width: 1023px) {
-      .chapter-head { margin-bottom: 2.5rem; }
-      .chapter-num { grid-column: 1 / -1; font-size: 1.5rem; line-height: 1.1; margin-bottom: 0.75rem; padding: 0; }
-      .chapter-head > :not(.chapter-num) { grid-column: 1 / -1; }
-      .colophon { text-align: left; }
-    }
-    @media (max-width: 767px) {
-      .header .logo-lockup { zoom: 1.1; }
-      .chapter { padding: 4.5rem 0; }
-      .footer > .container { padding-bottom: 1.5rem; }
     }
     @media (prefers-reduced-motion: reduce) {
       .running-head { transition: none; }
@@ -205,7 +101,6 @@
 
     .mw-section a:not(.btn) { text-decoration: underline; text-underline-offset: 3px; }
     .label { font-weight: 400; letter-spacing: 0.16em; color: var(--text-2); }
-    :where(.chapter .book-grid) > * { grid-column: 4 / -1; }
     .chapter-head > .label { grid-column: 1 / 4; grid-row: 2; max-width: 16em; margin: 1.75rem 0 0; line-height: 1.5; }
     .chapter-head > h2 { grid-row: 1 / span 2; }
     .chapter h3 { margin: var(--space-2xl) 0 var(--space-md); font-size: 1.45rem; font-weight: 600; line-height: 1.25; }
@@ -438,7 +333,6 @@
     .mw-build::before { content: ""; position: absolute; top: 0; left: 0; width: 6rem; border-top: 1px solid var(--text); }
 
     @media (max-width: 1023px) {
-      :where(.chapter .book-grid) > *,
       #zones .mw-prose + .mw-note,
       #history h3 + .mw-note,
       #mw-res-h + .mw-note,
@@ -1133,11 +1027,7 @@
   </footer>
 
   <script>
-    // Header scroll effect
     const header = document.getElementById('header');
-    window.addEventListener('scroll', () => {
-      header.classList.toggle('scrolled', window.scrollY > 10);
-    }, { passive: true });
 
     // Mobile menu toggle
     const menuToggle = document.querySelector('.menu-toggle');
