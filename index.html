@@ -171,6 +171,20 @@
   <!-- Entrance gate: hold .hero-entrance until webfonts are in (1.5s cap) so
        the Bitter/Hanken glyph swap never repaints mid-rise. -->
   <script>(function(g){document.fonts.ready.then(g);setTimeout(g,1500)})(function(){document.documentElement.classList.add('fonts-in')});</script>
+
+  <!-- Pinned Three.js r0.185.1, vendored locally (vendor/three.module.min.js)
+       so it loads under the site's strict same-origin CSP with no CDN and no
+       third-party runtime dependency. ~87 KB gzip; no addons, no build step;
+       the scene module is procedural (zero textures, models, images). Gated
+       in JS so reduced-motion / save-data / weak devices never download it. -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/vendor/three.module.min.js"
+      }
+    }
+  </script>
+
   <style>
     /* ══ The Book ══════════════════════════════════════════════════════
        The homepage set as a printed book: a title page with the mark as
@@ -179,11 +193,13 @@
        a running head, plates, marginalia, a footnote and a colophon.
        Homepage-scoped; tokens stay in css/styles.css. */
 
-    /* Fluid root: 16px up to 1440px, then proportional to the viewport,
-       capped at 2560px. Everything below is in rem, so the composition at
-       1920 and 2560 is the 1440 one, enlarged. Media queries still read
-       the initial 16px, so breakpoints do not move. */
-    html { font-size: clamp(100%, 1.1111vw, 177.78%); }
+    /* Fluid root, the same formula as /mu/water/: from 1152px wide the root
+       follows the window's width or height, whichever binds first, so a
+       short wide window keeps the title page whole. Everything below is in
+       rem; media queries still read the initial 16px. */
+    @media (min-width: 1101px) {
+      html { font-size: clamp(16px, min(1.3889vw, 2.2857vh), 32px); }
+    }
 
     :root {
       --pm: clamp(1.25rem, 4.444vw, 4rem);        /* page margin */
@@ -327,57 +343,173 @@
       color: var(--text-2);
     }
 
-    /* The printer's device: the locked mark, scaled uniformly, with the
-       tagline as its motto. The negative margins crop the viewBox's empty
-       edges (wings span x 15..285, antenna tips y 37.5, lowest wing y 240)
-       without touching the geometry. */
-    .tp-device {
-      grid-row: 3 / 5;
-      grid-column: 9 / -1;
-      justify-self: end;
-      align-self: end;
-      width: clamp(12rem, 25vw, 22.5rem);
-      margin: 0;
-      text-align: center;
-    }
-    .tp-mark { overflow: hidden; }
-    .tp-device .butterfly-svg {
-      display: block;
-      width: calc(100% * 300 / 270);
-      height: auto;
-      margin: calc(-100% * 37.5 / 270) 0 calc(-100% * 40 / 270) calc(-100% * 15 / 270);
-    }
-    /* The facets settle wing-tip outward on load, and again whenever a
-       pointer arrives: the one playful thing on the title page. */
-    .tp-device .butterfly-svg polygon { animation: facet-settle var(--dur-settle) var(--ease-settle) both; }
-    .tp-mark.replay .butterfly-svg polygon { animation-name: facet-replay; }
-    .tp-device .butterfly-svg polygon:nth-child(11n + 2) { animation-delay: 45ms; }
-    .tp-device .butterfly-svg polygon:nth-child(11n + 3) { animation-delay: 90ms; }
-    .tp-device .butterfly-svg polygon:nth-child(11n + 4) { animation-delay: 135ms; }
-    .tp-device .butterfly-svg polygon:nth-child(11n + 5) { animation-delay: 180ms; }
-    .tp-device .butterfly-svg polygon:nth-child(11n + 6) { animation-delay: 225ms; }
-    .tp-device .butterfly-svg polygon:nth-child(11n + 7) { animation-delay: 270ms; }
-    .tp-device .butterfly-svg polygon:nth-child(11n + 8) { animation-delay: 315ms; }
-    .tp-device .butterfly-svg polygon:nth-child(11n + 9) { animation-delay: 360ms; }
-    .tp-device .butterfly-svg polygon:nth-child(11n + 10) { animation-delay: 405ms; }
-    .tp-device .butterfly-svg polygon:nth-child(11n + 11) { animation-delay: 450ms; }
-    @keyframes facet-replay {
-      from { opacity: 0; transform: scale(0.5); }
-      to { opacity: 1; transform: scale(1); }
-    }
-    .device-motto {
-      margin-top: 1.1rem;
-      font-family: var(--font-body);
-      font-weight: 500;
-      font-size: 1.3rem;
-      line-height: 1.2;
-      color: var(--text-2);
-      white-space: nowrap;
-    }
-    .device-motto i,
     .footer .logo-tagline i {
       font-style: normal;
       color: var(--green-brand);
+    }
+
+    /* The printer's device: the metamorphosis hero restored as one unit,
+       stage, poster, code line and cursor. Every length is the original px
+       value in rem, so the unit scales with the root as a whole; the module
+       scales its framing by the same root (markPx is CSS px at 16px). The
+       canvas is opaque cream, so the stage box must clear all text. */
+    .tp .hero-visual {
+      grid-row: 3 / 5;
+      grid-column: 1 / -1;
+      justify-self: end;
+    }
+    .hero-visual .meta-stage {
+      position: relative;
+      width: 27.5rem;
+      height: 18.75rem;
+    }
+    .meta-stage .meta-poster {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      padding: 0 0 0.5rem;
+      opacity: 1;
+      /* Short fade (150ms) onto an already-solid canvas, not a 300ms
+         cross-dissolve. Two layers fading over the same duration superimpose
+         at the midpoint (a faint double-exposure). The canvas renders one
+         full frame before onLive, so it's solid underneath. */
+      transition: opacity var(--dur-fast) var(--ease-calm);
+    }
+    /* Match the canvas framing exactly so the pre-canvas / reduced-motion
+       poster sits in the same place as the WebGL mark: right-aligned +
+       bottom-anchored, width = markPx (18.5rem), markBottomPx above the box
+       bottom. The SVG viewBox (0 0 300 280) has empty space around the
+       visible mark: ~5% each side horizontally, and ~14% below (the lowest
+       wing is at design y=240, not 280). translateX lands the right wing on
+       the margin; translateY drops the visible mark onto the canvas bottom,
+       so the poster→canvas swap has no shift. */
+    .hero-visual .meta-stage .meta-poster .butterfly-svg {
+      height: auto;
+      width: 18.5rem;
+      transform: translate(0.9375rem, 2.5rem);
+    }
+    .meta-stage canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      /* No transition: the canvas snaps to opaque under the poster, then the
+         poster fades off it (above). Avoids the mid-crossfade double-exposure. */
+      transition: none;
+      pointer-events: none;
+    }
+    .meta-stage.is-live .meta-poster { opacity: 0; }
+    .meta-stage.is-live canvas { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) {
+      .meta-stage .meta-poster { opacity: 1 !important; transition: none; }
+      .meta-stage canvas { opacity: 0 !important; transition: none; }
+    }
+    /* Right-align the whole lockup (butterfly + code) to the page margin;
+       gap:0 keeps them tight. */
+    .hero-visual:has(.meta-stage) { align-items: flex-end; gap: 0; }
+
+    /* The Refactor: the agent-loop snippet evolves with the creature.
+       Reuses .hero-code grammar; overrides its one-shot entrance so the
+       phase-driven choreography owns visibility. The block holds one line
+       in every phase, so nothing above it (the butterfly) ever moves, and
+       its baseline sits on the proof line's baseline (BASELINE LOCK, guarded
+       by tests/hero-baseline.spec.ts). The code line snugs under the
+       butterfly (negative top margin) and every line is left-anchored at a
+       fixed x across all phases, reserving the full 38ch production line,
+       so the line builds left to right with no mid-arc jump. */
+    .hero-visual .hero-code {
+      opacity: 1;
+      animation: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      width: fit-content;
+      min-width: 38ch;
+      min-height: 0;
+      margin-top: -0.6em;
+      margin-bottom: 0.23125rem;
+      text-align: left;
+      /* Optical centre: the code string is left-heavy ("while(task) {
+         explore" outweighs "verify }"), so its ink centroid sits left of its
+         geometric centre. Nudge right by that much so the text mass, not the
+         box, centres under the butterfly body axis. */
+      transform: translateX(0.5rem);
+    }
+    .hero-code .meta-code-line {
+      display: block;
+      line-height: 1.3;
+      opacity: 0.8;
+      transition:
+        opacity var(--dur-base) var(--ease-settle),
+        transform var(--dur-base) var(--ease-settle);
+    }
+    .hero-code .meta-code-line:empty { opacity: 0; }
+    /* gather: the two upper crawl lines fold down into the bottom survivor */
+    .hero-code[data-phase="gather"] .meta-code-line:nth-child(1),
+    .hero-code[data-phase="gather"] .meta-code-line:nth-child(2) {
+      opacity: 0;
+      transform: translateY(0.35em);
+    }
+    .hero-code[data-phase="chrysalis"] .meta-code-line:last-child {
+      animation: meta-code-breathe 1.5s var(--ease-calm) infinite alternate;
+    }
+    @keyframes meta-code-breathe {
+      from { opacity: 0.8; }
+      to { opacity: 0.9; }
+    }
+    .hero-code.is-dim .meta-code-line:last-child { opacity: 0.8; }
+    .hero-code.is-settled .meta-code-line:last-child {
+      opacity: 1;
+      animation: meta-code-tick var(--dur-settle) var(--ease-settle) 1;
+    }
+    @keyframes meta-code-tick {
+      0%, 100% { filter: brightness(1); }
+      50% { filter: brightness(1.14); }
+    }
+    /* rest: the light-shift wave exits the crystal through the text
+       (brightness only, per the Light-Shift pattern) */
+    .hero-code[data-phase="rest"] .meta-code-line:last-child {
+      opacity: 1;
+      animation: meta-code-wave 7s var(--ease-calm) 0.3s infinite;
+    }
+    @keyframes meta-code-wave {
+      0%, 70%, 100% { filter: brightness(1); }
+      35% { filter: brightness(1.14); }
+    }
+    /* The writing cursor is the pen: absolute on the survivor line, its x
+       driven by translateX from JS in em, gliding ahead of the typed text.
+       Without JS it anchors to the end of the line. */
+    .hero-code .meta-code-line.has-cursor { position: relative; }
+    .hero-code .meta-code-line.has-cursor .hero-cursor {
+      position: absolute;
+      left: 100%;
+      top: 0;
+      width: 0.0625rem;
+      margin-left: 0.0625rem;
+      vertical-align: baseline;
+    }
+    .hero-code .meta-code-line.has-cursor .hero-cursor.is-driven {
+      left: 0;
+      margin-left: 0;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    /* cursor frozen solid = held breath (never hidden: reads as broken) */
+    .hero-code.is-held .hero-cursor { animation: none; opacity: 1; }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-code .meta-code-line.has-cursor .hero-cursor { transition: none; }
+      .hero-code .meta-code-line,
+      .hero-code[data-phase] .meta-code-line { animation: none; opacity: 0.8; transform: none; }
+    }
+    .metamorphosis-sr {
+      position: absolute;
+      width: 1px; height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
     }
 
     /* The trust line closes the title page like an imprint. */
@@ -875,10 +1007,14 @@
       .colophon { text-align: left; }
     }
 
+    /* The metamorphosis is a desktop delight: stacked under the value prop it
+       pushes the CTA below a phone fold, and the header logo keeps the mark. */
+    @media (max-width: 900px) {
+      .hero-visual:has(.meta-stage) { display: none; }
+    }
+
     @media (max-width: 1023px) and (min-width: 768px) {
       .tp-body { grid-column: 1 / 8; }
-      .tp-device { grid-column: 8 / -1; width: 30vw; }
-      .device-motto { font-size: 1.1rem; }
       .tp-trust-label { grid-column: 1 / -1; grid-row: 1; }
       .tp-trust .client-logos-row { grid-column: 1 / -1; }
       .tp-trust .client-logos-row:first-child { grid-row: 2; }
@@ -918,20 +1054,6 @@
       .tp-body { grid-row: 3; grid-column: 1 / -1; padding-top: 1.25rem; }
       .tp-desc { font-size: 1.2rem; margin-bottom: 1.5rem; }
       .tp-body .btn-group { gap: 0.25rem 1rem; }
-      .tp-device {
-        grid-row: 4;
-        grid-column: 1 / -1;
-        justify-self: start;
-        display: flex;
-        align-items: center;
-        gap: 1rem;
-        width: auto;
-        margin-top: 2rem;
-        text-align: left;
-      }
-      .tp-mark { width: 5.5rem; flex: none; }
-      .device-motto { margin: 0; font-size: 1.15rem; line-height: 1.25; }
-      .device-motto > span { display: block; }
       .tp-trust {
         grid-row: 5;
         display: block;
@@ -1021,15 +1143,32 @@
           <p class="tp-proof hero-entrance hero-entrance-5"><span class="nw">~90% state-refunded &middot;</span> <span class="nw">350+ engineers trained &middot;</span> <span class="nw">8.1/10 course rating</span></p>
         </div>
 
-        <!-- The printer's device: the locked mark with the tagline as its
-             motto. Static here; production can put the WebGL metamorphosis
-             in .tp-mark once the module reads its framing from this box. -->
-        <figure class="tp-device">
-          <div class="tp-mark">
-            <svg class="butterfly-svg" viewBox="0 0 300 280" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" aria-hidden="true"><polygon points="147,105 110,68 55,48" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="147,105 55,48 20,72" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,105 20,72 15,108" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="147,130 147,105 15,108" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,130 15,108 28,150" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="147,165 147,130 28,150" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,165 28,150 50,178" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="147,178 50,178 82,195" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="147,178 82,195 75,220" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,195 75,220 100,240" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="147,195 100,240 135,232" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,105 190,68 245,48" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,105 245,48 280,72" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,105 280,72 285,108" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="153,130 153,105 285,108" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,130 285,108 272,150" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,165 153,130 272,150" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,165 272,150 250,178" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,178 250,178 218,195" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="153,178 218,195 225,220" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,195 225,220 200,240" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="153,195 200,240 165,232" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><path d="M150,92 C158,120 158,150 150,200 C142,150 142,120 150,92Z" fill="#0d5822"/><path d="M150,86 C146,72 140,55 136,42" fill="none" stroke="#0d5822" stroke-width="1.8" opacity="0.7"/><path d="M150,86 C154,72 160,55 164,42" fill="none" stroke="#0d5822" stroke-width="1.8" opacity="0.7"/><circle cx="136" cy="41" r="3.5" fill="#00c638"/><circle cx="164" cy="41" r="3.5" fill="#00c638"/><circle cx="150" cy="90" r="8" fill="#e26c45" stroke="#e26c45" stroke-width="0.8"/></svg>
+        <!-- The printer's device: the metamorphosis and its code line, one
+             unit, set beside the body and locked to the proof line. -->
+        <div class="hero-visual">
+          <div class="meta-stage" id="metaStage">
+            <!-- Static poster: the exact locked mark. Correct with zero JS,
+                 under reduced motion, and if WebGL is unavailable. The module
+                 cross-fades it out only after its first rendered frame. -->
+            <div class="meta-poster" aria-hidden="true">
+              <svg class="butterfly-svg" viewBox="0 0 300 280" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" aria-hidden="true"><polygon points="147,105 110,68 55,48" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="147,105 55,48 20,72" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,105 20,72 15,108" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="147,130 147,105 15,108" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,130 15,108 28,150" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="147,165 147,130 28,150" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,165 28,150 50,178" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="147,178 50,178 82,195" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="147,178 82,195 75,220" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,195 75,220 100,240" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="147,195 100,240 135,232" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,105 190,68 245,48" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,105 245,48 280,72" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,105 280,72 285,108" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="153,130 153,105 285,108" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,130 285,108 272,150" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,165 153,130 272,150" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,165 272,150 250,178" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,178 250,178 218,195" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="153,178 218,195 225,220" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,195 225,220 200,240" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="153,195 200,240 165,232" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><path d="M150,92 C158,120 158,150 150,200 C142,150 142,120 150,92Z" fill="#0d5822"/><path d="M150,86 C146,72 140,55 136,42" fill="none" stroke="#0d5822" stroke-width="1.8" opacity="0.7"/><path d="M150,86 C154,72 160,55 164,42" fill="none" stroke="#0d5822" stroke-width="1.8" opacity="0.7"/><circle cx="136" cy="41" r="3.5" fill="#00c638"/><circle cx="164" cy="41" r="3.5" fill="#00c638"/><circle cx="150" cy="90" r="8" fill="#e26c45" stroke="#e26c45" stroke-width="0.8"/></svg>
+            </div>
+            <!-- The module inserts its canvas here (aria-hidden, pointer-events: none) -->
           </div>
-          <figcaption class="device-motto"><span>Curious <i>pl</i>ay.</span> <span><i>Epic</i> growth.</span></figcaption>
-        </figure>
+
+          <!-- The agentic loop, evolving with the creature ("The Refactor").
+               Default DOM = the canonical production line: correct with zero
+               JS, under reduced motion, and on the poster fallback. The
+               choreography script rewrites it only while the WebGL arc runs.
+               aria-hidden: 13s of text mutation must never be announced; the
+               visually-hidden static copy carries the text for readers. -->
+          <p class="hero-code" id="metaCode" data-phase="rest" aria-hidden="true">
+            <span class="meta-code-line"><span class="t"></span></span>
+            <span class="meta-code-line"><span class="t"></span></span>
+            <span class="meta-code-line has-cursor"><span class="t">while(task) { explore &rarr; act &rarr; verify }</span><span class="hero-cursor"></span></span>
+          </p>
+          <span class="metamorphosis-sr">while(task) { explore &rarr; act &rarr; verify }</span>
+        </div>
 
         <!-- Trust line. Seventeen clients, each with its own mark, in two
              static rows. Every mark renders as one flat ink silhouette at rest
@@ -1791,14 +1930,268 @@
       };
       addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
       update();
-
-      const device = document.querySelector('.tp-mark');
-      device.addEventListener('pointerenter', () => {
-        device.classList.remove('replay');
-        void device.offsetWidth;
-        device.classList.add('replay');
-      });
     })();
+  </script>
+
+  <!-- Metamorphosis hero: the crystalline caterpillar -> butterfly arc, with
+       the agent-loop snippet evolving alongside it ("The Refactor"). Gated
+       BEFORE the dynamic import so reduced-motion / save-data / weak devices
+       download no Three.js and keep the static poster + canonical line. -->
+  <script type="module">
+    const stage = document.getElementById('metaStage');
+    const code = document.getElementById('metaCode');
+    if (stage && code) {
+      const skip =
+        matchMedia('(prefers-reduced-motion: reduce)').matches ||
+        // Mobile (<=900px) hides .hero-visual (display:none) for a clean fold,
+        // so the stage has zero size — don't boot Three.js against a hidden box
+        // (wasted work + zero-rect framing). Mirrors the CSS breakpoint.
+        matchMedia('(max-width: 900px)').matches ||
+        (navigator.connection && navigator.connection.saveData) ||
+        (navigator.deviceMemory && navigator.deviceMemory < 2) ||
+        !document.createElement('canvas').getContext('webgl2');
+
+      if (!skip) {
+        const { init } = await import('/js/crystalline-metamorphosis.js');
+        let choreoOn = true;
+        // Mark framing. One source for two consumers: the module's camera and
+        // the replay hit-box below, which must land on the same pixels. CSS px
+        // at a 16px root: both scale them by the root font, which follows the window.
+        const rootScale = () => parseFloat(getComputedStyle(document.documentElement).fontSize) / 16;
+        const MARK_PX = 296;         // resting mark width ≈ code-loop width
+        const MARK_RIGHT_PX = -15;   // visible right wing (design ~285) to the margin
+        const MARK_BOTTOM_PX = 8;    // mark bottom near the box bottom → code sits snug
+        // Hold the finished butterfly + code loop on load; play the
+        // metamorphosis once after a delay so it doesn't pull the eye off
+        // the headline the visitor should read first. Rests until asked again.
+        const hero = init(stage, {
+          startAtRest: true,
+          markPx: MARK_PX,
+          markRightPx: MARK_RIGHT_PX,
+          markBottomPx: MARK_BOTTOM_PX,
+          onLive() { stage.classList.add('is-live'); },
+          onFallback() {
+            // restore the poster + canonical line: a dead canvas must never
+            // stay frontmost, and the code must not freeze mid-refactor
+            stage.classList.remove('is-live');
+            choreoOn = false;
+          }
+        });
+        const METAMORPHOSIS_DELAY = 3000;
+        const PHASE_REST = 4;
+        // The one gate for every play, auto or on demand: only from rest, so
+        // the arc is never restarted mid-flight and nothing is ever queued.
+        function playArc() {
+          if (!choreoOn || hero.phaseInfo().phase !== PHASE_REST) return;
+          hero.replay();
+        }
+        // A single timer is the auto-play. No scroll trigger, no auto-loop.
+        setTimeout(playArc, METAMORPHOSIS_DELAY);
+
+        // --- Replay on demand: hover or tap the resting mark ----------------
+        // The trigger is the MARK, never the stage box: the box is 440x300 to
+        // give the caterpillar a crawl runway, and a hover over that empty
+        // runway must do nothing. The hit-box is derived from the same three
+        // framing constants the camera uses, plus the mark's painted extent in
+        // design units (Appendix A: wings span x 15..285, the lowest wing tip
+        // is y 240, the antenna tips reach y 37.5) — so it tracks the mark
+        // through any resize instead of being eyeballed once.
+        const D_LEFT = 15, D_RIGHT = 285, D_TOP = 37.5, D_BOTTOM = 240;
+        function inMarkRegion(clientX, clientY) {
+          const r = stage.getBoundingClientRect();
+          const k = rootScale();
+          const u = MARK_PX * k / 300;                             // px per design unit
+          const originX = r.right - (MARK_RIGHT_PX + MARK_PX) * k;  // design x = 0
+          const originY = r.bottom - MARK_BOTTOM_PX * k;            // design y = D_BOTTOM
+          return clientX >= originX + D_LEFT * u &&
+                 clientX <= originX + D_RIGHT * u &&
+                 clientY >= originY - (D_BOTTOM - D_TOP) * u &&
+                 clientY <= originY;
+        }
+        // Set by the binding path below; a no-op for gated visitors.
+        let syncMarkCursor = () => {};
+        // Bind only where the rig actually booted: a gated visitor (reduced
+        // motion, save-data, weak device, no WebGL2, init failure) has already
+        // had onFallback flip choreoOn, and their static poster gets no trigger.
+        if (choreoOn) {
+          // mouseenter semantics off mousemove, because the region is a box
+          // inside an element, not an element: fire on the outside→inside edge
+          // only, so sitting on the mark does not re-fire and leaving mid-arc
+          // does not stop anything.
+          let inMark = false;
+          stage.addEventListener('mousemove', (e) => {
+            const inside = inMarkRegion(e.clientX, e.clientY);
+            if (inside === inMark) return;
+            inMark = inside;
+            if (inside) playArc();
+          });
+          stage.addEventListener('mouseleave', () => { inMark = false; });
+          // Coarse pointers get no hover, so a tap is the same gesture. (Under
+          // 901px the whole visual is hidden, so this is tablets and up.)
+          stage.addEventListener('click', (e) => {
+            if (inMarkRegion(e.clientX, e.clientY)) playArc();
+          });
+          // The only visible affordance: the pen turns to a pointer over the
+          // mark while it is resting, and nowhere else. Driven from the render
+          // loop below because rest is a clock state, not a mouse state.
+          let cursorOn = false;
+          syncMarkCursor = function () {
+            const want = inMark && choreoOn && hero.phaseInfo().phase === PHASE_REST;
+            if (want === cursorOn) return;
+            cursorOn = want;
+            stage.style.cursor = want ? 'pointer' : '';
+          };
+        }
+
+        // --- The Refactor: code choreography ----------------------------
+        // Manual repetition (turn-based: a human drives every cycle) becomes
+        // the agentic loop. All text state derives from the module's
+        // phase/tPhase, never wall clock, so creature and code cannot desync.
+        const COLLAPSED = '{ explore → act → verify }';
+        const FINAL = 'while(task) ' + COLLAPSED;
+        const PREFIX = 'while(task) ';
+        const PHASE_NAMES = ['crawl', 'gather', 'chrysalis', 'unfurl', 'rest'];
+        // Crawl duration in the module timeline (T_CRAWL). The COLLAPSED string is
+        // drawn out over this window; a slight undershoot finishes it a touch
+        // before gather begins, so the line is fully present when it dims.
+        const T_CRAWL_APPROX = 4.6;
+        const slots = [...code.querySelectorAll('.meta-code-line .t')];
+        const cursor = code.querySelector('.hero-cursor');
+        const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+        const typed = (s, k) => s.slice(0, Math.round(clamp01(k) * s.length));
+
+        // Monospace cell width, measured live (never hardcoded — it scales with
+        // font-size/zoom). Lazily captured from the first rendered slot-2 text:
+        // full rendered width / char count = one glyph advance. The cursor's x
+        // for character index i is then i * chWidth (a small optical nudge is
+        // added so the bar sits just AFTER char i, not overlapping it).
+        let chWidth = 0;
+        let nudge = 0;
+        const CURSOR_NUDGE = 2;   // px at a 16px root, so the pen sits just past the last glyph
+        function measureCh() {
+          if (chWidth) return true;
+          const txt = slots[2].textContent;
+          if (!txt.length) return false;
+          const w = slots[2].getBoundingClientRect().width;
+          if (w <= 0) return false;
+          chWidth = w / txt.length;
+          nudge = CURSOR_NUDGE * rootScale();
+          return true;
+        }
+        // Set the cursor's target x (in char-cells). Only write the style when
+        // the target actually changes, so we never restart the 0.9s CSS glide
+        // mid-transition by re-setting the same value every frame.
+        let lastCursorPx = -1;
+        let cursorDriven = false;
+        // The root font follows the window, so a resize makes the cell width and the pen's x stale.
+        addEventListener('resize', () => { chWidth = 0; lastCursorPx = -1; });
+        function setCursorIdx(idx) {
+          if (!measureCh()) return;
+          // Flip the anchor from the static right-edge default to left-edge +
+          // translateX the first time JS drives it (idempotent).
+          if (!cursorDriven) { cursor.classList.add('is-driven'); cursorDriven = true; }
+          const px = Math.round(idx * chWidth + nudge);
+          if (px === lastCursorPx) return;
+          lastCursorPx = px;
+          cursor.style.transform = 'translateX(' + px + 'px)';
+        }
+
+        // The block is bottom-anchored with a constant 3-line height, so the
+        // resting line lives in the LAST slot (index 2). EVERY state — crawl
+        // included — draws its text into slot 2 only (slots 0/1 stay empty), so
+        // the code sits on the SAME baseline throughout and the butterfly never
+        // shifts. Crawl grows COLLAPSED left-to-right (the caterpillar drawing
+        // the loop out beneath it); unfurl types PREFIX in front to complete it.
+        //
+        // curIdx = the character index of the CURRENT insertion point (where the
+        // next glyph lands right now). The cursor RIDES this during typing — the
+        // pen sits where the ink is landing, not ahead of it (a continuous lead
+        // made the bar float in the middle of the text). The "reach the spot
+        // BEFORE writing" beat is produced structurally, not by a future offset:
+        // when a new typing burst starts at a new place, curIdx jumps there and
+        // the cursor's 0.9s CSS glide carries the pen over ~1s while the text's
+        // own lead-in (0.25s) holds the first glyph back — so the pen arrives
+        // first, then the letters follow. Most visible at crawl→unfurl: curIdx
+        // drops from the right end of "{ … }" to 0 (the FRONT, where "while"
+        // begins) the instant unfurl starts; the pen glides to the front and the
+        // first "w" only lands after the 0.25s hold, i.e. once the pen is there.
+        function codeState(phase, t) {
+          if (phase === 0) {
+            // Crawl: draw '{ explore → act → verify }' rightward, char by char,
+            // synced to the crawl clock. By phase end the loop is fully written.
+            const kDraw = clamp01(t / T_CRAWL_APPROX);
+            const drawn = typed(COLLAPSED, kDraw);
+            // Pen rides the growing RIGHT end (the current insertion point).
+            const curIdx = Math.round(kDraw * COLLAPSED.length);
+            return { texts: ['', '', drawn], held: false, dim: false, settled: false, cur: 2, curIdx };
+          }
+          // Gather + chrysalis: the loop is already fully drawn from crawl —
+          // just hold it (dim), no swap. The pen rests at the right end of
+          // COLLAPSED (from where it will glide to the front when unfurl starts).
+          if (phase === 1) return { texts: ['', '', COLLAPSED], held: true, dim: true, settled: false, cur: 2, curIdx: COLLAPSED.length };
+          if (phase === 2) return { texts: ['', '', COLLAPSED], held: true, dim: true, settled: false, cur: 2, curIdx: COLLAPSED.length };
+          if (phase === 3) {
+            // Unfurl: type "while(task) " letter-by-letter in FRONT of the
+            // already-drawn "{ explore → act → verify }". The line is left-
+            // anchored, so each new prefix char pushes COLLAPSED rightward — a
+            // continuous shift, not a jump. Small lead-in (0.25s) so the prefix
+            // starts as the wings open, then a calm ~1.5s reveal (ease-out on
+            // the fraction so it decelerates into place), then the completed
+            // FINAL line holds through the rest of unfurl before settling.
+            const kRaw = clamp01((t - 0.25) / 1.5);
+            const k = 1 - (1 - kRaw) * (1 - kRaw);   // ease-out quad
+            const n = typed(PREFIX, k);
+            const done = kRaw >= 1;
+            const settled = t >= 2.89;
+            // Pen rides the END of the grown prefix (the current insertion point,
+            // just before "{"). At t=0 the prefix is empty → curIdx=0 = the
+            // FRONT: the cursor glides from the far-right "}" (where the prior
+            // phase left it) to the front during the 0.25s text hold, arriving
+            // before the first "w" — the reach-then-write beat. As the prefix
+            // grows, the pen advances with it, pushing COLLAPSED right.
+            const curIdx = Math.round(k * PREFIX.length);
+            return { texts: ['', '', n + COLLAPSED], held: !done, dim: !done, settled, cur: 2, curIdx };
+          }
+          // Rest: full line; the pen has finished at the end of FINAL.
+          return { texts: ['', '', FINAL], held: false, dim: false, settled: false, cur: 2, curIdx: FINAL.length };
+        }
+
+        let lastKey = '';
+        function applyCode() {
+          if (!choreoOn) {
+            if (lastKey !== 'off') {
+              lastKey = 'off';
+              slots[0].textContent = ''; slots[1].textContent = ''; slots[2].textContent = FINAL;
+              code.dataset.phase = 'rest';
+              code.classList.remove('is-held', 'is-dim', 'is-settled');
+            }
+            // Cursor is a static child of slot 2 now (no relocation): just park
+            // the pen at the end of the finished line.
+            setCursorIdx(FINAL.length);
+            return;
+          }
+          const { phase, tPhase } = hero.phaseInfo();
+          const s = codeState(phase, tPhase);
+          // Drive the cursor EVERY frame — its target (curIdx, the current
+          // insertion point) moves continuously, unlike the TEXT, which we still
+          // dedup by key so it isn't rewritten each frame. setCursorIdx only
+          // touches the DOM when the rounded px changes, so it won't restart the
+          // 0.9s CSS glide midway.
+          setCursorIdx(s.curIdx);
+          const key = phase + '|' + s.texts.join(' ') + '|' + s.held + s.dim + s.settled + s.cur;
+          if (key === lastKey) return;
+          lastKey = key;
+          for (let i = 0; i < 3; i++) {
+            if (slots[i].textContent !== s.texts[i]) slots[i].textContent = s.texts[i];
+          }
+          code.dataset.phase = PHASE_NAMES[phase];
+          code.classList.toggle('is-held', s.held);
+          code.classList.toggle('is-dim', s.dim);
+          code.classList.toggle('is-settled', s.settled);
+        }
+        (function codeLoop() { applyCode(); syncMarkCursor(); requestAnimationFrame(codeLoop); })();
+      }
+    }
   </script>
 </body>
 </html>
