@@ -1511,7 +1511,7 @@ p:last-child {
 }
 
 /* ========================================
-   Living Tabletop: the breathing mark
+   The breathing mark
    ======================================== */
 
 /* Before js/plepic-mark.js upgrades it, the host renders the locked SVG as it is */
@@ -1525,7 +1525,7 @@ plepic-mark > svg {
   height: auto;
 }
 
-/* The host widths the design system names; the set glyph is on the Card */
+/* The host widths the design system names; the set glyph is on the author page */
 .mark-display { width: 300px; max-width: 100%; }
 .mark-art { width: 120px; }
 .mark-nav { width: 30px; }
