@@ -73,7 +73,7 @@
       head.classList.toggle('is-on', current !== null);
       if (current && num.textContent !== current.dataset.chapter) {
         num.textContent = current.dataset.chapter;
-        title.textContent = current.querySelector('h2').textContent;
+        title.textContent = (current.querySelector('h2') || current.querySelector('.chapter-num .label')).textContent;
       }
     };
     addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
