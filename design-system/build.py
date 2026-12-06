@@ -192,14 +192,23 @@ def style(name, size, lh, weight, sample, usage, ls=None):
     return s
 
 
-HERO_H1 = rule(".hero h1", "font-size")
+# The homepage title is the Book's .tp-title in index.html; from 901px it is min(vw, rem), shown at the rem cap.
+HERO_TITLE = re.search(r"\.hero \.tp-title \{([^}]*)\}", INDEX).group(1)
+HERO_SIZE = re.search(r"\.hero \.tp-title \{ font-size: (min\([^,]+,\s*([^)]+)\)); \}", INDEX)
+
+
+def title_prop(prop):
+    return re.search(r"(?:^|[;\s])" + prop + r":\s*([^;]+);", HERO_TITLE).group(1).strip()
+
+
 TYPE = {
     "fonts": FONTS,
     "families": {"display": VALUE["font-display"], "body": VALUE["font-body"], "mono": VALUE["font-mono"]},
     "groups": [
         {"name": "Display", "family": "display", "note": "Bitter carries every heading, always ink.", "styles": [
-            style("display-hero", HERO_H1, rule(".hero h1", "line-height"), HEADING_W,
-                  "We Make Engineers Agentic", "The hero headline only.", rule(".hero h1", "letter-spacing")),
+            style("display-hero", HERO_SIZE.group(2), title_prop("line-height"), HEADING_W,
+                  "We Make Engineers Agentic", "The hero headline only. %s from 901px; shown at its cap." % HERO_SIZE.group(1),
+                  title_prop("letter-spacing")),
             style("display-h1", rule("h1", "font-size"), HEADING_LH, HEADING_W,
                   "Agentic Engineering & Claude Code", "An interior page's h1. Never the hero ramp.", HEADING_LS),
             style("heading-h2", VALUE["fs-h2"], HEADING_LH, HEADING_W,

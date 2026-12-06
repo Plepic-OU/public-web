@@ -1365,7 +1365,7 @@ if len(HERO_CTA) != 2:
 hero_css = """    .hgrid { display: grid; grid-template-columns: 1.4fr 0.6fr; gap: 2rem;
              align-items: end; padding: 26px 0 10px; }
     .htext { max-width: 50rem; }
-    .hh1 { font-family: var(--font-display); font-weight: 700; font-size: 4.8rem;
+    .hh1 { font-family: var(--font-display); font-weight: 700; font-size: 5rem;
            line-height: 0.92; letter-spacing: -0.03em; margin: 0 0 2rem;
            color: var(--text); }
     .hh1 .highlight { color: var(--green-brand); }
