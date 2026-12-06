@@ -165,83 +165,49 @@
 
   <main id="main">
 
-    <!-- Hero -->
-    <section class="training-hero title-page">
+    <!-- Hero: the same title page with a frontispiece as /training/. -->
+    <section class="training-hero title-page frontispiece">
       <div class="book-grid">
         <p class="tp-series hero-entrance hero-entrance-1">
           <span>Kuue nädalaga agendijuhiks &middot; järgmine lend algab 15.&nbsp;jaanuaril</span>
         </p>
 
         <h1 class="hero-entrance hero-entrance-2">Agentne arendus ja <span class="highlight">Claude&nbsp;Code</span></h1>
-        <p class="training-hero-subtitle hero-entrance hero-entrance-2">Enamik arendajaid kasutab juba AI-agente. Agentne arendus on töömeetod, mis muudab agentide töö usaldusväärseks: selged spetsifikatsioonid, piirangud, automaatsed kontrollid ja paralleelselt töötavad agendid. Ehitate esimesest päevast peale oma koodibaasis, nii et õpitu rakendub juba koolituse ajal.</p>
 
-        <!-- Same figure as /training/: the panel comes FIRST in the DOM and CSS
-             `order` restores the visual order. Do not reorder this markup. -->
-        <div class="hero-figure">
-          <div class="hero-panel">
-            <div class="hero-panel-inner">
+        <div class="fp-text">
+          <p class="fp-lede hero-entrance hero-entrance-2">Enamik arendajaid kasutab juba AI-agente. Agentne arendus on töömeetod, mis muudab agentide töö usaldusväärseks: selged spetsifikatsioonid, piirangud, automaatsed kontrollid ja paralleelselt töötavad agendid. Ehitate esimesest päevast peale oma koodibaasis, nii et õpitu rakendub juba koolituse ajal.</p>
 
-              <div class="hero-panel-group">
-                <p class="hero-panel-label">Formaat</p>
-                <div class="hero-stats">
-                  <div class="hero-stat">
-                    <div class="hero-stat-value">6</div>
-                    <div class="hero-stat-label">Nädalat / reedet</div>
-                  </div>
-                  <div class="hero-stat">
-                    <div class="hero-stat-value">37,5</div>
-                    <div class="hero-stat-label">Tundi</div>
-                  </div>
-                  <div class="hero-stat">
-                    <div class="hero-stat-value">~20</div>
-                    <div class="hero-stat-label">Osalejat</div>
-                  </div>
-                  <div class="hero-stat">
-                    <div class="hero-stat-value">2+</div>
-                    <div class="hero-stat-label">Aastat tarkvaratiimis</div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="hero-panel-group">
-                <p class="hero-panel-label">Tulemused</p>
-                <div class="hero-stats">
-                  <div class="hero-stat">
-                    <div class="hero-stat-value">350+</div>
-                    <div class="hero-stat-label">Koolitatud inseneri</div>
-                  </div>
-                  <div class="hero-stat">
-                    <div class="hero-stat-value">8,1/10</div>
-                    <div class="hero-stat-label">Osalejate hinnang</div>
-                  </div>
-                  <div class="hero-stat">
-                    <div class="hero-stat-value">4,7&times;</div>
-                    <div class="hero-stat-label">Töö kiirenemine (mediaan)</div>
-                  </div>
-                </div>
-              </div>
-
-            </div>
+          <div class="btn-group hero-entrance hero-entrance-4">
+            <a href="https://calendar.app.google/h5sq5y19e8a11GRQ7" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
+              Räägi Kaidoga
+            </a>
           </div>
 
-          <div class="hero-figure-frame">
-            <div class="hero-figure-inner">
-              <picture>
-                <source srcset="../images/agentic-harness-800.webp 800w, ../images/agentic-harness.webp 1600w" sizes="(max-width: 767px) 100vw, 1054px" type="image/webp">
-                <img src="../images/agentic-harness.webp" alt="Arendaja töötab arvuti taga, teda ümbritseb roheline kristalne võrgustik" width="1600" height="893">
-              </picture>
+          <!-- 4,7x must never appear bare; this sentence is its qualifier. -->
+          <p class="hero-qualifier">Lõpetajate enda hinnangul kiirenes töö lõpuprojektis mediaanina 4,7×.</p>
+        </div>
+
+        <div class="fp-plate">
+          <picture>
+            <source srcset="../images/agentic-harness-800.webp 800w, ../images/agentic-harness.webp 1600w" sizes="(max-width: 900px) 92vw, 54vw" type="image/webp">
+            <img src="../images/agentic-harness.webp" alt="Arendaja töötab arvuti taga, teda ümbritseb roheline kristalne võrgustik" width="1600" height="893" fetchpriority="high">
+          </picture>
+          <div class="fp-facts">
+            <div class="fp-group">
+              <p class="fp-head">Formaat</p>
+              <div class="fp-row"><span class="fp-value">6</span><span class="fp-label">Nädalat / reedet</span></div>
+              <div class="fp-row"><span class="fp-value">37,5</span><span class="fp-label">Tundi</span></div>
+              <div class="fp-row"><span class="fp-value">~20</span><span class="fp-label">Osalejat</span></div>
+              <div class="fp-row"><span class="fp-value">2+</span><span class="fp-label">Aastat tarkvaratiimis</span></div>
+            </div>
+            <div class="fp-group">
+              <p class="fp-head">Tulemused</p>
+              <div class="fp-row"><span class="fp-value">350+</span><span class="fp-label">Koolitatud inseneri</span></div>
+              <div class="fp-row"><span class="fp-value">8,1/10</span><span class="fp-label">Osalejate hinnang</span></div>
+              <div class="fp-row"><span class="fp-value">4,7&times;</span><span class="fp-label">Töö kiirenemine (mediaan)</span></div>
             </div>
           </div>
         </div>
-
-        <div class="btn-group hero-entrance hero-entrance-4">
-          <a href="https://calendar.app.google/h5sq5y19e8a11GRQ7" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
-            Räägi Kaidoga
-          </a>
-        </div>
-
-        <!-- 5x must never appear bare; this sentence is its qualifier. -->
-        <p class="hero-qualifier mt-md">Lõpetajate enda hinnangul kiirenes töö lõpuprojektis mediaanina 4,7×.</p>
 
       </div>
     </section>

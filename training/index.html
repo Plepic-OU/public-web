@@ -159,90 +159,55 @@
 
   <main id="main">
 
-    <!-- Training Hero -->
-    <section class="training-hero title-page">
+    <!-- Training Hero: a title page with a frontispiece. On phones the plate
+         moves above the opening matter, so the picture and its facts open the
+         page with the title. -->
+    <section class="training-hero title-page frontispiece">
       <div class="book-grid">
         <p class="tp-series hero-entrance hero-entrance-1">
           <span>Every cohort so far sold out &middot; next starts 15&nbsp;January</span>
         </p>
 
         <h1 class="hero-entrance hero-entrance-2">Agentic Engineering &amp; <span class="highlight">Claude&nbsp;Code</span></h1>
-        <p class="training-hero-subtitle hero-entrance hero-entrance-2">Most developers already use agents. Agentic engineering is the method around them: specs, guardrails, verification gates, and parallel agents. In six weeks you build it into how your team works.</p>
 
-        <!-- Hero figure. The panel comes FIRST in the DOM so the reading order
-             is data, then artwork. CSS `order` restores the visual order: the
-             picture sits above the panel on tablets and between its two halves
-             on phones. Do not reorder this markup to match what you see. -->
-        <div class="hero-figure">
-          <!-- One panel on the image's cream margin: what the course is, then
-               what the course did. Both halves use the same row grammar, so
-               they read as one component. -->
-          <div class="hero-panel">
-            <div class="hero-panel-inner">
+        <div class="fp-text">
+          <p class="fp-lede hero-entrance hero-entrance-2">Most developers already use agents. Agentic engineering is the method around them: specs, guardrails, verification gates, and parallel agents. In six weeks you build it into how your team works.</p>
 
-              <div class="hero-panel-group">
-                <p class="hero-panel-label">Format</p>
-                <div class="hero-stats">
-                  <div class="hero-stat">
-                    <div class="hero-stat-value">6</div>
-                    <div class="hero-stat-label">Weeks / Fridays</div>
-                  </div>
-                  <div class="hero-stat">
-                    <div class="hero-stat-value">37.5</div>
-                    <div class="hero-stat-label">Hours</div>
-                  </div>
-                  <div class="hero-stat">
-                    <div class="hero-stat-value">~20</div>
-                    <div class="hero-stat-label">Participants</div>
-                  </div>
-                  <div class="hero-stat">
-                    <div class="hero-stat-value">2+</div>
-                    <div class="hero-stat-label">Yrs in software</div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="hero-panel-group">
-                <p class="hero-panel-label">Results</p>
-                <div class="hero-stats">
-                  <div class="hero-stat">
-                    <div class="hero-stat-value">350+</div>
-                    <div class="hero-stat-label">Engineers trained</div>
-                  </div>
-                  <div class="hero-stat">
-                    <div class="hero-stat-value">8.1/10</div>
-                    <div class="hero-stat-label">Course rating</div>
-                  </div>
-                  <div class="hero-stat">
-                    <div class="hero-stat-value">4.7&times;</div>
-                    <div class="hero-stat-label">Median speedup</div>
-                  </div>
-                </div>
-              </div>
-
-            </div>
+          <div class="btn-group hero-entrance hero-entrance-4">
+            <a href="https://calendar.app.google/h5sq5y19e8a11GRQ7" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
+              Talk to Kaido
+            </a>
           </div>
 
-          <div class="hero-figure-frame">
-            <div class="hero-figure-inner">
-              <picture>
-                <source srcset="../images/agentic-harness-800.webp 800w, ../images/agentic-harness.webp 1600w" sizes="(max-width: 767px) 100vw, 1054px" type="image/webp">
-                <img src="../images/agentic-harness.webp" alt="Developer using Claude Code inside a green crystalline agentic harness" width="1600" height="893">
-              </picture>
+          <!-- This line does the work no data label has room for: it attributes
+               the speedup to the graduates. The figure must never appear bare,
+               and this sentence is its qualifier. -->
+          <p class="hero-qualifier">Graduates self-report a median 4.7&times; speedup on their capstone project.</p>
+        </div>
+
+        <!-- The picture was painted with a calm cream ground on its left for
+             these facts: what the course is, then what the course did. -->
+        <div class="fp-plate">
+          <picture>
+            <source srcset="../images/agentic-harness-800.webp 800w, ../images/agentic-harness.webp 1600w" sizes="(max-width: 900px) 92vw, 54vw" type="image/webp">
+            <img src="../images/agentic-harness.webp" alt="Developer using Claude Code inside a green crystalline agentic harness" width="1600" height="893" fetchpriority="high">
+          </picture>
+          <div class="fp-facts">
+            <div class="fp-group">
+              <p class="fp-head">Format</p>
+              <div class="fp-row"><span class="fp-value">6</span><span class="fp-label">Weeks / Fridays</span></div>
+              <div class="fp-row"><span class="fp-value">37.5</span><span class="fp-label">Hours</span></div>
+              <div class="fp-row"><span class="fp-value">~20</span><span class="fp-label">Participants</span></div>
+              <div class="fp-row"><span class="fp-value">2+</span><span class="fp-label">Yrs in software</span></div>
+            </div>
+            <div class="fp-group">
+              <p class="fp-head">Results</p>
+              <div class="fp-row"><span class="fp-value">350+</span><span class="fp-label">Engineers trained</span></div>
+              <div class="fp-row"><span class="fp-value">8.1/10</span><span class="fp-label">Course rating</span></div>
+              <div class="fp-row"><span class="fp-value">4.7&times;</span><span class="fp-label">Median speedup</span></div>
             </div>
           </div>
         </div>
-
-        <div class="btn-group hero-entrance hero-entrance-4">
-          <a href="https://calendar.app.google/h5sq5y19e8a11GRQ7" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
-            Talk to Kaido
-          </a>
-        </div>
-
-        <!-- This line does the work no data label has room for: it attributes
-             the speedup to the graduates. The figure must never appear bare,
-             and this sentence is its qualifier. -->
-        <p class="hero-qualifier mt-md">Graduates self-report a median 4.7&times; speedup on their capstone project.</p>
 
       </div>
     </section>

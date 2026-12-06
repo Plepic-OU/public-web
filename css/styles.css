@@ -3343,241 +3343,6 @@ plepic-mark > svg {
   }
 }
 
-/* ========================================
-   Training Page — Hero
-   ======================================== */
-
-.training-hero-subtitle {
-  max-width: 40rem;
-  margin: 0 0 2.5rem;
-  font-size: var(--fs-body-lg);
-  line-height: 1.7;
-  color: var(--text-2);
-}
-
-/* Training hero figure: artwork plus the data panel it was composed to carry.
-   images/agentic-harness is 1600 x 893 and the drawn subject starts no further
-   left than x = 656, so the left 41 of 100 of the image is clear cream ground.
-   The panel's right edge sits at 19rem and has to stay inside 31 of 100 of
-   the figure, so the figure runs the full measure of the type area: capped
-   narrower, the clearance the panel was measured against does not exist. */
-.hero-figure {
-  max-width: none;
-  margin: 0 0 var(--space-2xl);
-  position: relative;
-}
-
-.hero-figure-frame {
-  border-radius: 16px;
-  overflow: hidden;
-  border: 1px solid var(--border);
-}
-
-.hero-figure-inner img {
-  width: 100%;
-  display: block;
-}
-
-/* The row group: no container, a hairline between rows, each figure and its
-   label on one baseline. .hero-panel is the only thing that mounts it and
-   resets the placement below, so tune the overlay's position on the panel. */
-.hero-stats {
-  position: absolute;
-  left: var(--space-lg);
-  top: 50%;
-  transform: translateY(-50%);
-  display: flex;
-  flex-direction: column;
-  max-width: 230px;
-  z-index: 3;
-}
-
-.hero-stat {
-  display: flex;
-  align-items: baseline;
-  gap: var(--space-md);
-  padding: var(--space-md) 0;
-  border-bottom: 1px solid rgba(28, 28, 26, 0.12);
-}
-
-.hero-stat:last-child {
-  border-bottom: 0;
-}
-
-.hero-stat-value {
-  font-family: var(--font-display);
-  font-size: 1.9rem;
-  font-weight: 700;
-  color: var(--green-dark);
-  line-height: 0.9;
-  min-width: 2.2ch;
-}
-
-.hero-stat-label {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  line-height: normal;
-  color: var(--text-2);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-weight: 600;
-}
-
-/* The hero panel: one component, two headed halves, standing on the image's
-   cream margin. Vertical is the binding constraint, not horizontal: the panel
-   must clear the figure's top and bottom. That budget exists only because every
-   row keeps its figure and its label on one baseline, which is what .hero-stat
-   already does; do not stack them here to buy width. */
-.hero-panel {
-  position: absolute;
-  left: var(--space-lg);
-  top: 0;
-  bottom: 0;
-  z-index: 3;
-  width: 17.5rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-/* One continuous hairline binds the two halves into one component. It hugs the
-   content, not the figure, so it never runs on past the last row. */
-.hero-panel-inner {
-  padding-left: var(--space-md);
-  border-left: 1px solid rgba(28, 28, 26, 0.22);
-}
-
-/* The separator between the halves is space, never a box and never a second
-   rule. */
-.hero-panel-group + .hero-panel-group {
-  margin-top: var(--space-xl);
-}
-
-/* A section head must outrank the rows it heads, so 0.875rem against the
-   0.75rem row label. Weight stops at 700 because the JetBrains Mono file is a
-   400 to 700 variable face and 800 would be synthesised. Ink, not green: green
-   is the payload, ink is the structure. The rule goes under the label, never
-   above it, or the first head draws the top edge of a card and the one panel
-   fractures into two widgets. */
-.hero-panel-label {
-  font-family: var(--font-mono);
-  font-size: 0.875rem;
-  line-height: normal;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
-  color: var(--text);
-  padding-bottom: var(--space-xs);
-  border-bottom: 1px solid rgba(28, 28, 26, 0.22);
-  margin-bottom: var(--space-sm);
-}
-
-/* Both halves keep the page's own row grammar. Only the positioning moves to
-   the panel and the row padding tightens, which is what buys the 112px the
-   second half needed. */
-.hero-panel .hero-stats {
-  position: static;
-  transform: none;
-  max-width: none;
-}
-
-.hero-panel .hero-stat {
-  padding: var(--space-sm) 0;
-}
-
-/* 3.8ch aligns the label column for every figure of four characters or fewer.
-   8.7/10 runs one character past it: one ragged row in seven is the price of
-   keeping the published rating token whole. */
-.hero-panel .hero-stat-value {
-  min-width: 3.8ch;
-}
-
-/* The panel leaves the image once its 19rem right edge would cross 31 of 100
-   of the figure, which happens below a 1045px viewport. It drops under the
-   picture as two columns rather than shrinking any data point. .hero-figure
-   becomes a flex column here only so `order` can put the picture back on top:
-   the panel is FIRST in the DOM, so a screen reader meets the data before the
-   artwork at every width. */
-@media (max-width: 1050px) {
-  .hero-figure {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .hero-figure-frame {
-    order: 1;
-  }
-
-  .hero-panel {
-    order: 2;
-    position: static;
-    display: block;
-    width: auto;
-    margin-top: var(--space-lg);
-  }
-
-  .hero-panel-inner {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-2xl);
-    padding-left: 0;
-    padding-top: var(--space-lg);
-    border-left: 0;
-    border-top: 1px solid rgba(28, 28, 26, 0.22);
-  }
-
-  .hero-panel-group + .hero-panel-group {
-    margin-top: 0;
-  }
-}
-
-/* Phones: the panel opens around the picture. FORMAT above it, RESULTS below
-   it and immediately before the CTA, where a claim like 8.7/10 buys the most.
-   Rows stay one per line because two columns were measured and do not fit: the
-   widest row label sets 138.72px on its own and a 320px viewport offers 132px
-   per cell at zero gap, so a second column can only be bought by wrapping the
-   label or shrinking the type, and both are barred.
-   This block MUST follow the 1050px block. `display: contents` and the frame's
-   order each meet a rule of equal specificity there, so source order decides. */
-@media (max-width: 620px) {
-  .hero-figure {
-    gap: var(--space-md);
-  }
-
-  /* `display: contents` drops the two wrapper boxes but keeps the elements in
-     the tree, so every .hero-panel-scoped rule still matches and the markup is
-     identical at every width. It also drops the ruled top edge the 1050px block
-     puts on .hero-panel-inner, which is right: each band now carries its own
-     head and its own rule. */
-  .hero-panel,
-  .hero-panel-inner {
-    display: contents;
-  }
-
-  .hero-panel-group:first-child { order: 1; }
-  .hero-figure-frame { order: 2; }
-  .hero-panel-group:last-child { order: 3; }
-
-  /* The left margin exists to carry the data points. Here it carries none, so
-     it loses its reason before it loses any pixels. The crop is a ratio, not a
-     pixel value, so no drawn element is touched at any phone width: the first
-     drawn column is x = 656 of 1600 and 3/2 cover cuts at x = 261, leaving
-     395px of source cream standing. object-position pins the right edge so the
-     crop can only ever eat cream. Delete this rule to restore 16:9 exactly. */
-  .hero-figure-inner img {
-    aspect-ratio: 3 / 2;
-    object-fit: cover;
-    object-position: right center;
-  }
-
-  /* With the vertical spine gone each band needs its own bottom edge, or it
-     frays into the picture. Head, rule, rows, rule: the same shape twice,
-     mirrored around the picture. */
-  .hero-panel .hero-stat:last-child {
-    border-bottom: 1px solid rgba(28, 28, 26, 0.12);
-  }
-}
-
 .social-proof-line {
   display: flex;
   align-items: center;
@@ -4837,52 +4602,6 @@ plepic-mark > svg {
     order: -1;
     transform: none;
   }
-
-  .hero-stats {
-    position: static;
-    transform: none;
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: var(--space-lg);
-    margin-top: var(--space-lg);
-    max-width: none;
-  }
-
-  .hero-stat {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    border-bottom: 0;
-    padding: 0;
-    gap: var(--space-xs);
-  }
-
-  .hero-stat-value {
-    font-size: 1.5rem;
-  }
-
-  /* .hero-stats and .hero-stat above are the retired four-cell overlay's phone
-     answer, a centred wrapping row of cells; the panel keeps one row per line
-     at every width, so the two rules below supersede them for it. Keep
-     .hero-stat-value: nothing panel-scoped sets font-size, so that rule is what
-     renders the panel's figures at 1.5rem on phones. Row padding is not
-     restated here; .hero-panel .hero-stat already outranks .hero-stat. */
-  .hero-panel .hero-stats {
-    flex-direction: column;
-    flex-wrap: nowrap;
-    justify-content: flex-start;
-    gap: 0;
-    margin-top: 0;
-  }
-
-  .hero-panel .hero-stat {
-    flex-direction: row;
-    align-items: baseline;
-    text-align: left;
-    gap: var(--space-md);
-    border-bottom: 1px solid rgba(28, 28, 26, 0.12);
-  }
 }
 
 /* Tablet: hero stacks at 900px */
@@ -4935,18 +4654,6 @@ plepic-mark > svg {
   .team-grid > .tt-seat:nth-child(3n + 1):nth-last-child(2),
   .team-grid > .tt-seat:nth-child(3n + 1):last-child {
     grid-column: auto;
-  }
-
-  .hero-stats {
-    left: var(--space-md);
-  }
-
-  .hero-stat {
-    padding: var(--space-sm) 0;
-  }
-
-  .hero-stat-value {
-    font-size: 1.5rem;
   }
 }
 
@@ -5509,6 +5216,144 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
   width: 2.5rem;
   border-top: var(--rule);
   transform: translateY(-0.3em);
+}
+
+/* ── A title page with a frontispiece ─────────────────────────── */
+/* The series line and the title, then the opening matter (.fp-text) beside a
+   plate whose picture carries a facts block on its calm ground. The plate's
+   row is what the first viewport leaves under the title, so the title, the
+   picture and the facts open the page together; below 901px the plate moves
+   above the opening matter. */
+.title-page.frontispiece { padding-top: var(--header-height); }
+.frontispiece .book-grid { padding-block: 1.5rem 0; }
+.frontispiece h1 { margin-bottom: 1.5rem; }
+
+.fp-plate {
+  grid-row: 3;
+  position: relative;
+  margin: 0 0 1.75rem;
+}
+.fp-plate img {
+  width: 100%;
+  object-fit: cover;
+  object-position: right center;
+}
+.fp-text { grid-row: 4; }
+.fp-lede {
+  max-width: 34rem;
+  margin: 0 0 1.75rem;
+  font-size: 1.15rem;
+  line-height: 1.55;
+  color: var(--text-2);
+  text-wrap: pretty;
+}
+.fp-text .hero-qualifier { margin-top: 0.85rem; }
+
+/* The facts: headed groups of rows, each figure and its label on one baseline. */
+.fp-group + .fp-group { margin-top: 0.9rem; }
+.fp-head {
+  margin: 0 0 0.15rem;
+  padding-bottom: 0.2rem;
+  border-bottom: 1px solid rgba(28, 28, 26, 0.22);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: normal;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+.fp-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.22rem 0;
+  border-bottom: 1px solid rgba(28, 28, 26, 0.12);
+}
+.fp-row:last-child { border-bottom: 0; }
+.fp-value {
+  flex: none;
+  min-width: 3.8ch;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 0.95;
+  color: var(--green-dark);
+}
+.fp-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+
+/* Phones: the groups stand side by side under the picture, figure above label. */
+@media (max-width: 620px) {
+  .fp-plate img { aspect-ratio: 3 / 2; }
+  .fp-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+  }
+  .fp-group + .fp-group { margin-top: 0; }
+  .fp-row { flex-direction: column; align-items: start; gap: 0.2rem; }
+}
+
+/* Tablets and up: the facts stand on the picture's calm left ground, which
+   the painting keeps clear to 37.5 of 100 of its width. */
+@media (min-width: 621px) {
+  .fp-plate { aspect-ratio: 1600 / 893; }
+  .fp-plate picture,
+  .fp-plate img { position: absolute; inset: 0; height: 100%; }
+  .fp-facts {
+    position: absolute;
+    top: 50%;
+    left: 3%;
+    max-width: 36.5%;
+    padding-left: 0.9rem;
+    border-left: 1px solid rgba(28, 28, 26, 0.22);
+    transform: translateY(-50%);
+  }
+}
+
+/* From 1024px the opening matter and the plate share a row. The row grows
+   into the first viewport up to the plate's cap, the height at which the
+   plate still clears the text column; whatever is left centres the page. A
+   longer text column may outgrow the row, never the plate past its cap. */
+@media (min-width: 1024px) {
+  .title-page.frontispiece { container-type: inline-size; }
+  .frontispiece .book-grid {
+    min-height: calc(100svh - var(--header-height));
+    grid-template-rows: auto auto minmax(min-content, calc((100cqi - 2 * var(--pm)) * 0.365));
+    align-content: center;
+    padding-block: 2rem 1.75rem;
+  }
+  .fp-text {
+    grid-column: 1 / 5;
+    grid-row: 3;
+    align-self: start;
+  }
+  .fp-plate {
+    grid-column: 5 / -1;
+    justify-self: end;
+    align-self: start;
+    height: min(100%, calc((100cqi - 2 * var(--pm)) * 0.365));
+    margin: 0;
+  }
+}
+
+/* With the fluid root the text column takes five columns, the plate seven. */
+@media (min-width: 1101px) {
+  .frontispiece .book-grid { grid-template-rows: auto auto minmax(min-content, calc((100cqi - 2 * var(--pm)) * 0.325)); }
+  .fp-text { grid-column: 1 / 6; }
+  .fp-plate {
+    grid-column: 6 / -1;
+    height: min(100%, calc((100cqi - 2 * var(--pm)) * 0.325));
+  }
 }
 
 /* ── Chapters ─────────────────────────────────────────────────── */
