@@ -2796,7 +2796,7 @@ plepic-mark > svg {
    so its italic face is not fetched with the first screen's fonts. */
 .colophon {
   content-visibility: auto;
-  contain-intrinsic-size: auto 1.3em;
+  contain-intrinsic-size: auto 1.5em;
   margin: 0.35rem 0 0;
   font-family: var(--font-display);
   font-style: italic;
