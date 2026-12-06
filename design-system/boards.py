@@ -1425,9 +1425,9 @@ _FP_WIDE = re.search(r"@media \(min-width: (\d+px)\) \{\n  \.title-page\.frontis
                      r"  \.frontispiece \.book-grid \{\n    position: relative;\n    min-height: ([^;]+);\n"
                      r"    grid-template-rows: auto auto minmax\(min-content, 1fr\);[\s\S]*?"
                      r"  \.fp-text \{\n    grid-column: 1 / 5;\n    grid-row: 3;\n    min-height: ([^;]+);[\s\S]*?"
-                     r"    height: min\(100%, calc\(\(100cqi - 2 \* var\(--pm\)\) \* ([0-9.]+)\)\);", CSS)
+                     r"    height: min\(100%, calc\(\(100cqi - 2 \* var\(--pm\)\) \* ([0-9.]+)\), max\(", CSS)
 _FP_FLUID = re.search(r"@media \(min-width: (\d+px)\) \{\n  \.fp-text \{ grid-column: 1 / 6; \}\n  \.fp-plate \{\n"
-                      r"    grid-column: 6 / -1;\n    height: min\(100%, calc\(\(100cqi - 2 \* var\(--pm\)\) \* ([0-9.]+)\)\);", CSS)
+                      r"    grid-column: 6 / -1;\n    height: min\(100%, calc\(\(100cqi - 2 \* var\(--pm\)\) \* ([0-9.]+)\), max\(", CSS)
 _FP_PHONE = re.search(r"@media \(max-width: (\d+px)\) \{\n  \.fp-plate img \{ aspect-ratio: ([0-9 /]+); \}", CSS)
 _FP_FACTS = re.search(r"\.fp-facts \{\n    position: absolute;\n    top: 50%;\n    left: ([0-9.]+%);\n    max-width: ([0-9.]+%);", CSS)
 if not (_FP_WIDE and _FP_FLUID and _FP_PHONE and _FP_FACTS):
@@ -1560,8 +1560,8 @@ hero_body = """  <div class="board">
     </div>
     <div class="anno"><b>markup</b><span>Add .frontispiece to the title page. The opening matter goes in .fp-text (.fp-lede, the buttons, the qualifier); the picture and its facts go in .fp-plate. The facts are .fp-group blocks of one .fp-head and .fp-row lines, each an .fp-value and an .fp-label. A new page needs no new CSS if its picture keeps the contract below.</span></div>
     <div class="anno"><b>the picture</b><span>Landscape, no wider than 16:9, with calm ground over the left 40 of 100 of its width and the subject to its right. Its width and height attributes set the plate's ratio. A picture that breaks the contract breaks the facts' ground or the text column's clearance.</span></div>
-    <div class="anno"><b>first viewport</b><span>From %s the title page is at least %s tall, and the plate's row is what the series line and the title leave of it. The plate stands in that row out of flow and fills it up to a cap, the height at which it still clears the text: %s of the type area's width from %s, with the text in five columns and the plate in seven; %s below that, with four and eight. The row never drops under %s, the height the facts need, so on a window too short for that the page runs past the fold.</span></div>
-    <div class="anno"><b>picture</b><span>The plate keeps the picture's own ratio and clips nothing on desktop. Below %s it moves above the opening matter at the full measure; at %s and under it crops to %s from the left, so only the calm ground goes.</span></div>
+    <div class="anno"><b>first viewport</b><span>From %s the title page is at least %s tall, and the plate's row is what the series line and the title leave of it. The plate stands in that row out of flow and fills it up to a cap, the lower of what the window's height leaves and the height at which it still clears the text: %s of the type area's width from %s, with the text in five columns and the plate in seven; %s below that, with four and eight. The row never drops under %s, the height the facts need, so on a window too short for that the page runs past the fold.</span></div>
+    <div class="anno"><b>picture</b><span>The plate keeps the picture's own ratio and clips nothing on desktop. Below %s it moves above the opening matter and, on a short window, gives up height at its own ratio and stands at the right; at %s and under it crops to %s from the left, so only the calm ground goes.</span></div>
     <div class="anno"><b>facts</b><span>They stand on the picture's calm ground, %s in from its left edge and at most %s of its width, on a hairline spine. Figures %s in Bitter, green-dark; labels %s in mono caps, ink quieter. At %s and under they leave the picture and stand under it in two columns, figure above label.</span></div>
 
     <hr class="rule">
