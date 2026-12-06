@@ -97,7 +97,7 @@
     .mw-notice { display: none; position: absolute; left: var(--sl); bottom: 3rem; max-width: 24rem; margin: 0; padding: 0 0.4rem; font: 400 0.8rem/1.45 var(--font-body); color: var(--text-2); background: rgb(from var(--bg) r g b / 0.88); }
     .mw-stage.is-static .mw-notice-static { display: block; }
     @media (prefers-reduced-motion: reduce) { .mw-stage:not(.is-static) .mw-notice-motion { display: block; } }
-    .mw-stage { --mw-water: #2a6fb0; --mw-water-light: #3f8fdb; --mw-water-deep: #1c4f82; --sl: var(--space-xl); --story: calc(var(--sl) + clamp(19rem, 26cqi, 25rem)); --cw: calc(100cqi - var(--story)); position: relative; container-type: size; height: clamp(38.75rem, calc(100svh - var(--header-height)), 56.25rem); overflow: hidden; background: var(--bg); }
+    .mw-stage { --mw-water: #2a6fb0; --mw-water-light: #3f8fdb; --mw-water-deep: #1c4f82; --mw-sand: #f1e7cf; --mw-low: #e4dfc2; --mw-mid: #cfcba6; --mw-high: #b8a98c; --mw-sea: #a5d8dc; --sl: var(--space-xl); --story: calc(var(--sl) + clamp(19rem, 26cqi, 25rem)); --cw: calc(100cqi - var(--story)); position: relative; container-type: size; height: clamp(38.75rem, calc(100svh - var(--header-height)), 56.25rem); overflow: hidden; background: var(--bg); }
     .mw-still, .mw-canvas, .mw-labels { position: absolute; top: 0; left: var(--story); width: var(--cw); height: 100cqb; }
     .mw-still img { position: absolute; inset: 0; width: var(--cw); height: 100cqb; }
     .mw-still img { object-fit: contain; }
@@ -116,7 +116,9 @@
     .mw-lb-peak i { display: inline; }
     .mw-lb-village { color: var(--text-2); }
     .mw-lb-res span, .mw-lb-zone span { text-shadow: none; }
-    .mw-lb-res b, .mw-lb-res i, .mw-lb-zone b, .mw-lb-zone i { display: table; margin: 0 auto; padding: 0 4px; background: rgb(from var(--bg) r g b / 0.90); }
+    .mw-lb-res b, .mw-lb-res i, .mw-lb-zone b, .mw-lb-zone i { display: table; margin: 0 auto; padding: 0.05rem 0.45rem; background: rgb(from var(--surface) r g b / 0.94); }
+    .mw-lb-res b, .mw-lb-zone b { border-radius: 0.4rem 0.4rem 0 0; }
+    .mw-lb-res i, .mw-lb-zone i { border-radius: 0.4rem; }
     .mw-lb-res b { color: var(--mw-water-deep); }
     .mw-lb-prev { display: none !important; }
     .mw-lb.is-hot .mw-lb-prev { display: table !important; }
@@ -163,6 +165,12 @@
     .mw-buttons { display: flex; gap: var(--space-xs); }
     .mw-buttons button { font: 500 0.85rem/normal var(--font-body); color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: var(--rounded-sm); padding: 0.4rem 0.7rem; cursor: pointer; transition: background var(--dur-fast) ease, border-color var(--dur-fast) ease; }
     .mw-buttons button:hover { background: var(--green-surface); border-color: var(--green-dark); }
+    .mw-scrollcue { z-index: 2; position: absolute; left: var(--sl); bottom: 3.2rem; display: none; align-items: center; gap: 0.5rem; font: 500 0.95rem/1.4 var(--font-body); color: var(--text-2); text-decoration: none; }
+    .mw-scrollcue:hover { color: var(--text); }
+    .mw-scrollcue svg { animation: mw-cue 0.8s ease-in-out infinite alternate; }
+    @keyframes mw-cue { from { transform: translateY(-0.15rem); } to { transform: translateY(0.2rem); } }
+    @media (min-width: 1101px) { .mw-scrollcue { display: inline-flex; } }
+    @media (prefers-reduced-motion: reduce) { .mw-scrollcue svg { animation: none; } }
     .mw-legend { z-index: 2; position: absolute; left: var(--sl); bottom: var(--space-md); max-width: min(34rem, calc(100cqi - 4rem)); font: 400 0.8rem/1.45 var(--font-body); color: var(--text-2); }
     .mw-legend summary { cursor: pointer; width: fit-content; padding: 0.1rem 0.5rem; font: 400 0.75rem/1.4 var(--font-mono); color: var(--text-2); background: rgb(from var(--bg) r g b / 0.88); }
     .mw-legend ul { list-style: none; margin: var(--space-xs) 0 0; padding: var(--space-sm) var(--space-md); background: var(--bg); border: 1px solid var(--border); border-radius: var(--rounded-sm); }
@@ -320,13 +328,13 @@
       <div class="container">
         <div class="mw-hero-copy">
           <p class="label">An outside engineer&rsquo;s view from public data</p>
-          <h1>Mauritius <span class="highlight">Water Problem</span></h1>
+          <h1>Mauritius Water Problem</h1>
         </div>
       </div>
       <div id="mw-stage" class="mw-stage">
         <picture class="mw-still">
           <source media="(max-width: 1100px)" srcset="/mu/water/still-390.webp" width="780" height="708" data-rest="/mu/water/rest-390.webp">
-          <img src="/mu/water/still-1440.webp" width="1529" height="1229" data-rest="/mu/water/rest-1440.webp" alt="Relief model of Mauritius cut from paper, seen from the south-west under a low sun." fetchpriority="high">
+          <img src="/mu/water/still-1440.webp" width="1529" height="1229" data-rest="/mu/water/rest-1440.webp" alt="Relief model of Mauritius in a stylised map style, seen from the south-west." fetchpriority="high">
         </picture>
         <canvas class="mw-canvas" tabindex="0" role="img" aria-label="Interactive relief model of Mauritius. Drag to turn it, use the buttons to zoom. The zone table below selects each zone."></canvas>
         <div class="mw-labels" aria-hidden="true"></div>
@@ -378,6 +386,7 @@
           </div>
           </div>
         </div>
+        <a class="mw-scrollcue" href="#why"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2v11M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Scroll to read more</a>
         <details class="mw-legend">
           <summary>Legend: measured, computed, illustrative</summary>
           <ul>
@@ -708,7 +717,7 @@
             <p class="panel-header">Computed</p>
             <ul class="mw-list">
               <li>Contour lines from the terrain, every 50 m and every 250 m.</li>
-              <li>Height tint and shading from the terrain.</li>
+              <li>Height tint and shading from the terrain. The colours follow height, not land use, and the lagoon is drawn at a fixed width.</li>
               <li>Supply zones, approximate: no public zone borders exist. See the list below.</li>
               <li>Water flow: each zone emits water in proportion to its daily production, and the share that turns ember equals its 2024 loss rate. Ember means produced, not billed.</li>
               <li>Zone columns: full height is daily production; the ember part is daily production &times; loss rate.</li>
