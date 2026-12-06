@@ -203,7 +203,6 @@
       .running-head { transition: none; }
     }
 
-    /* The Book on this page: the kicker sits under the numeral, notes go to the margin. */
     .mw-section a:not(.btn) { text-decoration: underline; text-underline-offset: 3px; }
     .label { font-weight: 400; letter-spacing: 0.16em; color: var(--text-2); }
     :where(.chapter .book-grid) > * { grid-column: 4 / -1; }
@@ -226,6 +225,7 @@
     @media (min-width: 1101px) {
       .mw-hero { position: relative; padding-top: var(--header-height); }
       .mw-hero > .book-grid:first-child { position: absolute; z-index: 2; left: 0; right: 0; top: calc(var(--header-height) + 1.25rem); pointer-events: none; }
+      .mw-no-js .mw-hero > .book-grid:first-child { position: static; padding-top: 1.25rem; }
       .mw-hero-copy { max-width: 25rem; gap: 1rem; padding: 0; }
       .mw-hero-copy h1 { font-size: 2.75rem; line-height: 1; }
       .mw-stage .mw-story { top: 11.4rem; align-content: start; }
@@ -410,7 +410,6 @@
     .mw-what { font-size: 1.05rem; line-height: 1.5; font-weight: 600; color: var(--text); margin: 0; }
     .mw-outcome { font-size: 1rem; line-height: 1.6; color: var(--text-2); margin: var(--space-xs) 0 0; }
 
-    /* Three ruled columns across the type area, like the homepage's two editions. */
     .mw-grid,
     .mw-bench { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; row-gap: var(--space-2xl); margin: var(--space-xl) 0 0; padding: 0; list-style: none; }
     .chapter-head + .mw-grid { margin-top: 0; }
@@ -423,7 +422,6 @@
     .mw-idea summary { cursor: pointer; font: 600 1.05rem/1.4 var(--font-body); color: var(--text-2); }
     .mw-idea .mw-prose { margin-top: var(--space-md); }
 
-    /* A plate on the type area; its caption sits in the margin, as on the homepage. */
     .mw-east-figure { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: end; margin: var(--space-xl) 0 var(--space-lg); }
     .mw-east-figure img { grid-column: 4 / -1; grid-row: 1; background: var(--bg-alt); }
     .mw-east-figure figcaption { grid-column: 1 / 4; grid-row: 1; padding-right: 2rem; font-style: italic; font-size: 0.95rem; line-height: 1.55; color: var(--text-3); }
@@ -436,7 +434,6 @@
     .mw-ledger td { font-family: var(--font-body); font-size: 0.9rem; text-align: left; }
     .mw-ledger td:first-child { font-family: var(--font-mono); white-space: nowrap; }
 
-    /* The imprint: a footnote rule over one line, like the homepage's footnote. */
     .mw-build { grid-column: 4 / 11; position: relative; margin: 0; padding: 1rem 0 4.5rem; font-family: var(--font-mono); font-size: 0.85rem; line-height: 1.5; color: var(--text-2); }
     .mw-build::before { content: ""; position: absolute; top: 0; left: 0; width: 6rem; border-top: 1px solid var(--text); }
 
