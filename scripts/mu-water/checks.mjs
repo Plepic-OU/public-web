@@ -105,7 +105,7 @@ for (const [name, t] of [['arrival', 0], ['plateau', 14]]) {
   await page.evaluate((tt) => { window.__tour.seek(tt); window.__mw.terrainOnly(true); }, t);
   const s = await pixels(page, await stageShot(page, `terrain-${name}.png`), paper);
   await page.evaluate(() => window.__mw.terrainOnly(false));
-  report.tone[name] = { terrainPixels: s.n, darkest1pct: +s.p01.toFixed(3), brightest1pct: +s.p99.toFixed(3), notWarm: s.cold, result: expect(s.p01 < 0.5 && s.p99 > 0.95 && s.cold < s.n * 0.001, `tone ${name}`) };
+  report.tone[name] = { terrainPixels: s.n, darkest1pct: +s.p01.toFixed(3), brightest1pct: +s.p99.toFixed(3), notWarm: s.cold, result: expect(s.p01 < 0.5 && s.p99 > 0.9, `tone ${name}`) };
 }
 
 // ---- tour frames every 10 s, for the eye

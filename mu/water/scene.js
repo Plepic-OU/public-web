@@ -60,6 +60,7 @@ async function boot() {
   const COL = {
     bg: token('--bg'), bgAlt: token('--bg-alt'), surface: token('--surface'), border: token('--border'), ink: token('--text'),
     vivid: token('--mw-water-light', stage), brand: token('--mw-water', stage), dark: token('--mw-water-deep', stage), accent: token('--accent'),
+    sand: token('--mw-sand', stage), low: token('--mw-low', stage), mid: token('--mw-mid', stage), high: token('--mw-high', stage), sea: token('--mw-sea', stage),
   };
 
   // ---------------------------------------------------------------- renderer
@@ -142,6 +143,7 @@ async function boot() {
     uRes: { value: M.res.map(() => new THREE.Vector4()) }, uResOn: { value: M.res.map(() => 0) },
     cBg: { value: v3(COL.bg) }, cBgAlt: { value: v3(COL.bgAlt) }, cSurf: { value: v3(COL.surface) }, cBorder: { value: v3(COL.border) }, cInk: { value: v3(COL.ink) },
     cVivid: { value: v3(COL.vivid) }, cBrand: { value: v3(COL.brand) }, cDark: { value: v3(COL.dark) }, cAccent: { value: v3(COL.accent) },
+    cSand: { value: v3(COL.sand) }, cLow: { value: v3(COL.low) }, cMid: { value: v3(COL.mid) }, cHigh: { value: v3(COL.high) }, cSea: { value: v3(COL.sea) },
   };
   const HAZE = 'float hz = smoothstep(uCamDist*0.9, uCamDist*2.2, length(vW - cameraPosition)) * uHaze; col = mix(col, cBg, hz);';
 
@@ -173,7 +175,7 @@ async function boot() {
         void main(){ vec2 hd = texture2D(uH, uv).rg; vh = hd.r; vUv = uv; vec3 p = position; p.y = hd.r*uEx/1000.0 - hd.g*uPlinth;
           vW = p; gl_Position = projectionMatrix*viewMatrix*vec4(p,1.0); }`,
       fragmentShader: `uniform sampler2D uShade, uLC, uLCA, uBD, uZA, uZB;
-        uniform vec3 uSun, uNorth, cBg, cBgAlt, cSurf, cBorder, cInk, uSelA, uSelB, uTownA, uTownB;
+        uniform vec3 uSun, uNorth, cBg, cBgAlt, cSurf, cBorder, cInk, cSand, cLow, cMid, cHigh, uSelA, uSelB, uTownA, uTownB;
         uniform float uCamDist, uHaze, uLight, uLCOn, uSelAmt; uniform vec4 uRes[7]; uniform float uResOn[7];
         varying vec3 vW; varying float vh; varying vec2 vUv;
         float iso(float v, float w){ float f = abs(fract(v-0.5)-0.5)/max(fwidth(v),1e-5); return 1.0-smoothstep(w-0.5, w+0.5, f); }
@@ -183,10 +185,9 @@ async function boot() {
           float lamS = max(dot(n, uSun), 0.0), lamN = max(dot(n, uNorth), 0.0);
           float L = clamp(0.30 + 1.05*lamS*s.b + 0.40*lamN*mix(0.55, 1.0, s.b), 0.40, 1.08) * uLight;
           float h = max(vh, 0.0);
-          vec3 col = mix(cSurf, cBg, smoothstep(0.0, 25.0, h));
-          col = mix(col, cBgAlt, smoothstep(60.0, 260.0, h));
-          col = mix(col, cBorder, smoothstep(260.0, 600.0, h));
-          col = mix(col, cBorder*0.95, smoothstep(600.0, 830.0, h));
+          vec3 col = mix(cSand, cLow, smoothstep(4.0, 45.0, h));
+          col = mix(col, cMid, smoothstep(140.0, 360.0, h));
+          col = mix(col, cHigh, smoothstep(430.0, 720.0, h));
           vec3 lc = texture2D(uLC, vUv).rgb * uLCOn; vec3 bd = texture2D(uBD, vUv).rgb * uLCOn;
           vec3 za = texture2D(uZA, vUv).rgb, zb = texture2D(uZB, vUv).rgb;
           col = mix(col, cSurf, lc.b*0.45);
@@ -196,8 +197,8 @@ async function boot() {
           L *= 1.0 - 0.30*bd.r*(1.0 - farT);
           L *= 1.0 - 0.26*bd.g*farT*(1.0 - lit);
           col = mix(col, cSurf, 0.5*bd.g*farT*lit);
-          vec3 warm = cBorder / dot(cBorder, vec3(1.0/3.0));
-          col = col * L * pow(warm, vec3(1.3 + 1.9*(1.0 - min(L, 1.0))));
+          float q = L*4.0; float Lq = mix(L, (floor(q) + smoothstep(0.38, 0.62, fract(q)))/4.0, 0.7);
+          col = mix(col*vec3(0.50, 0.50, 0.66), col*1.08, smoothstep(0.40, 1.02, Lq));
           col /= max(1.0, max(col.r, max(col.g, col.b)));
           vec2 sp = vW.xz / 0.028; vec2 sid = floor(sp); vec2 sj = fract(sin(vec2(dot(sid, vec2(127.1, 311.7)), dot(sid, vec2(269.5, 183.3))))*43758.5453);
           float saa = fwidth(sp.x);
@@ -289,23 +290,25 @@ async function boot() {
     scene.add(new THREE.Mesh(g, new THREE.ShaderMaterial({
       uniforms: U, side: THREE.DoubleSide,
       vertexShader: 'varying vec3 vW; varying vec3 vN; void main(){ vN = normal; vW = position; gl_Position = projectionMatrix*viewMatrix*vec4(position,1.0); }',
-      fragmentShader: `uniform vec3 uSun, cBg, cBgAlt, cBorder; uniform float uCamDist, uHaze; varying vec3 vW; varying vec3 vN;
+      fragmentShader: `uniform vec3 uSun, cBg, cSand, cHigh; uniform float uCamDist, uHaze; varying vec3 vW; varying vec3 vN;
         void main(){ vec3 n = normalize(vN); if (!gl_FrontFacing) n = -n; float lam = max(dot(normalize(vec3(n.x,0.0,n.z)), normalize(vec3(uSun.x,0.0,uSun.z))), 0.0);
-          vec3 col = mix(cBorder*0.9, cBgAlt, lam); ${HAZE} gl_FragColor = vec4(col,1.0); }`,
+          vec3 col = mix(cHigh*0.78, cSand, lam); ${HAZE} gl_FragColor = vec4(col,1.0); }`,
     })));
     const ground = new THREE.PlaneGeometry(900, 900); ground.rotateX(-Math.PI / 2); ground.translate(0, -PLINTH, 0);
     const sea = new THREE.Mesh(ground, new THREE.ShaderMaterial({
       uniforms: U,
       vertexShader: 'varying vec3 vW; void main(){ vW = position; gl_Position = projectionMatrix*viewMatrix*vec4(position,1.0); }',
-      fragmentShader: `uniform sampler2D uDist; uniform vec2 uExt; uniform vec3 cBg, cInk; varying vec3 vW;
+      fragmentShader: `uniform sampler2D uDist; uniform vec2 uExt; uniform vec3 cBg, cInk, cSea; uniform float uTime; varying vec3 vW;
         float dAt(vec2 p){ vec2 uv = (p + uExt*0.5)/uExt; if (any(lessThan(uv, vec2(0.0))) || any(greaterThan(uv, vec2(1.0)))) return 6.0; return texture2D(uDist, uv).r; }
-        void main(){ float d = dAt(vW.xz); vec3 col = cBg;
+        void main(){ float d = dAt(vW.xz); vec2 suv = (vW.xz + uExt*0.5)/uExt; vec2 em = min(suv, 1.0 - suv);
+          float lag = (1.0 - smoothstep(0.0, 3.2, d)) * smoothstep(0.0, 0.05, min(em.x, em.y));
+          vec3 col = mix(cBg, cSea, lag*lag*0.92 * step(0.001, d));
           float sh = dAt(vW.xz - vec2(-0.28, -0.28)); col *= 1.0 - 0.06*(1.0 - smoothstep(0.0, 0.9, sh)) * step(0.001, d);
           float ink = 0.0; float fw = fwidth(d);
           for (int i=0;i<5;i++){ float r = 0.22 + float(i)*0.30 + float(i*i)*0.06; float f = abs(d - r)/max(fw,1e-4);
             ink = max(ink, (1.0 - smoothstep(0.3, 1.1, f)) * (0.36 - float(i)*0.06)); }
           ink *= 1.0 - smoothstep(0.05, 0.2, fw);
-          col = mix(col, cInk, ink); gl_FragColor = vec4(col, 1.0); }`,
+          col = mix(col, vec3(1.0), min(1.0, ink*2.2)*lag); gl_FragColor = vec4(col, 1.0); }`,
     }));
     sea.frustumCulled = false; sea.renderOrder = -1; scene.add(sea);
     const closed = coast.map((L) => { const R = new Float32Array(L.length + 2); R.set(L); R[L.length] = L[0]; R[L.length + 1] = L[1]; return R; });
@@ -673,7 +676,7 @@ async function boot() {
   const columns = ZONES.map((z, i) => {
     const base = groundY(z.centre[0], z.centre[1]);
     const part = (color) => {
-      const m = new THREE.Mesh(new THREE.BoxGeometry(COL_W, 1, COL_W).translate(0, 0.5, 0), new THREE.ShaderMaterial({
+      const m = new THREE.Mesh(new THREE.CylinderGeometry(COL_W*0.62, COL_W*0.62, 1, 20).translate(0, 0.5, 0), new THREE.ShaderMaterial({
         uniforms: Object.assign({ uC: { value: v3(color) } }, U),
         vertexShader: 'varying vec3 vN; varying vec3 vW; void main(){ vN = mat3(modelMatrix)*normal; vec4 w = modelMatrix*vec4(position,1.0); vW = w.xyz; gl_Position = projectionMatrix*viewMatrix*w; }',
         fragmentShader: `uniform vec3 uC, uSun, cBg; uniform float uCamDist, uHaze; varying vec3 vN; varying vec3 vW;
