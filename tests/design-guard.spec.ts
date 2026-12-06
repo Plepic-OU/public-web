@@ -14,8 +14,7 @@ import * as path from 'path';
 
 const ROOT = path.resolve(__dirname, '..');
 
-// Customer-facing production pages. design-system.html is exempt where noted
-// (it documents the rules and uses em-dashes as internal label separators).
+// Customer-facing production pages.
 // One list for every gate: these guards and the Lighthouse gate (scripts/lighthouse-gate.mjs).
 const PRODUCTION_PAGES: string[] = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/production-pages.json'), 'utf8'));
 
@@ -124,22 +123,20 @@ test.describe('design guard @design-guard', () => {
   });
 
   test('no off-canon colors: every 6-digit hex belongs to the canon list', () => {
-    // The palette is closed. Canon = the token palette + the peach status
-    // pair (now used only by the design-system page's own ds-wip / ds-ct-fail
-    // pills; badges went neutral 2026-08-01). Any other 6-digit hex in the
+    // The palette is closed: the token colours. Any other 6-digit hex in the
     // stylesheet or in production page styles is a leak. Tints of canon
     // colors use rgba(), never new hex.
     const CANON = new Set([
       // Greens
       '#00c638', '#137b30', '#0d5822', '#c5f6d3', '#edfcf1',
-      // Accent + peach status-pill pair (ds-wip / ds-ct-fail)
-      '#e26c45', '#fdf0eb', '#a3502e',
+      // Accent
+      '#e26c45',
       // Backgrounds / surfaces
-      '#faf7f2', '#f3efe7', '#ffffff', '#1c1c1a', '#262624',
+      '#faf7f2', '#f3efe7', '#ffffff',
       // Text
-      '#4a4a45', '#6b6b60', '#e5e2dc', '#a3a39a',
-      // Borders
-      '#3a3a38',
+      '#1c1c1a', '#4a4a45', '#6b6b60',
+      // Border
+      '#e5e2dc',
     ]);
     const checkHexes = (label: string, text: string) => {
       const hexes = text.match(/#[0-9a-f]{6}\b/gi) || [];
@@ -214,7 +211,8 @@ test.describe('design guard @design-guard', () => {
     // The token is allowed for these small fills only.
     const ALLOWED = new Set([
       '.btn-outline:hover, .btn-secondary:hover', '.btn-ghost:hover', '.flow-badge',
-      '.cpath-final .cpath-card', '.cpath-outcome-icon', '.cpath-final[data-expanded] .cpath-card::after',
+      '.cpath-final .cpath-card', '.cpath-outcome-icon',
+      '.footnote:target',
     ]);
     const css = read('css/styles.css').replace(/\/\*[\s\S]*?\*\//g, '');
     for (const m of css.matchAll(/([^{}]+)\{([^{}]*var\(--green-surface\)[^{}]*)\}/g)) {
