@@ -1300,7 +1300,7 @@ BREAKS = [
     ("640px", "Below: the type ramp bottoms out"),
     ("768px", "Below: one column, nav collapses to the toggle"),
     ("900px", "Below: the hero's butterfly stage is hidden entirely"),
-    ("1024px", "Below: the book grid drops its margin column; numerals run inline above their heading"),
+    ("1024px", "Below: the book grid drops its margin column; numerals run inline above their heading; a frontispiece's picture moves above its opening matter"),
     ("1101px", "From here: every page's root follows the window, so type and spacing scale together"),
 ]
 
@@ -1353,12 +1353,13 @@ layout_body = """  <div class="board">
     <div class="two">
       <div>
         <h2 class="sec">Rhythm</h2>
-        <p class="sec-note">Five measurements set the page.</p>
+        <p class="sec-note">Six measurements set the page.</p>
         <div class="kv"><b>.chapter</b><span>Padding %s: a chapter opens on an ink rule (%s) and its numeral, and closes on space, never on a box.</span></div>
         <div class="kv"><b>.chapter-head</b><span>%s from the head to the chapter's matter.</span></div>
         <div class="kv"><b>--header-height</b><span>%s. The header is fixed; a chapter scrolls to sit just under it.</span></div>
         <div class="kv"><b>fluid root</b><span>From %s the root is %s, so the whole page enlarges with the window.</span></div>
         <div class="kv"><b>backdrop-filter</b><span>12px blur at 90%% page ground, so content passes under the header legibly.</span></div>
+        <div class="kv"><b>.frontispiece</b><span>A title page that carries a picture fills the first viewport: its picture sizes from the window's height as well as its width, so the title, the picture and its facts are seen together. Hero has the rule.</span></div>
       </div>
       <div>
         <h2 class="sec">Breakpoints</h2>
@@ -1416,6 +1417,25 @@ HERO_CTA = re.findall(r'<a [^>]*>(.*?)</a>', _ctas.group(1))
 if len(HERO_CTA) != 2:
     raise SystemExit("expected two hero CTAs, found %d" % len(HERO_CTA))
 
+# The frontispiece title page: an interior page whose picture carries its key
+# numbers. Every value below is read off its rules in the stylesheet.
+_FP_WIDE = re.search(r"@media \(min-width: (\d+px)\) \{\n  \.title-page\.frontispiece \{ container-type: inline-size; \}\n"
+                     r"  \.frontispiece \.book-grid \{\n    min-height: ([^;]+);\n"
+                     r"    grid-template-rows: auto auto minmax\(min-content, calc\(\(100cqi - 2 \* var\(--pm\)\) \* ([0-9.]+)\)\);", CSS)
+_FP_FLUID = re.search(r"@media \(min-width: (\d+px)\) \{\n  \.frontispiece \.book-grid \{ grid-template-rows: auto auto "
+                      r"minmax\(min-content, calc\(\(100cqi - 2 \* var\(--pm\)\) \* ([0-9.]+)\)\); \}", CSS)
+_FP_PHONE = re.search(r"@media \(max-width: (\d+px)\) \{\n  \.fp-plate img \{ aspect-ratio: ([0-9 /]+); \}", CSS)
+_FP_FACTS = re.search(r"\.fp-facts \{\n    position: absolute;\n    top: 50%;\n    left: ([0-9.]+%);\n    max-width: ([0-9.]+%);", CSS)
+if not (_FP_WIDE and _FP_FLUID and _FP_PHONE and _FP_FACTS):
+    raise SystemExit("frontispiece rules not found")
+FP = {
+    "wide": _FP_WIDE.group(1), "min_h": _FP_WIDE.group(2), "cap_narrow": _FP_WIDE.group(3),
+    "fluid": _FP_FLUID.group(1), "cap": _FP_FLUID.group(2),
+    "phone": _FP_PHONE.group(1), "crop": _FP_PHONE.group(2),
+    "left": _FP_FACTS.group(1), "width": _FP_FACTS.group(2),
+    "value": css_rule(".fp-value", "font-size"), "label": css_rule(".fp-label", "font-size"),
+}
+
 hero_css = """    .hgrid { display: grid; grid-template-columns: 1.4fr 0.6fr; gap: 2rem;
              align-items: end; padding: 26px 0 10px; }
     .htext { max-width: 50rem; }
@@ -1460,6 +1480,19 @@ hero_css = """    .hgrid { display: grid; grid-template-columns: 1.4fr 0.6fr; ga
     .anno b { font-family: var(--font-mono); font-size: 11px; font-weight: 400;
               color: var(--text); letter-spacing: 0.02em; }
     .anno span { font-size: 0.88rem; line-height: 1.5; color: var(--text-2); }
+    .fgrid { padding: 22px 0 10px; }
+    .fseries { margin: 0 0 0.5rem; }
+    .ftitle { font-family: var(--font-display); font-weight: 700; font-size: 3rem;
+              line-height: 0.95; letter-spacing: -0.028em; margin: 0 0 1.25rem; color: var(--text); }
+    .fband { display: grid; grid-template-columns: 5fr 7fr; gap: 1.5rem; align-items: start; }
+    .ftext p { margin: 0 0 0.75rem; }
+    .fplate { position: relative; aspect-ratio: 1600 / 893; background: var(--bg-alt);
+              display: flex; align-items: center; justify-content: flex-end; padding: 20px; }
+    .fplate > p { font-family: var(--font-mono); font-size: 0.72rem; line-height: 1.7;
+                  letter-spacing: 0.04em; color: var(--text-3); margin: 0; text-align: right; }
+    .ffacts { position: absolute; left: FP_LEFT; top: 50%; transform: translateY(-50%);
+              max-width: FP_WIDTH; padding-left: 0.75rem; border-left: 1px solid var(--text-3); }
+    .ffacts p { margin: 0 0 0.4rem; }
     .cant { background: var(--bg-alt); padding: 22px 26px; }
     .cant p { font-size: 0.9rem; line-height: 1.55; color: var(--text-2); margin: 0 0 10px; }
     .cant p:last-child { margin: 0; }
@@ -1503,11 +1536,38 @@ hero_body = """  <div class="board">
     <div class="anno"><b>entrance</b><span>A settle: content starts 6px low and fully legible, and rises over 600ms once the fonts land. Nothing load-bearing starts invisible.</span></div>
 
     <hr class="rule">
+    <h2 class="sec">A title page with a frontispiece</h2>
+    <p class="sec-note">For an interior page whose picture carries its key numbers, as on the training pages. The title, the picture and its facts open the page together at every size, because the picture takes the height the first viewport leaves under the title.</p>
+    <div class="fgrid">
+      <p class="fseries"><span class="slot">series line</span></p>
+      <p class="ftitle">The title, at the title scale</p>
+      <div class="fband">
+        <div class="ftext">
+          <p><span class="slot">opening matter &middot; .fp-text</span></p>
+          <p><a class="hbtn hbtn--p" href="#">One call to action</a></p>
+          <p class="hqual"><span class="slot">qualifier</span></p>
+        </div>
+        <div class="fplate">
+          <div class="ffacts"><p><span class="slot">facts &middot; .fp-facts</span></p><p><span class="slot">figure &middot; label</span></p></div>
+          <p>the picture &middot; .fp-plate<br>its own ratio, never stretched</p>
+        </div>
+      </div>
+    </div>
+    <div class="anno"><b>markup</b><span>Add .frontispiece to the title page. The opening matter goes in .fp-text (.fp-lede, the buttons, the qualifier); the picture and its facts go in .fp-plate. The facts are .fp-group blocks of one .fp-head and .fp-row lines, each an .fp-value and an .fp-label. No new CSS for a new page.</span></div>
+    <div class="anno"><b>first viewport</b><span>From %s the title page is at least %s tall and the plate's row takes what the series line and the title leave, up to a cap: %s of the type area's width from %s, with the text in five columns and the plate in seven; %s below that, with four and eight. The cap is the height at which the plate still clears the text. What is left over centres the page.</span></div>
+    <div class="anno"><b>picture</b><span>The plate keeps the picture's own ratio and clips nothing on desktop. Below %s it moves above the opening matter at the full measure; at %s and under it crops to %s from the left, so only the calm ground goes.</span></div>
+    <div class="anno"><b>facts</b><span>They stand on the picture's calm ground, %s in from its left edge and at most %s of its width, on a hairline spine. Figures %s in Bitter, green-dark; labels %s in mono caps, ink quieter. At %s and under they leave the picture and stand under it in two columns, figure above label.</span></div>
+
+    <hr class="rule">
     <div class="cant">
       <p><b>The butterfly does not travel.</b> The hero mark is a WebGL metamorphosis with a byte-exact rest pose and a still poster for anything without WebGL, so it is never redrawn here. Its geometry and choreography belong to <span class="mono" style="font-size:0.95em">js/crystalline-metamorphosis.js</span> alone.</p>
     </div>
-  </div>""" % (HERO_H1, HERO_DESC, HERO_CTA[0], HERO_CTA[1])
+  </div>""" % (HERO_H1, HERO_DESC, HERO_CTA[0], HERO_CTA[1],
+                FP["wide"], FP["min_h"], FP["cap"], FP["fluid"], FP["cap_narrow"],
+                FP["wide"], FP["phone"], FP["crop"],
+                FP["left"], FP["width"], FP["value"], FP["label"], FP["phone"])
 
+hero_css = hero_css.replace("FP_LEFT", FP["left"]).replace("FP_WIDTH", FP["width"])
 (OUT / "Hero.dc.html").write_text(page(hero_body, hero_css))
 
 # --- pages ------------------------------------------------------------------
@@ -1518,9 +1578,9 @@ BOARDS = [
     ("Type.dc.html", "Type", "Type", 2340),
     ("Voice.dc.html", "Voice", "Voice", 2510),
     ("Mark.dc.html", "TheMark", "The mark", 2690),
-    ("Layout.dc.html", "Layout", "Layout", 2080),
+    ("Layout.dc.html", "Layout", "Layout", 2180),
     ("Motion.dc.html", "Motion", "Motion", 2530),
     ("Components.dc.html", "Components", "Components", 2670),
     ("Card.dc.html", "TheCard", "The card", 2620),
-    ("Hero.dc.html", "Hero", "Hero", 1740),
+    ("Hero.dc.html", "Hero", "Hero", 2730),
 ]
