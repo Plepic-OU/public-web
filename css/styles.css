@@ -325,19 +325,6 @@ h1, h2, h3, h4, h5, h6 {
 
 h1 { font-size: clamp(2rem, 2rem + 3vw, 3.5rem); }
 
-/* Hero heading override — matches prototype exactly */
-.hero h1 {
-  font-size: clamp(3rem, 2.5rem + 3.5vw, 4.8rem);
-  line-height: 1.05;
-  letter-spacing: -0.025em;
-  margin-bottom: 2rem;
-}
-
-/* "engineers agentic" sets 8.07px per 1px of font, so 12cqi of the text column holds it on one line. */
-@media (min-width: 901px) {
-  .hero-text { container-type: inline-size; }
-  .hero h1 { font-size: clamp(2.5rem, 12cqi, 6rem); }
-}
 h2 { font-size: var(--fs-h2); }
 h3 { font-size: var(--fs-h3); }
 h4 { font-size: var(--fs-h4); }
@@ -859,49 +846,6 @@ p:last-child {
   overflow: hidden;
 }
 
-/* The absolute trust bar needs 89px at its 19px cap (2rem offset plus two rows); this reserves it plus a gap. */
-@media (min-width: 901px) {
-  .hero {
-    padding-bottom: calc(var(--space-4xl) + var(--space-sm));
-  }
-}
-
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1.4fr 0.6fr;
-  gap: 2rem;
-  max-width: calc(var(--max-width-wide) + 4rem);
-  padding: 0 2rem;
-  margin: 0 auto;
-  align-items: end;
-  width: 100%;
-  position: relative;
-}
-
-.hero-text {
-  max-width: 50rem;
-}
-
-.hero-desc {
-  font-size: var(--fs-body-lg);
-  line-height: 1.6;
-  color: var(--text-2);
-  margin-bottom: 2.5rem;
-  max-width: 34rem;
-}
-
-.hero-desc strong {
-  color: var(--text);
-  font-weight: 600;
-}
-
-.price-highlight {
-  font-family: var(--font-display);
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: var(--text);
-}
-
 .hero-qualifier {
   margin-top: 0.5rem;
   font-size: 0.9rem;
@@ -910,50 +854,9 @@ p:last-child {
   letter-spacing: 0.01em;
 }
 
-/* Trust bar at bottom of hero. The label and hairline sit on the first row of
-   marks; the second row sits under it and shares its width. The bar is pinned
-   to the hero bottom, so the second row grows the bar upward. */
-.hero-bottom {
-  position: absolute;
-  bottom: 2rem;
-  left: 0;
-  right: 0;
-  max-width: calc(var(--max-width-wide) + 4rem);
-  padding: 0 2rem;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  gap: 0.75rem 1rem;
-}
-
-/* text-2 (#4a4a45, ~8.3:1 on cream) passes AA at this size; the old
-   opacity:0.65 over text-3 dropped it to ~2.6:1. Opacity now scoped to the
-   divider hairline only, so the label text stays fully legible. */
-.hero-bottom-label {
-  font-size: 0.75rem;
-  color: var(--text-2);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.hero-bottom-line {
-  min-width: 1.5rem;
-  height: 1px;
-  background: var(--border);
-  opacity: 0.65;
-}
-
-/* Ten marks and a label do not fit one line at every width the bar is shown
-   at, so the rows scale instead of breaking. font-size is the single scale
-   knob: 11.5px at 901px where the bar is about to move below the hero, 15px
-   at 1120px, and capped at 19px so the marks stop growing on the wide track
-   while the hairline takes the rest. Every mark and gap below is sized in em
-   off it. One clamp, no breakpoint, nothing to keep in sync.
-   display: contents hands both rows to the hero-bottom grid, which keeps them
-   the same width. */
+/* The client marks scale as one unit: font-size is the single knob and every
+   mark and gap below is sized in em off it. The homepage's trust line sets its
+   own size and grid over this. */
 .client-logos {
   display: contents;
   font-size: clamp(11.5px, 1.6vw - 2.92px, 19px);
@@ -4836,42 +4739,6 @@ plepic-mark > svg {
     min-height: auto;
   }
 
-  .hero-grid {
-    grid-template-columns: 1fr;
-    text-align: center;
-    padding: 0 1.25rem;
-  }
-
-  /* Smaller headline on phones: the base clamp resolves to ~54px at 390px,
-     a 3-line ~180px block. Cap it well below that so the H1 + description +
-     CTA fit one fold. Fixed size (not clamp) for predictability on iOS. */
-  .hero h1 {
-    font-size: 2.5rem;
-    line-height: 1.1;
-    margin-bottom: 1rem;
-  }
-
-  .hero-text {
-    max-width: 600px;
-    margin: 0 auto;
-  }
-
-  .hero-desc {
-    /* Tighter type + leading so the description holds fewer, shorter lines,
-       and less bottom gap before the CTA. */
-    font-size: 1.2rem;
-    line-height: 1.45;
-    max-width: 500px;
-    margin-left: auto;
-    margin-right: auto;
-    margin-bottom: 1.5rem;
-  }
-
-  /* Trim the badge's vertical footprint above the headline. */
-  .hero .badge-base {
-    margin-bottom: 1rem;
-  }
-
   .hero-visual {
     order: -1;
     align-items: center;
@@ -5009,23 +4876,6 @@ plepic-mark > svg {
 
 /* Tablet: hero stacks at 900px */
 @media (max-width: 900px) {
-  .hero-grid {
-    grid-template-columns: 1fr;
-    text-align: center;
-    gap: 2rem;
-  }
-
-  .hero-text {
-    max-width: 600px;
-    margin: 0 auto;
-  }
-
-  .hero-desc {
-    max-width: 500px;
-    margin-left: auto;
-    margin-right: auto;
-  }
-
   .hero-visual {
     order: -1;
     align-items: center;
@@ -5036,24 +4886,6 @@ plepic-mark > svg {
   .hero {
     flex-direction: column;
     justify-content: center;
-  }
-
-  .hero-bottom {
-    position: static;
-    display: block;
-    max-width: none;
-    margin: 0;
-    padding: 2.5rem 1.5rem 0;
-  }
-
-  .hero-bottom-label {
-    display: block;
-    margin-bottom: 1.5rem;
-    text-align: center;
-  }
-
-  .hero-bottom-line {
-    display: none;
   }
 
   .client-logos {
