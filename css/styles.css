@@ -1157,61 +1157,52 @@ p:last-child {
   line-height: normal;
 }
 
-/* The CVs live at body level: a revealed section's transform would trap a fixed box inside it */
-.instructor-cvs {
+/* The careers live at body level: a revealed section's transform would trap a fixed box inside it.
+   They show only on a hovering pointer from 1025px; elsewhere the author list stands alone. */
+.instructor-cvs,
+.cv-open {
   display: none;
 }
 
-/* The button is the card's keyboard stop. It covers the card and paints nothing. */
-.cv-open {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-}
-
+/* The career, set as a page of the book: the portrait and name as its head,
+   the post in italic, Experience and Focus run in as text, a keyword line,
+   and the timeline at the foot. */
 .cv {
   container-type: inline-size;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--rounded-2xl);
-  box-shadow: 0 20px 50px rgba(28, 28, 26, 0.16);
-  padding: 1.75rem 2.5rem 1.5rem;
   text-align: left;
 }
 
 .cv-top {
   display: grid;
-  grid-template-columns: 11.5rem 1fr;
-  gap: 2.25rem;
-  align-items: start;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: 1.5rem;
 }
 
 .cv-top:has(.cv-book) {
-  grid-template-columns: 11.5rem 1fr 7.25rem;
+  grid-template-columns: 5.5rem minmax(0, 1fr) 4.5rem;
 }
 
-.cv-book {
-  margin: 0;
+.cv-main {
+  display: contents;
 }
 
-.cv-book img {
-  display: block;
-  width: 7.25rem;
-  height: auto;
-  border: 1px solid var(--border);
-  border-radius: var(--rounded-xs);
-}
-
+/* The portrait spans the name and the post. */
 .cv-photo {
-  position: relative;
-  width: 11.5rem;
-  aspect-ratio: 1;
+  grid-column: 1 / 3;
+  grid-row: 1 / 3;
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-template-rows: subgrid;
   margin: 0;
-  border-radius: var(--rounded-sm);
+}
+
+.cv-frame {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  align-self: start;
+  display: block;
+  aspect-ratio: 1;
   overflow: hidden;
   background: var(--bg-alt);
 }
@@ -1221,25 +1212,11 @@ p:last-child {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: grayscale(1) contrast(1.04);
+  filter: var(--photo-grade);
   mix-blend-mode: multiply;
 }
 
-.cv-nameplate {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  padding: 0.4375rem 0.625rem;
-  background: var(--green-dark);
-  color: var(--bg);
-  font-size: 0.95rem;
-  font-weight: 600;
-  text-align: center;
-}
-
-/* One crop for the set: the same per-person framing as the card portraits, so
-   the heads are one size. Geometry only; the grade is the single filter above. */
+/* The same per-person framing as the author portraits. */
 .cv[data-instructor="joosep"] .cv-photo img { transform: translateY(3%) scale(1.15); }
 .cv[data-instructor="kaido"] .cv-photo img { transform: translateY(4.2%) scale(1.28); }
 .cv[data-instructor="vootele"] .cv-photo img { transform: translate(5.9%, 5.5%) scale(1.17); }
@@ -1249,14 +1226,29 @@ p:last-child {
 .cv[data-instructor="andres"] .cv-photo img,
 .cv[data-instructor="neeme"] .cv-photo img { transform: translateY(3%) scale(1.06); }
 
-.cv-title {
-  margin: 0 0 1rem;
+.cv-nameplate {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: start;
   font-family: var(--font-display);
-  font-size: 1.7rem;
+  font-size: 2.1rem;
   font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
   color: var(--text);
+}
+
+.cv-title {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: start;
+  margin: 0.5rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--text-2);
   text-wrap: balance;
 }
 
@@ -1264,45 +1256,61 @@ p:last-child {
   color: var(--green-brand);
 }
 
-.cv-cols {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.75rem;
+.cv-book {
+  grid-column: 3;
+  grid-row: 1 / 3;
+  margin: 0;
 }
 
-.cv-cols h4 {
-  margin: 0 0 0.5rem;
-  font-family: var(--font-body);
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--text-3);
+.cv-book img {
+  display: block;
+  width: 4.5rem;
+  height: auto;
+}
+
+/* Experience and Focus run in as text, each list one sentence of dots. */
+.cv-cols {
+  grid-column: 1 / -1;
+  margin-top: 1.25rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--border);
+}
+
+.cv-cols > div {
+  margin: 0 0 0.6rem;
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+.cv-cols h4,
+.cv-cols ul,
+.cv-cols li {
+  display: inline;
 }
 
 .cv-cols ul {
-  display: grid;
-  gap: 0.3125rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.cv-cols li {
-  position: relative;
-  padding-left: 0.875rem;
-  font-size: 0.95rem;
-  line-height: 1.4;
+.cv-cols h4 {
+  margin: 0 0.5rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-style: italic;
+  font-weight: 600;
   color: var(--text);
 }
 
-.cv-cols li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.62em;
-  width: 0.3125rem;
-  height: 0.3125rem;
-  border-radius: 1px;
-  background: var(--text-3);
+.cv-cols li {
+  color: var(--text);
+}
+
+.cv-cols li + li::before {
+  content: " · ";
+  content: " · " / "";
+  color: var(--text-3);
 }
 
 .cv-cols li span {
@@ -1310,27 +1318,33 @@ p:last-child {
 }
 
 .cv-tags {
-  margin: 0.875rem 0 0;
-  text-wrap: pretty;
-  font-size: 0.9rem;
+  grid-column: 1 / -1;
+  margin: 0.25rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-style: italic;
   line-height: 1.5;
   color: var(--text-3);
+  text-wrap: pretty;
 }
 
-/* The timeline: logos above and below one axis, start year at the left end,
-   2026 and the wordmark at the right. Each logo's height comes from its aspect
-   ratio (--r, set on the img) so every mark covers the same ink area:
-   h = sqrt(area / r), bounded in height and in width. */
+/* The timeline reads as one continuum: one arrow, one row of logos above it
+   and one below, each in order from left to right and never wrapped. Every
+   mark covers the same ink area (h = sqrt(area / r), r its aspect ratio set
+   on the img), and on a narrow page the area shrinks until fourteen marks,
+   the longest career's row with its gaps, fit the page width. */
 .cv-timeline {
-  margin-top: 1.5rem;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
 }
 
 .cv-row {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   justify-content: space-between;
   align-items: center;
-  gap: 0.75rem 1.5rem;
+  gap: 0.75rem;
   min-height: 2.5rem;
   margin: 0;
   padding: 0 0.375rem;
@@ -1338,6 +1352,7 @@ p:last-child {
 }
 
 .cv-row > li {
+  flex: none;
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -1351,7 +1366,7 @@ p:last-child {
   display: block;
   width: auto;
   height: 1.5rem;
-  height: min(clamp(1rem, calc(sqrt(var(--cv-logo-area) / var(--cv-logo-ratio)) * 0.0625rem), 2.375rem), calc(7.375rem / var(--cv-logo-ratio)));
+  height: min(clamp(1rem, calc(sqrt(var(--cv-logo-area) / var(--cv-logo-ratio)) * 0.0625rem), 2.375rem), calc(7.375rem / var(--cv-logo-ratio)), calc((100cqi - 5.25rem) / 14 / sqrt(var(--cv-logo-ratio))));
   filter: grayscale(1) contrast(1.2) brightness(0.85);
   opacity: 0.8;
   mix-blend-mode: multiply;
@@ -1414,6 +1429,7 @@ p:last-child {
   gap: 0.625rem;
   align-items: baseline;
   color: var(--green-brand);
+  white-space: nowrap;
 }
 
 .cv-plepic {
@@ -1422,158 +1438,79 @@ p:last-child {
   font-weight: 600;
 }
 
-@media (max-width: 699px) {
-  .cv {
-    padding: 1.25rem 1.125rem;
-  }
-}
-
-@container (max-width: 700px) {
-  .cv-top {
-    grid-template-columns: 6rem 1fr;
-    gap: 0.375rem 1rem;
-    position: relative;
-  }
-
-  .cv-photo {
-    position: static;
-    grid-row: 1 / 3;
-    width: 6rem;
-  }
-
-  .cv-nameplate {
-    position: absolute;
-    top: 0;
-    left: 7rem;
-    padding: 0;
-    background: none;
-    color: var(--text-2);
-    text-align: left;
-  }
-
-  .cv-main {
-    display: contents;
-  }
-
-  .cv-title {
-    grid-column: 2;
-    align-self: start;
-    margin: 1.875rem 0 0;
-    font-size: 1.25rem;
-  }
-
-  .cv-cols {
-    grid-column: 1 / -1;
-    grid-template-columns: 1fr;
-    gap: 1rem;
-    margin-top: 0.5rem;
-  }
-
-  .cv-tags {
-    grid-column: 1 / -1;
-    margin: 0;
-  }
-
-  .cv-top:has(.cv-book) {
-    grid-template-columns: 6rem 1fr;
-  }
-
-  .cv-book {
-    grid-column: 1 / -1;
-  }
-
-  .cv-book img {
-    width: 4.5rem;
-  }
-
-  .cv-row {
-    justify-content: flex-start;
-    gap: 0.75rem 1.375rem;
-  }
-
-  .cv-row > li:only-child {
-    margin-left: 0;
-  }
-}
-
-.cv-dialog {
-  margin: auto;
-  width: min(65rem, calc(100vw - 1.5rem));
-  max-width: none;
-  max-height: calc(100dvh - 1.5rem);
-  padding: 0;
-  border: 0;
-  border-radius: var(--rounded-2xl);
-  background: var(--surface);
-  overflow: auto;
-}
-
-.cv-dialog::backdrop {
-  background: rgba(28, 28, 26, 0.55);
-}
-
-.cv-close-row {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  display: flex;
-  justify-content: flex-end;
-  margin: 0;
-  padding: 0.5rem 0.5rem 0;
-  background: var(--surface);
-}
-
-.cv-close {
-  min-height: 2.75rem;
-  padding: 0 1.125rem;
-  border: 1px solid var(--border);
-  border-radius: var(--rounded-pill);
-  background: var(--surface);
-  font: inherit;
-  font-weight: 600;
-  color: var(--text);
-  cursor: pointer;
-}
-
-.cv-dialog .cv {
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
-  padding-top: 0.5rem;
-}
-
-@media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
+/* The career opens as the facing page across the spine from the entry being
+   read, so the hovered entry stays in view: an entry in the left column (odd
+   position) opens a right-hand page, one in the right column a left-hand page.
+   Position decides, so the careers follow the entries' order (design-guard
+   checks it). The page turns flat from the spine; its spine edge is square
+   and shaded, its fore-edge rounded. It never takes the pointer, so hover
+   stays with the entry underneath and moving away closes it. */
+@media (hover: hover) and (min-width: 1025px) {
   .instructor-cvs {
     display: block;
   }
 
+  /* The button covers the entry and paints nothing: the entry's keyboard stop. */
+  .cv-open {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
   .instructor-cvs .cv {
     position: fixed;
-    left: 50%;
-    top: calc(var(--header-height) + (100dvh - var(--header-height)) / 2);
-    translate: -50% -50%;
-    width: min(65rem, calc(100vw - 3rem));
     z-index: 10;
+    top: calc(var(--header-height) + 1rem);
+    bottom: 1rem;
+    left: 50%;
+    right: max(0.75rem, calc(var(--pm) - 1.5rem));
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 2.25rem 2.5rem 1.75rem;
+    background: var(--surface) linear-gradient(to right, rgba(28, 28, 26, 0.06), rgba(28, 28, 26, 0) 2.5rem);
+    border-radius: 0 var(--rounded-2xl) var(--rounded-2xl) 0;
+    box-shadow: var(--card-shadow-hover);
     pointer-events: none;
     visibility: hidden;
     opacity: 0;
-    transform: translateY(10px);
-    transition: opacity 0.22s ease,
-                transform 0.22s var(--ease-settle),
-                visibility 0s linear 0.22s;
+    transform: perspective(200rem) rotateY(-70deg);
+    transform-origin: left center;
+    transition: opacity 0.3s ease, transform 0.55s var(--ease-settle), visibility 0s linear 0.3s;
   }
 
-  .cv-open {
-    cursor: default;
+  .instructor-cvs .cv:nth-child(even) {
+    left: max(0.75rem, calc(var(--pm) - 1.5rem));
+    right: 50%;
+    background: var(--surface) linear-gradient(to left, rgba(28, 28, 26, 0.06), rgba(28, 28, 26, 0) 2.5rem);
+    border-radius: var(--rounded-2xl) 0 0 var(--rounded-2xl);
+    transform: perspective(200rem) rotateY(70deg);
+    transform-origin: right center;
   }
 
-  /* The CV covers the card here, so the card neither tilts (js/tabletop.js reads --tilt-enabled) nor lifts */
-  .team-showcase .tt-seat {
-    --tilt-enabled: 0;
+  .instructor-cvs .cv-timeline {
+    margin-top: auto;
   }
 
-  .team-showcase .tt-seat[data-tilt]:hover > .tt-card {
-    transform: none;
+  /* A short window sets the page tighter, so the whole career still fits. */
+  @media (max-height: 760px) {
+    .instructor-cvs .cv { top: calc(var(--header-height) + 0.5rem); bottom: 0.5rem; padding: 1.5rem 2rem 1.25rem; }
+    .instructor-cvs .cv-top { grid-template-columns: 4.5rem minmax(0, 1fr); }
+    .instructor-cvs .cv-top:has(.cv-book) { grid-template-columns: 4.5rem minmax(0, 1fr) 3.5rem; }
+    .instructor-cvs .cv-book img { width: 3.5rem; }
+    .instructor-cvs .cv-nameplate { font-size: 1.7rem; }
+    .instructor-cvs .cv-title { margin-top: 0.25rem; font-size: 1.05rem; }
+    .instructor-cvs .cv-cols { margin-top: 1rem; padding-top: 0.75rem; }
+    .instructor-cvs .cv-cols > div,
+    .instructor-cvs .cv-cols h4 { margin-bottom: 0.35rem; font-size: 0.95rem; line-height: 1.5; }
+    .instructor-cvs .cv-tags { font-size: 0.9rem; }
+    .instructor-cvs .cv-timeline { padding-top: 0.5rem; }
+    .instructor-cvs .cv-row { min-height: 2rem; }
+    .instructor-cvs .cv-axis { margin: 0.25rem 0; }
   }
 
   body:has(.team-card[data-instructor="joosep"]:hover, .team-card[data-instructor="joosep"] .cv-open:focus-visible) .instructor-cvs .cv[data-instructor="joosep"],
@@ -1589,17 +1526,24 @@ p:last-child {
     transform: none;
     transition-delay: 0s;
   }
+
+  /* Escape closes the open page until the reader moves on (script in index.html). */
+  .instructor-cvs[data-closed] .cv {
+    visibility: hidden !important;
+    opacity: 0 !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .instructor-cvs .cv {
+  .instructor-cvs .cv,
+  .instructor-cvs .cv:nth-child(even) {
     transform: none;
     transition: none;
   }
 }
 
 /* ========================================
-   Living Tabletop: the breathing mark and the Card
+   Living Tabletop: the breathing mark
    ======================================== */
 
 /* Before js/plepic-mark.js upgrades it, the host renders the locked SVG as it is */
@@ -1745,106 +1689,103 @@ plepic-mark > svg {
   }
 }
 
-/* ── The Card: a printed column, an ink rule on top and a hairline at the foot ── */
+/* ========================================
+   Instructors: the author page
+   ========================================
+   The instructors are set as a book's "about the authors" page: a ruled
+   list, two entries a line, the name large in Bitter beside the portrait.
+   No box at rest or on hover; hover and focus turn the name green. */
+.team-showcase {
+  grid-column: 1 / -1;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: calc(2 * var(--gutter));
+  margin: 0;
+}
+
 .tt-seat {
   display: block;
 }
 
-/* The seat owns the hover and the card the transform: a transformed box hit-tests where it moved */
+/* The first line of entries carries the group's ink rule; every entry closes
+   on a hairline. */
 .tt-card {
   position: relative;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
+  grid-template-areas: "art type" "art name" "art role";
+  column-gap: 1.75rem;
   height: 100%;
-  padding: 1.125rem 1.5rem;
+  padding: 1.75rem 0 2.25rem;
+  border-bottom: 1px solid var(--border);
 }
 
-.tt-seat[data-tilt] > .tt-card {
-  transform: perspective(var(--tilt-perspective)) translateY(var(--tt-lift)) rotateX(var(--tt-rx)) rotateY(var(--tt-ry));
-  transition: transform var(--tilt-dur) var(--ease-settle);
+.team-grid > .tt-seat:nth-child(-n + 2) > .tt-card {
+  border-top: var(--rule);
 }
 
-/* The sheet is a ::before, because a background would paint under both rules */
-.tt-card::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background: var(--surface);
-  opacity: 0;
-  transition: opacity var(--dur-base) var(--ease-settle),
-              box-shadow var(--dur-base) var(--ease-settle);
-}
-
-/* The lift is CSS, so it works under reduced motion, on touch and before the script loads */
-.tt-seat[data-tilt]:hover > .tt-card,
-.tt-seat[data-tilt]:focus-within > .tt-card {
-  --tt-lift: calc(-1 * var(--lift-height));
-}
-
-.tt-seat[data-tilt]:hover > .tt-card::before,
-.tt-seat[data-tilt]:focus-within > .tt-card::before {
-  box-shadow: var(--card-shadow-hover);
-  opacity: 1;
-}
-
-/* The standing head, and the opening rule rides on it. */
 .tt-type {
+  grid-area: type;
   margin: 0;
-  padding-top: 0.75rem;
-  border-top: 1.5px solid var(--text);
+  padding-top: 0.15rem;
   font-family: var(--font-mono);
-  font-size: 0.5938rem;
+  font-size: 0.62rem;
   /* The Line-Height Trap: body's 1.7 inherits into compact components. */
   line-height: normal;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--text-3);
-  transition: color var(--transition-fast);
 }
 
-.tt-seat:hover .tt-type,
-.tt-seat:focus-within .tt-type {
-  color: var(--text-2);
-}
-
-/* Baseline alignment sets the glyph on the name's own line */
+/* Block, not flex: the set glyph follows the last word of a wrapped name. */
 .tt-name {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-sm);
-  margin: 0.375rem 0 0;
+  grid-area: name;
+  margin: 0.85rem 0 0;
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.4rem;
-  line-height: 1.15;
+  font-weight: 600;
+  font-size: 2.5rem;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
   color: var(--text);
+  text-wrap: balance;
+  transition: color var(--dur-fast) var(--ease-settle);
+}
+
+.tt-seat:hover .tt-name,
+.tt-seat:focus-within .tt-name {
+  color: var(--green-brand);
 }
 
 .tt-setglyph {
-  width: 0.9375rem;
-  flex: none;
+  display: inline-block;
+  width: 1.05rem;
+  margin-left: 0.45rem;
 }
 
-/* The plate stays --bg-alt: multiply lifts its warm tint into every portrait alike */
+/* The portrait. Square corners, no frame, a tone instead of an edge: multiply
+   pulls the --bg-alt ground into the photograph, the last step of the grade. */
 .tt-art {
+  grid-area: art;
   position: relative;
-  flex: none;
-  margin-top: 1.125rem;
+  align-self: start;
   aspect-ratio: 1;
   overflow: hidden;
   background: var(--bg-alt);
 }
 
-/* Blend and filter sit on different elements: engines disagree when one element carries both */
+/* The blend and the filter sit on different elements on purpose: engines
+   disagree about both on one node. */
 .tt-ink {
   position: absolute;
   inset: 0;
   mix-blend-mode: multiply;
 }
 
-/* One measured grade (--photo-grade) for every portrait, never a per-person correction */
+/* One grade for every face; framing is per person, as geometry. */
 .tt-portrait {
   width: 100%;
   height: 100%;
@@ -1852,7 +1793,6 @@ plepic-mark > svg {
   filter: var(--photo-grade);
 }
 
-/* Per-person framing is geometry only, so the heads are one size; scale never drops below 1 */
 .tt-card[data-instructor="joosep"] .tt-portrait {
   transform: translateY(3%) scale(1.15);
 }
@@ -1885,85 +1825,61 @@ plepic-mark > svg {
   transform: translateY(3%) scale(1.06);
 }
 
-/* The role line grows, so the closing rules of a row land on one line */
 .tt-role {
-  flex: 1;
-  margin: 0.875rem 0 0;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid var(--border);
+  grid-area: role;
+  max-width: 22rem;
+  margin: 1rem 0 0;
   font-family: var(--font-body);
-  font-size: 1rem;
-  line-height: 1.5;
+  font-size: 1.2rem;
+  line-height: 1.55;
   color: var(--text-2);
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
 }
 
-/* The employer is ink: the one word a reader scans for */
+/* The employer is the word a reader scans for. */
 .tt-company {
   color: var(--text);
 }
 
-/* For a focusable name: the outline is drawn outside the sheet */
 .tt-card :focus-visible {
   outline: 2px solid var(--text);
-  outline-offset: 4px;
+  outline-offset: 0.5rem;
 }
 
-/* Reduced motion keeps the state and drops the travel */
+@media (min-width: 1024px) and (max-width: 1439px) {
+  .tt-name { font-size: 2.2rem; }
+  .tt-type { letter-spacing: 0.12em; }
+}
+
+@media (max-width: 1023px) {
+  .tt-card { column-gap: 1.25rem; }
+  .tt-name { font-size: 1.85rem; }
+  .tt-role { font-size: 1.05rem; }
+}
+
+@media (max-width: 767px) {
+  .team-grid { grid-template-columns: minmax(0, 1fr); }
+  .team-grid > .tt-seat:nth-child(2) > .tt-card { border-top: 0; }
+  .tt-card { grid-template-columns: 7.5rem minmax(0, 1fr); column-gap: 1.1rem; padding: 1.25rem 0 1.5rem; }
+  .tt-type { font-size: 0.58rem; letter-spacing: 0.1em; }
+  .tt-name { margin-top: 0.5rem; font-size: 1.6rem; }
+  .tt-setglyph { width: 0.9375rem; }
+  .tt-role { margin-top: 0.5rem; font-size: 1rem; line-height: 1.5; }
+}
+
+@media (max-width: 359px) {
+  .tt-card { grid-template-columns: 6rem minmax(0, 1fr); column-gap: 0.9rem; }
+  .tt-name { font-size: 1.4rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .tt-card,
-  .tt-card::before,
-  .tt-type {
-    transition: none;
-  }
+  .tt-name { transition: none; }
 }
 
 /* ========================================
    Homepage chapters
    ======================================== */
-
-/* I. Instructors: the cards sit in the book as tipped-in plates, white
-   sheets on the cream page, four across the full type area. */
-.team-section .team-showcase { grid-column: 1 / -1; }
-
-.team-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  grid-auto-rows: 1fr;
-  gap: var(--gutter);
-}
-
-.team-section .tt-card { isolation: isolate; padding: 1.5rem 1.5rem 0.75rem; }
-.team-section .tt-card::before { opacity: 1; }
-.team-section .tt-name { font-size: 1.5rem; }
-.team-section .tt-role { font-size: 1.05rem; }
-
-/* Names that wrap keep the photographs on one line. */
-@media (min-width: 900px) {
-  .team-section .tt-name { align-items: flex-end; min-height: 2.3em; }
-  .team-section .tt-name .tt-setglyph { margin-bottom: 0.3em; }
-}
-
-@media (min-width: 900px) and (max-width: 1439px) {
-  .team-section .tt-card { padding: 1.1rem 1rem 0.6rem; }
-  .team-section .tt-type { letter-spacing: 0.1em; }
-  .team-section .tt-name { font-size: 1.4rem; }
-}
-
-@media (max-width: 899px) {
-  .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
-@media (max-width: 767px) {
-  .team-grid { gap: 0.75rem; }
-  .team-section .tt-card { padding: 0.9rem 0.85rem 0.8rem; }
-  .team-section .tt-name {
-    align-items: flex-end;
-    min-height: 2.3em;
-    font-size: 1.1rem;
-  }
-  .team-section .tt-name .tt-setglyph { margin-bottom: 0.3em; }
-  .team-section .tt-role { font-size: 1rem; }
-}
 
 /* II. Capstone: a ledger of entries, a marginal note, a pull quote and the
    footnote the title page's asterisk points to. */
