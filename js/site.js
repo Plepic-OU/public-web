@@ -31,10 +31,10 @@
     trigger.addEventListener('blur', restore);
   });
 
-  // Threshold 0: on a phone a chapter can run taller than any share of it a viewport shows.
+  // The head script hides the reveals before the first paint. Threshold 0: on a
+  // phone a chapter can run taller than any share of it a viewport shows.
   const reveals = document.querySelectorAll('.reveal');
   if (reveals.length) {
-    document.documentElement.classList.add('js-reveal');
     const revealObserver = new IntersectionObserver((entries) => entries.forEach((entry) => {
       if (entry.isIntersecting) {
         entry.target.classList.add('visible');
