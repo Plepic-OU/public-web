@@ -3147,7 +3147,7 @@ plepic-mark > svg {
 
 .proposal-doc-row {
   display: grid;
-  grid-template-columns: 110px 1fr;
+  grid-template-columns: 6.875rem 1fr;
   gap: var(--space-md);
   padding: var(--space-md) 0;
 }
@@ -3452,10 +3452,9 @@ plepic-mark > svg {
 /* Training hero figure: artwork plus the data panel it was composed to carry.
    images/agentic-harness is 1600 x 893 and the drawn subject starts no further
    left than x = 656, so the left 41 of 100 of the image is clear cream ground.
-   The panel's right edge is fixed at 304px and has to stay inside 31 of 100 of
-   the figure, which needs a figure at least 981px wide. The figure therefore
-   runs the container's full width: capped at 800px the clearance the panel was
-   measured against does not exist. */
+   The panel's right edge sits at 19rem and has to stay inside 31 of 100 of
+   the figure, so the figure runs the full measure of the type area: capped
+   narrower, the clearance the panel was measured against does not exist. */
 .hero-figure {
   max-width: none;
   margin: 0 0 var(--space-2xl);
@@ -3519,9 +3518,8 @@ plepic-mark > svg {
 }
 
 /* The hero panel: one component, two headed halves, standing on the image's
-   cream margin. Vertical is the binding constraint, not horizontal. At a
-   1120px container the panel measures 402.5px against a 590.3px figure, which
-   leaves ~94px clear above and below it. That budget exists only because every
+   cream margin. Vertical is the binding constraint, not horizontal: the panel
+   must clear the figure's top and bottom. That budget exists only because every
    row keeps its figure and its label on one baseline, which is what .hero-stat
    already does; do not stack them here to buy width. */
 .hero-panel {
@@ -3588,8 +3586,8 @@ plepic-mark > svg {
   min-width: 3.8ch;
 }
 
-/* The panel leaves the image once its fixed 304px right edge would cross 31 of
-   100 of the figure, which happens below a 1045px viewport. It drops under the
+/* The panel leaves the image once its 19rem right edge would cross 31 of 100
+   of the figure, which happens below a 1045px viewport. It drops under the
    picture as two columns rather than shrinking any data point. .hero-figure
    becomes a flex column here only so `order` can put the picture back on top:
    the panel is FIRST in the DOM, so a screen reader meets the data before the
@@ -3755,11 +3753,11 @@ plepic-mark > svg {
 
 .td-key {
   display: inline-block;
-  width: 14px;
-  height: 14px;
+  width: 0.875rem;
+  height: 0.875rem;
   border-radius: var(--rounded-xs);
   margin-right: var(--space-sm);
-  vertical-align: -2px;
+  vertical-align: -0.125rem;
 }
 
 .typical-day-strip {
@@ -3767,7 +3765,7 @@ plepic-mark > svg {
   padding: 0;
   margin: 0;
   display: flex;
-  gap: 3px;
+  gap: 0.1875rem;
 }
 
 .td-block {
@@ -3800,13 +3798,13 @@ plepic-mark > svg {
 }
 
 @media (max-width: 900px) {
-  .typical-day-strip { flex-direction: column; gap: 6px; }
+  .typical-day-strip { flex-direction: column; gap: 0.375rem; }
   .td-block { flex: none; flex-direction: row; align-items: baseline; gap: var(--space-md); font-size: 0.95rem; }
   .td-block time { flex: 0 0 3.5em; }
 }
 
 .curriculum-timeline {
-  max-width: 720px;
+  max-width: 45rem;
   margin: var(--space-2xl) auto 0;
   background: var(--surface);
   border: 1px solid var(--border);
@@ -3888,7 +3886,7 @@ plepic-mark > svg {
   font-weight: 700;
   color: var(--green-dark);
   background: var(--green-light);
-  padding: 2px 8px;
+  padding: 0.125rem 0.5rem;
   border-radius: 99px;
   white-space: nowrap;
 }
@@ -3943,8 +3941,12 @@ plepic-mark > svg {
   color: var(--text-2);
 }
 
+@media (max-width: 1023px) {
+  .curriculum-official { grid-column: 1 / -1; }
+}
+
 .curriculum-outcomes {
-  max-width: 720px;
+  max-width: 45rem;
   margin: var(--space-xl) auto 0;
   font-size: 1rem;
 }
@@ -3984,8 +3986,8 @@ plepic-mark > svg {
 }
 
 .cpath-icon {
-  width: 22px;
-  height: 22px;
+  width: 1.375rem;
+  height: 1.375rem;
   fill: none;
   stroke: currentColor;
   stroke-width: 2;
@@ -4011,7 +4013,7 @@ plepic-mark > svg {
 .cpath-step {
   position: relative;
   display: grid;
-  grid-template-columns: 44px minmax(0, 1fr);
+  grid-template-columns: 2.75rem minmax(0, 1fr);
   gap: var(--space-md);
   align-items: start;
   width: 100%;
@@ -4034,13 +4036,13 @@ plepic-mark > svg {
 }
 
 .cpath-step::before {
-  left: 21px;
-  top: 22px;
+  left: calc(1.375rem - 1px);
+  top: 1.375rem;
   bottom: calc(-1 * var(--space-md));
 }
 
 .cpath-desc::before {
-  left: calc(-1 * var(--space-md) - 23px);
+  left: calc(-1 * var(--space-md) - 1.4375rem);
   top: calc(-1 * var(--space-md));
   bottom: calc(-1 * var(--space-md));
 }
@@ -4055,8 +4057,8 @@ plepic-mark > svg {
   z-index: 1;
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 2.75rem;
+  height: 2.75rem;
   border-radius: 50%;
   background: var(--surface);
   border: 1.5px solid var(--green-light);
@@ -4138,7 +4140,7 @@ plepic-mark > svg {
 
 .cpath-yield-label {
   display: block;
-  margin-bottom: 2px;
+  margin-bottom: 0.125rem;
   font-family: var(--font-mono);
   font-size: 0.7rem;
   font-weight: 700;
@@ -4151,8 +4153,8 @@ plepic-mark > svg {
   position: absolute;
   top: var(--space-md);
   right: var(--space-md);
-  width: 18px;
-  height: 18px;
+  width: 1.125rem;
+  height: 1.125rem;
   fill: none;
   stroke: var(--text-3);
   stroke-width: 2;
@@ -4165,7 +4167,7 @@ plepic-mark > svg {
 
 .cpath-desc {
   position: relative;
-  margin-left: calc(44px + var(--space-md));
+  margin-left: calc(2.75rem + var(--space-md));
   padding: var(--space-lg);
   background: var(--surface);
   border: 1.5px solid var(--text);
@@ -4205,15 +4207,15 @@ plepic-mark > svg {
 .cpath-mode {
   display: inline-grid;
   place-items: center;
-  width: 30px;
-  height: 30px;
+  width: 1.875rem;
+  height: 1.875rem;
   border-radius: var(--rounded-sm);
   color: var(--text);
 }
 
 .cpath-mode .cpath-icon {
-  width: 18px;
-  height: 18px;
+  width: 1.125rem;
+  height: 1.125rem;
 }
 
 .cpath-desc ul,
@@ -4280,8 +4282,8 @@ plepic-mark > svg {
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  width: 40px;
-  height: 40px;
+  width: 2.5rem;
+  height: 2.5rem;
   border-radius: 50%;
   background: var(--green-surface);
   color: var(--green-dark);
@@ -4296,17 +4298,17 @@ plepic-mark > svg {
 }
 
 .typical-day-legend .cpath-mode {
-  width: 26px;
-  height: 26px;
+  width: 1.625rem;
+  height: 1.625rem;
   margin-right: var(--space-sm);
   vertical-align: middle;
 }
 
 .td-icon {
-  width: 14px;
-  height: 14px;
-  margin-right: 4px;
-  vertical-align: -2px;
+  width: 0.875rem;
+  height: 0.875rem;
+  margin-right: 0.25rem;
+  vertical-align: -0.125rem;
 }
 
 @media (max-width: 639px) {
@@ -4352,9 +4354,9 @@ plepic-mark > svg {
   }
 
   .cpath-step::before {
-    left: 44px;
+    left: 2.75rem;
     right: calc(-1 * var(--space-sm));
-    top: 21px;
+    top: calc(1.375rem - 1px);
     bottom: auto;
     width: auto;
     height: 2px;
@@ -4364,9 +4366,9 @@ plepic-mark > svg {
     content: "";
     position: absolute;
     left: 50%;
-    bottom: -8px;
-    width: 14px;
-    height: 14px;
+    bottom: -0.5rem;
+    width: 0.875rem;
+    height: 0.875rem;
     background: var(--surface);
     border-right: 1.5px solid var(--text);
     border-bottom: 1.5px solid var(--text);
@@ -4422,8 +4424,8 @@ plepic-mark > svg {
   position: absolute;
   left: 0;
   top: 0.6em;
-  width: 6px;
-  height: 6px;
+  width: 0.375rem;
+  height: 0.375rem;
   background: var(--green-vivid);
   border-radius: 50%;
 }
@@ -4534,9 +4536,9 @@ plepic-mark > svg {
   content: '';
   position: absolute;
   left: 0;
-  top: 7px;
-  width: 6px;
-  height: 6px;
+  top: 0.4375rem;
+  width: 0.375rem;
+  height: 0.375rem;
   background: var(--green-vivid);
   border-radius: 50%;
 }
@@ -5731,7 +5733,7 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
 }
 
 /* A legal page: the title page's title, then one reading column. */
-.legal { padding-bottom: 6.5rem; }
+.legal { padding-bottom: 6.5rem; overflow-wrap: anywhere; }
 .legal .book-grid > :not(h1) { grid-column: 4 / 11; }
 .legal h2 { margin: 3rem 0 1rem; }
 .legal h3 { margin: 2rem 0 0.5rem; }
