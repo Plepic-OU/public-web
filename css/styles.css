@@ -4297,7 +4297,10 @@ plepic-mark > svg {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-xl);
   }
+}
 
+/* Three outcomes to a row once the text column is wide enough to hold them. */
+@media (min-width: 1280px) {
   .cpath-outcomes ul {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }

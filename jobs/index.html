@@ -457,13 +457,14 @@
       if (e.key === 'Escape' && nav.classList.contains('active')) { setMenu(false); menuToggle.focus(); }
     });
 
-    // Scroll-triggered reveal animations
+    // Scroll-triggered reveal animations. Threshold 0: on a phone a chapter can run
+    // taller than any share of it the viewport could ever show.
     document.documentElement.classList.add('js-reveal');
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) { entry.target.classList.add('visible'); revealObserver.unobserve(entry.target); }
       });
-    }, { threshold: 0.15 });
+    }, { threshold: 0 });
     document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
     // Console easter egg for developers
