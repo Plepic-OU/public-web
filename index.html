@@ -221,7 +221,6 @@
     .header { padding: 0.75rem 0; }
     .header-inner { padding-inline: var(--gut); gap: var(--space-xl); }
     .header .logo-lockup { zoom: 1.2; }
-    .header .logo-tagline { font-size: 0.6rem; }
     .logo-lockup:not(.logo-lockup--mark-first) .logo-butterfly { width: 1.875rem; height: 1.75rem; }
 
     .lg-where {
@@ -260,7 +259,7 @@
       @keyframes lg-read { to { transform: scaleX(1); } }
     }
 
-    @media (min-width: 1280px) {
+    @media (min-width: 1440px) {
       .lg-where { display: inline-flex; }
     }
 
@@ -380,10 +379,21 @@
 
     .lg-fig {
       grid-column: span 3;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-      padding: 1rem 0 1.15rem;
+      grid-row: span 3;
+      display: grid;
+      grid-template-rows: subgrid;
+      row-gap: 0.35rem;
+      margin: 0;
+      padding: 0.9rem 0 1.15rem;
+    }
+
+    .lg-pre {
+      grid-row: 1;
+      align-self: end;
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--text-2);
     }
 
     .lg-fig + .lg-fig {
@@ -393,6 +403,7 @@
     }
 
     .lg-num {
+      grid-row: 2;
       font-family: var(--font-display);
       font-size: 3.75rem;
       font-weight: 600;
@@ -400,15 +411,6 @@
       letter-spacing: -0.03em;
       font-variant-numeric: lining-nums tabular-nums;
       color: var(--text);
-    }
-
-    .lg-num small {
-      font-family: var(--font-body);
-      font-size: 1.05rem;
-      font-weight: 600;
-      letter-spacing: 0;
-      color: var(--text-2);
-      margin-right: 0.15em;
     }
 
     .lg-fn {
@@ -423,8 +425,8 @@
       text-underline-offset: 2px;
     }
 
-    .lg-fig dd {
-      margin: 0;
+    .lg-cap {
+      grid-row: 3;
       max-width: 32ch;
       font-size: 1rem;
       line-height: 1.4;
@@ -454,7 +456,7 @@
 
     /* ── Sections ── */
     .lg-sec { padding-block: 7rem; }
-    .lg-sec + .lg-sec:not(.lg-close) { padding-top: 0; }
+    .lg-sec + .lg-sec:not(.lg-close, .lg-capstone) { padding-top: 0; }
 
     .lg-head {
       align-items: end;
@@ -606,8 +608,10 @@
 
     /* The card's horizontal padding is its sheet margin; pull it back so the
        rules land on the grid lines the rest of the page uses. */
-    #team .tt-seat { margin-inline: -1.5rem; }
-    #team .tt-name { font-size: 1.55rem; }
+    #team .tt-seat { margin-inline: -1.5rem; container-type: inline-size; }
+
+    /* The longest name holds one line on the narrowest four-up card. */
+    #team .tt-name { font-size: clamp(1.1rem, 7cqi, 1.55rem); }
     #team .tt-type { font-size: 0.66rem; }
     #team .tt-role { font-size: 1.05rem; }
 
@@ -977,7 +981,8 @@
       .lg-fig { padding: 1rem 0 1.1rem; }
       .lg-fig:nth-child(3) { padding-left: 0; }
       .lg-num { font-size: 2.6rem; }
-      .lg-fig dd { font-size: 0.9rem; }
+      .lg-cap,
+      .lg-pre { font-size: 0.9rem; }
       .lg-trust .client-logos {
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 1.25rem 1rem;
@@ -1056,24 +1061,12 @@
           <a href="/training/" class="btn btn-ghost btn-lg">View the full program &rarr;</a>
         </div>
 
-        <dl class="lg-figures hero-entrance hero-entrance-5">
-          <div class="lg-fig">
-            <dt class="lg-num">4.7&times;<a class="lg-fn" href="#basis" aria-label="Basis of this figure">1</a></dt>
-            <dd>Graduates report a median speedup on their capstone project</dd>
-          </div>
-          <div class="lg-fig">
-            <dt class="lg-num">350+</dt>
-            <dd>engineers trained</dd>
-          </div>
-          <div class="lg-fig">
-            <dt class="lg-num">8.1/10</dt>
-            <dd>course rating</dd>
-          </div>
-          <div class="lg-fig">
-            <dt class="lg-num"><small>Up to</small>80%</dt>
-            <dd>state-refunded</dd>
-          </div>
-        </dl>
+        <div class="lg-figures hero-entrance hero-entrance-5">
+          <p class="lg-fig"><span class="lg-pre">Graduates report a median</span> <span class="lg-num">4.7&times;<a class="lg-fn" href="#basis" aria-label="Basis of this figure">1</a></span> <span class="lg-cap">speedup on their capstone project</span></p>
+          <p class="lg-fig"><span class="lg-num">350+</span> <span class="lg-cap">engineers trained</span></p>
+          <p class="lg-fig"><span class="lg-num">8.1/10</span> <span class="lg-cap">course rating</span></p>
+          <p class="lg-fig"><span class="lg-pre">Up to</span> <span class="lg-num">80%</span> <span class="lg-cap">state-refunded</span></p>
+        </div>
 
         <!-- Trust bar. Every mark renders as one flat ink silhouette at rest;
              brand hexes live on the SVG fills and nowhere else. -->
