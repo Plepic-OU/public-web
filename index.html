@@ -766,13 +766,13 @@
         .team-section .tt-seat {
           animation: stage-deal linear both;
           animation-timeline: view();
-          animation-range: entry 0% cover 30%;
+          animation-range: entry 0% entry 100%;
         }
 
         .team-section .tt-seat:nth-child(even) { animation-name: stage-deal-alt; }
-        .team-section .tt-seat:nth-child(4n + 2) { animation-range: entry 8% cover 34%; }
-        .team-section .tt-seat:nth-child(4n + 3) { animation-range: entry 16% cover 38%; }
-        .team-section .tt-seat:nth-child(4n) { animation-range: entry 24% cover 42%; }
+        .team-section .tt-seat:nth-child(4n + 2) { animation-range: entry 10% entry 100%; }
+        .team-section .tt-seat:nth-child(4n + 3) { animation-range: entry 20% entry 100%; }
+        .team-section .tt-seat:nth-child(4n) { animation-range: entry 30% entry 100%; }
 
         .tagline-stage > span {
           animation: stage-pass-right linear both;
@@ -819,13 +819,6 @@
     /* The mark follows a fine pointer by a few pixels: translation only, so
        the geometry never bends. The script writes the offset. */
     .stage .meta-poster .butterfly-svg { transition: translate 0.9s var(--ease-settle); }
-
-    /* The career slide grows with the root above 1440 in steps; its parts are
-       sized in px for the hover panel, so zoom scales them as one unit. */
-    @media (min-width: 1680px) { .instructor-cvs .cv { zoom: 1.18; } }
-    @media (min-width: 2000px) { .instructor-cvs .cv { zoom: 1.39; } }
-    @media (min-width: 2300px) { .instructor-cvs .cv { zoom: 1.6; } }
-    @media (min-width: 2560px) { .instructor-cvs .cv { zoom: 1.78; } }
 
     /* ── Below 1280: the table keeps four seats a row ── */
     @media (max-width: 1279px) {

@@ -1924,19 +1924,19 @@ p:last-child {
   border: 1px solid var(--border);
   border-radius: var(--rounded-2xl);
   box-shadow: 0 20px 50px rgba(28, 28, 26, 0.16);
-  padding: 28px 40px 24px;
+  padding: 1.75rem 2.5rem 1.5rem;
   text-align: left;
 }
 
 .cv-top {
   display: grid;
-  grid-template-columns: 184px 1fr;
-  gap: 36px;
+  grid-template-columns: 11.5rem 1fr;
+  gap: 2.25rem;
   align-items: start;
 }
 
 .cv-top:has(.cv-book) {
-  grid-template-columns: 184px 1fr 116px;
+  grid-template-columns: 11.5rem 1fr 7.25rem;
 }
 
 .cv-book {
@@ -1945,7 +1945,7 @@ p:last-child {
 
 .cv-book img {
   display: block;
-  width: 116px;
+  width: 7.25rem;
   height: auto;
   border: 1px solid var(--border);
   border-radius: var(--rounded-xs);
@@ -1953,7 +1953,7 @@ p:last-child {
 
 .cv-photo {
   position: relative;
-  width: 184px;
+  width: 11.5rem;
   aspect-ratio: 1;
   margin: 0;
   border-radius: var(--rounded-sm);
@@ -1975,7 +1975,7 @@ p:last-child {
   left: 0;
   right: 0;
   bottom: 0;
-  padding: 7px 10px;
+  padding: 0.4375rem 0.625rem;
   background: var(--green-dark);
   color: var(--bg);
   font-size: 0.95rem;
@@ -1995,7 +1995,7 @@ p:last-child {
 .cv[data-instructor="neeme"] .cv-photo img { transform: translateY(3%) scale(1.06); }
 
 .cv-title {
-  margin: 0 0 16px;
+  margin: 0 0 1rem;
   font-family: var(--font-display);
   font-size: 1.7rem;
   font-weight: 600;
@@ -2012,11 +2012,11 @@ p:last-child {
 .cv-cols {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 28px;
+  gap: 1.75rem;
 }
 
 .cv-cols h4 {
-  margin: 0 0 8px;
+  margin: 0 0 0.5rem;
   font-family: var(--font-body);
   font-size: 0.9rem;
   font-weight: 600;
@@ -2025,7 +2025,7 @@ p:last-child {
 
 .cv-cols ul {
   display: grid;
-  gap: 5px;
+  gap: 0.3125rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -2033,7 +2033,7 @@ p:last-child {
 
 .cv-cols li {
   position: relative;
-  padding-left: 14px;
+  padding-left: 0.875rem;
   font-size: 0.95rem;
   line-height: 1.4;
   color: var(--text);
@@ -2044,8 +2044,8 @@ p:last-child {
   position: absolute;
   left: 0;
   top: 0.62em;
-  width: 5px;
-  height: 5px;
+  width: 0.3125rem;
+  height: 0.3125rem;
   border-radius: 1px;
   background: var(--text-3);
 }
@@ -2055,7 +2055,7 @@ p:last-child {
 }
 
 .cv-tags {
-  margin: 14px 0 0;
+  margin: 0.875rem 0 0;
   text-wrap: pretty;
   font-size: 0.9rem;
   line-height: 1.5;
@@ -2067,7 +2067,7 @@ p:last-child {
    ratio (--r, set on the img) so every mark covers the same ink area:
    h = sqrt(area / r), bounded in height and in width. */
 .cv-timeline {
-  margin-top: 24px;
+  margin-top: 1.5rem;
 }
 
 .cv-row {
@@ -2075,17 +2075,17 @@ p:last-child {
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 12px 24px;
-  min-height: 40px;
+  gap: 0.75rem 1.5rem;
+  min-height: 2.5rem;
   margin: 0;
-  padding: 0 6px;
+  padding: 0 0.375rem;
   list-style: none;
 }
 
 .cv-row > li {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 0.5rem;
 }
 
 .cv-row > li:only-child {
@@ -2095,15 +2095,15 @@ p:last-child {
 .cv-logo {
   display: block;
   width: auto;
-  height: 24px;
-  height: min(clamp(16px, calc(sqrt(var(--cv-logo-area) / var(--cv-logo-ratio)) * 1px), 38px), calc(118px / var(--cv-logo-ratio)));
+  height: 1.5rem;
+  height: min(clamp(1rem, calc(sqrt(var(--cv-logo-area) / var(--cv-logo-ratio)) * 0.0625rem), 2.375rem), calc(7.375rem / var(--cv-logo-ratio)));
   filter: grayscale(1) contrast(1.2) brightness(0.85);
   opacity: 0.8;
   mix-blend-mode: multiply;
 }
 
 .cv-pair .cv-logo {
-  height: 28px;
+  height: 1.75rem;
 }
 
 .cv-text {
@@ -2118,7 +2118,7 @@ p:last-child {
   display: grid;
   grid-template-columns: auto 1fr auto;
   align-items: center;
-  margin: 8px 0;
+  margin: 0.5rem 0;
   font-family: var(--font-mono);
   font-size: 0.875rem;
   font-weight: 700;
@@ -2134,15 +2134,15 @@ p:last-child {
 
 .cv-axis::before {
   height: 2px;
-  margin: 0 12px;
+  margin: 0 0.75rem;
   background: var(--text);
 }
 
 .cv-axis::after {
   justify-self: end;
-  width: 9px;
-  height: 12px;
-  margin-right: 12px;
+  width: 0.5625rem;
+  height: 0.75rem;
+  margin-right: 0.75rem;
   background: var(--text);
   clip-path: polygon(0 0, 100% 50%, 0 100%);
 }
@@ -2156,7 +2156,7 @@ p:last-child {
   grid-column: 3;
   grid-row: 1;
   display: flex;
-  gap: 10px;
+  gap: 0.625rem;
   align-items: baseline;
   color: var(--green-brand);
 }
@@ -2169,27 +2169,27 @@ p:last-child {
 
 @media (max-width: 699px) {
   .cv {
-    padding: 20px 18px;
+    padding: 1.25rem 1.125rem;
   }
 }
 
 @container (max-width: 700px) {
   .cv-top {
-    grid-template-columns: 96px 1fr;
-    gap: 6px 16px;
+    grid-template-columns: 6rem 1fr;
+    gap: 0.375rem 1rem;
     position: relative;
   }
 
   .cv-photo {
     position: static;
     grid-row: 1 / 3;
-    width: 96px;
+    width: 6rem;
   }
 
   .cv-nameplate {
     position: absolute;
     top: 0;
-    left: 112px;
+    left: 7rem;
     padding: 0;
     background: none;
     color: var(--text-2);
@@ -2203,15 +2203,15 @@ p:last-child {
   .cv-title {
     grid-column: 2;
     align-self: start;
-    margin: 30px 0 0;
+    margin: 1.875rem 0 0;
     font-size: 1.25rem;
   }
 
   .cv-cols {
     grid-column: 1 / -1;
     grid-template-columns: 1fr;
-    gap: 16px;
-    margin-top: 8px;
+    gap: 1rem;
+    margin-top: 0.5rem;
   }
 
   .cv-tags {
@@ -2220,7 +2220,7 @@ p:last-child {
   }
 
   .cv-top:has(.cv-book) {
-    grid-template-columns: 96px 1fr;
+    grid-template-columns: 6rem 1fr;
   }
 
   .cv-book {
@@ -2228,12 +2228,12 @@ p:last-child {
   }
 
   .cv-book img {
-    width: 72px;
+    width: 4.5rem;
   }
 
   .cv-row {
     justify-content: flex-start;
-    gap: 12px 22px;
+    gap: 0.75rem 1.375rem;
   }
 
   .cv-row > li:only-child {
@@ -2243,9 +2243,9 @@ p:last-child {
 
 .cv-dialog {
   margin: auto;
-  width: min(1040px, calc(100vw - 24px));
+  width: min(65rem, calc(100vw - 1.5rem));
   max-width: none;
-  max-height: calc(100dvh - 24px);
+  max-height: calc(100dvh - 1.5rem);
   padding: 0;
   border: 0;
   border-radius: var(--rounded-2xl);
@@ -2264,13 +2264,13 @@ p:last-child {
   display: flex;
   justify-content: flex-end;
   margin: 0;
-  padding: 8px 8px 0;
+  padding: 0.5rem 0.5rem 0;
   background: var(--surface);
 }
 
 .cv-close {
-  min-height: 44px;
-  padding: 0 18px;
+  min-height: 2.75rem;
+  padding: 0 1.125rem;
   border: 1px solid var(--border);
   border-radius: var(--rounded-pill);
   background: var(--surface);
@@ -2284,7 +2284,7 @@ p:last-child {
   border: 0;
   border-radius: 0;
   box-shadow: none;
-  padding-top: 8px;
+  padding-top: 0.5rem;
 }
 
 @media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
@@ -2297,12 +2297,12 @@ p:last-child {
     left: 50%;
     top: calc(var(--header-height) + (100dvh - var(--header-height)) / 2);
     translate: -50% -50%;
-    width: min(1040px, calc(100vw - 48px));
+    width: min(65rem, calc(100vw - 3rem));
     z-index: 10;
     pointer-events: none;
     visibility: hidden;
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(0.625rem);
     transition: opacity 0.22s ease,
                 transform 0.22s var(--ease-settle),
                 visibility 0s linear 0.22s;
