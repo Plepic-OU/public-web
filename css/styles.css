@@ -1362,11 +1362,12 @@ p:last-child {
   margin-left: auto;
 }
 
+/* The area's root is in px: the 256 turns it to rem inside the root, because the deploy's minifier turns a rem factor after it into an invalid division. */
 .cv-logo {
   display: block;
   width: auto;
   height: 1.5rem;
-  height: min(clamp(1rem, calc(sqrt(var(--cv-logo-area) / var(--cv-logo-ratio)) * 0.0625rem), 2.375rem), calc(7.375rem / var(--cv-logo-ratio)), calc((100cqi - 5.25rem) / 14 / sqrt(var(--cv-logo-ratio))));
+  height: min(clamp(1rem, calc(sqrt(var(--cv-logo-area) / 256 / var(--cv-logo-ratio)) * 1rem), 2.375rem), calc(7.375rem / var(--cv-logo-ratio)), calc((100cqi - 5.25rem) / 14 / sqrt(var(--cv-logo-ratio))));
   filter: grayscale(1) contrast(1.2) brightness(0.85);
   opacity: 0.8;
   mix-blend-mode: multiply;
