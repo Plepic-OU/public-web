@@ -270,10 +270,9 @@
     .mw-card .badge { margin-bottom: var(--space-md); }
     .mw-result { font-size: 0.95rem; line-height: 1.5; color: var(--text); border-top: 1px solid var(--border); padding-top: var(--space-md); margin-top: var(--space-md); }
 
-    .mw-derive { background: var(--bg-alt); border-radius: var(--rounded-xl); padding: var(--space-xl); margin-top: var(--space-2xl); max-width: 46rem; }
-    .mw-derive h3 { margin-top: 0; }
-    .mw-steps { margin: var(--space-md) 0; padding-left: 1.4rem; }
-    .mw-steps li { font-family: var(--font-mono); font-size: 0.92rem; line-height: 1.6; color: var(--text); margin-bottom: var(--space-sm); }
+    .mw-idea { margin-top: var(--space-2xl); max-width: 46rem; border-top: 1px solid var(--border); padding-top: var(--space-md); }
+    .mw-idea summary { cursor: pointer; font: 600 1.05rem/1.4 var(--font-body); color: var(--text-2); }
+    .mw-idea .mw-prose { margin-top: var(--space-md); }
 
     .mw-east-figure { margin: var(--space-xl) 0 var(--space-md); }
     .mw-east-figure img { border: 1px solid var(--border); border-radius: var(--rounded-lg); background: var(--bg-alt); }
@@ -341,29 +340,28 @@
           </div>
           <p class="mw-caption" aria-live="polite"></p>
           <div class="mw-next">
-            <p class="label">A proposal, to be checked with CWA</p>
-            <p class="mw-next-title">A 100-day measuring sprint</p>
+            <p class="label">My understanding so far</p>
+            <p class="mw-next-title">What I still do not know</p>
             <ol>
-              <li><span><b>A public dashboard.</b> Produced, billed and lost, per zone, for anyone to explore.</span></li>
-              <li><span><b>An open model.</b> The network map, the zone figures and the audit tables in one place.</span></li>
-              <li><span><b>Meters and loggers where they tell most.</b> Starting in the East.</span></li>
+              <li><span><b>Where inside a zone is the water lost?</b> The published figures stop at the zone.</span></li>
+              <li><span><b>How much is leaks, how much is meters and billing?</b> I found an estimate, not a measurement.</span></li>
+              <li><span><b>What kind of problem is this?</b> Engineering, planning or governance. I do not know.</span></li>
             </ol>
-            <p class="mw-next-note">It starts with a custom cohort: volunteers and CWA staff train with Claude Code on this work, one day a week for six weeks.</p>
-            <a href="#plan">How the 100 days could run</a>
+            <a href="#questions">What points each way</a>
           </div>
         </div>
         <ol class="mw-captions" hidden>
           <li>Seven reservoirs feed the island. <span>Their levels are public. These are from 30 October 2026.</span></li>
           <li>The water leaves for six zones. <span>In proportion to each zone&rsquo;s daily production.</span></li>
-          <li><span>200.5 million m&sup3; in 2025. This much is well known.</span></li>
+          <li><span>200.5 million m&sup3; in 2025, produced and not billed.</span></li>
           <li><span>New pipe went in. The national audit found no effect on the loss.</span></li>
-          <li>The East loses most: 71%. Why there? <span>Nobody can yet say. Half of the bulk meters surveyed in 2021 were defective.</span></li>
-          <li>What would measuring show? <span>Where the water goes at night, district by district, and which pipes matter most. Districts are illustrative.</span></li>
-          <li>Proposal: a 100-day measuring sprint.</li>
+          <li>The East loses most: 71%. Why there? <span>I could not find it in the published sources. Half of the bulk meters surveyed in 2021 were defective.</span></li>
+          <li>What I cannot see from outside: <span>where inside a zone the water is lost. The districts drawn here are illustrative.</span></li>
+          <li>This is how I understand it so far.</li>
         </ol>
         <div class="mw-controls">
           <fieldset id="mw-whatif" class="mw-whatif">
-            <legend>East zone loss <span>Proposal scenario, not a forecast</span></legend>
+            <legend>East zone loss <span>An illustration, not a forecast</span></legend>
             <label><input type="radio" name="mw-whatif" value="0" checked> Today</label>
             <label><input type="radio" name="mw-whatif" value="10"> &minus;10 points</label>
             <label><input type="radio" name="mw-whatif" value="20"> &minus;20 points</label>
@@ -402,7 +400,7 @@
     <!-- 2. Where the water goes. The scene reads every number from the row attributes. -->
     <section id="why" class="mw-section">
       <div class="container">
-        <p class="label">Three questions before any plan</p>
+        <p class="label">What I found, and what I did not</p>
         <h2>Why is it hard to say <span class="highlight">where the water goes?</span></h2>
         <div class="mw-grid">
           <div class="panel-white mw-card">
@@ -418,10 +416,10 @@
           <div class="panel-white mw-card">
             <p class="panel-header">What measuring would give</p>
             <p>In the audit&rsquo;s words, a water balance &ldquo;allows a utility gauge the magnitude of its water loss problem and set priorities&rdquo;.</p>
-            <p>In practice: how much is leaks and how much is meters and billing, and which districts to work on first.</p>
+            <p>My reading: how much is leaks and how much is meters and billing, and which districts to work on first.</p>
           </div>
         </div>
-        <p class="mw-note mt-xl">This page is built from published documents only. CWA holds data and experience that it does not show. Corrections are welcome.</p>
+        <p class="mw-note mt-xl">I built this page from published documents only. CWA holds data and experience that the documents do not show. I would be glad to be corrected.</p>
       </div>
     </section>
 
@@ -490,7 +488,7 @@
         </div>
 
         <h3>Where the published figures differ</h3>
-        <p class="mw-note">The two last rows above do not match, and they are not the only gaps. Some figures differ between documents, and some between tables of the same report; different dates and definitions may explain part of it. We show each figure as published and do not reconcile them. Reconciling them is part of phase one.</p>
+        <p class="mw-note">The two last rows above do not match, and they are not the only gaps. Some figures differ between documents, and some between tables of the same report; different dates and definitions may explain part of it. I show each figure as published and do not reconcile them.</p>
         <ul class="mw-list">
           <li>Water produced: 332.6&nbsp;million m&sup3; in 2025 (annual report, p. 88); 327&nbsp;million m&sup3; in 2024-25 (annual report, p. 60, and the audit, Table 3); 317.0 in the chart on the same p. 60.</li>
           <li>Zone production: the daily figures on the zone pages do not match the zone chart on p. 60. For the East, 159,399 m&sup3; a day is about 58.2&nbsp;million m&sup3; a year; the chart gives 52.7&nbsp;million m&sup3; for 2024-25.</li>
@@ -508,7 +506,7 @@
         <h2>New pipe went in, <span class="highlight">and the loss stayed at 60%</span></h2>
         <div class="mw-prose">
           <p>The audit names &ldquo;old and ageing pipelines&rdquo; as the main cause of the loss, and puts the notional cost of losses from defective pipes at some Rs&nbsp;3.6&nbsp;billion in 2024-25. Money was voted and pipes were laid. From April 2023 to December 2024, CWA&rsquo;s own teams and small contractors replaced 385&nbsp;km of pipe, against a target of 265&nbsp;km. Some in-house works were not yet complete in December 2024. The auditor found: &ldquo;The new pipes laid have had no effect in reducing NRW.&rdquo;</p>
-          <p>In a separate finding, the audit records that defective bulk and customer meters &ldquo;hindered the ability to obtain accurate data&rdquo;, and that &ldquo;the CWA has not been in a position to gauge the magnitude of the water balance components.&rdquo; Our reading: pipes matter, and the question is which ones. Where measurement is incomplete, no one can see where the water goes, or what a new pipe changed.</p>
+          <p>In a separate finding, the audit records that defective bulk and customer meters &ldquo;hindered the ability to obtain accurate data&rdquo;, and that &ldquo;the CWA has not been in a position to gauge the magnitude of the water balance components.&rdquo; My reading: pipes matter, and the question is which ones. Where measurement is incomplete, it is hard to see where the water goes, or what a new pipe changed.</p>
         </div>
 
         <div id="mw-pipes" class="mw-pipes" data-years="2020,2021,2022,2023,2024" data-km="14.8,13.1,0,5.3,23.3" data-loss="60,61,60,60,60" data-inhouse-km="385" data-inhouse-years="2023,2024">
@@ -616,58 +614,14 @@
       </div>
     </section>
 
-    <!-- 4. Phase one: measure first. -->
-    <section id="plan" class="mw-section">
-      <div class="container">
-        <p class="label">A proposal, to be checked with CWA</p>
-        <h2>The proposal: <span class="highlight">a 100-day measuring sprint</span></h2>
-        <div class="mw-prose">
-          <p>CWA already plans much of this. Its network is mapped in ArcGIS, with maps &ldquo;already published with dashboards&rdquo; and a target &ldquo;to be fully operational by 2029&rdquo;, and 300 bulk meters are being replaced with AFD financing. The proposal is to bring the measuring forward and to make it public.</p>
-          <p>The national audit names the gap itself: CWA &ldquo;did not plan to leverage the power of IT and AI-powered solutions in managing NRW&rdquo;. Agentic engineering is one way to close it. Engineers direct software agents through the data and software work, and check what the agents produce.</p>
-          <p>The sprint starts with a custom cohort. Volunteer software engineers and CWA staff who already use Claude Code, or want to, train in agentic engineering one day a week for six weeks. That is Plepic&rsquo;s regular format. They train while they work: the mapping, the modelling and the measuring are the course material.</p>
-        </div>
-        <div class="mw-grid">
-          <div class="panel-white mw-card">
-            <p class="panel-header">Result one</p>
-            <h3>A public dashboard</h3>
-            <p>Produced, billed and lost, per zone, per month, beside the reservoir levels the press already reports. Anyone can explore it.</p>
-            <p>CWA and the ministry decide what is published.</p>
-          </div>
-          <div class="panel-white mw-card">
-            <p class="panel-header">Result two</p>
-            <h3>An open model</h3>
-            <p>The network map, the zone figures and the audit tables in one model, starting from the one on this page.</p>
-            <p>It carries a first IWA water balance for all six zones, with its uncertainty stated.</p>
-          </div>
-          <div class="panel-white mw-card">
-            <p class="panel-header">Result three</p>
-            <h3>Measurement hardware</h3>
-            <p>Bulk meters and night-flow loggers, placed first where the model says a reading tells the most, starting in the East zone.</p>
-            <p>The sprint does not shorten procurement or installation. It decides where the first devices go, and shows their readings from the day they arrive.</p>
-          </div>
-        </div>
-
-        <div class="mw-derive">
-          <h3>How the 100 days could run</h3>
-          <ol class="mw-steps">
-            <li><b>Access and team.</b> Read access to CWA&rsquo;s map, bulk meter readings and billing totals, on CWA&rsquo;s terms. The first cohort forms: volunteer software engineers and CWA staff. It trains one day a week for six weeks, on the work below.</li>
-            <li><b>Model and dashboard, first version.</b> Everything already published goes in first. Then CWA&rsquo;s own data, and a first water balance per zone.</li>
-            <li><b>Hardware where it counts.</b> The model ranks the points in the East zone where a meter or a logger tells the most. CWA&rsquo;s crews fit the devices that are available there first.</li>
-            <li><b>First readings and handover.</b> Night-flow readings reach the dashboard. The East zone gets a ranked list of districts. CWA&rsquo;s team runs the model from here.</li>
-          </ol>
-          <p class="mw-note">The order is this proposal&rsquo;s. The pace depends on data access and on procurement.</p>
-        </div>
-      </div>
-    </section>
-
     <!-- 5. The East zone, close up. -->
     <section id="east" class="mw-section">
       <div class="container">
-        <p class="label">Where to start</p>
-        <h2>Start in the <span class="highlight">East zone</span></h2>
+        <p class="label">The zone with the highest loss</p>
+        <h2>A closer look at the <span class="highlight">East zone</span></h2>
         <div class="mw-prose">
           <p>The East zone has the highest loss on the island: 71% in 2024, and between 69% and 72% in every year since 2020. It produces 159,399 m&sup3; a day for 52,166 subscribers through 720&nbsp;km of pipe. Computed, about 113,000 m&sup3; of that a day is produced and not billed; treat it as indicative.</p>
-          <p>A study is already due there. In October 2026, Singapore Cooperation Enterprise was asked to study loss reduction in the East zone: where losses are highest, meter reliability, pipe renewal and the introduction of technological solutions. A team of nine experts was mobilised, and the work also covers a national strategy to reduce these losses. Its report is due by the end of December 2026. Phase one could complement it, if CWA wishes.</p>
+          <p>A study is already due there. In October 2026, Singapore Cooperation Enterprise was asked to study loss reduction in the East zone: where losses are highest, meter reliability, pipe renewal and the introduction of technological solutions. A team of nine experts was mobilised, and the work also covers a national strategy to reduce these losses. Its report is due by the end of December 2026.</p>
         </div>
         <figure class="mw-east-figure">
           <img src="/mu/water/east.webp" width="1550" height="1254" alt="The East zone in the relief model, divided into illustrative metered districts that follow the roads, each with a logger marker at its inlet." loading="lazy">
@@ -677,41 +631,12 @@
       </div>
     </section>
 
-    <!-- 6. What agents speed up, and what they do not. -->
-    <section id="agents" class="mw-section">
+    <!-- 6. Other utilities. -->
+    <section id="elsewhere" class="mw-section">
       <div class="container">
-        <p class="label">Agentic engineering</p>
-        <h2>What agents speed up, <span class="highlight">and what they do not</span></h2>
-        <div class="mw-grid">
-          <div class="panel-white mw-card">
-            <p class="panel-header">Faster with agents</p>
-            <ul class="mw-list">
-              <li>Mapping: linking the audit and zone figures to CWA&rsquo;s existing ArcGIS map.</li>
-              <li>Data cleaning: meter readings, billing records, production logs.</li>
-              <li>Analysis: ranking districts by expected loss per kilometre.</li>
-              <li>Modelling: a hydraulic model, calibrated against field measurements where they exist.</li>
-              <li>Reporting: the monthly dashboard of produced, billed and lost.</li>
-            </ul>
-          </div>
-          <div class="panel-white mw-card">
-            <p class="panel-header">Not faster with agents</p>
-            <ul class="mw-list">
-              <li>Digging trenches.</li>
-              <li>Buying meters.</li>
-              <li>Running tenders.</li>
-              <li>Deciding what to fix. Engineers decide; agents are directed, and their work is checked.</li>
-            </ul>
-          </div>
-        </div>
-        <div class="mw-prose">
-          <h3>Every result is checked</h3>
-          <p>Language models can already drive EPANET, the standard simulator for water networks. In a 2025 study, LLM-EPANET turned plain-language requests into network simulations. On a benchmark of 69 queries, the models tested reached &ldquo;56-81% accuracy overall, and over 90% for simpler queries.&rdquo; That is useful, and wrong often enough that an engineer must check every result before anyone acts on it.</p>
-          <p>Plepic&rsquo;s own figure is about software work, not water: &ldquo;Graduates self-report a median 4.7&times; speedup on their capstone project.&rdquo; It rests on 61 measurable answers out of 71, all self-reported. It is not a forecast for this programme, and this page states no speedup for it.</p>
-          <p>This page is an example of the method. One engineer directed agents to read the audit and the annual report, extract their tables, build the model and check each figure against its source.</p>
-        </div>
-
-        <h3>How other utilities cut their loss</h3>
-        <p class="mw-note">These sources do not mention agents. They show that the loss can fall, and that the work started with measurement, pressure and management.</p>
+        <p class="label">Elsewhere</p>
+        <h2>How other utilities <span class="highlight">cut their loss</span></h2>
+        <p class="mw-note">Three published accounts. In each, the loss fell, and the work started with measurement, pressure and management. I do not know how far they carry over to Mauritius.</p>
         <ul class="mw-bench">
           <li><b>Phnom Penh, Cambodia</b>Loss &ldquo;topped 72%&rdquo; in 1993 and stood at 6% in 2008. The first decision was to restructure management. &ldquo;On the hardware side, we started metering all our connections.&rdquo;</li>
           <li><b>Manila west zone, the Philippines</b>Maynilad&rsquo;s loss was 67% in 2007 and 54% in the first three quarters of 2010. The first stage of its recovery plan &ldquo;involves a system-wide water audit, improving water supply and pressure management&rdquo;.</li>
@@ -720,55 +645,39 @@
       </div>
     </section>
 
-    <!-- 7. Who owns what. -->
-    <section id="owners" class="mw-section">
+    <!-- 7. Questions, and one idea kept closed. -->
+    <section id="questions" class="mw-section">
       <div class="container">
-        <p class="label">Roles</p>
-        <h2>Three owners, <span class="highlight">one shared model</span></h2>
-        <p class="mw-note">This split of roles is a proposal. CWA&rsquo;s data stays CWA&rsquo;s; who may see and publish it is for CWA and its ministry to decide.</p>
+        <p class="label">The question I keep coming back to</p>
+        <h2>What kind of problem <span class="highlight">is this?</span></h2>
         <div class="mw-grid">
           <div class="panel-white mw-card">
-            <p class="panel-header">Public utilities and CWA</p>
-            <h3>The water and the pipes</h3>
-            <p>The Ministry of Energy and Public Utilities and CWA own the water, the pipes and every decision about them. The model serves their engineers.</p>
+            <p class="panel-header">An engineering problem?</p>
+            <p>Half of the bulk meters surveyed in 2021 were defective, and the audit found that the new pipes &ldquo;have had no effect in reducing NRW&rdquo;.</p>
+            <p>Other utilities have cut a loss like this one, so the methods exist.</p>
           </div>
           <div class="panel-white mw-card">
-            <p class="panel-header">The ICT ministry</p>
-            <h3>The data layer</h3>
-            <p>Meters that report, one shared map, a living model of the network, and open figures.</p>
+            <p class="panel-header">A planning problem?</p>
+            <p>The 2012 Master Plan assumed the loss would fall to 40% by 2025. The audit: &ldquo;Not achieved&rdquo;.</p>
+            <p>My reading: without a water balance, a plan cannot say which pipes to renew first.</p>
           </div>
           <div class="panel-white mw-card">
-            <p class="panel-header">The tertiary education ministry</p>
-            <h3>The engineers</h3>
-            <p>The people who build and run that layer. The audit records a shortage of people: CWA&rsquo;s planning and design section went from 48 staff in 2020-21 to 33 in 2022-23, and the loss-reduction cell had 6 staff in May 2025. The AFD loan requires 30 by 2027.</p>
+            <p class="panel-header">A governance problem?</p>
+            <p>Of a 2012 reform study, the audit says: &ldquo;The recommendations were never put into action.&rdquo; A contract recommended in 2016, according to the ministry, &ldquo;was dropped due to lack of adoption&rdquo;.</p>
+            <p>The loss-reduction cell had 6 of its 16 approved posts filled in May 2025.</p>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- 8. The first step. -->
-    <section id="first-step" class="mw-section">
-      <div class="container">
-        <p class="label">A suggestion for each ministry</p>
-        <h2>The first step: <span class="highlight">start the first cohort on water</span></h2>
-        <div class="mw-grid">
-          <div class="panel-white mw-card">
-            <span class="badge badge-default"><span class="badge-dot"></span>Proposal</span>
-            <p class="panel-header">The ICT ministry</p>
-            <p>Start the first cohort where it matters most: on the water problem. Volunteer software engineers and CWA staff train one day a week for six weeks, and build the open model and the dashboard with CWA&rsquo;s data while they learn.</p>
+        <p class="mw-note mt-xl">I do not know which it is, or whether it is all three. How do the people who work on it see it? And what does this page miss?</p>
+        <details class="mw-idea">
+          <summary>One idea, in case it is useful: a measuring sprint</summary>
+          <div class="mw-prose">
+            <p>CWA already plans much of this. Its network is mapped in ArcGIS, with maps &ldquo;already published with dashboards&rdquo; and a target &ldquo;to be fully operational by 2029&rdquo;, and 300 bulk meters are being replaced with AFD financing.</p>
+            <p>The idea: a small team spends about 100 days on three things. A public dashboard of produced, billed and lost, per zone. An open model that holds the network map, the zone figures and the audit tables. A ranked list of where a meter or a logger would tell the most, starting in the East zone.</p>
+            <p>It could start as a cohort: volunteer software engineers and CWA staff train in agentic engineering with Claude Code, one day a week for six weeks, on this work. That is Plepic&rsquo;s regular format, and it is what I do for a living.</p>
+            <p>Whether any of this is welcome, and what CWA&rsquo;s data may be used for, is for CWA and its ministry to decide.</p>
           </div>
-          <div class="panel-white mw-card">
-            <span class="badge badge-default"><span class="badge-dot"></span>Proposal</span>
-            <p class="panel-header">The tertiary education ministry</p>
-            <p>Make the sprint a live case for a university micro-credential, so students work on a national problem.</p>
-          </div>
-          <div class="panel-white mw-card">
-            <span class="badge badge-default"><span class="badge-dot"></span>Proposal</span>
-            <p class="panel-header">Both ministries</p>
-            <p>Ask the Ministry of Energy and Public Utilities for read access to CWA&rsquo;s map and meter data for the sprint, on terms that CWA and the ministry set, with customer data protected.</p>
-          </div>
-        </div>
-        <p class="mw-note mt-xl">Plepic, from Estonia, trains software teams in agentic engineering with Claude Code. Questions and corrections: Kaido Koort, founder, <a href="mailto:kaido@plepic.com">kaido@plepic.com</a>.</p>
+        </details>
+        <p class="mw-note mt-xl">I am Kaido Koort, founder of Plepic, an Estonian company that trains software teams in agentic engineering with Claude Code. I made this page to understand the problem. Software agents read the documents, built the model and checked each figure against its source, under my direction. Questions and corrections: <a href="mailto:kaido@plepic.com">kaido@plepic.com</a>.</p>
       </div>
     </section>
 
@@ -778,7 +687,7 @@
         <p class="label">Sources</p>
         <h2>Sources, and <span class="highlight">what is real</span></h2>
         <div class="mw-prose">
-          <p>Every number on this page comes from a source we opened, is computed from those numbers with the formula shown, or is marked as a proposal. The model has three kinds of layer, and each one is labelled.</p>
+          <p>Every number on this page comes from a source I opened, is computed from those numbers with the formula shown, or is marked as an illustration or an idea. The model has three kinds of layer, and each one is labelled.</p>
         </div>
         <div class="mw-grid">
           <div class="panel-white mw-card">
@@ -816,7 +725,7 @@
         </div>
 
         <h3 id="mw-res-h">Reservoir levels</h3>
-        <p class="mw-note">Water Resources Commission figures for Friday 30 October 2026, reported by L&rsquo;Express on 3 November 2026. The source gives last year&rsquo;s values for &ldquo;the same period in 2025&rdquo;. This is the newest official reading we could open. Reservoir levels are raw water in storage; this page claims no link between them and the loss.</p>
+        <p class="mw-note">Water Resources Commission figures for Friday 30 October 2026, reported by L&rsquo;Express on 3 November 2026. The source gives last year&rsquo;s values for &ldquo;the same period in 2025&rdquo;. This is the newest official reading I could open. Reservoir levels are raw water in storage; this page claims no link between them and the loss.</p>
         <div class="mw-scroll" role="region" aria-labelledby="mw-res-h" tabindex="0">
           <table id="mw-reservoirs" class="mw-table mw-table-narrow">
             <thead>
@@ -873,8 +782,6 @@
           <li>Asian Development Bank, &ldquo;Phnom Penh Water Supply Authority: Internal Reforms Fuel Performance Upgrade&rdquo;, 30 September 2008. <a href="https://www.adb.org/results/country-water-action-phnom-penh-water-supply-authority-internal-reforms-fuel-performance">adb.org</a>. Used for: Phnom Penh benchmark.</li>
           <li>Asian Development Bank, &ldquo;Winning the War against Leaks and Losses&rdquo;, 31 December 2010. <a href="https://www.adb.org/results/country-water-action-winning-war-against-leaks-and-losses">adb.org</a>. Used for: Manila west zone (Maynilad) benchmark.</li>
           <li>Jamaica Information Service, &ldquo;NWC/MIYA Non-Revenue Water Reduction Programme Yielding Positive Outcomes&rdquo;, 30 January 2023. <a href="https://jis.gov.jm/features/nwc-miya-non-revenue-water-reduction-programme-yielding-positive-outcomes/">jis.gov.jm</a>. Used for: Kingston and Portmore benchmark.</li>
-          <li>Goldshtein et al., &ldquo;Large Language Models for Water Distribution Systems Modeling and Decision-Making&rdquo; (LLM-EPANET), arXiv 2503.16191, 2025. <a href="https://arxiv.org/abs/2503.16191">arxiv.org</a>. Used for: accuracy of language models driving EPANET.</li>
-          <li>Plepic, Agentic Engineering &amp; Claude Code training. <a href="https://plepic.com/training/">plepic.com/training</a>. Used for: graduates&rsquo; self-reported speedup and its basis.</li>
         </ol>
 
         <details class="faq-item mw-ledger">
@@ -921,7 +828,7 @@
                 <tr><td>some 5,570 km</td><td>zone table, island row</td><td><a href="https://nao.govmu.org/nao/wp-content/uploads/2026/02/water_report.pdf">A</a>, section 1.1</td></tr>
                 <tr><td>415,285 (June 2025)</td><td>zone table, island row</td><td><a href="https://cwa.govmu.org/cwa/wp-content/uploads/2026/09/CWA_Annual-Report-2024-2025.pdf">B</a>, p. 61</td></tr>
                 <tr><td>996,000 m³ a day</td><td>zone table, island row</td><td><a href="https://cwa.govmu.org/cwa/wp-content/uploads/2026/09/CWA_Annual-Report-2024-2025.pdf">B</a>, p. 52</td></tr>
-                <tr><td>332.6 million m³ (2025)</td><td>figures that differ; 10-point arithmetic</td><td><a href="https://cwa.govmu.org/cwa/wp-content/uploads/2026/09/CWA_Annual-Report-2024-2025.pdf">B</a>, p. 88</td></tr>
+                <tr><td>332.6 million m³ (2025)</td><td>figures that differ</td><td><a href="https://cwa.govmu.org/cwa/wp-content/uploads/2026/09/CWA_Annual-Report-2024-2025.pdf">B</a>, p. 88</td></tr>
                 <tr><td>327 million m³ (2024-25)</td><td>figures that differ</td><td><a href="https://cwa.govmu.org/cwa/wp-content/uploads/2026/09/CWA_Annual-Report-2024-2025.pdf">B</a>, p. 60; <a href="https://nao.govmu.org/nao/wp-content/uploads/2026/02/water_report.pdf">A</a>, Table 3</td></tr>
                 <tr><td>317.0</td><td>figures that differ</td><td><a href="https://cwa.govmu.org/cwa/wp-content/uploads/2026/09/CWA_Annual-Report-2024-2025.pdf">B</a>, p. 60, chart</td></tr>
                 <tr><td>about 58.2 million m³ a year (East)</td><td>figures that differ</td><td>computed: 159,399 × 365</td></tr>
@@ -944,10 +851,10 @@
                 <tr><td>2015 to 2024; 247 km; 25 km a year; 2022</td><td>timeline</td><td><a href="https://nao.govmu.org/nao/wp-content/uploads/2026/02/water_report.pdf">A</a>, section 2.4</td></tr>
                 <tr><td>1,500 kilometres</td><td>timeline quote</td><td><a href="https://nao.govmu.org/nao/wp-content/uploads/2026/02/water_report.pdf">A</a>, executive summary</td></tr>
                 <tr><td>February 2016; 15-year; 2019</td><td>timeline (World Bank affermage)</td><td><a href="https://nao.govmu.org/nao/wp-content/uploads/2026/02/water_report.pdf">A</a>, Appendix VI</td></tr>
-                <tr><td>September 2020; 16 posts; 2 staff (May 2024); 6 staff (May 2025)</td><td>timeline; owners</td><td><a href="https://nao.govmu.org/nao/wp-content/uploads/2026/02/water_report.pdf">A</a>, Table 5</td></tr>
+                <tr><td>September 2020; 16 posts; 2 staff (May 2024); 6 staff (May 2025)</td><td>timeline; why section; closing question</td><td><a href="https://nao.govmu.org/nao/wp-content/uploads/2026/02/water_report.pdf">A</a>, Table 5</td></tr>
                 <tr><td>2021; 666 meters; 50 per cent</td><td>timeline</td><td><a href="https://nao.govmu.org/nao/wp-content/uploads/2026/02/water_report.pdf">A</a>, section 2.6</td></tr>
                 <tr><td>241 meters; since 2022; November 2026</td><td>timeline</td><td><a href="https://fr.allafrica.com/stories/202611110538.html">C</a></td></tr>
-                <tr><td>December 2023; 30 staff by 2027; 300 bulk meters</td><td>timeline; proposal intro; owners</td><td><a href="https://nao.govmu.org/nao/wp-content/uploads/2026/02/water_report.pdf">A</a>, sections 2.4, 2.6, 4.2.6</td></tr>
+                <tr><td>December 2023; 30 staff by 2027; 300 bulk meters</td><td>timeline; closing idea</td><td><a href="https://nao.govmu.org/nao/wp-content/uploads/2026/02/water_report.pdf">A</a>, sections 2.4, 2.6, 4.2.6</td></tr>
                 <tr><td>30 June 2025; Rs 2 billion</td><td>timeline</td><td><a href="https://cwa.govmu.org/cwa/wp-content/uploads/2026/09/CWA_Annual-Report-2024-2025.pdf">B</a>, p. 88</td></tr>
                 <tr><td>December 2025</td><td>timeline; sources list</td><td><a href="https://nao.govmu.org/nao/wp-content/uploads/2026/02/water_report.pdf">A</a>, cover</td></tr>
                 <tr><td>60 to 50 per cent; first 5 years; 2026; 10 points</td><td>timeline</td><td><a href="https://nao.govmu.org/nao/wp-content/uploads/2026/02/water_report.pdf">A</a>, recommendation 3</td></tr>
@@ -958,22 +865,19 @@
                 <tr><td>330 defective or non-operational meters (2021 survey)</td><td>timeline 2021</td><td><a href="https://fr.allafrica.com/stories/202611110538.html">C</a></td></tr>
                 <tr><td>January 2023 to February 2025 (CRIDF, North zone)</td><td>timeline</td><td><a href="https://fr.allafrica.com/stories/202611110538.html">C</a></td></tr>
                 <tr><td>nine experts</td><td>East section</td><td><a href="https://fr.allafrica.com/stories/202611110538.html">C</a></td></tr>
-                <tr><td>100 days; 100-day sprint</td><td>proposal section</td><td>proposal</td></tr>
-                <tr><td>2029</td><td>proposal intro (GIS)</td><td><a href="https://cwa.govmu.org/cwa/wp-content/uploads/2026/09/CWA_Annual-Report-2024-2025.pdf">B</a>, p. 14</td></tr>
+                <tr><td>about 100 days</td><td>closing idea</td><td>idea</td></tr>
+                <tr><td>2029</td><td>closing idea (GIS)</td><td><a href="https://cwa.govmu.org/cwa/wp-content/uploads/2026/09/CWA_Annual-Report-2024-2025.pdf">B</a>, p. 14</td></tr>
                 <tr><td>50,959; end of 2024</td><td>why section; timeline</td><td><a href="https://nao.govmu.org/nao/wp-content/uploads/2026/02/water_report.pdf">A</a>, Table 8</td></tr>
                 <tr><td>about 15,940 m³ a day</td><td>what-if control</td><td>computed: 159,399 × 10 points</td></tr>
                 <tr><td>about 31,880 m³ a day</td><td>the model</td><td>computed: 159,399 × 20 points</td></tr>
-                <tr><td>10 points; 20 points</td><td>the model</td><td>proposal</td></tr>
+                <tr><td>10 points; 20 points</td><td>the model</td><td>illustration</td></tr>
                 <tr><td>61% (East zone, loss 10 points lower)</td><td>the model</td><td>computed: 71% minus 10 points; 71% is <a href="https://nao.govmu.org/nao/wp-content/uploads/2026/02/water_report.pdf">A</a>, Table 2</td></tr>
                 <tr><td>seven reservoirs</td><td>reservoir table; scene caption beat 2</td><td><a href="https://fr.allafrica.com/stories/202611030488.html">E</a></td></tr>
                 <tr><td>69% and 72% (East, 2020-2024)</td><td>East section</td><td><a href="https://nao.govmu.org/nao/wp-content/uploads/2026/02/water_report.pdf">A</a>, Table 2</td></tr>
                 <tr><td>about 113,000 m³ a day</td><td>East section</td><td>computed: 159,399 × 71%</td></tr>
-                <tr><td>2025; 69 queries; 56-81%; over 90%</td><td>agents section</td><td><a href="https://arxiv.org/abs/2503.16191">I</a></td></tr>
-                <tr><td>4.7×; 61 of 71</td><td>agents section</td><td><a href="https://plepic.com/training/">J</a></td></tr>
-                <tr><td>72% (1993); 6% (2008)</td><td>agents section, Phnom Penh</td><td><a href="https://www.adb.org/results/country-water-action-phnom-penh-water-supply-authority-internal-reforms-fuel-performance">F</a></td></tr>
-                <tr><td>67% (2007); 54% (first three quarters of 2010)</td><td>agents section, Manila</td><td><a href="https://www.adb.org/results/country-water-action-winning-war-against-leaks-and-losses">G</a></td></tr>
-                <tr><td>2015; US$42.5 million; 120,000 m³; 70,000 m³; 60 per cent; 40 per cent; 12; 30; 3,000; 150</td><td>agents section, Kingston</td><td><a href="https://jis.gov.jm/features/nwc-miya-non-revenue-water-reduction-programme-yielding-positive-outcomes/">H</a></td></tr>
-                <tr><td>48 staff (2020-21); 33 (2022-23)</td><td>owners</td><td><a href="https://nao.govmu.org/nao/wp-content/uploads/2026/02/water_report.pdf">A</a>, section 2.4</td></tr>
+                <tr><td>72% (1993); 6% (2008)</td><td>other utilities, Phnom Penh</td><td><a href="https://www.adb.org/results/country-water-action-phnom-penh-water-supply-authority-internal-reforms-fuel-performance">F</a></td></tr>
+                <tr><td>67% (2007); 54% (first three quarters of 2010)</td><td>other utilities, Manila</td><td><a href="https://www.adb.org/results/country-water-action-winning-war-against-leaks-and-losses">G</a></td></tr>
+                <tr><td>2015; US$42.5 million; 120,000 m³; 70,000 m³; 60 per cent; 40 per cent; 12; 30; 3,000; 150</td><td>other utilities, Kingston</td><td><a href="https://jis.gov.jm/features/nwc-miya-non-revenue-water-reduction-programme-yielding-positive-outcomes/">H</a></td></tr>
                 <tr><td>2.5×</td><td>sources legend (vertical exaggeration)</td><td>model setting</td></tr>
                 <tr><td>50 m; 250 m</td><td>sources legend (contour interval)</td><td>model setting</td></tr>
                 <tr><td>Mare aux Vacoas 33.8% (77.9%)</td><td>reservoir table</td><td><a href="https://fr.allafrica.com/stories/202611030488.html">E</a></td></tr>
@@ -986,7 +890,6 @@
                 <tr><td>51.4% (77.2%)</td><td>reservoir table, the seven together</td><td><a href="https://fr.allafrica.com/stories/202611030488.html">E</a></td></tr>
                 <tr><td>30 October 2026; same period in 2025; 3 November 2026</td><td>reservoir table; note</td><td><a href="https://fr.allafrica.com/stories/202611030488.html">E</a></td></tr>
                 <tr><td>11 November 2026; 5 January 2026; 3 November 2026; 30 September 2008; 31 December 2010; 30 January 2023</td><td>sources list (publication dates)</td><td><a href="https://fr.allafrica.com/stories/202611110538.html">C</a> to <a href="https://jis.gov.jm/features/nwc-miya-non-revenue-water-reduction-programme-yielding-positive-outcomes/">H</a></td></tr>
-                <tr><td>2503.16191</td><td>sources list (arXiv id)</td><td><a href="https://arxiv.org/abs/2503.16191">I</a></td></tr>
               </tbody>
             </table>
           </div>
@@ -999,7 +902,7 @@
     </section>
 
     <div class="container">
-      <p class="mw-build">Built in <span id="mw-build-hours">8.5</span> hours by one engineer directing agents.</p>
+      <p class="mw-build">Built in <span id="mw-build-hours">19.3</span> hours by one engineer directing agents.</p>
     </div>
 
   </main>
