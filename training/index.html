@@ -159,90 +159,55 @@
 
   <main id="main">
 
-    <!-- Training Hero -->
-    <section class="training-hero title-page">
+    <!-- Training Hero: a title page with a frontispiece. On phones the plate
+         moves above the opening matter, so the picture and its facts open the
+         page with the title. -->
+    <section class="training-hero title-page frontispiece">
       <div class="book-grid">
         <p class="tp-series hero-entrance hero-entrance-1">
           <span>Every cohort so far sold out &middot; next starts 15&nbsp;January</span>
         </p>
 
         <h1 class="hero-entrance hero-entrance-2">Agentic Engineering &amp; <span class="highlight">Claude&nbsp;Code</span></h1>
-        <p class="training-hero-subtitle hero-entrance hero-entrance-2">Most developers already use agents. Agentic engineering is the method around them: specs, guardrails, verification gates, and parallel agents. In six weeks you build it into how your team works.</p>
 
-        <!-- Hero figure. The panel comes FIRST in the DOM so the reading order
-             is data, then artwork. CSS `order` restores the visual order: the
-             picture sits above the panel on tablets and between its two halves
-             on phones. Do not reorder this markup to match what you see. -->
-        <div class="hero-figure">
-          <!-- One panel on the image's cream margin: what the course is, then
-               what the course did. Both halves use the same row grammar, so
-               they read as one component. -->
-          <div class="hero-panel">
-            <div class="hero-panel-inner">
+        <div class="fp-text">
+          <p class="fp-lede hero-entrance hero-entrance-2">Most developers already use agents. Agentic engineering is the method around them: specs, guardrails, verification gates, and parallel agents. In six weeks you build it into how your team works.</p>
 
-              <div class="hero-panel-group">
-                <p class="hero-panel-label">Format</p>
-                <div class="hero-stats">
-                  <div class="hero-stat">
-                    <div class="hero-stat-value">6</div>
-                    <div class="hero-stat-label">Weeks / Fridays</div>
-                  </div>
-                  <div class="hero-stat">
-                    <div class="hero-stat-value">37.5</div>
-                    <div class="hero-stat-label">Hours</div>
-                  </div>
-                  <div class="hero-stat">
-                    <div class="hero-stat-value">~20</div>
-                    <div class="hero-stat-label">Participants</div>
-                  </div>
-                  <div class="hero-stat">
-                    <div class="hero-stat-value">2+</div>
-                    <div class="hero-stat-label">Yrs in software</div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="hero-panel-group">
-                <p class="hero-panel-label">Results</p>
-                <div class="hero-stats">
-                  <div class="hero-stat">
-                    <div class="hero-stat-value">350+</div>
-                    <div class="hero-stat-label">Engineers trained</div>
-                  </div>
-                  <div class="hero-stat">
-                    <div class="hero-stat-value">8.1/10</div>
-                    <div class="hero-stat-label">Course rating</div>
-                  </div>
-                  <div class="hero-stat">
-                    <div class="hero-stat-value">4.7&times;</div>
-                    <div class="hero-stat-label">Median speedup</div>
-                  </div>
-                </div>
-              </div>
-
-            </div>
+          <div class="btn-group hero-entrance hero-entrance-4">
+            <a href="https://calendar.app.google/h5sq5y19e8a11GRQ7" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
+              Talk to Kaido
+            </a>
           </div>
 
-          <div class="hero-figure-frame">
-            <div class="hero-figure-inner">
-              <picture>
-                <source srcset="../images/agentic-harness-800.webp 800w, ../images/agentic-harness.webp 1600w" sizes="(max-width: 767px) 100vw, 1054px" type="image/webp">
-                <img src="../images/agentic-harness.webp" alt="Developer using Claude Code inside a green crystalline agentic harness" width="1600" height="893">
-              </picture>
+          <!-- This line does the work no data label has room for: it attributes
+               the speedup to the graduates. The figure must never appear bare,
+               and this sentence is its qualifier. -->
+          <p class="hero-qualifier">Graduates self-report a median 4.7&times; speedup on their capstone project.</p>
+        </div>
+
+        <!-- The picture was painted with a calm cream ground on its left for
+             these facts: what the course is, then what the course did. -->
+        <div class="fp-plate">
+          <picture>
+            <source srcset="../images/agentic-harness-800.webp 800w, ../images/agentic-harness.webp 1600w" sizes="(max-width: 1023px) 92vw, (max-width: 1100px) 60vw, 54vw" type="image/webp">
+            <img src="../images/agentic-harness.webp" alt="Developer using Claude Code inside a green crystalline agentic harness" width="1600" height="893" fetchpriority="low">
+          </picture>
+          <div class="fp-facts">
+            <div class="fp-group">
+              <p class="fp-head">Format</p>
+              <div class="fp-row"><span class="fp-value">6</span><span class="fp-label">Weeks / Fridays</span></div>
+              <div class="fp-row"><span class="fp-value">37.5</span><span class="fp-label">Hours</span></div>
+              <div class="fp-row"><span class="fp-value">~20</span><span class="fp-label">Participants</span></div>
+              <div class="fp-row"><span class="fp-value">2+</span><span class="fp-label">Yrs in software</span></div>
+            </div>
+            <div class="fp-group">
+              <p class="fp-head">Results</p>
+              <div class="fp-row"><span class="fp-value">350+</span><span class="fp-label">Engineers trained</span></div>
+              <div class="fp-row"><span class="fp-value">8.1/10</span><span class="fp-label">Course rating</span></div>
+              <div class="fp-row"><span class="fp-value">4.7&times;</span><span class="fp-label">Median speedup</span></div>
             </div>
           </div>
         </div>
-
-        <div class="btn-group hero-entrance hero-entrance-4">
-          <a href="https://calendar.app.google/h5sq5y19e8a11GRQ7" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
-            Talk to Kaido
-          </a>
-        </div>
-
-        <!-- This line does the work no data label has room for: it attributes
-             the speedup to the graduates. The figure must never appear bare,
-             and this sentence is its qualifier. -->
-        <p class="hero-qualifier mt-md">Graduates self-report a median 4.7&times; speedup on their capstone project.</p>
 
       </div>
     </section>
@@ -286,8 +251,8 @@
         <div class="cpath reveal reveal-delay-1">
           <button class="cpath-step" id="cpath-1" aria-expanded="true" aria-controls="cpath-1-desc" data-expanded>
             <span class="cpath-node"><svg class="cpath-icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
+            <span class="cpath-week">Day 1</span>
             <span class="cpath-card">
-              <span class="cpath-week">Day 1</span>
               <span class="cpath-title">Harness &amp; Safety</span>
               <span class="cpath-tagline">Configure the harness. Turn friendly fire off.</span>
               <span class="cpath-yield"><span class="cpath-yield-label">You leave with</span>AGENTS.md, plus hooks that block dangerous commands</span>
@@ -314,17 +279,17 @@
             <button class="cpath-next" data-next="cpath-2">Next: Day 2, Context &amp; Specs <span aria-hidden="true">&rarr;</span></button>
           </div>
 
-          <button class="cpath-step" id="cpath-2" aria-expanded="false" aria-controls="cpath-2-desc">
+          <button class="cpath-step" id="cpath-2" aria-expanded="true" aria-controls="cpath-2-desc" data-expanded>
             <span class="cpath-node"><svg class="cpath-icon" aria-hidden="true"><use href="#i-map"/></svg></span>
+            <span class="cpath-week">Day 2</span>
             <span class="cpath-card">
-              <span class="cpath-week">Day 2</span>
               <span class="cpath-title">Context &amp; Specs</span>
               <span class="cpath-tagline">Give the agent a map. Validate before you build.</span>
               <span class="cpath-yield"><span class="cpath-yield-label">You leave with</span>A map generator and a reviewed spec</span>
               <svg class="cpath-chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
             </span>
           </button>
-          <div class="cpath-desc" id="cpath-2-desc" role="region" aria-labelledby="cpath-2" hidden>
+          <div class="cpath-desc" id="cpath-2-desc" role="region" aria-labelledby="cpath-2">
             <div class="cpath-tracks">
               <div class="cpath-track">
                 <p class="cpath-track-label"><span class="cpath-mode td-watch"><svg class="cpath-icon" aria-hidden="true"><use href="#i-watch"/></svg></span>Watch: live</p>
@@ -345,17 +310,17 @@
             <button class="cpath-next" data-next="cpath-3">Next: Day 3, Loops &amp; Gates <span aria-hidden="true">&rarr;</span></button>
           </div>
 
-          <button class="cpath-step" id="cpath-3" aria-expanded="false" aria-controls="cpath-3-desc">
+          <button class="cpath-step" id="cpath-3" aria-expanded="true" aria-controls="cpath-3-desc" data-expanded>
             <span class="cpath-node"><svg class="cpath-icon" aria-hidden="true"><use href="#i-checks"/></svg></span>
+            <span class="cpath-week">Day 3</span>
             <span class="cpath-card">
-              <span class="cpath-week">Day 3</span>
               <span class="cpath-title">Loops &amp; Gates</span>
               <span class="cpath-tagline">Build in stages. Check each. Guess nothing.</span>
               <span class="cpath-yield"><span class="cpath-yield-label">You leave with</span>A gate for your project</span>
               <svg class="cpath-chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
             </span>
           </button>
-          <div class="cpath-desc" id="cpath-3-desc" role="region" aria-labelledby="cpath-3" hidden>
+          <div class="cpath-desc" id="cpath-3-desc" role="region" aria-labelledby="cpath-3">
             <div class="cpath-tracks">
               <div class="cpath-track">
                 <p class="cpath-track-label"><span class="cpath-mode td-watch"><svg class="cpath-icon" aria-hidden="true"><use href="#i-watch"/></svg></span>Watch: live</p>
@@ -376,17 +341,17 @@
             <button class="cpath-next" data-next="cpath-4">Next: Day 4, Parallel Agents &amp; Software Factory <span aria-hidden="true">&rarr;</span></button>
           </div>
 
-          <button class="cpath-step" id="cpath-4" aria-expanded="false" aria-controls="cpath-4-desc">
+          <button class="cpath-step" id="cpath-4" aria-expanded="true" aria-controls="cpath-4-desc" data-expanded>
             <span class="cpath-node"><svg class="cpath-icon" aria-hidden="true"><use href="#i-parallel"/></svg></span>
+            <span class="cpath-week">Day 4</span>
             <span class="cpath-card">
-              <span class="cpath-week">Day 4</span>
               <span class="cpath-title">Parallel Agents &amp; Software Factory</span>
               <span class="cpath-tagline">Run many agents at once. See what they do.</span>
               <span class="cpath-yield"><span class="cpath-yield-label">You leave with</span>A small software factory for your project</span>
               <svg class="cpath-chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
             </span>
           </button>
-          <div class="cpath-desc" id="cpath-4-desc" role="region" aria-labelledby="cpath-4" hidden>
+          <div class="cpath-desc" id="cpath-4-desc" role="region" aria-labelledby="cpath-4">
             <div class="cpath-tracks">
               <div class="cpath-track">
                 <p class="cpath-track-label"><span class="cpath-mode td-watch"><svg class="cpath-icon" aria-hidden="true"><use href="#i-watch"/></svg></span>Watch: live</p>
@@ -407,17 +372,17 @@
             <button class="cpath-next" data-next="cpath-5">Next: Days 5 &amp; 6, Capstone Project <span aria-hidden="true">&rarr;</span></button>
           </div>
 
-          <button class="cpath-step cpath-final" id="cpath-5" aria-expanded="false" aria-controls="cpath-5-desc">
+          <button class="cpath-step cpath-final" id="cpath-5" aria-expanded="true" aria-controls="cpath-5-desc" data-expanded>
             <span class="cpath-node"><svg class="cpath-icon" aria-hidden="true"><use href="#i-flag"/></svg></span>
+            <span class="cpath-week">Days 5 &amp; 6 <span class="curriculum-sessions-badge">2 sessions</span></span>
             <span class="cpath-card">
-              <span class="cpath-week">Days 5 &amp; 6 <span class="curriculum-sessions-badge">2 sessions</span></span>
               <span class="cpath-title">Capstone Project</span>
               <span class="cpath-tagline">Ship a real feature in your own codebase</span>
               <span class="cpath-yield"><span class="cpath-yield-label">You leave with</span>Your own agentic setup and a shipped feature</span>
               <svg class="cpath-chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
             </span>
           </button>
-          <div class="cpath-desc cpath-desc-final" id="cpath-5-desc" role="region" aria-labelledby="cpath-5" hidden>
+          <div class="cpath-desc cpath-desc-final" id="cpath-5-desc" role="region" aria-labelledby="cpath-5">
             <p>Your own work challenge, the whole workflow, instructors on hand. The days participants rate highest.</p>
             <div class="cpath-track">
               <p class="cpath-track-label"><span class="cpath-mode td-build"><svg class="cpath-icon" aria-hidden="true"><use href="#i-flag"/></svg></span>Deliverables</p>
@@ -569,11 +534,79 @@
       </div>
     </section>
 
+    <!-- Team Strip -->
+    <section class="chapter team-strip reveal">
+      <div class="book-grid">
+        <div class="chapter-head">
+          <p class="chapter-num"><span aria-hidden="true">IV</span><span class="label">Instructors</span></p>
+          <div class="team-inline">
+            <div class="team-member">
+              <img src="../images/joosep.webp" alt="Joosep Simm" width="400" height="400" loading="lazy" class="team-member-photo">
+              <div class="team-member-info">
+                <strong>Joosep Simm</strong>
+                <span class="team-member-role">Instructor &amp; Curriculum Co-author &middot; 20+ yrs</span>
+              </div>
+            </div>
+            <div class="team-member">
+              <img src="../images/kaido.webp" alt="Kaido Koort" width="640" height="640" loading="lazy" class="team-member-photo">
+              <div class="team-member-info">
+                <strong>Kaido Koort</strong>
+                <span class="team-member-role">Tech Leader & Product Strategist &middot; 20+ yrs</span>
+              </div>
+            </div>
+            <div class="team-member">
+              <img src="../images/vootele.webp" alt="Vootele R&otilde;tov" width="512" height="512" loading="lazy" class="team-member-photo">
+              <div class="team-member-info">
+                <strong>Vootele R&otilde;tov</strong>
+                <span class="team-member-role">Engineer &amp; Founder &middot; 10+ yrs</span>
+              </div>
+            </div>
+            <div class="team-member">
+              <img src="../images/jevgeni.webp" alt="Jevgeni Bogat&otilde;rjov" width="640" height="640" loading="lazy" class="team-member-photo">
+              <div class="team-member-info">
+                <strong>Jevgeni Bogat&otilde;rjov</strong>
+                <span class="team-member-role">CTO &amp; Founder &middot; 14 yrs</span>
+              </div>
+            </div>
+            <div class="team-member">
+              <img src="../images/aivo.webp" alt="Aivo Olev" width="640" height="640" loading="lazy" class="team-member-photo">
+              <div class="team-member-info">
+                <strong>Aivo Olev</strong>
+                <span class="team-member-role">CEO, Researcher &amp; Co-founder &middot; 18 yrs</span>
+              </div>
+            </div>
+            <div class="team-member">
+              <img src="../images/ivo.webp" alt="Ivo Kund" width="576" height="576" loading="lazy" class="team-member-photo">
+              <div class="team-member-info">
+                <strong>Ivo Kund</strong>
+                <span class="team-member-role">CTO, Engineer &amp; Founder &middot; 20+ yrs</span>
+              </div>
+            </div>
+            <div class="team-member">
+              <img src="../images/andres.webp" alt="Andres Orav" width="640" height="640" loading="lazy" class="team-member-photo">
+              <div class="team-member-info">
+                <strong>Andres Orav</strong>
+                <span class="team-member-role">Architect, Engineer &amp; Founder &middot; 20+ yrs</span>
+              </div>
+            </div>
+            <div class="team-member">
+              <img src="../images/neeme.webp" alt="Neeme Praks" width="629" height="629" loading="lazy" class="team-member-photo">
+              <div class="team-member-info">
+                <strong>Neeme Praks</strong>
+                <span class="team-member-role">Engineer &amp; Co-founder &middot; 25+ yrs</span>
+              </div>
+            </div>
+          </div>
+          <p class="team-book-note">Kaido co-authored <a href="https://www.amazon.de/-/en/Kaido-Koort-ebook/dp/B0DRZ39RTD/" target="_blank" rel="noopener noreferrer">"AI Coding for Beginners"</a></p>
+        </div>
+      </div>
+    </section>
+
     <!-- Pricing Section -->
     <section id="pricing" class="chapter pricing-section reveal">
       <div class="book-grid">
         <header class="chapter-head">
-          <p class="chapter-num"><span aria-hidden="true">IV</span><span class="label">Investment</span></p>
+          <p class="chapter-num"><span aria-hidden="true">V</span><span class="label">Investment</span></p>
           <h2>Training program</h2>
           <p class="section-subtitle">Your own codebase from day one, or our sample repo &middot; 6 Fridays &middot; 37.5 hours &middot; Online via Google Meet</p>
 
@@ -773,74 +806,6 @@
       </div>
     </section>
 
-    <!-- Team Strip -->
-    <section class="chapter team-strip reveal">
-      <div class="book-grid">
-        <div class="chapter-head">
-          <p class="chapter-num"><span aria-hidden="true">V</span><span class="label">Instructors</span></p>
-          <div class="team-inline">
-            <div class="team-member">
-              <img src="../images/joosep.webp" alt="Joosep Simm" width="400" height="400" loading="lazy" class="team-member-photo">
-              <div class="team-member-info">
-                <strong>Joosep Simm</strong>
-                <span class="team-member-role">Instructor &amp; Curriculum Co-author &middot; 20+ yrs</span>
-              </div>
-            </div>
-            <div class="team-member">
-              <img src="../images/kaido.webp" alt="Kaido Koort" width="640" height="640" loading="lazy" class="team-member-photo">
-              <div class="team-member-info">
-                <strong>Kaido Koort</strong>
-                <span class="team-member-role">Tech Leader & Product Strategist &middot; 20+ yrs</span>
-              </div>
-            </div>
-            <div class="team-member">
-              <img src="../images/vootele.webp" alt="Vootele R&otilde;tov" width="512" height="512" loading="lazy" class="team-member-photo">
-              <div class="team-member-info">
-                <strong>Vootele R&otilde;tov</strong>
-                <span class="team-member-role">Engineer &amp; Founder &middot; 10+ yrs</span>
-              </div>
-            </div>
-            <div class="team-member">
-              <img src="../images/jevgeni.webp" alt="Jevgeni Bogat&otilde;rjov" width="640" height="640" loading="lazy" class="team-member-photo">
-              <div class="team-member-info">
-                <strong>Jevgeni Bogat&otilde;rjov</strong>
-                <span class="team-member-role">CTO &amp; Founder &middot; 14 yrs</span>
-              </div>
-            </div>
-            <div class="team-member">
-              <img src="../images/aivo.webp" alt="Aivo Olev" width="640" height="640" loading="lazy" class="team-member-photo">
-              <div class="team-member-info">
-                <strong>Aivo Olev</strong>
-                <span class="team-member-role">CEO, Researcher &amp; Co-founder &middot; 18 yrs</span>
-              </div>
-            </div>
-            <div class="team-member">
-              <img src="../images/ivo.webp" alt="Ivo Kund" width="576" height="576" loading="lazy" class="team-member-photo">
-              <div class="team-member-info">
-                <strong>Ivo Kund</strong>
-                <span class="team-member-role">CTO, Engineer &amp; Founder &middot; 20+ yrs</span>
-              </div>
-            </div>
-            <div class="team-member">
-              <img src="../images/andres.webp" alt="Andres Orav" width="640" height="640" loading="lazy" class="team-member-photo">
-              <div class="team-member-info">
-                <strong>Andres Orav</strong>
-                <span class="team-member-role">Architect, Engineer &amp; Founder &middot; 20+ yrs</span>
-              </div>
-            </div>
-            <div class="team-member">
-              <img src="../images/neeme.webp" alt="Neeme Praks" width="629" height="629" loading="lazy" class="team-member-photo">
-              <div class="team-member-info">
-                <strong>Neeme Praks</strong>
-                <span class="team-member-role">Engineer &amp; Co-founder &middot; 25+ yrs</span>
-              </div>
-            </div>
-          </div>
-          <p class="team-book-note">Kaido co-authored <a href="https://www.amazon.de/-/en/Kaido-Koort-ebook/dp/B0DRZ39RTD/" target="_blank" rel="noopener noreferrer">"AI Coding for Beginners"</a></p>
-        </div>
-      </div>
-    </section>
-
     <!-- MASSIVE CTA Section -->
     <section id="enlist" class="chapter closing-section reveal">
       <div class="book-grid">
@@ -1001,9 +966,8 @@
 
     document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
-    // Curriculum path: one week open at a time. On the wide layout an open
-    // week stays open, because its panel is the only content of the row below.
-    const cpathWide = matchMedia('(min-width: 1024px)');
+    // Curriculum path: one day open at a time. The markup ships every day open,
+    // so a reader without the script still sees the whole syllabus.
     const cpathSteps = [...document.querySelectorAll('.cpath-step')];
     const showWeek = (step) => {
       cpathSteps.forEach(s => {
@@ -1017,11 +981,10 @@
     };
     cpathSteps.forEach(step => {
       step.addEventListener('click', () => {
-        const open = step.getAttribute('aria-expanded') === 'true';
-        if (open && cpathWide.matches) return;
-        showWeek(open ? null : step);
+        showWeek(step.getAttribute('aria-expanded') === 'true' ? null : step);
       });
     });
+    showWeek(cpathSteps[0]);
     document.querySelectorAll('.cpath-next').forEach(btn => {
       btn.addEventListener('click', () => {
         const step = document.getElementById(btn.dataset.next);

@@ -896,27 +896,52 @@ p:last-child {
 /* Client marks under the proof line on /training and /et: the same marks,
    five to a row, no motion. */
 .trained-logos-wrap {
-  margin: var(--space-2xl) 0 0;
+  margin: var(--space-3xl) 0 0;
 }
 
 .trained-logos-label {
   display: block;
-  margin-bottom: var(--space-md);
+  margin-bottom: var(--space-lg);
+  font-family: var(--font-mono);
   font-size: 0.75rem;
+  line-height: 1.5;
   color: var(--text-2);
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-weight: 600;
+  letter-spacing: 0.16em;
 }
 
+/* Columns are counted so the widest mark (Cybernetica) keeps its cap height:
+   four to a row until the fluid root, five from there. */
 .trained-logos {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   align-items: center;
   justify-items: start;
-  gap: 1.5rem 1.25rem;
-  max-width: 47.5rem;
+  gap: 1.75rem 1.25rem;
   font-size: 1.25rem;
+}
+
+@media (min-width: 1101px) {
+  .trained-logos { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+
+/* From 1024px the label hangs in the margin column beside the marks. */
+@media (min-width: 1024px) {
+  .trained-logos-wrap {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+  }
+
+  .trained-logos-label {
+    grid-column: 1 / 4;
+    margin: 0;
+    padding-right: var(--space-xl);
+  }
+
+  .trained-logos {
+    grid-column: 4 / -1;
+  }
 }
 
 .trained-logos .company-logo {
@@ -926,7 +951,7 @@ p:last-child {
 
 @media (max-width: 600px) {
   .trained-logos {
-    gap: 1.25rem 0.5rem;
+    gap: 1.25rem 1rem;
     font-size: 0.6875rem;
   }
 }
@@ -3343,241 +3368,6 @@ plepic-mark > svg {
   }
 }
 
-/* ========================================
-   Training Page — Hero
-   ======================================== */
-
-.training-hero-subtitle {
-  max-width: 40rem;
-  margin: 0 0 2.5rem;
-  font-size: var(--fs-body-lg);
-  line-height: 1.7;
-  color: var(--text-2);
-}
-
-/* Training hero figure: artwork plus the data panel it was composed to carry.
-   images/agentic-harness is 1600 x 893 and the drawn subject starts no further
-   left than x = 656, so the left 41 of 100 of the image is clear cream ground.
-   The panel's right edge sits at 19rem and has to stay inside 31 of 100 of
-   the figure, so the figure runs the full measure of the type area: capped
-   narrower, the clearance the panel was measured against does not exist. */
-.hero-figure {
-  max-width: none;
-  margin: 0 0 var(--space-2xl);
-  position: relative;
-}
-
-.hero-figure-frame {
-  border-radius: 16px;
-  overflow: hidden;
-  border: 1px solid var(--border);
-}
-
-.hero-figure-inner img {
-  width: 100%;
-  display: block;
-}
-
-/* The row group: no container, a hairline between rows, each figure and its
-   label on one baseline. .hero-panel is the only thing that mounts it and
-   resets the placement below, so tune the overlay's position on the panel. */
-.hero-stats {
-  position: absolute;
-  left: var(--space-lg);
-  top: 50%;
-  transform: translateY(-50%);
-  display: flex;
-  flex-direction: column;
-  max-width: 230px;
-  z-index: 3;
-}
-
-.hero-stat {
-  display: flex;
-  align-items: baseline;
-  gap: var(--space-md);
-  padding: var(--space-md) 0;
-  border-bottom: 1px solid rgba(28, 28, 26, 0.12);
-}
-
-.hero-stat:last-child {
-  border-bottom: 0;
-}
-
-.hero-stat-value {
-  font-family: var(--font-display);
-  font-size: 1.9rem;
-  font-weight: 700;
-  color: var(--green-dark);
-  line-height: 0.9;
-  min-width: 2.2ch;
-}
-
-.hero-stat-label {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  line-height: normal;
-  color: var(--text-2);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-weight: 600;
-}
-
-/* The hero panel: one component, two headed halves, standing on the image's
-   cream margin. Vertical is the binding constraint, not horizontal: the panel
-   must clear the figure's top and bottom. That budget exists only because every
-   row keeps its figure and its label on one baseline, which is what .hero-stat
-   already does; do not stack them here to buy width. */
-.hero-panel {
-  position: absolute;
-  left: var(--space-lg);
-  top: 0;
-  bottom: 0;
-  z-index: 3;
-  width: 17.5rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-/* One continuous hairline binds the two halves into one component. It hugs the
-   content, not the figure, so it never runs on past the last row. */
-.hero-panel-inner {
-  padding-left: var(--space-md);
-  border-left: 1px solid rgba(28, 28, 26, 0.22);
-}
-
-/* The separator between the halves is space, never a box and never a second
-   rule. */
-.hero-panel-group + .hero-panel-group {
-  margin-top: var(--space-xl);
-}
-
-/* A section head must outrank the rows it heads, so 0.875rem against the
-   0.75rem row label. Weight stops at 700 because the JetBrains Mono file is a
-   400 to 700 variable face and 800 would be synthesised. Ink, not green: green
-   is the payload, ink is the structure. The rule goes under the label, never
-   above it, or the first head draws the top edge of a card and the one panel
-   fractures into two widgets. */
-.hero-panel-label {
-  font-family: var(--font-mono);
-  font-size: 0.875rem;
-  line-height: normal;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
-  color: var(--text);
-  padding-bottom: var(--space-xs);
-  border-bottom: 1px solid rgba(28, 28, 26, 0.22);
-  margin-bottom: var(--space-sm);
-}
-
-/* Both halves keep the page's own row grammar. Only the positioning moves to
-   the panel and the row padding tightens, which is what buys the 112px the
-   second half needed. */
-.hero-panel .hero-stats {
-  position: static;
-  transform: none;
-  max-width: none;
-}
-
-.hero-panel .hero-stat {
-  padding: var(--space-sm) 0;
-}
-
-/* 3.8ch aligns the label column for every figure of four characters or fewer.
-   8.7/10 runs one character past it: one ragged row in seven is the price of
-   keeping the published rating token whole. */
-.hero-panel .hero-stat-value {
-  min-width: 3.8ch;
-}
-
-/* The panel leaves the image once its 19rem right edge would cross 31 of 100
-   of the figure, which happens below a 1045px viewport. It drops under the
-   picture as two columns rather than shrinking any data point. .hero-figure
-   becomes a flex column here only so `order` can put the picture back on top:
-   the panel is FIRST in the DOM, so a screen reader meets the data before the
-   artwork at every width. */
-@media (max-width: 1050px) {
-  .hero-figure {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .hero-figure-frame {
-    order: 1;
-  }
-
-  .hero-panel {
-    order: 2;
-    position: static;
-    display: block;
-    width: auto;
-    margin-top: var(--space-lg);
-  }
-
-  .hero-panel-inner {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-2xl);
-    padding-left: 0;
-    padding-top: var(--space-lg);
-    border-left: 0;
-    border-top: 1px solid rgba(28, 28, 26, 0.22);
-  }
-
-  .hero-panel-group + .hero-panel-group {
-    margin-top: 0;
-  }
-}
-
-/* Phones: the panel opens around the picture. FORMAT above it, RESULTS below
-   it and immediately before the CTA, where a claim like 8.7/10 buys the most.
-   Rows stay one per line because two columns were measured and do not fit: the
-   widest row label sets 138.72px on its own and a 320px viewport offers 132px
-   per cell at zero gap, so a second column can only be bought by wrapping the
-   label or shrinking the type, and both are barred.
-   This block MUST follow the 1050px block. `display: contents` and the frame's
-   order each meet a rule of equal specificity there, so source order decides. */
-@media (max-width: 620px) {
-  .hero-figure {
-    gap: var(--space-md);
-  }
-
-  /* `display: contents` drops the two wrapper boxes but keeps the elements in
-     the tree, so every .hero-panel-scoped rule still matches and the markup is
-     identical at every width. It also drops the ruled top edge the 1050px block
-     puts on .hero-panel-inner, which is right: each band now carries its own
-     head and its own rule. */
-  .hero-panel,
-  .hero-panel-inner {
-    display: contents;
-  }
-
-  .hero-panel-group:first-child { order: 1; }
-  .hero-figure-frame { order: 2; }
-  .hero-panel-group:last-child { order: 3; }
-
-  /* The left margin exists to carry the data points. Here it carries none, so
-     it loses its reason before it loses any pixels. The crop is a ratio, not a
-     pixel value, so no drawn element is touched at any phone width: the first
-     drawn column is x = 656 of 1600 and 3/2 cover cuts at x = 261, leaving
-     395px of source cream standing. object-position pins the right edge so the
-     crop can only ever eat cream. Delete this rule to restore 16:9 exactly. */
-  .hero-figure-inner img {
-    aspect-ratio: 3 / 2;
-    object-fit: cover;
-    object-position: right center;
-  }
-
-  /* With the vertical spine gone each band needs its own bottom edge, or it
-     frays into the picture. Head, rule, rows, rule: the same shape twice,
-     mirrored around the picture. */
-  .hero-panel .hero-stat:last-child {
-    border-bottom: 1px solid rgba(28, 28, 26, 0.12);
-  }
-}
-
 .social-proof-line {
   display: flex;
   align-items: center;
@@ -3593,6 +3383,10 @@ plepic-mark > svg {
 /* ========================================
    Training Page — Curriculum
    ======================================== */
+
+/* A closed glossary tooltip keeps its box; near the right margin it would
+   widen the page. */
+.curriculum-section { overflow-x: clip; }
 
 .curriculum-section .section-subtitle {
   font-size: 1rem;
@@ -3614,276 +3408,6 @@ plepic-mark > svg {
   display: inline-block;
 }
 
-/* Typical Friday: one proportional strip, 9:00-15:30. Mode is encoded by fill AND label, never colour alone. */
-/* The typical Friday is a subsection: its label hangs in the margin, its strip
-   runs the full measure so each block keeps room for its words. */
-.typical-day {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: subgrid;
-  row-gap: var(--space-md);
-  margin-top: var(--space-3xl);
-}
-
-.typical-day > * { grid-column: 4 / -1; }
-.typical-day > .label { grid-column: 1 / 4; grid-row: 1; align-self: center; margin: 0; }
-.typical-day > .typical-day-strip { grid-column: 1 / -1; }
-
-@media (max-width: 1023px) {
-  .typical-day > *,
-  .typical-day > .label { grid-column: 1 / -1; grid-row: auto; }
-}
-
-.typical-day-title {
-  font-family: var(--font-display);
-  font-size: var(--fs-h3);
-  line-height: 1.2;
-  text-wrap: balance;
-}
-
-.typical-day-lead {
-  color: var(--text-2);
-  max-width: 68ch;
-}
-
-.typical-day-legend {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-sm) var(--space-lg);
-  font-size: 0.95rem;
-  color: var(--text-2);
-}
-
-.td-key {
-  display: inline-block;
-  width: 0.875rem;
-  height: 0.875rem;
-  border-radius: var(--rounded-xs);
-  margin-right: var(--space-sm);
-  vertical-align: -0.125rem;
-}
-
-.typical-day-strip {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  gap: 0.1875rem;
-}
-
-.td-block {
-  flex: 1 1 0;
-  min-width: 0;
-  padding: var(--space-sm) var(--space-xs);
-  border-radius: var(--rounded-xs);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-xs);
-  font-size: 0.85rem;
-  line-height: 1.25;
-}
-
-.td-block time {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--text-3);
-  font-variant-numeric: tabular-nums;
-}
-
-.td-watch { background: var(--surface); border: 1.5px solid var(--text); }
-.td-build { background: var(--green-light); border: 1.5px solid var(--green-brand); }
-.td-share { background: repeating-linear-gradient(135deg, var(--bg-alt) 0 4px, var(--surface) 4px 8px); border: 1.5px dashed var(--text-3); }
-.td-lunch { border: 1.5px dotted var(--text-3); color: var(--text-3); }
-
-.typical-day-note {
-  font-size: 0.9rem;
-  color: var(--text-3);
-}
-
-@media (max-width: 900px) {
-  .typical-day-strip { flex-direction: column; gap: 0.375rem; }
-  .td-block { flex: none; flex-direction: row; align-items: baseline; gap: var(--space-md); font-size: 0.95rem; }
-  .td-block time { flex: 0 0 3.5em; }
-}
-
-.curriculum-timeline {
-  max-width: 45rem;
-  margin: var(--space-2xl) auto 0;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  overflow: hidden;
-}
-
-.curriculum-timeline .curriculum-item {
-  border-bottom: 1px solid var(--border);
-}
-
-.curriculum-timeline .curriculum-item:last-child {
-  border-bottom: none;
-}
-
-.curriculum-header {
-  display: flex;
-  align-items: center;
-  gap: var(--space-md);
-  width: 100%;
-  padding: var(--space-lg) var(--space-xl);
-  background: none;
-  border: none;
-  cursor: pointer;
-  text-align: left;
-  font-family: inherit;
-  color: inherit;
-  transition: background var(--transition-fast);
-}
-
-.curriculum-header:hover {
-  background: var(--bg);
-}
-
-.curriculum-week {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--green-dark);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  white-space: nowrap;
-}
-
-.curriculum-title {
-  font-family: var(--font-display);
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--text);
-  white-space: nowrap;
-}
-
-.curriculum-tagline {
-  font-size: 0.95rem;
-  color: var(--text-3);
-  flex: 1;
-}
-
-.curriculum-chevron {
-  color: var(--text-3);
-  transition: transform var(--transition-fast);
-  flex-shrink: 0;
-}
-
-[data-expanded] > .curriculum-header .curriculum-chevron {
-  transform: rotate(180deg);
-}
-
-.curriculum-desc {
-  font-size: 0.95rem;
-  color: var(--text-2);
-  line-height: 1.6;
-  padding: 0 var(--space-xl) var(--space-lg);
-}
-
-.curriculum-sessions-badge {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--green-dark);
-  background: var(--green-light);
-  padding: 0.125rem 0.5rem;
-  border-radius: 99px;
-  white-space: nowrap;
-}
-
-.curriculum-throughline {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--green-dark);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  text-align: center;
-  margin-top: var(--space-2xl);
-}
-
-.curriculum-throughline .throughline-arrow {
-  color: var(--text-3);
-  margin: 0 var(--space-xs);
-}
-
-.curriculum-throughline + .curriculum-timeline {
-  margin-top: var(--space-lg);
-}
-
-.curr-track {
-  margin-top: var(--space-md);
-}
-
-.curr-track:first-child {
-  margin-top: 0;
-}
-
-.curr-track-label {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 700;
-  color: var(--green-dark);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  margin-bottom: var(--space-xs);
-}
-
-.curriculum-desc p {
-  margin: 0 0 var(--space-sm);
-}
-
-.curriculum-official {
-  grid-column: 4 / 11;
-  margin: var(--space-xl) 0 0;
-  font-size: 0.9rem;
-  color: var(--text-2);
-}
-
-@media (max-width: 1023px) {
-  .curriculum-official { grid-column: 1 / -1; }
-}
-
-.curriculum-outcomes {
-  max-width: 45rem;
-  margin: var(--space-xl) auto 0;
-  font-size: 1rem;
-}
-
-.curriculum-desc ul,
-.curriculum-outcomes ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.curriculum-desc li,
-.curriculum-outcomes li {
-  position: relative;
-  padding-left: 1rem;
-  margin-bottom: var(--space-xs);
-}
-
-.curriculum-desc li::before,
-.curriculum-outcomes li::before {
-  content: "·";
-  position: absolute;
-  left: 0;
-  color: var(--green-brand);
-  font-weight: 700;
-}
-
-/* ========================================
-   Training Page — Learning path (/training only; /et keeps the accordion above)
-   ======================================== */
-
 .svg-sprite {
   position: absolute;
   width: 0;
@@ -3903,64 +3427,45 @@ plepic-mark > svg {
 }
 
 .cpath-hint {
+  margin: 0;
   font-size: 0.95rem;
   color: var(--text-3);
 }
 
-/* Phones and tablets: a railed list, each panel opens under its own step. */
+/* The syllabus: one entry per training day, set like a table of contents.
+   The pictogram and the day stand on a rail; the day's card holds its title,
+   its line and what you leave with; the open day's lessons follow its card.
+   From 1024px the rail runs down the margin column. */
 .cpath {
   grid-column: 1 / -1;
-  margin-top: var(--space-xl);
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-md);
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  column-gap: var(--space-md);
+  margin-top: var(--space-lg);
 }
 
 .cpath-step {
   position: relative;
+  grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: 2.75rem minmax(0, 1fr);
-  gap: var(--space-md);
-  align-items: start;
-  width: 100%;
-  padding: 0;
+  grid-template-columns: subgrid;
+  align-items: center;
+  row-gap: var(--space-sm);
+  padding: 0 0 var(--space-lg);
   background: none;
-  border: none;
-  text-align: left;
+  border: 0;
   font: inherit;
   color: inherit;
+  text-align: left;
   cursor: pointer;
-}
-
-/* The rail: every step and open panel draws its own segment to the next node. */
-.cpath-step::before,
-.cpath-desc::before {
-  content: "";
-  position: absolute;
-  width: 2px;
-  background: var(--green-light);
-}
-
-.cpath-step::before {
-  left: calc(1.375rem - 1px);
-  top: 1.375rem;
-  bottom: calc(-1 * var(--space-md));
-}
-
-.cpath-desc::before {
-  left: calc(-1 * var(--space-md) - 1.4375rem);
-  top: calc(-1 * var(--space-md));
-  bottom: calc(-1 * var(--space-md));
-}
-
-.cpath-final::before,
-.cpath-desc-final::before {
-  display: none;
+  scroll-margin-top: calc(var(--header-height) + var(--space-md));
 }
 
 .cpath-node {
   position: relative;
   z-index: 1;
+  grid-column: 1;
+  grid-row: 1;
   display: grid;
   place-items: center;
   width: 2.75rem;
@@ -3982,8 +3487,31 @@ plepic-mark > svg {
   color: var(--surface);
 }
 
+.cpath-week {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--green-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.curriculum-sessions-badge {
+  padding: 0.125rem 0.5rem;
+  border-radius: var(--rounded-pill);
+  background: var(--green-light);
+  white-space: nowrap;
+}
+
 .cpath-card {
   position: relative;
+  grid-column: 1 / -1;
   display: flex;
   flex-direction: column;
   gap: var(--space-xs);
@@ -4007,23 +3535,10 @@ plepic-mark > svg {
   border-color: var(--text);
 }
 
-.cpath-week {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-sm);
-  padding-right: 1.5rem;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--green-dark);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
 .cpath-title {
+  padding-right: 1.75rem;
   font-family: var(--font-display);
-  font-size: 1.1rem;
+  font-size: 1.25rem;
   font-weight: 700;
   line-height: 1.25;
   color: var(--text);
@@ -4031,16 +3546,16 @@ plepic-mark > svg {
 
 .cpath-tagline {
   font-size: 0.95rem;
-  line-height: 1.4;
-  color: var(--text-3);
+  line-height: 1.45;
+  color: var(--text-2);
 }
 
 .cpath-yield {
   margin-top: var(--space-sm);
   padding-top: var(--space-sm);
   border-top: 1px dashed var(--border);
-  font-size: 0.9rem;
-  line-height: 1.4;
+  font-size: 0.95rem;
+  line-height: 1.45;
   color: var(--text-2);
 }
 
@@ -4073,7 +3588,8 @@ plepic-mark > svg {
 
 .cpath-desc {
   position: relative;
-  margin-left: calc(2.75rem + var(--space-md));
+  grid-column: 1 / -1;
+  margin: calc(var(--space-sm) - var(--space-lg)) 0 var(--space-lg);
   padding: var(--space-lg);
   background: var(--surface);
   border: 1.5px solid var(--text);
@@ -4146,7 +3662,10 @@ plepic-mark > svg {
 }
 
 .cpath-next {
-  margin-top: var(--space-sm);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  min-height: 44px;
   padding: 0;
   background: none;
   border: none;
@@ -4162,12 +3681,21 @@ plepic-mark > svg {
   text-decoration: underline;
 }
 
+/* The outcomes: what a participant can do afterwards, one pictogram each. */
 .cpath-outcomes {
-  margin-top: var(--space-2xl);
+  margin-top: var(--space-3xl);
 }
 
-.cpath-outcomes .curr-track-label {
+.curr-track-label {
+  display: block;
   margin-bottom: var(--space-md);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
 }
 
 .cpath-outcomes ul {
@@ -4195,8 +3723,207 @@ plepic-mark > svg {
   color: var(--green-dark);
 }
 
-.typical-day-icons {
-  max-width: none;
+@media (max-width: 639px) {
+  .cpath-desc {
+    padding: var(--space-md);
+  }
+}
+
+@media (min-width: 640px) {
+  .cpath-outcomes ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cpath-outcomes li {
+    padding: var(--space-md);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--rounded-lg);
+  }
+}
+
+/* Wide screens: the pictogram and the day stand in the margin column on a
+   rail, the card in the text column with its line and its yield side by
+   side, the open day's lessons in two tracks under it. Each step and each
+   open panel draws its own segment of the rail down to the next node; the
+   panel's segment sits three of its nine columns, plus a third of a gutter,
+   to its left. */
+@media (min-width: 1024px) {
+  .cpath {
+    grid-template-columns: subgrid;
+    column-gap: var(--gutter);
+  }
+
+  .cpath-step::before,
+  .cpath-desc::before {
+    content: "";
+    position: absolute;
+    top: 1.375rem;
+    bottom: 0;
+    left: calc(1.375rem - 1px);
+    width: 2px;
+    background: var(--green-light);
+  }
+
+  .cpath-final::before,
+  .cpath-desc-final::before {
+    display: none;
+  }
+
+  .cpath-step {
+    align-items: start;
+    row-gap: 0;
+    padding-bottom: var(--space-md);
+  }
+
+  .cpath-week {
+    grid-column: 1 / 4;
+    min-height: 2.75rem;
+    padding-left: calc(2.75rem + var(--space-md));
+  }
+
+  .cpath-card {
+    grid-column: 4 / -1;
+    grid-row: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-content: start;
+    gap: var(--space-xs) var(--space-xl);
+    padding: var(--space-md) 3rem var(--space-md) var(--space-lg);
+  }
+
+  .cpath-title,
+  .cpath-tagline {
+    grid-column: 1;
+  }
+
+  .cpath-yield {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin: 0;
+    padding: 0 0 0 var(--space-lg);
+    border-top: 0;
+    border-left: 1px dashed var(--border);
+  }
+
+  .cpath-desc {
+    grid-column: 4 / -1;
+    margin-top: calc(var(--space-xs) - var(--space-md));
+    margin-bottom: var(--space-md);
+    padding: var(--space-xl);
+  }
+
+  .cpath-desc::before {
+    top: -1.5px;
+    bottom: calc(-1 * var(--space-md) - 1.5px);
+    left: calc(-100% / 3 - var(--gutter) / 3 + 1.375rem - 2.5px);
+  }
+
+  .cpath-tracks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-xl);
+  }
+
+  .cpath-outcomes {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+  }
+
+  .cpath-outcomes .curr-track-label {
+    grid-column: 1 / 4;
+    padding-right: var(--space-xl);
+  }
+
+  .cpath-outcomes ul {
+    grid-column: 4 / -1;
+  }
+}
+
+/* Typical Friday: one proportional strip, 9:00-15:30. Mode is encoded by fill AND label, never colour alone. */
+/* The typical Friday is a subsection: its label hangs in the margin, its strip
+   runs the full measure so each block keeps room for its words. */
+.typical-day {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  row-gap: var(--space-md);
+  margin-top: var(--space-3xl);
+}
+
+.typical-day > * { grid-column: 4 / -1; }
+.typical-day > .label { grid-column: 1 / 4; grid-row: 1; align-self: center; margin: 0; }
+.typical-day > .typical-day-strip { grid-column: 1 / -1; }
+
+@media (max-width: 1023px) {
+  .typical-day > *,
+  .typical-day > .label { grid-column: 1 / -1; grid-row: auto; }
+}
+
+.typical-day-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.typical-day-lead {
+  color: var(--text-2);
+  max-width: 68ch;
+}
+
+.typical-day-legend {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm) var(--space-lg);
+  font-size: 0.95rem;
+  color: var(--text-2);
+}
+
+.typical-day-strip {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  gap: 0.1875rem;
+}
+
+.td-block {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: var(--space-sm) var(--space-xs);
+  border-radius: var(--rounded-xs);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  font-size: 0.85rem;
+  line-height: 1.25;
+}
+
+.td-block time {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.td-watch { background: var(--surface); border: 1.5px solid var(--text); }
+.td-build { background: var(--green-light); border: 1.5px solid var(--green-brand); }
+.td-share { background: repeating-linear-gradient(135deg, var(--bg-alt) 0 4px, var(--surface) 4px 8px); border: 1.5px dashed var(--text-3); }
+.td-lunch { border: 1.5px dotted var(--text-3); color: var(--text-3); }
+
+.typical-day-note {
+  font-size: 0.9rem;
+  color: var(--text-3);
+}
+
+@media (max-width: 900px) {
+  .typical-day-strip { flex-direction: column; gap: 0.375rem; }
+  .td-block { flex: none; flex-direction: row; align-items: baseline; gap: var(--space-md); font-size: 0.95rem; }
+  .td-block time { flex: 0 0 3.5em; }
 }
 
 .typical-day-icons .td-block time {
@@ -4217,141 +3944,64 @@ plepic-mark > svg {
   vertical-align: -0.125rem;
 }
 
-@media (max-width: 639px) {
-  .cpath-desc {
-    padding: var(--space-md);
-  }
-}
-
-@media (min-width: 640px) {
-  .cpath-outcomes ul {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .cpath-outcomes li {
-    padding: var(--space-md);
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--rounded-lg);
-  }
-}
-
 @media (max-width: 900px) {
   .typical-day-icons .td-block time {
     flex-basis: 5em;
   }
 }
 
-/* Wide screens: one column per training day, the open week's panel in the row below. */
-@media (min-width: 1024px) {
-  .cpath {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: var(--space-md) var(--space-sm);
-  }
-
-  .cpath-step {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto 1fr;
-    align-items: stretch;
-  }
-
-  .cpath-final {
-    grid-column: span 2;
-  }
-
-  .cpath-step::before {
-    left: 2.75rem;
-    right: calc(-1 * var(--space-sm));
-    top: calc(1.375rem - 1px);
-    bottom: auto;
-    width: auto;
-    height: 2px;
-  }
-
-  .cpath-step[data-expanded] .cpath-card::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    bottom: -0.5rem;
-    width: 0.875rem;
-    height: 0.875rem;
-    background: var(--surface);
-    border-right: 1.5px solid var(--text);
-    border-bottom: 1.5px solid var(--text);
-    transform: translateX(-50%) rotate(45deg);
-  }
-
-  .cpath-final[data-expanded] .cpath-card::after {
-    background: var(--green-surface);
-  }
-
-  .cpath-desc {
-    order: 1;
-    grid-column: 1 / -1;
-    margin: var(--space-sm) 0 0;
-    padding: var(--space-xl);
-  }
-
-  .cpath-desc::before {
-    display: none;
-  }
-
-  .cpath-tracks {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-xl);
-  }
+/* The programme's official line closes the chapter like an imprint. */
+.curriculum-official {
+  grid-column: 4 / 11;
+  margin: var(--space-3xl) 0 0;
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--border);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-2);
 }
 
-/* Three outcomes to a row once the text column is wide enough to hold them. */
-@media (min-width: 1280px) {
-  .cpath-outcomes ul {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+.curriculum-official + .curriculum-official {
+  margin-top: var(--space-sm);
+  padding-top: 0;
+  border-top: 0;
+}
+
+@media (max-width: 1023px) {
+  .curriculum-official { grid-column: 1 / -1; }
 }
 
 /* ========================================
    Training Page — Requirements
    ======================================== */
 
+/* A ledger of conditions: an ink rule, then one ruled line each. */
 .detail-list {
   list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-md);
+  border-top: var(--rule);
 }
 
 .detail-list li {
+  padding: 0.95rem 0;
+  border-bottom: 1px solid var(--border);
   font-size: var(--fs-body);
-  color: var(--text-2);
   line-height: 1.5;
-  padding-left: var(--space-lg);
-  position: relative;
-}
-
-.detail-list li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0.6em;
-  width: 0.375rem;
-  height: 0.375rem;
-  background: var(--green-vivid);
-  border-radius: 50%;
+  color: var(--text);
 }
 
 .cert-line {
   display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  margin-top: var(--space-xl);
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-top: var(--space-lg);
   color: var(--text-2);
-  border-top: 1px solid var(--border);
-  padding-top: var(--space-md);
 }
 
 .cert-icon {
+  align-self: start;
   width: 1rem;
   height: 1rem;
+  margin-top: 0.2em;
   flex-shrink: 0;
   color: var(--green-dark);
   transition: color 0.3s, filter 0.3s;
@@ -4368,8 +4018,7 @@ plepic-mark > svg {
 .pricing-cards {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-xl);
-  max-width: 45rem;
+  gap: var(--gutter);
 }
 
 .pricing-card {
@@ -4385,7 +4034,6 @@ plepic-mark > svg {
 
 .pricing-card-featured {
   border-color: var(--green-vivid);
-  transform: scale(1.02);
 }
 
 .pricing-card-header {
@@ -4407,14 +4055,6 @@ plepic-mark > svg {
   font-weight: 700;
   color: var(--text);
   line-height: 1;
-}
-
-.pricing-card-price-prefix {
-  font-family: var(--font-body);
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--text-3);
-  vertical-align: middle;
 }
 
 .pricing-card-note {
@@ -4470,11 +4110,6 @@ plepic-mark > svg {
 
 .breakdown-row > :last-child { margin-left: auto; text-align: right; }
 
-.breakdown-row .strikethrough {
-  text-decoration: line-through;
-  color: var(--text-3);
-}
-
 .breakdown-row .savings {
   color: var(--green-dark);
   font-weight: 600;
@@ -4510,10 +4145,12 @@ plepic-mark > svg {
 .pricing-testimonials {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-lg);
-  margin-top: var(--space-2xl);
+  gap: var(--gutter);
+  margin-top: var(--space-3xl);
   text-align: left;
 }
+
+.pricing-testimonials + .panel { margin-top: var(--space-3xl); }
 
 .pricing-quote {
   margin: 0;
@@ -4560,7 +4197,7 @@ plepic-mark > svg {
 
 .team-member {
   display: flex;
-  align-items: center;
+  align-items: start;
   gap: var(--space-md);
 }
 
@@ -4600,6 +4237,8 @@ plepic-mark > svg {
 }
 
 .team-inline + .team-book-note { margin-top: var(--space-2xl); }
+
+.team-strip .chapter-head { margin-bottom: 0; }
 
 .team-book-note a {
   color: var(--green-dark);
@@ -4796,31 +4435,6 @@ plepic-mark > svg {
     margin: 0 auto;
   }
 
-  /* Training page */
-  .curriculum-header {
-    flex-wrap: wrap;
-    position: relative;
-    padding-right: calc(var(--space-xl) + 28px);
-  }
-
-  .curriculum-week {
-    width: 100%;
-  }
-
-  .curriculum-title {
-    white-space: normal;
-  }
-
-  .curriculum-chevron {
-    position: absolute;
-    right: var(--space-xl);
-    top: var(--space-lg);
-  }
-
-  .curriculum-tagline {
-    display: none;
-  }
-
   .team-inline {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -4835,53 +4449,6 @@ plepic-mark > svg {
 
   .pricing-card-featured {
     order: -1;
-    transform: none;
-  }
-
-  .hero-stats {
-    position: static;
-    transform: none;
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: var(--space-lg);
-    margin-top: var(--space-lg);
-    max-width: none;
-  }
-
-  .hero-stat {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    border-bottom: 0;
-    padding: 0;
-    gap: var(--space-xs);
-  }
-
-  .hero-stat-value {
-    font-size: 1.5rem;
-  }
-
-  /* .hero-stats and .hero-stat above are the retired four-cell overlay's phone
-     answer, a centred wrapping row of cells; the panel keeps one row per line
-     at every width, so the two rules below supersede them for it. Keep
-     .hero-stat-value: nothing panel-scoped sets font-size, so that rule is what
-     renders the panel's figures at 1.5rem on phones. Row padding is not
-     restated here; .hero-panel .hero-stat already outranks .hero-stat. */
-  .hero-panel .hero-stats {
-    flex-direction: column;
-    flex-wrap: nowrap;
-    justify-content: flex-start;
-    gap: 0;
-    margin-top: 0;
-  }
-
-  .hero-panel .hero-stat {
-    flex-direction: row;
-    align-items: baseline;
-    text-align: left;
-    gap: var(--space-md);
-    border-bottom: 1px solid rgba(28, 28, 26, 0.12);
   }
 }
 
@@ -4935,18 +4502,6 @@ plepic-mark > svg {
   .team-grid > .tt-seat:nth-child(3n + 1):nth-last-child(2),
   .team-grid > .tt-seat:nth-child(3n + 1):last-child {
     grid-column: auto;
-  }
-
-  .hero-stats {
-    left: var(--space-md);
-  }
-
-  .hero-stat {
-    padding: var(--space-sm) 0;
-  }
-
-  .hero-stat-value {
-    font-size: 1.5rem;
   }
 }
 
@@ -5098,7 +4653,8 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
 }
 
 .faq-group-title ~ .faq-group-title { margin-top: 3rem; }
-.faq-group-title + .faq-item { border-top: var(--rule); }
+.faq-group-title + .faq-item,
+.faq-list > .faq-item:first-child { border-top: var(--rule); }
 .faq-group-title ~ .faq-group-title + .faq-item { margin-top: 3rem; }
 
 .faq-item {
@@ -5509,6 +5065,148 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
   width: 2.5rem;
   border-top: var(--rule);
   transform: translateY(-0.3em);
+}
+
+/* ── A title page with a frontispiece ─────────────────────────── */
+/* The series line and the title, then the opening matter (.fp-text) beside a
+   plate whose picture carries a facts block on its calm ground. The plate's
+   row is what the first viewport leaves under the title, so the title, the
+   picture and the facts open the page together; below 1024px the plate moves
+   above the opening matter. The picture sets the plate's ratio through its
+   width and height; it must be landscape, no wider than 16:9, with calm
+   ground over the left 40 of 100 of its width. */
+.title-page.frontispiece { padding-top: var(--header-height); }
+.frontispiece .book-grid { padding-block: 1.5rem 0; }
+.frontispiece h1 { margin-bottom: 1.5rem; }
+
+.fp-plate {
+  grid-row: 3;
+  position: relative;
+  margin: 0 0 1.75rem;
+}
+.fp-plate img {
+  width: 100%;
+  object-fit: cover;
+  object-position: right center;
+}
+.fp-text { grid-row: 4; }
+.fp-lede {
+  max-width: 34rem;
+  margin: 0 0 1.75rem;
+  font-size: 1.25rem;
+  line-height: 1.5;
+  color: var(--text-2);
+  text-wrap: pretty;
+}
+.fp-text .hero-qualifier { margin-top: 0.85rem; }
+
+/* The facts: headed groups of rows, each figure and its label on one baseline. */
+.fp-group + .fp-group { margin-top: 0.9rem; }
+.fp-head {
+  margin: 0 0 0.15rem;
+  padding-bottom: 0.2rem;
+  border-bottom: 1px solid rgba(28, 28, 26, 0.22);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: normal;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+.fp-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.22rem 0;
+  border-bottom: 1px solid rgba(28, 28, 26, 0.12);
+}
+.fp-row:last-child { border-bottom: 0; }
+.fp-value {
+  flex: none;
+  min-width: 3.8ch;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 0.95;
+  color: var(--green-dark);
+}
+.fp-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+
+/* Phones: the groups stand side by side under the picture, figure above label. */
+@media (max-width: 620px) {
+  .fp-plate img { aspect-ratio: 3 / 2; }
+  .fp-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+  }
+  .fp-group + .fp-group { margin-top: 0; }
+  .fp-row { flex-direction: column; align-items: start; gap: 0.2rem; }
+}
+
+/* Tablets and up: the facts stand on the picture's calm left ground. */
+@media (min-width: 621px) {
+  .fp-facts {
+    position: absolute;
+    top: 50%;
+    left: 3%;
+    max-width: 36.5%;
+    padding-left: 0.9rem;
+    border-left: 1px solid rgba(28, 28, 26, 0.22);
+    transform: translateY(-50%);
+  }
+}
+
+/* From 1024px the opening matter and the plate share a row, which takes the
+   height the first viewport leaves under the title (the 1fr of a title page
+   at least 100svh tall). The plate stands in that row out of flow, so only
+   the text and its 18rem floor size the row; it fills the row up to its
+   cap, the height at which it still clears the text column. */
+@media (min-width: 1024px) {
+  .title-page.frontispiece { container-type: inline-size; }
+  .frontispiece .book-grid {
+    position: relative;
+    min-height: calc(100svh - var(--header-height));
+    grid-template-rows: auto auto minmax(min-content, 1fr);
+    padding-block: 2rem 1.75rem;
+  }
+  .fp-text {
+    grid-column: 1 / 5;
+    grid-row: 3;
+    min-height: 18rem;
+  }
+  .fp-plate {
+    position: absolute;
+    top: 0;
+    right: 0;
+    grid-column: 5 / -1;
+    height: min(100%, calc((100cqi - 2 * var(--pm)) * 0.365));
+    margin: 0;
+  }
+  .fp-plate img {
+    width: auto;
+    max-width: none;
+    height: 100%;
+  }
+}
+
+/* With the fluid root the text column takes five columns, the plate seven. */
+@media (min-width: 1101px) {
+  .fp-text { grid-column: 1 / 6; }
+  .fp-plate {
+    grid-column: 6 / -1;
+    height: min(100%, calc((100cqi - 2 * var(--pm)) * 0.325));
+  }
 }
 
 /* ── Chapters ─────────────────────────────────────────────────── */
