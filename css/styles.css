@@ -427,6 +427,39 @@ p:last-child {
   .header .logo-lockup { zoom: 1.1; }
 }
 
+/* The running head: the middle column names the chapter being read. */
+.running-head {
+  grid-column: 2;
+  justify-self: center;
+  max-width: 100%;
+  margin: 0;
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.9rem;
+  line-height: normal;
+  color: var(--text-3);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-settle);
+  display: none;
+}
+.running-head.is-on { opacity: 1; }
+.rh-num {
+  font-style: normal;
+  margin-right: 0.75em;
+  color: var(--text);
+}
+
+@media (min-width: 1280px) {
+  .running-head { display: block; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .running-head { transition: none; }
+}
+
 /* Logo lockup: wordmark, crystalline butterfly, tagline. One row by default. */
 .logo-lockup {
   display: inline-flex;

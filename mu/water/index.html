@@ -54,6 +54,7 @@
 
   <!-- Styles -->
   <link rel="stylesheet" href="/css/styles.css">
+  <script src="/js/site.js" defer></script>
 
   <script type="importmap">
     {
@@ -66,38 +67,6 @@
   <style>
     .mw-no-js .mw-stage,
     .mw-no-js #mw-show-east { display: none; }
-
-    /* The running head, duplicated from index.html: css/styles.css does not carry it. */
-    .running-head {
-      grid-column: 2;
-      justify-self: stretch;
-      margin: 0;
-      overflow: hidden;
-      font-family: var(--font-display);
-      font-style: italic;
-      font-weight: 400;
-      font-size: 0.9rem;
-      line-height: normal;
-      color: var(--text-3);
-      text-align: center;
-      white-space: nowrap;
-      text-overflow: ellipsis;
-      opacity: 0;
-      transition: opacity var(--dur-base) var(--ease-settle);
-      display: none;
-    }
-    .running-head.is-on { opacity: 1; }
-    .rh-num {
-      font-style: normal;
-      margin-right: 0.75em;
-      color: var(--text);
-    }
-    @media (min-width: 1280px) {
-      .running-head { display: block; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .running-head { transition: none; }
-    }
 
     .mw-section a:not(.btn) { text-decoration: underline; text-underline-offset: 3px; }
     .label { font-weight: 400; letter-spacing: 0.16em; color: var(--text-2); }
@@ -362,6 +331,7 @@
     <div class="header-inner">
       <a href="/" class="logo-lockup" aria-label="Plepic home"><span class="logo-wordmark">Plepic</span><svg class="logo-butterfly" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 280" width="30" height="28" shape-rendering="crispEdges" aria-hidden="true"><polygon points="147,105 110,68 55,48" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="147,105 55,48 20,72" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,105 20,72 15,108" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="147,130 147,105 15,108" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,130 15,108 28,150" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="147,165 147,130 28,150" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,165 28,150 50,178" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="147,178 50,178 82,195" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="147,178 82,195 75,220" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,195 75,220 100,240" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="147,195 100,240 135,232" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,105 190,68 245,48" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,105 245,48 280,72" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,105 280,72 285,108" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="153,130 153,105 285,108" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,130 285,108 272,150" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,165 153,130 272,150" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,165 272,150 250,178" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,178 250,178 218,195" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="153,178 218,195 225,220" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,195 225,220 200,240" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="153,195 200,240 165,232" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><path d="M150,92 C158,120 158,150 150,200 C142,150 142,120 150,92Z" fill="#0d5822"/><path d="M150,86 C146,72 140,55 136,42" fill="none" stroke="#0d5822" stroke-width="1.8" opacity="0.7"/><path d="M150,86 C154,72 160,55 164,42" fill="none" stroke="#0d5822" stroke-width="1.8" opacity="0.7"/><circle cx="136" cy="41" r="3.5" fill="#00c638"/><circle cx="164" cy="41" r="3.5" fill="#00c638"/><circle cx="150" cy="90" r="8" fill="#e26c45" stroke="#e26c45" stroke-width="0.8"/></svg><span class="logo-tagline"><span>Curious <i>pl</i>ay.</span> <span><i>Epic</i> growth.</span></span></a>
       <p class="running-head" aria-hidden="true"><span class="rh-num"></span><span class="rh-title"></span></p>
+      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
       <nav class="nav">
         <a href="/training/">Training</a>
         <a href="/#team">Team</a>
@@ -370,7 +340,6 @@
         <a href="/et/" lang="et" hreflang="et">EST</a>
         <a href="https://calendar.app.google/h5sq5y19e8a11GRQ7" target="_blank" rel="noopener noreferrer" class="nav-cta">Talk to Kaido</a>
       </nav>
-      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
     </div>
   </header>
 
@@ -1028,54 +997,6 @@
     </div>
   </footer>
 
-  <script>
-    const header = document.getElementById('header');
-
-    // Mobile menu toggle
-    const menuToggle = document.querySelector('.menu-toggle');
-    const nav = document.querySelector('.nav');
-    const setMenu = (open) => {
-      nav.classList.toggle('active', open);
-      menuToggle.setAttribute('aria-expanded', open);
-      menuToggle.textContent = open ? '✕' : '☰';
-    };
-    menuToggle.addEventListener('click', () => setMenu(!nav.classList.contains('active')));
-
-    // Close mobile menu when clicking a link
-    nav.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => setMenu(false));
-    });
-
-    // Escape closes the mobile menu
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && nav.classList.contains('active')) {
-        setMenu(false);
-        menuToggle.focus();
-      }
-    });
-
-    // Running head, duplicated from index.html: the header names the chapter being read.
-    (() => {
-      const head = document.querySelector('.running-head');
-      const num = head.querySelector('.rh-num');
-      const title = head.querySelector('.rh-title');
-      const chapters = [...document.querySelectorAll('[data-chapter]')];
-      let queued = false;
-      const update = () => {
-        queued = false;
-        const line = header.offsetHeight + 1;
-        let current = null;
-        for (const chapter of chapters) if (chapter.getBoundingClientRect().top <= line) current = chapter;
-        head.classList.toggle('is-on', current !== null);
-        if (current && num.textContent !== current.dataset.chapter) {
-          num.textContent = current.dataset.chapter;
-          title.textContent = current.querySelector('h2').textContent;
-        }
-      };
-      addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
-      update();
-    })();
-  </script>
   <script type="module" src="/mu/water/scene.js"></script>
 </body>
 </html>
