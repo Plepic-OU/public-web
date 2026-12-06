@@ -236,10 +236,7 @@
       grid-template-rows: minmax(1.25rem, 1fr) auto auto auto minmax(2rem, 1.15fr) auto;
       align-items: end;
     }
-    .tp-series {
-      grid-row: 2;
-      grid-column: 1 / -1;
-    }
+    .tp-series { grid-row: 2; }
     /* Bold, not only green: a link in running text needs a non-colour cue. */
     .fn-ref {
       margin-left: 0.15em;
@@ -561,16 +558,7 @@
 
     /* II. Capstone: a ledger of entries, a marginal note, a pull quote
        and the footnote the title page's asterisk points to. */
-    .outcome-section .margin-note {
-      grid-column: 1 / 4;
-      grid-row: 2;
-      margin: 0;
-      padding: 1.1rem 2rem 0 0;
-      font-style: italic;
-      font-size: 0.95rem;
-      line-height: 1.55;
-      color: var(--text-3);
-    }
+    .outcome-section .margin-note { grid-row: 2; }
     .outcome-section .outcome-rows {
       grid-column: 4 / -1;
       grid-row: 2;
@@ -753,7 +741,6 @@
     @media (max-width: 1023px) {
       .contents .book-grid > *,
       .contents .margin-label,
-      .outcome-section .margin-note,
       .outcome-section .outcome-rows,
       .pull-quote,
       .footnote,
@@ -761,7 +748,7 @@
       .harness-section .harness-text,
       .offering-section .offering-rows { grid-column: 1 / -1; }
       .contents .margin-label { margin-bottom: 1rem; padding: 0; }
-      .outcome-section .margin-note { grid-row: 3; padding: 1rem 0 0; }
+      .outcome-section .margin-note { grid-row: 3; }
       .outcome-section .outcome-row dt { grid-column: 1 / 6; }
       .outcome-section .outcome-row dd { grid-column: 6 / -1; }
       .pull-quote { margin-top: 4.5rem; padding-left: 0.5em; }
@@ -1212,7 +1199,7 @@
     <section id="why-claude-code" class="chapter harness-section reveal" data-chapter="III">
       <div class="book-grid">
         <header class="chapter-head">
-          <p class="chapter-num" aria-hidden="true">III<span class="label">Why Claude Code</span></p>
+          <p class="chapter-num"><span aria-hidden="true">III</span><span class="label">Why Claude Code</span></p>
           <h2>A harness turns raw power <span class="highlight">into work</span></h2>
         </header>
 
