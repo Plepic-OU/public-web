@@ -185,16 +185,16 @@
   --rounded-pill: 99px;
 
   /* Layout */
-  --max-width: 1120px;
+  --max-width: 70rem;
   /* Content width of the wide track; its 2rem gutters sit outside, so it runs edge to edge up to a 1920px viewport. */
-  --max-width-wide: 1856px;
+  --max-width-wide: 116rem;
 
   /* Instructor CV logos: every mark covers this ink area in px squared, so a
      wide wordmark and a square crest weigh the same. --cv-logo-ratio is a logo's aspect
      ratio, set on each img; the default only keeps the formula valid. */
   --cv-logo-area: 2100;
   --cv-logo-ratio: 1;
-  --header-height: 64px;
+  --header-height: 4rem;
 
   /* Motion — durations + the signature easing. See design-system.html Section 11. */
   --dur-fast: 150ms;          /* state response: color, opacity */
@@ -474,6 +474,8 @@ p:last-child {
 }
 .logo-butterfly {
   display: block;
+  width: 1.875rem;
+  height: 1.75rem;
   shape-rendering: crispEdges;
 }
 .logo-lockup--stacked .logo-butterfly {
@@ -744,8 +746,8 @@ p:last-child {
 
 .badge-base::before {
   content: '';
-  width: 6px;
-  height: 6px;
+  width: 0.375rem;
+  height: 0.375rem;
   background: var(--green-vivid);
   border-radius: 50%;
   animation: pulse 2s ease-in-out infinite;
@@ -926,7 +928,7 @@ p:last-child {
    the same width. */
 .client-logos {
   display: contents;
-  font-size: clamp(11.5px, 1.6vw - 2.92px, 19px);
+  font-size: clamp(11.5px, 1.6vw - 2.92px, 1.1875rem);
 }
 
 .client-logos-row {
@@ -1236,8 +1238,8 @@ p:last-child {
 
 .perspective-shift-quote cite::before {
   content: '';
-  width: 7px;
-  height: 7px;
+  width: 0.4375rem;
+  height: 0.4375rem;
   border-radius: 50%;
   background: var(--green-vivid);
 }
@@ -2576,7 +2578,7 @@ plepic-mark > svg {
   /* The only horizontal padding is the margin the sheet shows once it appears,
      which is why the sheet sits at inset 0 and still reads as paper wider than
      its own measure. The vertical padding keeps both rules off the cut edge. */
-  padding: 18px 24px;
+  padding: 1.125rem 1.5rem;
 }
 
 .tt-seat[data-tilt] > .tt-card {
@@ -2617,10 +2619,10 @@ plepic-mark > svg {
 /* The standing head, and the opening rule rides on it. */
 .tt-type {
   margin: 0;
-  padding-top: 12px;
+  padding-top: 0.75rem;
   border-top: 1.5px solid var(--text);
   font-family: var(--font-mono);
-  font-size: 9.5px;
+  font-size: 0.594rem;
   /* The Line-Height Trap: body's 1.7 inherits into compact components. */
   line-height: normal;
   letter-spacing: 0.16em;
@@ -2642,7 +2644,7 @@ plepic-mark > svg {
   align-items: baseline;
   justify-content: space-between;
   gap: var(--space-sm);
-  margin: 6px 0 0;
+  margin: 0.375rem 0 0;
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 1.4rem;
@@ -2651,7 +2653,7 @@ plepic-mark > svg {
 }
 
 .tt-setglyph {
-  width: 15px;
+  width: 0.9375rem;
   flex: none;
 }
 
@@ -2665,7 +2667,7 @@ plepic-mark > svg {
 .tt-art {
   position: relative;
   flex: none;
-  margin-top: 18px;
+  margin-top: 1.125rem;
   aspect-ratio: 1;
   overflow: hidden;
   background: var(--bg-alt);
@@ -2752,8 +2754,8 @@ plepic-mark > svg {
    of unequal text. */
 .tt-role {
   flex: 1;
-  margin: 14px 0 0;
-  padding-bottom: 16px;
+  margin: 0.875rem 0 0;
+  padding-bottom: 1rem;
   border-bottom: 1px solid var(--border);
   font-family: var(--font-body);
   font-size: 1rem;
@@ -2854,6 +2856,8 @@ plepic-mark > svg {
 }
 
 .footer-links svg {
+  width: 1rem;
+  height: 1rem;
   opacity: 0.6;
   flex-shrink: 0;
 }
@@ -5532,7 +5536,7 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
   padding: 0 0 var(--space-lg);
   color: var(--text-2);
   line-height: 1.75;
-  max-width: 680px;
+  max-width: 42.5rem;
 }
 
 /* ================================================================

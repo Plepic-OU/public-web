@@ -172,314 +172,792 @@
        the Bitter/Hanken glyph swap never repaints mid-rise. -->
   <script>(function(g){document.fonts.ready.then(g);setTimeout(g,1500)})(function(){document.documentElement.classList.add('fonts-in')});</script>
 
-  <!-- Pinned Three.js r0.185.1, vendored locally (vendor/three.module.min.js)
-       so it loads under the site's strict same-origin CSP with no CDN and no
-       third-party runtime dependency. ~87 KB gzip; no addons, no build step;
-       the scene module is procedural (zero textures, models, images). Gated
-       in JS so reduced-motion / save-data / weak devices never download it. -->
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "/vendor/three.module.min.js"
-      }
-    }
-  </script>
-
   <style>
-    /* Metamorphosis hero: the 3D crystalline arc replaces the static
-       watermark in .hero-visual. Poster-first so the mark is correct with
-       zero JS; the module cross-fades canvas in only after its first frame.
-       Homepage-scoped; the design system lives in css/styles.css. */
-    .hero-visual .meta-stage {
-      position: relative;
-      width: 100%;
-      max-width: 460px;
-      aspect-ratio: 32 / 23;
-      margin-inline: auto;
-    }
-    /* Desktop: the butterfly + code loop form ONE tight lockup. The stage
-       box is wide (crawl room) but short, with the resting butterfly pinned
-       to its bottom edge (markBottomPx in the module); the code loop sits
-       directly beneath with only a small gap, so the two read as a single
-       centred component. Height is explicit (no aspect-ratio) to keep the
-       box tight around the mark. */
-    @media (min-width: 901px) {
-      .hero-visual .meta-stage {
-        aspect-ratio: auto;
-        width: 440px; max-width: 440px; height: 300px;
-        margin-inline: 0;
-      }
-    }
-    .meta-stage .meta-poster {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      opacity: 1;
-      /* Short fade (150ms) onto an already-solid canvas, not a 300ms
-         cross-dissolve. Two layers fading over the same duration superimpose
-         at the midpoint (a faint double-exposure). The canvas renders one
-         full frame before onLive, so it's solid underneath. */
-      transition: opacity var(--dur-fast) var(--ease-calm);
-    }
-    /* Poster mark = 280/VIEW_H of stage height (VIEW_H 340 in the module),
-       so poster and WebGL rest pose align pixel-for-pixel at the swap. */
-    .meta-stage .meta-poster .butterfly-svg { height: 82.35%; width: auto; }
-    /* Desktop: match the canvas framing exactly so the pre-canvas /
-       reduced-motion poster sits in the same place as the WebGL mark:
-       right-aligned + bottom-anchored, fixed width ≈ markPx (296px), a few
-       px above the box bottom (markBottomPx). Keeps the tight lockup and a
-       seamless poster→canvas swap. */
-    @media (min-width: 901px) {
-      .hero-visual .meta-stage .meta-poster {
-        align-items: flex-end;
-        justify-content: flex-end;
-        padding: 0 0 8px;
-      }
-      .hero-visual .meta-stage .meta-poster .butterfly-svg {
-        height: auto; width: 296px;
-        /* The SVG viewBox (0 0 300 280) has empty space around the visible
-           mark: ~5% each side horizontally, and ~14% below (the lowest wing
-           is at design y=240, not 280). Without correction the poster's
-           VISIBLE butterfly sits ~40px higher than the WebGL rest pose
-           (which is anchored by its visible wing tips), causing a jump when
-           the canvas fades in. translateX(15px) lands the right wing on the
-           margin; translateY(40px) drops the visible mark to match the
-           canvas bottom, so the poster→canvas swap has no vertical shift. */
-        transform: translate(15px, 40px);
-      }
-    }
-    .meta-stage canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      opacity: 0;
-      /* No transition: the canvas snaps to opaque under the poster, then the
-         poster fades off it (above). Avoids the mid-crossfade double-exposure. */
-      transition: none;
-      pointer-events: none;
-    }
-    .meta-stage.is-live .meta-poster { opacity: 0; }
-    .meta-stage.is-live canvas { opacity: 1; }
-    @media (prefers-reduced-motion: reduce) {
-      .meta-stage .meta-poster { opacity: 1 !important; transition: none; }
-      .meta-stage canvas { opacity: 0 !important; transition: none; }
+    /* ── The Stage ──────────────────────────────────────────────────────────
+       Homepage only. Every section is a scene with its own composition, set on
+       alternating full-bleed bands of the existing grounds.
+
+       Fluid root: 16px up to a 1440px viewport, then one rem per 90th of the
+       viewport, capped at 2560px. Everything sized in rem grows in proportion,
+       so 1920 and 2560 render the 1440 composition enlarged, not emptier.
+       Media queries still read the browser default, so breakpoints hold. */
+    html { font-size: clamp(100%, 1.1111vw, 177.78%); }
+
+    /* The header lockup carries the tagline, scaled as one unit like the footer's. */
+    .header { padding: 0.55rem 0; }
+    .header .logo-lockup { zoom: 1.12; }
+
+    /* Scene headings: one ramp for every section heading on the page. */
+    .stage-h2,
+    .team-header h2,
+    .outcome-head h2,
+    .offering-stage h2,
+    .faq-section h2 {
+      font-size: clamp(2.25rem, 4.6vw, 4.14rem);
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
     }
 
-    /* Wider visual column than the default 0.6fr so the mark reads large. */
-    @media (min-width: 901px) {
-      .hero .hero-grid:has(.meta-stage) { grid-template-columns: 1.15fr 0.85fr; }
-      /* Right-align the whole lockup (butterfly + code) to the column's
-         right edge = the page content margin (the "Talk to Kaido" /
-         "...Rethinkers" line). align-items (the flex CROSS axis, here
-         horizontal) pins the stage+code right; gap:0 keeps them tight. */
-      .hero-visual:has(.meta-stage) { align-items: flex-end; gap: 0; }
-      /* Vertical alignment: keep the base align-self:end (grid align-items:end
-         bottom-aligns both columns) so the code block's bottom BASELINE sits
-         on the left qualifier line's baseline — a
-         deliberate, pixel-tuned lock (commit c539c6a). Do NOT centre the
-         column: that lifts the lockup off the qualifier baseline. */
-    }
+    .section { padding: 7.5rem 0; }
 
-    /* NOTE: the hero keeps its base min-height:100vh (fills the fold, content
-       vertically centred). An earlier fixed height:900px cap was reverted: on
-       tall viewports it cut the hero short and let the next (darker cream)
-       section intrude into the opening fold, and it shifted the carefully
-       tuned vertical position of the butterfly+code lockup. */
-
-    /* The Refactor: the agent-loop snippet evolves with the creature.
-       Reuses .hero-code grammar; overrides its one-shot entrance so the
-       phase-driven choreography owns visibility.
-
-       Two invariants held together:
-       (a) ZERO layout shift: the block reserves a constant 3-line height
-           in every phase, so nothing above it (the butterfly) ever moves.
-       (b) BASELINE LOCK: at rest the visible line is the last of the three
-           slots, bottom-anchored (justify-content:flex-end), so its text
-           baseline sits on the left column's qualifier baseline (both
-           columns bottom-align via the grid's align-items:end). The
-           crawl's three lines fill upward from that same bottom line.
-       The margin-bottom nudge is tuned by in-browser measurement so the
-       two baselines match to the sub-pixel. */
-    .hero-visual .hero-code {
-      opacity: 1;
-      animation: none;
+    /* ── Scene 1: the hero ── */
+    .hero.stage {
       display: flex;
       flex-direction: column;
-      justify-content: flex-end;
-      min-height: 5.3em;   /* holds all 3 crawl lines at once: constant
-                              height in every phase, zero butterfly shift */
-      margin-bottom: 3px;  /* baseline lock, measured against qualifier */
+      align-items: stretch;
+      min-height: 100vh;
+      min-height: 100svh;
+      padding: var(--header-height) 0 0;
+      overflow: clip;
     }
-    /* Desktop: snug the code loop directly under the butterfly (one lockup)
-       and right-align every line so the cursor pins to the page margin.
-       Negative top margin pulls the block up into the stage box's cream
-       lower region, closing the gap left by anchoring the mark to the box
-       bottom. min-height still reserves the 3 crawl lines (no shift). */
+
+    .stage-scene {
+      flex: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto auto auto;
+      align-content: center;
+      width: 100%;
+      max-width: calc(var(--max-width-wide) + 4rem);
+      margin: 0 auto;
+      padding: 0.5rem 2rem 1rem;
+    }
+
+    /* The mark: the locked SVG at poster scale, uniformly scaled, never
+       recoloured. Its box is the viewBox (300 x 280); the visible mark spans
+       x 15 to 285 and y 37.5 to 240 of it, which every offset below uses. */
+    .meta-stage {
+      position: relative;
+      grid-area: 1 / 1 / 3 / 2;
+      justify-self: end;
+      align-self: end;
+      width: min(44vw, 39.6rem);
+      aspect-ratio: 300 / 280;
+      /* Bleeds off the right edge by a tenth of its width. The empty band above
+         the antennae is trimmed from the layout, and the visible bottom lands
+         on the headline's second baseline (0.165em above the h1 box). */
+      margin-top: calc(min(44vw, 39.6rem) * -0.125);
+      margin-right: calc(-2rem - min(4.6vw, 4.14rem));
+      margin-bottom: calc(min(7.2vw, 6.48rem) * 0.165 - min(44vw, 39.6rem) * 0.1333);
+      pointer-events: none;
+    }
+
+    .meta-poster { position: absolute; inset: 0; }
+    .meta-poster .butterfly-svg { display: block; width: 100%; height: 100%; }
+
+    /* Crystalline assembly at poster scale: mirrored facets land together,
+       building outward from the body. Each polygon is a direct child here. */
+    .stage .butterfly-svg > polygon:nth-child(1), .stage .butterfly-svg > polygon:nth-child(12) { animation-delay: 0.10s, 1.4s; }
+    .stage .butterfly-svg > polygon:nth-child(2), .stage .butterfly-svg > polygon:nth-child(13) { animation-delay: 0.15s, 1.4s; }
+    .stage .butterfly-svg > polygon:nth-child(3), .stage .butterfly-svg > polygon:nth-child(14) { animation-delay: 0.20s, 1.4s; }
+    .stage .butterfly-svg > polygon:nth-child(4), .stage .butterfly-svg > polygon:nth-child(15) { animation-delay: 0.25s, 1.4s; }
+    .stage .butterfly-svg > polygon:nth-child(5), .stage .butterfly-svg > polygon:nth-child(16) { animation-delay: 0.30s, 1.4s; }
+    .stage .butterfly-svg > polygon:nth-child(6), .stage .butterfly-svg > polygon:nth-child(17) { animation-delay: 0.35s, 1.4s; }
+    .stage .butterfly-svg > polygon:nth-child(7), .stage .butterfly-svg > polygon:nth-child(18) { animation-delay: 0.40s, 1.4s; }
+    .stage .butterfly-svg > polygon:nth-child(8), .stage .butterfly-svg > polygon:nth-child(19) { animation-delay: 0.45s, 1.4s; }
+    .stage .butterfly-svg > polygon:nth-child(9), .stage .butterfly-svg > polygon:nth-child(20) { animation-delay: 0.50s, 1.4s; }
+    .stage .butterfly-svg > polygon:nth-child(10), .stage .butterfly-svg > polygon:nth-child(21) { animation-delay: 0.55s, 1.4s; }
+    .stage .butterfly-svg > polygon:nth-child(11), .stage .butterfly-svg > polygon:nth-child(22) { animation-delay: 0.60s, 1.4s; }
+
+    /* The agent loop, a caption just under the mark, ending on the content edge. */
+    .stage .hero-code {
+      position: absolute;
+      top: 88%;
+      right: calc(2rem + min(4.6vw, 4.14rem));
+      margin: 0;
+      padding: 0;
+      font-size: 0.95rem;
+      color: var(--green-dark);
+      opacity: 1;
+      animation: none;
+    }
+
+    .stage-headline {
+      grid-area: 2 / 1;
+      align-self: end;
+      position: relative;
+    }
+
+    .stage-headline .badge-base { margin-bottom: 1.25rem; }
+
+    .hero.stage h1 {
+      margin: 0;
+      font-size: clamp(3.25rem, 7.2vw, 6.48rem);
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    .stage-act {
+      grid-area: 3 / 1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+      max-width: 31rem;
+    }
+
+    .stage .hero-desc {
+      margin: 0;
+      max-width: 30rem;
+      font-size: 1.25rem;
+      line-height: 1.55;
+    }
+
+    .stage .hero-qualifier { margin-top: 0.75rem; }
+
+    /* From 1100 the sentence and the call share one band under the headline;
+       from 1440 the sentence runs two lines, so the scene fits a 2:1 screen. */
+    @media (min-width: 1100px) {
+      .stage-act {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 3rem;
+        max-width: none;
+      }
+
+      .stage .hero-desc { max-width: 26rem; }
+    }
+
+    @media (min-width: 1440px) {
+      .stage .hero-desc { max-width: 38.5rem; }
+    }
+
+    /* The floor: client marks on one hairline across the scene. */
+    .hero.stage .hero-bottom {
+      position: static;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      gap: 0.55rem 2.5rem;
+      width: calc(100% - 4rem);
+      max-width: var(--max-width-wide);
+      margin: 0 auto;
+      padding: 1rem 0 1.1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .hero.stage .hero-bottom-label { grid-row: 1 / 3; }
+    .hero.stage .hero-bottom-line { display: none; }
+
+    /* Nine marks over eight, bricked: each mark centred in an equal cell, the
+       second row offset by half a cell. Below 901 the shared five-up grid runs. */
     @media (min-width: 901px) {
-      .hero-visual .hero-code {
-        width: fit-content;
-        text-align: right;
-        min-height: 0;
-        margin-top: -0.6em;
-        margin-bottom: 3.7px;  /* code baseline on the qualifier baseline:
-                                  -0.3px Chromium, +0.3px WebKit, measured.
-                                  tests/hero-baseline.spec.ts guards it. */
-        /* Optical centre: the code string is left-heavy ("while(task) {
-           explore" outweighs "verify }"), so its ink centroid sits ~8px
-           left of its geometric centre. Nudge right by that much so the
-           text mass, not the box, centres under the butterfly body axis. */
-        transform: translateX(8px);
+      .hero.stage .client-logos { font-size: clamp(11.5px, 1.6vw - 2.92px, 1.0625rem); }
+
+      .hero.stage .client-logos-row {
+        grid-column: 2;
+        display: grid;
+        grid-template-columns: repeat(9, minmax(0, 1fr));
+        justify-items: center;
+        gap: 0 1em;
       }
-      /* Phase-scoped anchoring — LEFT-anchored in EVERY phase so the line is one
-         continuous left-to-right build with no mid-arc jump. The block reserves
-         the full production-line width (38ch of fixed-size mono, ≈263px) and
-         text starts at a fixed left edge (x≈1020, where the final "while(task)"
-         begins). Crawl draws COLLAPSED rightward under the rightward-crawling
-         caterpillar; unfurl then types "while(task) " letter-by-letter IN FRONT,
-         which PUSHES "{ explore → act → verify }" rightward to make room (a
-         continuous shift, not a teleport). Earlier this switched to text-align:
-         right at unfurl, which snapped the whole fragment to the page margin the
-         instant unfurl began — the "explore jumped right" defect. Keeping every
-         phase left-anchored at the same x removes that discontinuity; at rest
-         the full line fills the reserved width, so left-anchored looks identical
-         to the old right-anchored rest. fit-content + min-width keeps the box
-         from collapsing/re-anchoring as the text length changes. */
-      .hero-visual .hero-code[data-phase="crawl"],
-      .hero-visual .hero-code[data-phase="gather"],
-      .hero-visual .hero-code[data-phase="chrysalis"],
-      .hero-visual .hero-code[data-phase="unfurl"],
-      .hero-visual .hero-code[data-phase="rest"] {
-        width: fit-content;
-        min-width: 38ch;
-        text-align: left;
-        transform: translateX(8px);
+
+      .hero.stage .client-logos-row + .client-logos-row {
+        grid-template-columns: repeat(8, minmax(0, 1fr));
+        padding-inline: calc((100% - 8em) / 18);
       }
+
+      .hero.stage .client-logos .company-logo { max-width: 100%; }
     }
-    .hero-code .meta-code-line {
+
+    /* ── Scene 2: the table ── */
+    .team-section {
+      background: var(--bg-alt);
+      overflow: clip;
+    }
+
+    .team-section .team-header {
+      margin-bottom: 3.5rem;
+      text-align: left;
+    }
+
+    .team-section .team-header h2 { max-width: 14ch; }
+
+    .team-section .team-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-auto-rows: auto;
+      justify-content: stretch;
+      gap: 3rem 1.75rem;
+      max-width: none;
+      margin: 0;
+    }
+
+    .team-section .team-grid > .tt-seat:nth-child(n) { grid-column: auto; }
+
+    /* Paper on the table: the sheet rests visible with one hairline, each at
+       its own small angle, and squares up as a pointer arrives. Elevation is
+       still a hover state only. */
+    .team-section .tt-card::before {
+      opacity: 1;
+      border: 1px solid var(--border);
+      transition: opacity var(--dur-base) var(--ease-settle),
+                  box-shadow var(--dur-base) var(--ease-settle),
+                  border-color var(--dur-base) var(--ease-settle);
+    }
+
+    .team-section .tt-seat[data-tilt]:hover > .tt-card::before,
+    .team-section .tt-seat[data-tilt]:focus-within > .tt-card::before { border-color: transparent; }
+
+    .team-section .tt-seat[data-tilt] > .tt-card {
+      transition: transform var(--tilt-dur) var(--ease-settle),
+                  rotate var(--dur-base) var(--ease-settle),
+                  translate var(--dur-base) var(--ease-settle);
+    }
+
+    .team-section .tt-seat:nth-child(1) > .tt-card { rotate: -1.6deg; translate: 0 0.4rem; }
+    .team-section .tt-seat:nth-child(2) > .tt-card { rotate: 1.2deg; translate: 0 1.4rem; }
+    .team-section .tt-seat:nth-child(3) > .tt-card { rotate: -0.6deg; translate: 0 -0.2rem; }
+    .team-section .tt-seat:nth-child(4) > .tt-card { rotate: 1.9deg; translate: 0 0.9rem; }
+    .team-section .tt-seat:nth-child(5) > .tt-card { rotate: 0.9deg; translate: 0 0.2rem; }
+    .team-section .tt-seat:nth-child(6) > .tt-card { rotate: -1.8deg; translate: 0 1.1rem; }
+    .team-section .tt-seat:nth-child(7) > .tt-card { rotate: 1.4deg; translate: 0 -0.3rem; }
+    .team-section .tt-seat:nth-child(8) > .tt-card { rotate: -1deg; translate: 0 0.8rem; }
+
+    .team-section .tt-seat[data-tilt]:hover > .tt-card,
+    .team-section .tt-seat[data-tilt]:focus-within > .tt-card {
+      rotate: 0deg;
+      translate: 0 0;
+    }
+
+    .team-section .tt-seat:hover,
+    .team-section .tt-seat:focus-within { position: relative; z-index: 2; }
+
+    /* From 1280 the heading takes two seats of the first row, on the table. */
+    @media (min-width: 1280px) {
+      .team-section .container {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        column-gap: 1.75rem;
+      }
+
+      .team-section .team-header {
+        grid-area: 1 / 1 / 2 / 3;
+        margin: 0;
+        padding-top: 1.5rem;
+      }
+
+      .team-section .team-showcase,
+      .team-section .team-grid { display: contents; }
+
+      .team-section .team-grid > .tt-seat:nth-child(-n + 3) { margin-bottom: 3rem; }
+      .team-section .team-grid > .tt-seat:nth-child(1) { grid-area: 1 / 3; }
+      .team-section .team-grid > .tt-seat:nth-child(2) { grid-area: 1 / 4; }
+      .team-section .team-grid > .tt-seat:nth-child(3) { grid-area: 1 / 5; }
+    }
+
+    /* ── Scene 3: the tagline ── */
+    .tagline-section {
+      padding: 7rem 0 7.5rem;
+      background: var(--surface);
+      overflow: clip;
+    }
+
+    .tagline-stage {
+      margin: 0;
+      padding: 0 2rem;
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: clamp(3.5rem, 12vw, 10.8rem);
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+      color: var(--text-2);
+    }
+
+    .tagline-stage > span {
       display: block;
-      line-height: 1.3;
-      opacity: 0.8;
-      transition:
-        opacity var(--dur-base) var(--ease-settle),
-        transform var(--dur-base) var(--ease-settle);
-    }
-    .hero-code .meta-code-line:empty { opacity: 0; }
-    /* gather: the two upper crawl lines fold down into the bottom survivor */
-    .hero-code[data-phase="gather"] .meta-code-line:nth-child(1),
-    .hero-code[data-phase="gather"] .meta-code-line:nth-child(2) {
-      opacity: 0;
-      transform: translateY(0.35em);
-    }
-    .hero-code[data-phase="chrysalis"] .meta-code-line:last-child {
-      animation: meta-code-breathe 1.5s var(--ease-calm) infinite alternate;
-    }
-    @keyframes meta-code-breathe {
-      from { opacity: 0.8; }
-      to { opacity: 0.9; }
-    }
-    .hero-code.is-dim .meta-code-line:last-child { opacity: 0.8; }
-    .hero-code.is-settled .meta-code-line:last-child {
-      opacity: 1;
-      animation: meta-code-tick var(--dur-settle) var(--ease-settle) 1;
-    }
-    @keyframes meta-code-tick {
-      0%, 100% { filter: brightness(1); }
-      50% { filter: brightness(1.14); }
-    }
-    /* rest: the light-shift wave exits the crystal through the text
-       (brightness only, per the Light-Shift pattern) */
-    .hero-code[data-phase="rest"] .meta-code-line:last-child {
-      opacity: 1;
-      animation: meta-code-wave 7s var(--ease-calm) 0.3s infinite;
-    }
-    @keyframes meta-code-wave {
-      0%, 70%, 100% { filter: brightness(1); }
-      35% { filter: brightness(1.14); }
-    }
-    /* ── Biomimetic writing cursor ──────────────────────────────────────────
-       The cursor is the PEN, the text is the INK that follows it. Instead of
-       pinning to the end of the line (the old inline-flow child), it sits at
-       the live INSERTION POINT and, crucially, LEADS the typing: JS sets its
-       target x to the position the text will reach ~1s in the FUTURE, and this
-       CSS transition glides it there — so the pen reaches a spot first, then
-       the letters fill in toward it. Most visible at crawl→unfurl, where the
-       cursor travels from the right end of "{ … }" all the way to the FRONT
-       (where "while" will begin) ~1s before the first "w" is typed.
-       The survivor line becomes the positioning context; the cursor is
-       absolute so its x is driven purely by transform (independent of the
-       ever-changing text width). translateX is set by JS in char-cell units. */
-    .hero-code .meta-code-line.has-cursor { position: relative; }
-    .hero-code .meta-code-line.has-cursor .hero-cursor {
-      position: absolute;
-      /* DEFAULT (no-JS / reduced-motion / skip path): anchor to the RIGHT edge
-         of the fit-content line = end of the text, exactly like the old inline
-         after-text cursor. Once the choreography boots it adds .is-driven,
-         which flips the anchor to the left edge so translateX (set per frame in
-         char-cell units from the line's left) fully controls x. */
-      left: 100%;
-      top: 0;
-      margin-left: 1px;
-      vertical-align: baseline;
-    }
-    .hero-code .meta-code-line.has-cursor .hero-cursor.is-driven {
-      left: 0;
-      margin-left: 0;         /* x comes entirely from translateX (+cell nudge in JS) */
-      /* GLIDE: when JS updates translateX to the leading insertion x, ease the
-         pen there over ~0.9s — this is what produces the ~1s lead/travel and
-         the smooth crawl-end→front sweep. Blink is a separate opacity
-         animation (inherited from the base rule) and runs alongside untouched. */
-      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      /* no glide: the pen snaps to its target instantly, matching the rest of
-         the reduced-motion handling (text is static FINAL, cursor at end). */
-      .hero-code .meta-code-line.has-cursor .hero-cursor { transition: none; }
-    }
-    /* cursor frozen solid = held breath (never hidden: reads as broken) */
-    .hero-code.is-held .hero-cursor { animation: none; opacity: 1; }
-    @media (prefers-reduced-motion: reduce) {
-      .hero-code .meta-code-line,
-      .hero-code[data-phase] .meta-code-line { animation: none; opacity: 0.8; transform: none; }
-    }
-
-    /* ── Stacked layout (mobile + tablet, <=900px) ──────────────────────────
-       Fixes the inverted hierarchy (M6), the ember-vs-code offset (M4), and
-       the poster/canvas crossfade offset (M8). css/styles.css stacks the grid
-       to one column here and puts .hero-visual first (order:-1) so the
-       decorative butterfly led the fold above the value prop and pushed the
-       CTA off-screen. Homepage-scoped overrides below restore a conversion
-       hierarchy: badge + H1 + subhead + CTA first, a SMALLER butterfly+code
-       lockup after, and the mark centred on the column (over the code). */
-    @media (max-width: 900px) {
-      /* Badge clip: the base .hero-grid has margin:-5vh auto 0 which, on the
-         stacked mobile layout, pulls the first item (the badge) up UNDER the
-         fixed 64px header so its top ~21px is hidden. Neutralise the negative
-         pull here so the value prop clears the header. */
-      .hero:has(.meta-stage) .hero-grid { margin-top: 0; }
-
-      /* Mobile: DROP the metamorphosis visual entirely. It is a desktop
-         delight; stacked below the value prop it added ~213px, pushing the
-         hero to ~914px — taller than a phone fold — so the "View Full Program"
-         CTA and the qualifier line fell to/below the fold (founder saw the CTA
-         cut off on iOS Safari). Hiding it lets badge + H1 + subhead + CTA +
-         qualifier all sit clearly on one mobile screen (hero ~654px, fits a
-         ~664px Safari content area). The brand mark still shows in the header
-         logo, so the butterfly identity is not lost on mobile. The WebGL arc
-         also never boots without a visible stage, saving the mobile the
-         Three.js work. */
-      .hero-visual:has(.meta-stage) { display: none; }
-    }
-
-    .metamorphosis-sr {
-      position: absolute;
-      width: 1px; height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
       white-space: nowrap;
+    }
+
+    .tagline-stage > span:last-child { text-align: right; }
+
+    .tagline-stage i {
+      font-style: normal;
+      color: var(--green-brand);
+    }
+
+    /* ── Scene 4: what participants ship ── */
+    .outcome-section { background: var(--bg); }
+
+    .outcome-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.55fr);
+      align-items: end;
+      gap: 2rem 4rem;
+      margin-bottom: 4.5rem;
+    }
+
+    .outcome-head h2 { margin: 0; }
+
+    .outcome-head p {
+      margin: 0;
+      font-size: var(--fs-body);
+      line-height: 1.55;
+      color: var(--text-2);
+    }
+
+    .outcome-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr);
+      align-items: start;
+      gap: 3rem 5rem;
+    }
+
+    .outcome-section .outcome-rows {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 3rem;
+      max-width: none;
+      border-top: 0;
+    }
+
+    .outcome-section .outcome-row {
+      display: block;
+      padding: 1.25rem 0 2.25rem;
+      border-top: 1.5px solid var(--text);
+      border-bottom: 0;
+    }
+
+    .outcome-section .outcome-row dt {
+      margin-bottom: 0.6rem;
+      font-size: 1.45rem;
+      line-height: 1.2;
+      font-weight: 700;
+    }
+
+    .outcome-section .outcome-row dd { font-size: 1.1rem; }
+
+    .outcome-section .outcome-caption { margin-top: 0; }
+
+    /* The testimonial is a note dropped on the page: one sheet, one angle. */
+    .outcome-note {
+      padding: 2.75rem 2.5rem 2.25rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      rotate: -2deg;
+      transition: rotate var(--dur-base) var(--ease-settle);
+    }
+
+    .outcome-note:hover { rotate: 0deg; }
+
+    .outcome-note .perspective-shift-quote { margin: 0; }
+
+    .outcome-note .perspective-shift-quote p {
+      font-size: 1.65rem;
+      line-height: 1.35;
+    }
+
+    .outcome-note .perspective-shift-quote cite { margin-top: 1.5rem; }
+
+    .outcome-section .outcome-basis {
+      max-width: 75ch;
+      margin: 3.5rem 0 0;
+    }
+
+    /* ── Scene 5: two ways to buy ── */
+    .offering-section { background: var(--bg-alt); }
+
+    .offering-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+      align-items: center;
+      gap: 3rem 5rem;
+    }
+
+    .offering-stage h2 { margin: 0; }
+
+    .offering-sheets {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+      margin: 0;
+    }
+
+    .offering-sheet {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      min-height: 18rem;
+      padding: 2.5rem 2.5rem 2.75rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      rotate: -1.2deg;
+      transition: rotate var(--dur-base) var(--ease-settle), translate var(--dur-base) var(--ease-settle);
+    }
+
+    .offering-sheet + .offering-sheet {
+      rotate: 1.4deg;
+      translate: 0 2.5rem;
+    }
+
+    .offering-sheet:hover {
+      rotate: 0deg;
+      translate: 0 -0.3rem;
+    }
+
+    .offering-sheet::after {
+      content: "";
+      order: 1;
+      width: 3rem;
+      border-top: 1.5px solid var(--text);
+    }
+
+    .offering-sheet dt {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 2.6vw, 2.34rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+
+    .offering-sheet dd {
+      order: 2;
+      margin: 0;
+      font-size: 1.25rem;
+      line-height: 1.55;
+      color: var(--text-2);
+    }
+
+    /* ── Scene 6: the harness, edge to edge ── */
+    .stage-harness {
+      padding: 0 0 4.5rem;
+      background: var(--bg);
+    }
+
+    .stage-harness-figure { margin: 0; }
+
+    .stage-harness .harness-frame {
+      height: min(50vw, 45rem);
+      border: 0;
+      border-radius: 0;
+    }
+
+    .stage-harness-zoom { position: absolute; inset: 0; }
+
+    .stage-harness .harness-frame picture,
+    .stage-harness .harness-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .stage-harness .harness-frame img {
+      aspect-ratio: auto;
+      object-fit: cover;
+      object-position: 50% 45%;
+    }
+
+    /* The frame crops 11% of the photo's height, so the label moves with it. */
+    .stage-harness .harness-llm {
+      left: 72%;
+      top: 46.3%;
+    }
+
+    .stage-harness .stage-harness-under {
+      display: grid;
+      grid-template-columns: minmax(0, 36rem) minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+      align-items: start;
+      gap: 0 5rem;
+    }
+
+    .stage-harness .stage-harness-sheet {
+      position: relative;
+      z-index: 1;
+      grid-area: 1 / 1 / 3 / 2;
+      align-self: start;
+      justify-self: stretch;
+      width: auto;
+      margin: -11rem 0 0;
+      padding: 2.75rem 3rem 3rem;
+      background: var(--surface);
+      border-radius: 0;
+    }
+
+    .stage-harness-sheet h2 {
+      margin: 0;
+      font-size: clamp(2rem, 3.6vw, 3.24rem);
+      line-height: 1.05;
+      letter-spacing: -0.015em;
+      text-wrap: balance;
+    }
+
+    .stage-harness-text {
+      grid-area: 2 / 2;
+      max-width: 38rem;
+      margin-top: 1.5rem;
+    }
+
+    .stage-harness-text p:first-child {
+      font-size: 1.35rem;
+      line-height: 1.6;
+      text-wrap: pretty;
+    }
+
+    .stage-harness .harness-sign { margin-top: 1rem; }
+
+    .stage-harness .harness-credit {
+      grid-area: 1 / 2;
+      justify-self: end;
+      margin: 0.75rem 0 0;
+      text-align: right;
+    }
+
+    /* ── Scene 7: before you book ── */
+    .faq-section { background: var(--bg); }
+
+    /* Harness and questions share the ground, so one gap separates them, not two. */
+    .stage-harness + .faq-section { padding-top: 2.5rem; }
+    .faq-section .split > .faq-list { max-width: 56rem; }
+
+    /* ── Scene 8: the call ── */
+    .closing-section {
+      padding: 8rem 0 9rem;
+      background: var(--surface);
+    }
+
+    .closing-section .closing-content {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 38rem);
+      align-items: start;
+      max-width: none;
+      margin: 0;
+      text-align: left;
+    }
+
+    .closing-section .closing-content h2 {
+      grid-column: 1 / -1;
+      margin: 0 0 3rem;
+      font-size: clamp(2.75rem, 8vw, 7.2rem);
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+    }
+
+    .closing-section .closing-content > p,
+    .closing-cta { grid-column: 2; }
+
+    .closing-section .closing-content > p { margin: 0 0 1rem; }
+
+    .closing-cta { margin-top: 1.75rem; }
+    .closing-cta .hero-qualifier { margin-top: 0.75rem; }
+
+    /* From 1280 the invitation tucks in beside the headline's short second
+       line ("codebase"), so headline and call interlock like the hero. */
+    @media (min-width: 1280px) {
+      .closing-section .closing-content h2 { margin-bottom: 0; }
+      .closing-section .closing-content > p:first-of-type { margin-top: calc(-0.72 * min(8vw, 7.2rem)); }
+    }
+
+    /* ── Motion: one gesture per scene, scroll-linked, never hiding content ──
+       Each scene moves once: the mark lifts off as the hero leaves, the cards
+       are dealt onto the table, the tagline's two lines pass each other, and
+       the photo settles. Content is visible at every frame. Reduced motion and
+       browsers without scroll timelines get the still page. */
+    @media (prefers-reduced-motion: no-preference) {
+      @supports (animation-timeline: view()) {
+        .stage .meta-poster {
+          animation: stage-lift linear both;
+          animation-timeline: scroll(root);
+          animation-range: 0 100vh;
+        }
+
+        .team-section .tt-seat {
+          animation: stage-deal linear both;
+          animation-timeline: view();
+          animation-range: entry 0% cover 30%;
+        }
+
+        .team-section .tt-seat:nth-child(even) { animation-name: stage-deal-alt; }
+        .team-section .tt-seat:nth-child(4n + 2) { animation-range: entry 8% cover 34%; }
+        .team-section .tt-seat:nth-child(4n + 3) { animation-range: entry 16% cover 38%; }
+        .team-section .tt-seat:nth-child(4n) { animation-range: entry 24% cover 42%; }
+
+        .tagline-stage > span {
+          animation: stage-pass-right linear both;
+          animation-timeline: view();
+          animation-range: cover 0% cover 100%;
+        }
+
+        .tagline-stage > span:last-child { animation-name: stage-pass-left; }
+
+        .stage-harness-zoom {
+          animation: stage-settle linear both;
+          animation-timeline: view();
+          animation-range: entry 0% cover 60%;
+        }
+      }
+    }
+
+    @keyframes stage-lift {
+      to { translate: 0 -14vh; scale: 1.05; }
+    }
+
+    @keyframes stage-deal {
+      from { translate: -4rem 9rem; rotate: -9deg; scale: 1.06; }
+    }
+
+    @keyframes stage-deal-alt {
+      from { translate: 4rem 10rem; rotate: 8deg; scale: 1.06; }
+    }
+
+    @keyframes stage-pass-right {
+      from { translate: -9vw 0; }
+      to { translate: 9vw 0; }
+    }
+
+    @keyframes stage-pass-left {
+      from { translate: 9vw 0; }
+      to { translate: -9vw 0; }
+    }
+
+    @keyframes stage-settle {
+      from { scale: 1.12; }
+    }
+
+    /* The mark follows a fine pointer by a few pixels: translation only, so
+       the geometry never bends. The script writes the offset. */
+    .stage .meta-poster .butterfly-svg { transition: translate 0.9s var(--ease-settle); }
+
+    /* The career slide grows with the root above 1440 in steps; its parts are
+       sized in px for the hover panel, so zoom scales them as one unit. */
+    @media (min-width: 1680px) { .instructor-cvs .cv { zoom: 1.18; } }
+    @media (min-width: 2000px) { .instructor-cvs .cv { zoom: 1.39; } }
+    @media (min-width: 2300px) { .instructor-cvs .cv { zoom: 1.6; } }
+    @media (min-width: 2560px) { .instructor-cvs .cv { zoom: 1.78; } }
+
+    /* ── Below 1280: the table keeps four seats a row ── */
+    @media (max-width: 1279px) {
+      .outcome-body { grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr); gap: 3rem; }
+      .outcome-section .outcome-rows { grid-template-columns: minmax(0, 1fr); }
+      .offering-stage { grid-template-columns: minmax(0, 1fr); }
+      .stage-harness .stage-harness-under { grid-template-columns: minmax(0, 32rem) minmax(0, 1fr); }
+    }
+
+    /* ── Tablet and phone: the scene stacks, the mark leads ── */
+    @media (max-width: 1023px) {
+      .stage-scene {
+        grid-template-rows: auto;
+        align-content: start;
+        padding-top: 0.5rem;
+        text-align: left;
+      }
+
+      .meta-stage {
+        grid-area: auto;
+        width: 64vw;
+        margin-right: calc(-2rem - 7vw);
+        margin-top: -6.5vw;
+        margin-bottom: 1.25rem;
+      }
+
+      .stage .hero-code {
+        top: auto;
+        bottom: 6%;
+        right: calc(2rem + 7vw);
+        font-size: 0.8rem;
+      }
+
+      .stage-headline,
+      .stage-act { grid-area: auto; }
+
+      .hero.stage h1 { font-size: clamp(2.6rem, 9.6vw, 5rem); }
+
+      .stage-act { margin-top: 1.75rem; }
+
+      .stage .btn-group { justify-content: flex-start; }
+      .stage .btn-primary { margin: 0; }
+
+      /* Three to a row on six half-tracks, so the last two sit centred. */
+      .team-section .team-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      .team-section .team-grid > .tt-seat:nth-child(n) { grid-column: span 2; }
+      .team-section .team-grid > .tt-seat:nth-child(7) { grid-column: 2 / span 2; }
+
+      .outcome-head,
+      .outcome-body { grid-template-columns: minmax(0, 1fr); }
+
+      .outcome-note { max-width: 36rem; }
+
+      .stage-harness .harness-frame { height: 62vw; }
+
+      .stage-harness .stage-harness-under { grid-template-columns: minmax(0, 1fr); }
+
+      .stage-harness .stage-harness-sheet { margin: -6rem 8vw 0 0; }
+
+      .stage-harness .stage-harness-sheet { grid-area: 1 / 1; }
+      .stage-harness .harness-credit { grid-area: 2 / 1; }
+      .stage-harness-text { grid-area: 3 / 1; margin-top: 2rem; }
+
+      .closing-section .closing-content { grid-template-columns: minmax(0, 1fr); }
+
+      .closing-section .closing-content > p,
+      .closing-cta { grid-column: 1; }
+    }
+
+    @media (max-width: 900px) {
+      /* The shared stylesheet centres the stacked hero; the stage keeps it left. */
+      .stage-scene,
+      .stage .hero-desc { text-align: left; }
+
+      .stage .hero-desc { margin: 0; }
+
+      .hero.stage .hero-bottom {
+        display: block;
+        width: auto;
+        margin: 0;
+        padding: 2rem 1.5rem 2.5rem;
+        border-top: 0;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .team-section .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1rem; }
+      .team-section .team-grid > .tt-seat:nth-child(n) { grid-column: auto; }
+      .team-section .tt-card { padding: 0.75rem 0.85rem; }
+      .team-section .tt-name { font-size: 1.1rem; }
+      .team-section .tt-role { font-size: 0.9rem; }
+      .offering-sheets { grid-template-columns: minmax(0, 1fr); }
+      .offering-sheet { min-height: 0; }
+    }
+
+    @media (max-width: 600px) {
+      .section { padding: 5rem 0; }
+
+      .stage-scene { padding: 0 1.25rem 1rem; }
+
+      .meta-stage {
+        width: 70vw;
+        margin-right: calc(-1.25rem - 9vw);
+        margin-top: -6.5vw;
+        margin-bottom: 0.25rem;
+      }
+
+      .stage .hero-code { right: calc(1.25rem + 9vw); font-size: 0.7rem; }
+
+      .hero.stage h1 { font-size: clamp(2.6rem, 14.6vw, 3.6rem); }
+      .hero.stage h1 .highlight { display: block; }
+
+      .stage-headline .badge-base { margin-bottom: 1rem; }
+
+      .stage-act { margin-top: 1.25rem; gap: 1.25rem; }
+      .stage .hero-desc { font-size: 1.15rem; line-height: 1.45; }
+
+      .tagline-section { padding: 4.5rem 0 5rem; }
+      .tagline-stage { padding: 0 1.25rem; font-size: 14.5vw; }
+
+      .outcome-section .outcome-row { padding-bottom: 1.5rem; }
+      .outcome-note { padding: 2rem 1.5rem 1.75rem; rotate: -1.2deg; }
+      .outcome-note .perspective-shift-quote p { font-size: 1.35rem; }
+
+      .stage-harness .stage-harness-sheet { margin: -3rem 0 0; padding: 2rem 1.5rem; }
+      .stage-harness .harness-credit { justify-self: start; }
+
+      .closing-section { padding: 5.5rem 0 6rem; }
+    }
+
+    @media (max-width: 380px) {
+      .team-section .team-grid { grid-template-columns: minmax(0, 1fr); }
     }
   </style>
 </head>
@@ -489,7 +967,7 @@
   <!-- Header -->
   <header class="header" id="header">
     <div class="header-inner">
-      <a href="/" class="logo-lockup" aria-label="Plepic home" aria-current="page"><span class="logo-wordmark">Plepic</span><svg class="logo-butterfly" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 280" width="30" height="28" shape-rendering="crispEdges" aria-hidden="true"><polygon points="147,105 110,68 55,48" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="147,105 55,48 20,72" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,105 20,72 15,108" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="147,130 147,105 15,108" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,130 15,108 28,150" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="147,165 147,130 28,150" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,165 28,150 50,178" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="147,178 50,178 82,195" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="147,178 82,195 75,220" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,195 75,220 100,240" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="147,195 100,240 135,232" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,105 190,68 245,48" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,105 245,48 280,72" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,105 280,72 285,108" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="153,130 153,105 285,108" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,130 285,108 272,150" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,165 153,130 272,150" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,165 272,150 250,178" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,178 250,178 218,195" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="153,178 218,195 225,220" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,195 225,220 200,240" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="153,195 200,240 165,232" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><path d="M150,92 C158,120 158,150 150,200 C142,150 142,120 150,92Z" fill="#0d5822"/><path d="M150,86 C146,72 140,55 136,42" fill="none" stroke="#0d5822" stroke-width="1.8" opacity="0.7"/><path d="M150,86 C154,72 160,55 164,42" fill="none" stroke="#0d5822" stroke-width="1.8" opacity="0.7"/><circle cx="136" cy="41" r="3.5" fill="#00c638"/><circle cx="164" cy="41" r="3.5" fill="#00c638"/><circle cx="150" cy="90" r="8" fill="#e26c45" stroke="#e26c45" stroke-width="0.8"/></svg></a>
+      <a href="/" class="logo-lockup" aria-label="Plepic home" aria-current="page"><span class="logo-wordmark">Plepic</span><svg class="logo-butterfly" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 280" width="30" height="28" shape-rendering="crispEdges" aria-hidden="true"><polygon points="147,105 110,68 55,48" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="147,105 55,48 20,72" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,105 20,72 15,108" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="147,130 147,105 15,108" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,130 15,108 28,150" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="147,165 147,130 28,150" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,165 28,150 50,178" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="147,178 50,178 82,195" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="147,178 82,195 75,220" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,195 75,220 100,240" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="147,195 100,240 135,232" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,105 190,68 245,48" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,105 245,48 280,72" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,105 280,72 285,108" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="153,130 153,105 285,108" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,130 285,108 272,150" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,165 153,130 272,150" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,165 272,150 250,178" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,178 250,178 218,195" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="153,178 218,195 225,220" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,195 225,220 200,240" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="153,195 200,240 165,232" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><path d="M150,92 C158,120 158,150 150,200 C142,150 142,120 150,92Z" fill="#0d5822"/><path d="M150,86 C146,72 140,55 136,42" fill="none" stroke="#0d5822" stroke-width="1.8" opacity="0.7"/><path d="M150,86 C154,72 160,55 164,42" fill="none" stroke="#0d5822" stroke-width="1.8" opacity="0.7"/><circle cx="136" cy="41" r="3.5" fill="#00c638"/><circle cx="164" cy="41" r="3.5" fill="#00c638"/><circle cx="150" cy="90" r="8" fill="#e26c45" stroke="#e26c45" stroke-width="0.8"/></svg><span class="logo-tagline"><span>Curious <i>pl</i>ay.</span> <span><i>Epic</i> growth.</span></span></a>
       <nav class="nav">
         <a href="/training/">Training</a>
         <a href="#team">Team</a>
@@ -505,50 +983,34 @@
   <main id="main">
 
     <!-- Section 1: Hero -->
-    <section class="hero">
-      <div class="hero-grid">
-        <div class="hero-text">
+    <section class="hero stage">
+      <div class="stage-scene">
+        <!-- The scene: one locked mark at poster scale. Its visible bottom sits
+             on the headline's second baseline, so mark and headline read as
+             one object. Production mounts the WebGL canvas in #metaStage. -->
+        <div class="meta-stage" id="metaStage">
+          <div class="meta-poster" aria-hidden="true">
+            <svg class="butterfly-svg" viewBox="0 0 300 280" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" aria-hidden="true"><polygon points="147,105 110,68 55,48" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="147,105 55,48 20,72" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,105 20,72 15,108" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="147,130 147,105 15,108" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,130 15,108 28,150" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="147,165 147,130 28,150" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,165 28,150 50,178" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="147,178 50,178 82,195" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="147,178 82,195 75,220" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,195 75,220 100,240" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="147,195 100,240 135,232" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,105 190,68 245,48" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,105 245,48 280,72" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,105 280,72 285,108" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="153,130 153,105 285,108" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,130 285,108 272,150" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,165 153,130 272,150" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,165 272,150 250,178" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,178 250,178 218,195" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="153,178 218,195 225,220" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,195 225,220 200,240" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="153,195 200,240 165,232" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><path d="M150,92 C158,120 158,150 150,200 C142,150 142,120 150,92Z" fill="#0d5822"/><path d="M150,86 C146,72 140,55 136,42" fill="none" stroke="#0d5822" stroke-width="1.8" opacity="0.7"/><path d="M150,86 C154,72 160,55 164,42" fill="none" stroke="#0d5822" stroke-width="1.8" opacity="0.7"/><circle cx="136" cy="41" r="3.5" fill="#00c638"/><circle cx="164" cy="41" r="3.5" fill="#00c638"/><circle cx="150" cy="90" r="8" fill="#e26c45" stroke="#e26c45" stroke-width="0.8"/></svg>
+          </div>
+          <p class="hero-code"><span class="t">while(task) { explore &rarr; act &rarr; verify }</span><span class="hero-cursor"></span></p>
+        </div>
+
+        <div class="stage-headline">
           <div class="badge-base hero-entrance hero-entrance-1">
             <span>Graduates report a median 4.7&times; speedup on their capstone project</span>
           </div>
-
           <h1 class="hero-entrance hero-entrance-2">We make<br>engineers <span class="highlight">agentic</span></h1>
-
-          <p class="hero-desc hero-entrance hero-entrance-3">
-            Six Fridays with engineers who ship production code every week. Each participant builds a capstone in their own codebase.
-          </p>
-
-          <div class="btn-group hero-entrance hero-entrance-4">
-            <a href="https://calendar.app.google/h5sq5y19e8a11GRQ7" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">Talk to Kaido</a>
-            <a href="/training/" class="btn btn-ghost btn-lg">View the full program &rarr;</a>
-          </div>
-
-          <p class="hero-qualifier hero-entrance hero-entrance-5">Up to 80% state-refunded &middot; 350+ engineers trained &middot; 8.1/10 course rating</p>
         </div>
 
-        <div class="hero-visual">
-          <div class="meta-stage" id="metaStage">
-            <!-- Static poster: the exact locked mark. Correct with zero JS,
-                 under reduced motion, and if WebGL is unavailable. The module
-                 cross-fades it out only after its first rendered frame. -->
-            <div class="meta-poster" aria-hidden="true">
-              <svg class="butterfly-svg" viewBox="0 0 300 280" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" aria-hidden="true"><polygon points="147,105 110,68 55,48" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="147,105 55,48 20,72" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,105 20,72 15,108" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="147,130 147,105 15,108" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,130 15,108 28,150" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="147,165 147,130 28,150" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,165 28,150 50,178" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="147,178 50,178 82,195" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="147,178 82,195 75,220" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,195 75,220 100,240" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="147,195 100,240 135,232" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,105 190,68 245,48" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,105 245,48 280,72" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,105 280,72 285,108" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="153,130 153,105 285,108" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,130 285,108 272,150" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,165 153,130 272,150" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,165 272,150 250,178" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,178 250,178 218,195" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="153,178 218,195 225,220" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,195 225,220 200,240" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="153,195 200,240 165,232" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><path d="M150,92 C158,120 158,150 150,200 C142,150 142,120 150,92Z" fill="#0d5822"/><path d="M150,86 C146,72 140,55 136,42" fill="none" stroke="#0d5822" stroke-width="1.8" opacity="0.7"/><path d="M150,86 C154,72 160,55 164,42" fill="none" stroke="#0d5822" stroke-width="1.8" opacity="0.7"/><circle cx="136" cy="41" r="3.5" fill="#00c638"/><circle cx="164" cy="41" r="3.5" fill="#00c638"/><circle cx="150" cy="90" r="8" fill="#e26c45" stroke="#e26c45" stroke-width="0.8"/></svg>
+        <div class="stage-act hero-entrance hero-entrance-3">
+          <p class="hero-desc">Six Fridays with engineers who ship production code every week. Each participant builds a capstone in their own codebase.</p>
+          <div class="stage-cta">
+            <div class="btn-group">
+              <a href="https://calendar.app.google/h5sq5y19e8a11GRQ7" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">Talk to Kaido</a>
+              <a href="/training/" class="btn btn-ghost btn-lg">View the full program &rarr;</a>
             </div>
-            <!-- The module inserts its canvas here (aria-hidden, pointer-events: none) -->
+            <p class="hero-qualifier">Up to 80% state-refunded &middot; 350+ engineers trained &middot; 8.1/10 course rating</p>
           </div>
-
-          <!-- The agentic loop, evolving with the creature ("The Refactor").
-               Default DOM = the canonical production line: correct with zero
-               JS, under reduced motion, and on the poster fallback. The
-               choreography script rewrites it only while the WebGL arc runs.
-               aria-hidden: 13s of text mutation must never be announced; the
-               visually-hidden static copy carries the text for readers. -->
-          <p class="hero-code" id="metaCode" data-phase="rest" aria-hidden="true">
-            <span class="meta-code-line"><span class="t"></span></span>
-            <span class="meta-code-line"><span class="t"></span></span>
-            <span class="meta-code-line has-cursor"><span class="t">while(task) { explore &rarr; act &rarr; verify }</span><span class="hero-cursor"></span></span>
-          </p>
-          <span class="metamorphosis-sr">while(task) { explore &rarr; act &rarr; verify }</span>
         </div>
       </div>
 
@@ -679,14 +1141,14 @@
     <!-- Section 2: The people, proven by current practice, not tenure. One
          present-tense line per instructor, naming where that person ships
          code now. -->
-    <section id="team" class="team-section section reveal">
-      <div class="container container--wide split">
-        <div class="team-header reveal">
+    <section id="team" class="team-section section">
+      <div class="container container--wide">
+        <div class="team-header">
           <h2>Every instructor <span class="highlight">ships code by day</span></h2>
         </div>
 
         <div class="team-showcase">
-          <div class="team-grid reveal reveal-delay-1">
+          <div class="team-grid">
             <!-- Living tabletop cards. Each article carries BOTH classes on
                  purpose: .tt-card is the component, and .team-card plus
                  data-instructor are what the career-slide :has() rules in
@@ -796,24 +1258,24 @@
       </div>
     </section>
 
+    <!-- The tagline's own scene. PLEPIC is PL(ay) + EPIC, so "pl" and "Epic"
+         are the only green, exactly as in the lockup; never reworded. -->
+    <section class="tagline-section" aria-label="Plepic tagline">
+      <p class="tagline-stage"><span>Curious <i>pl</i>ay.</span> <span><i>Epic</i> growth.</span></p>
+    </section>
+
     <!-- Section 3: What participants ship. Rows come from the "Capstone project
          ideas" doc in the session notes' wording. The 5x basis line stays in this
          section because the hero badge cites it. -->
-    <section class="outcome-section section reveal">
+    <section class="outcome-section section">
       <div class="container container--wide">
-        <div class="outcome-grid">
-          <div class="outcome-intro reveal">
-            <h2>You ship <span class="highlight">a real feature in your own codebase</span></h2>
+        <header class="outcome-head">
+          <h2>You ship <span class="highlight">a real feature in your own codebase</span></h2>
+          <p>The capstone project, weeks 5 and 6: built on Fridays, shipped on Monday.</p>
+        </header>
 
-            <p>The capstone project, weeks 5 and 6: built on Fridays, shipped on Monday.</p>
-
-            <blockquote class="perspective-shift-quote">
-              <p>&ldquo;The biggest value was a mindset shift: not using AI as a tool, but building architecture around it. An entirely new perspective on applying AI systematically.&rdquo;</p>
-              <cite>Kristina Krist, Mindworks Industries</cite>
-            </blockquote>
-          </div>
-
-          <div class="reveal reveal-delay-1">
+        <div class="outcome-body">
+          <div class="outcome-list">
             <dl class="outcome-rows">
               <div class="outcome-row"><dt>Agent-written code nobody has checked</dt><dd>A review gate and a verify gate. The verify gate breaks the code on purpose to see whether the tests notice.</dd></div>
               <div class="outcome-row"><dt>No tests at all</dt><dd>Tests for a <span class="proposal-fig">164,000</span>-line application that had none, riskiest business logic first.</dd></div>
@@ -824,6 +1286,12 @@
             </dl>
             <p class="outcome-caption">Projects as participants presented them; employers are not named.</p>
           </div>
+          <div class="outcome-note">
+            <blockquote class="perspective-shift-quote">
+              <p>&ldquo;The biggest value was a mindset shift: not using AI as a tool, but building architecture around it. An entirely new perspective on applying AI systematically.&rdquo;</p>
+              <cite>Kristina Krist, Mindworks Industries</cite>
+            </blockquote>
+          </div>
         </div>
 
         <p class="outcome-basis">Graduates self-report a median 4.7&times; speedup on their capstone project, estimated at course end against their previous methods. Basis: five cohorts, 71 answered, 61 gave measurable comparisons; cohort medians from 2.3&times; to 7.5&times;.</p>
@@ -833,54 +1301,53 @@
     <!-- Section 4: the two ways to buy, private cohort first because it is the
          revenue (Strategy, Go to market). Linkless: the closing call and the
          training page carry the next step. -->
-    <section class="offering-section section reveal">
-      <div class="container container--wide">
-        <div class="offering-content split reveal">
-          <h2>Two ways to <span class="highlight">train your team</span></h2>
-
-          <dl class="proposal-doc-rows offering-rows">
-            <div class="proposal-doc-row">
-              <dt>Private cohort</dt>
-              <dd>Your company alone: 20 engineers, six Fridays, each in their own repo.</dd>
-            </div>
-            <div class="proposal-doc-row">
-              <dt>Open cohort</dt>
-              <dd>Send one engineer or a few to train beside teams from other companies.</dd>
-            </div>
-          </dl>
-        </div>
+    <section class="offering-section section">
+      <div class="container container--wide offering-stage">
+        <h2>Two ways to <span class="highlight">train your team</span></h2>
+        <dl class="offering-sheets">
+          <div class="offering-sheet">
+            <dt>Private cohort</dt>
+            <dd>Your company alone: 20 engineers, six Fridays, each in their own repo.</dd>
+          </div>
+          <div class="offering-sheet">
+            <dt>Open cohort</dt>
+            <dd>Send one engineer or a few to train beside teams from other companies.</dd>
+          </div>
+        </dl>
       </div>
     </section>
 
     <!-- Why Claude Code: the harness band. The photo is CC BY 4.0, so the
          credit line under it is a licence term, not decoration. -->
-    <section id="why-claude-code" class="harness-section section reveal">
-      <div class="container container--wide">
-        <figure class="harness-figure">
-          <div class="harness-frame">
+    <section id="why-claude-code" class="harness-section stage-harness">
+      <figure class="stage-harness-figure">
+        <div class="harness-frame">
+          <div class="stage-harness-zoom">
             <picture>
-              <source srcset="images/harness-horse-800.webp 800w, images/harness-horse-1600.webp 1600w" sizes="(max-width: 767px) 100vw, 1120px" type="image/webp">
+              <source srcset="images/harness-horse-800.webp 800w, images/harness-horse-1600.webp 1600w" sizes="100vw" type="image/webp">
               <img src="images/harness-horse-1600.webp" alt="A wet draft horse labelled LLM, in working harness, stands among cut spruce logs in a forest, chained to its load" width="1600" height="900" loading="lazy" decoding="async">
             </picture>
             <span class="harness-llm" aria-hidden="true">LLM</span>
           </div>
-          <p class="harness-credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Draft_horse_pulling_logs_in_Parc_naturel_Hautes_Fagnes,_Eupen,_Belgium_(VeloTour_54_to_55,_DSCF3703).jpg" target="_blank" rel="noopener noreferrer">Trougnouf</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer license">CC BY 4.0</a>, cropped</p>
-          <figcaption class="harness-panel">
+        </div>
+        <div class="container container--wide stage-harness-under">
+          <figcaption class="harness-panel stage-harness-sheet">
             <p class="label">Why Claude Code</p>
             <h2>A harness turns raw power <span class="highlight">into work</span></h2>
           </figcaption>
-        </figure>
-        <div class="harness-text">
-          <p>The model is raw power. Claude Code is the harness: instructions, hooks and checks in plain files your team can read and version. I believe it is the best coding harness in the world, so it is the one we teach.</p>
-          <p class="harness-sign">Kaido Koort, founder</p>
+          <p class="harness-credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Draft_horse_pulling_logs_in_Parc_naturel_Hautes_Fagnes,_Eupen,_Belgium_(VeloTour_54_to_55,_DSCF3703).jpg" target="_blank" rel="noopener noreferrer">Trougnouf</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer license">CC BY 4.0</a>, cropped</p>
+          <div class="stage-harness-text">
+            <p>The model is raw power. Claude Code is the harness: instructions, hooks and checks in plain files your team can read and version. I believe it is the best coding harness in the world, so it is the one we teach.</p>
+            <p class="harness-sign">Kaido Koort, founder</p>
+          </div>
         </div>
-      </div>
+      </figure>
     </section>
 
     <!-- Section 5: FAQ -->
-    <section class="faq-section section reveal">
+    <section class="faq-section section">
       <div class="container container--wide">
-        <div class="split reveal">
+        <div class="split">
           <h2>Before you book</h2>
 
           <div class="faq-list" itemscope itemtype="https://schema.org/FAQPage">
@@ -951,14 +1418,16 @@
     </section>
 
     <!-- Section 6: Closing CTA — the booking decision is the last content block -->
-    <section class="closing-section section reveal">
+    <section class="closing-section section">
       <div class="container container--wide">
-        <div class="closing-content reveal">
+        <div class="closing-content">
           <h2>See the shift on <span class="highlight">your codebase</span></h2>
           <p>A 20-minute call with Kaido. No prep, no slides, no obligation: bring one real task from your backlog and we'll sketch what an agent would do with it.</p>
           <p>Bringing the whole team? Kaido shows how Estonian state aid funds it and shapes a private cohort around your codebase.</p>
-          <a href="https://calendar.app.google/h5sq5y19e8a11GRQ7" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">Book a 20-minute call</a>
-          <p class="hero-qualifier">Opens Google Calendar to pick a time</p>
+          <div class="closing-cta">
+            <a href="https://calendar.app.google/h5sq5y19e8a11GRQ7" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">Book a 20-minute call</a>
+            <p class="hero-qualifier">Opens Google Calendar to pick a time</p>
+          </div>
         </div>
       </div>
     </section>
@@ -1273,261 +1742,23 @@
     }));
     cvDialog.addEventListener('click', (event) => { if (event.target === cvDialog) cvDialog.close(); });
   </script>
+  <!-- The hero mark drifts toward a fine pointer, at most 1.2% of its width. -->
+  <script>
+    (() => {
+      const hero = document.querySelector('.hero.stage');
+      const mark = hero.querySelector('.butterfly-svg');
+      if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      hero.addEventListener('pointermove', (event) => {
+        const box = hero.getBoundingClientRect();
+        const reach = mark.getBoundingClientRect().width * 0.012;
+        const dx = ((event.clientX - box.left) / box.width - 0.5) * 2 * reach;
+        const dy = ((event.clientY - box.top) / box.height - 0.5) * 2 * reach;
+        mark.style.translate = `${dx.toFixed(1)}px ${dy.toFixed(1)}px`;
+      });
+      hero.addEventListener('pointerleave', () => { mark.style.translate = ''; });
+    })();
+  </script>
   <script type="module" src="/js/plepic-mark.js"></script>
   <script type="module" src="/js/tabletop.js"></script>
-
-  <!-- Metamorphosis hero: the crystalline caterpillar -> butterfly arc, with
-       the agent-loop snippet evolving alongside it ("The Refactor"). Gated
-       BEFORE the dynamic import so reduced-motion / save-data / weak devices
-       download no Three.js and keep the static poster + canonical line. -->
-  <script type="module">
-    const stage = document.getElementById('metaStage');
-    const code = document.getElementById('metaCode');
-    if (stage && code) {
-      const skip =
-        matchMedia('(prefers-reduced-motion: reduce)').matches ||
-        // Mobile (<=900px) hides .hero-visual (display:none) for a clean fold,
-        // so the stage has zero size — don't boot Three.js against a hidden box
-        // (wasted work + zero-rect framing). Mirrors the CSS breakpoint.
-        matchMedia('(max-width: 900px)').matches ||
-        (navigator.connection && navigator.connection.saveData) ||
-        (navigator.deviceMemory && navigator.deviceMemory < 2) ||
-        !document.createElement('canvas').getContext('webgl2');
-
-      if (!skip) {
-        const { init } = await import('/js/crystalline-metamorphosis.js');
-        let choreoOn = true;
-        // Mark framing. One source for two consumers: the module's camera and
-        // the replay hit-box below, which must land on the same pixels.
-        const MARK_PX = 296;         // resting mark width ≈ code-loop width
-        const MARK_RIGHT_PX = -15;   // visible right wing (design ~285) to the margin
-        const MARK_BOTTOM_PX = 8;    // mark bottom near the box bottom → code sits snug
-        // Hold the finished butterfly + code loop on load; play the
-        // metamorphosis once after a delay so it doesn't pull the eye off
-        // the headline the visitor should read first. Rests until asked again.
-        const hero = init(stage, {
-          startAtRest: true,
-          markPx: MARK_PX,
-          markRightPx: MARK_RIGHT_PX,
-          markBottomPx: MARK_BOTTOM_PX,
-          onLive() { stage.classList.add('is-live'); },
-          onFallback() {
-            // restore the poster + canonical line: a dead canvas must never
-            // stay frontmost, and the code must not freeze mid-refactor
-            stage.classList.remove('is-live');
-            choreoOn = false;
-          }
-        });
-        const METAMORPHOSIS_DELAY = 3000;
-        const PHASE_REST = 4;
-        // The one gate for every play, auto or on demand: only from rest, so
-        // the arc is never restarted mid-flight and nothing is ever queued.
-        function playArc() {
-          if (!choreoOn || hero.phaseInfo().phase !== PHASE_REST) return;
-          hero.replay();
-        }
-        // A single timer is the auto-play. No scroll trigger, no auto-loop.
-        setTimeout(playArc, METAMORPHOSIS_DELAY);
-
-        // --- Replay on demand: hover or tap the resting mark ----------------
-        // The trigger is the MARK, never the stage box: the box is 440x300 to
-        // give the caterpillar a crawl runway, and a hover over that empty
-        // runway must do nothing. The hit-box is derived from the same three
-        // framing constants the camera uses, plus the mark's painted extent in
-        // design units (Appendix A: wings span x 15..285, the lowest wing tip
-        // is y 240, the antenna tips reach y 37.5) — so it tracks the mark
-        // through any resize instead of being eyeballed once.
-        const D_LEFT = 15, D_RIGHT = 285, D_TOP = 37.5, D_BOTTOM = 240;
-        function inMarkRegion(clientX, clientY) {
-          const r = stage.getBoundingClientRect();
-          const u = MARK_PX / 300;                        // px per design unit
-          const originX = r.right - MARK_RIGHT_PX - MARK_PX;   // design x = 0
-          const originY = r.bottom - MARK_BOTTOM_PX;           // design y = D_BOTTOM
-          return clientX >= originX + D_LEFT * u &&
-                 clientX <= originX + D_RIGHT * u &&
-                 clientY >= originY - (D_BOTTOM - D_TOP) * u &&
-                 clientY <= originY;
-        }
-        // Set by the binding path below; a no-op for gated visitors.
-        let syncMarkCursor = () => {};
-        // Bind only where the rig actually booted: a gated visitor (reduced
-        // motion, save-data, weak device, no WebGL2, init failure) has already
-        // had onFallback flip choreoOn, and their static poster gets no trigger.
-        if (choreoOn) {
-          // mouseenter semantics off mousemove, because the region is a box
-          // inside an element, not an element: fire on the outside→inside edge
-          // only, so sitting on the mark does not re-fire and leaving mid-arc
-          // does not stop anything.
-          let inMark = false;
-          stage.addEventListener('mousemove', (e) => {
-            const inside = inMarkRegion(e.clientX, e.clientY);
-            if (inside === inMark) return;
-            inMark = inside;
-            if (inside) playArc();
-          });
-          stage.addEventListener('mouseleave', () => { inMark = false; });
-          // Coarse pointers get no hover, so a tap is the same gesture. (Under
-          // 901px the whole visual is hidden, so this is tablets and up.)
-          stage.addEventListener('click', (e) => {
-            if (inMarkRegion(e.clientX, e.clientY)) playArc();
-          });
-          // The only visible affordance: the pen turns to a pointer over the
-          // mark while it is resting, and nowhere else. Driven from the render
-          // loop below because rest is a clock state, not a mouse state.
-          let cursorOn = false;
-          syncMarkCursor = function () {
-            const want = inMark && choreoOn && hero.phaseInfo().phase === PHASE_REST;
-            if (want === cursorOn) return;
-            cursorOn = want;
-            stage.style.cursor = want ? 'pointer' : '';
-          };
-        }
-
-        // --- The Refactor: code choreography ----------------------------
-        // Manual repetition (turn-based: a human drives every cycle) becomes
-        // the agentic loop. All text state derives from the module's
-        // phase/tPhase, never wall clock, so creature and code cannot desync.
-        const COLLAPSED = '{ explore → act → verify }';
-        const FINAL = 'while(task) ' + COLLAPSED;
-        const PREFIX = 'while(task) ';
-        const PHASE_NAMES = ['crawl', 'gather', 'chrysalis', 'unfurl', 'rest'];
-        // Crawl duration in the module timeline (T_CRAWL). The COLLAPSED string is
-        // drawn out over this window; a slight undershoot finishes it a touch
-        // before gather begins, so the line is fully present when it dims.
-        const T_CRAWL_APPROX = 4.6;
-        const slots = [...code.querySelectorAll('.meta-code-line .t')];
-        const cursor = code.querySelector('.hero-cursor');
-        const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
-        const typed = (s, k) => s.slice(0, Math.round(clamp01(k) * s.length));
-
-        // Monospace cell width, measured live (never hardcoded — it scales with
-        // font-size/zoom). Lazily captured from the first rendered slot-2 text:
-        // full rendered width / char count = one glyph advance. The cursor's x
-        // for character index i is then i * chWidth (a small optical nudge is
-        // added so the bar sits just AFTER char i, not overlapping it).
-        let chWidth = 0;
-        const CURSOR_NUDGE = 2;   // px, so the pen sits just past the last glyph
-        function measureCh() {
-          if (chWidth) return true;
-          const txt = slots[2].textContent;
-          if (!txt.length) return false;
-          const w = slots[2].getBoundingClientRect().width;
-          if (w <= 0) return false;
-          chWidth = w / txt.length;
-          return true;
-        }
-        // Set the cursor's target x (in char-cells). Only write the style when
-        // the target actually changes, so we never restart the 0.9s CSS glide
-        // mid-transition by re-setting the same value every frame.
-        let lastCursorPx = -1;
-        let cursorDriven = false;
-        function setCursorIdx(idx) {
-          if (!measureCh()) return;
-          // Flip the anchor from the static right-edge default to left-edge +
-          // translateX the first time JS drives it (idempotent).
-          if (!cursorDriven) { cursor.classList.add('is-driven'); cursorDriven = true; }
-          const px = Math.round(idx * chWidth + CURSOR_NUDGE);
-          if (px === lastCursorPx) return;
-          lastCursorPx = px;
-          cursor.style.transform = 'translateX(' + px + 'px)';
-        }
-
-        // The block is bottom-anchored with a constant 3-line height, so the
-        // resting line lives in the LAST slot (index 2). EVERY state — crawl
-        // included — draws its text into slot 2 only (slots 0/1 stay empty), so
-        // the code sits on the SAME baseline throughout and the butterfly never
-        // shifts. Crawl grows COLLAPSED left-to-right (the caterpillar drawing
-        // the loop out beneath it); unfurl types PREFIX in front to complete it.
-        //
-        // curIdx = the character index of the CURRENT insertion point (where the
-        // next glyph lands right now). The cursor RIDES this during typing — the
-        // pen sits where the ink is landing, not ahead of it (a continuous lead
-        // made the bar float in the middle of the text). The "reach the spot
-        // BEFORE writing" beat is produced structurally, not by a future offset:
-        // when a new typing burst starts at a new place, curIdx jumps there and
-        // the cursor's 0.9s CSS glide carries the pen over ~1s while the text's
-        // own lead-in (0.25s) holds the first glyph back — so the pen arrives
-        // first, then the letters follow. Most visible at crawl→unfurl: curIdx
-        // drops from the right end of "{ … }" to 0 (the FRONT, where "while"
-        // begins) the instant unfurl starts; the pen glides to the front and the
-        // first "w" only lands after the 0.25s hold, i.e. once the pen is there.
-        function codeState(phase, t) {
-          if (phase === 0) {
-            // Crawl: draw '{ explore → act → verify }' rightward, char by char,
-            // synced to the crawl clock. By phase end the loop is fully written.
-            const kDraw = clamp01(t / T_CRAWL_APPROX);
-            const drawn = typed(COLLAPSED, kDraw);
-            // Pen rides the growing RIGHT end (the current insertion point).
-            const curIdx = Math.round(kDraw * COLLAPSED.length);
-            return { texts: ['', '', drawn], held: false, dim: false, settled: false, cur: 2, curIdx };
-          }
-          // Gather + chrysalis: the loop is already fully drawn from crawl —
-          // just hold it (dim), no swap. The pen rests at the right end of
-          // COLLAPSED (from where it will glide to the front when unfurl starts).
-          if (phase === 1) return { texts: ['', '', COLLAPSED], held: true, dim: true, settled: false, cur: 2, curIdx: COLLAPSED.length };
-          if (phase === 2) return { texts: ['', '', COLLAPSED], held: true, dim: true, settled: false, cur: 2, curIdx: COLLAPSED.length };
-          if (phase === 3) {
-            // Unfurl: type "while(task) " letter-by-letter in FRONT of the
-            // already-drawn "{ explore → act → verify }". The line is left-
-            // anchored, so each new prefix char pushes COLLAPSED rightward — a
-            // continuous shift, not a jump. Small lead-in (0.25s) so the prefix
-            // starts as the wings open, then a calm ~1.5s reveal (ease-out on
-            // the fraction so it decelerates into place), then the completed
-            // FINAL line holds through the rest of unfurl before settling.
-            const kRaw = clamp01((t - 0.25) / 1.5);
-            const k = 1 - (1 - kRaw) * (1 - kRaw);   // ease-out quad
-            const n = typed(PREFIX, k);
-            const done = kRaw >= 1;
-            const settled = t >= 2.89;
-            // Pen rides the END of the grown prefix (the current insertion point,
-            // just before "{"). At t=0 the prefix is empty → curIdx=0 = the
-            // FRONT: the cursor glides from the far-right "}" (where the prior
-            // phase left it) to the front during the 0.25s text hold, arriving
-            // before the first "w" — the reach-then-write beat. As the prefix
-            // grows, the pen advances with it, pushing COLLAPSED right.
-            const curIdx = Math.round(k * PREFIX.length);
-            return { texts: ['', '', n + COLLAPSED], held: !done, dim: !done, settled, cur: 2, curIdx };
-          }
-          // Rest: full line; the pen has finished at the end of FINAL.
-          return { texts: ['', '', FINAL], held: false, dim: false, settled: false, cur: 2, curIdx: FINAL.length };
-        }
-
-        let lastKey = '';
-        function applyCode() {
-          if (!choreoOn) {
-            if (lastKey !== 'off') {
-              lastKey = 'off';
-              slots[0].textContent = ''; slots[1].textContent = ''; slots[2].textContent = FINAL;
-              code.dataset.phase = 'rest';
-              code.classList.remove('is-held', 'is-dim', 'is-settled');
-            }
-            // Cursor is a static child of slot 2 now (no relocation): just park
-            // the pen at the end of the finished line.
-            setCursorIdx(FINAL.length);
-            return;
-          }
-          const { phase, tPhase } = hero.phaseInfo();
-          const s = codeState(phase, tPhase);
-          // Drive the cursor EVERY frame — its target (curIdx, the current
-          // insertion point) moves continuously, unlike the TEXT, which we still
-          // dedup by key so it isn't rewritten each frame. setCursorIdx only
-          // touches the DOM when the rounded px changes, so it won't restart the
-          // 0.9s CSS glide midway.
-          setCursorIdx(s.curIdx);
-          const key = phase + '|' + s.texts.join(' ') + '|' + s.held + s.dim + s.settled + s.cur;
-          if (key === lastKey) return;
-          lastKey = key;
-          for (let i = 0; i < 3; i++) {
-            if (slots[i].textContent !== s.texts[i]) slots[i].textContent = s.texts[i];
-          }
-          code.dataset.phase = PHASE_NAMES[phase];
-          code.classList.toggle('is-held', s.held);
-          code.classList.toggle('is-dim', s.dim);
-          code.classList.toggle('is-settled', s.settled);
-        }
-        (function codeLoop() { applyCode(); syncMarkCursor(); requestAnimationFrame(codeLoop); })();
-      }
-    }
-  </script>
 </body>
 </html>
