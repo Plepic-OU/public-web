@@ -167,8 +167,8 @@
     .mw-buttons button:hover { background: var(--green-surface); border-color: var(--green-dark); }
     .mw-scrollcue { z-index: 2; position: absolute; left: var(--sl); bottom: 3.2rem; display: none; align-items: center; gap: 0.5rem; font: 500 0.95rem/1.4 var(--font-body); color: var(--text-2); text-decoration: none; }
     .mw-scrollcue:hover { color: var(--text); }
-    .mw-scrollcue svg { animation: mw-cue 1.6s ease-in-out infinite; }
-    @keyframes mw-cue { 0%, 100% { transform: translateY(-0.15rem); } 50% { transform: translateY(0.2rem); } }
+    .mw-scrollcue svg { animation: mw-cue 0.8s ease-in-out infinite alternate; }
+    @keyframes mw-cue { from { transform: translateY(-0.15rem); } to { transform: translateY(0.2rem); } }
     @media (min-width: 1101px) { .mw-scrollcue { display: inline-flex; } }
     @media (prefers-reduced-motion: reduce) { .mw-scrollcue svg { animation: none; } }
     .mw-legend { z-index: 2; position: absolute; left: var(--sl); bottom: var(--space-md); max-width: min(34rem, calc(100cqi - 4rem)); font: 400 0.8rem/1.45 var(--font-body); color: var(--text-2); }
