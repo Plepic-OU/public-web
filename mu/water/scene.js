@@ -330,7 +330,9 @@ async function boot() {
     const half = Math.tan(FOV0 * Math.PI / 360);
     camera.fov = 2 * Math.atan(aspect >= STILL_ASPECT ? half : half * STILL_ASPECT / aspect) * 180 / Math.PI;
     camera.updateProjectionMatrix();
-    U.uView.value.set(w, h); U.uDpr.value = DPR;
+    // Stroke and point sizes are written for a 16 px root font; the page scales that font with the window.
+    const ui = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16;
+    U.uView.value.set(w / ui, h / ui); U.uDpr.value = DPR * ui;
   }
 
   // ---------------------------------------------------------------- springs (critically damped, exact step)
