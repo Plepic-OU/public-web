@@ -57,7 +57,7 @@ test.describe('instructor CV', () => {
     await page.hover('.team-card[data-instructor="kaido"] .cv-open');
     await expect.poll(() => visibilityOf(page, 'kaido'), { timeout: 2000 }).toBe('visible/1');
 
-    await page.hover('.team-header h2');
+    await page.hover('#team h2');
     await expect.poll(() => visibilityOf(page, 'kaido'), { timeout: 2000 }).toBe('hidden/0');
   });
 

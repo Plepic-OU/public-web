@@ -186,13 +186,21 @@
 
   /* Layout */
   --max-width: 1120px;
+  /* Content width of the wide track; its 2rem gutters sit outside, so it runs edge to edge up to a 1920px viewport. */
+  --max-width-wide: 1856px;
 
   /* Instructor CV logos: every mark covers this ink area in px squared, so a
      wide wordmark and a square crest weigh the same. --cv-logo-ratio is a logo's aspect
      ratio, set on each img; the default only keeps the formula valid. */
   --cv-logo-area: 2100;
   --cv-logo-ratio: 1;
-  --header-height: 64px;
+  --header-height: 4rem;
+
+  /* The homepage book grid: page margin, column gap, chapter heading size, the ink rule. */
+  --pm: clamp(1.25rem, 4.444vw, 4rem);
+  --gutter: clamp(1rem, 2.222vw, 2rem);
+  --chapter-h: clamp(2.25rem, 1.2rem + 3.2vw, 4rem);
+  --rule: 1.5px solid var(--text);
 
   /* Motion — durations + the signature easing. See design-system.html Section 11. */
   --dur-fast: 150ms;          /* state response: color, opacity */
@@ -218,7 +226,7 @@
   --card-shadow-hover: 0 1px 2px rgba(28, 28, 26, 0.05), 0 10px 28px rgba(28, 28, 26, 0.08);
   --tilt-x: 9deg;
   --tilt-y: 11deg;
-  --lift-height: 5px;
+  --lift-height: 0.3125rem;
   --tilt-dur: 220ms;
   --tilt-perspective: 1400px;
 
@@ -312,34 +320,20 @@ h1 { font-size: clamp(2rem, 2rem + 3vw, 3.5rem); }
 
 /* Hero heading override — matches prototype exactly */
 .hero h1 {
-  /* Cap restored to the pre-2026-08-01 4.8rem on 2026-09-02. The 3.7rem cap
-     existed only to hold "Claude Code Training" on one line; that headline is
-     gone, and the 2026-08-25 scale step raised every other level while the
-     hero stayed put, so the headline read small on a large monitor. Current
-     constraint: "Practitioners," holds one line in the 580px hero column —
-     it measures 478px at 76.8px in Bitter 700 at -0.025em (2026-09-02), ~100px
-     of slack. The break after the comma is a hard <br> in the markup. */
   font-size: clamp(3rem, 2.5rem + 3.5vw, 4.8rem);
   line-height: 1.05;
   letter-spacing: -0.025em;
   margin-bottom: 2rem;
 }
+
+/* "engineers agentic" sets 8.07px per 1px of font, so 12cqi of the text column holds it on one line. */
+@media (min-width: 901px) {
+  .hero-text { container-type: inline-size; }
+  .hero h1 { font-size: clamp(2.5rem, 12cqi, 6rem); }
+}
 h2 { font-size: var(--fs-h2); }
 h3 { font-size: var(--fs-h3); }
 h4 { font-size: var(--fs-h4); }
-
-/* 901-1014px only. The hero runs two columns here while the page is still
-   narrower than --max-width, and the butterfly stage holds a hard 440px, so
-   the text track gets exactly (viewport - 536px). "Practitioners," is one
-   unbreakable word measuring 6.22px per 1px of font, so above ~68px it
-   out-measures that track, min-content-sizes it, and pushes the stage past
-   the viewport edge — the hero clips overflow, so the code line under the
-   butterfly silently loses its tail (measured 2026-09-02). Ramp to the cap
-   across the band instead of arriving early. Below 901px the stage is
-   hidden and the full width is the headline's again. */
-@media (min-width: 901px) and (max-width: 1014px) {
-  .hero h1 { font-size: calc(-85px + 15.9vw); }
-}
 
 p {
   margin-bottom: var(--space-md);
@@ -373,6 +367,27 @@ p:last-child {
   max-width: var(--max-width);
   margin: 0 auto;
   padding: 0 2rem;
+}
+
+.container--wide {
+  max-width: calc(var(--max-width-wide) + 4rem);
+}
+
+/* Homepage sections on the wide track: the heading column left, the content right. */
+@media (min-width: 1280px) {
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 0.6fr) minmax(0, 1.4fr);
+    column-gap: var(--space-3xl);
+    align-items: start;
+  }
+
+  .split > :first-child {
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-lg));
+    margin-bottom: 0;
+    text-wrap: balance;
+  }
 }
 
 .section {
@@ -426,7 +441,7 @@ p:last-child {
 }
 
 .header-inner {
-  max-width: var(--max-width);
+  max-width: calc(var(--max-width-wide) + 4rem);
   margin: 0 auto;
   padding: 0 2rem;
   display: flex;
@@ -549,7 +564,7 @@ p:last-child {
   font-weight: 500;
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  min-height: 2.75rem;
   padding-block: 0.5rem;
 }
 
@@ -579,7 +594,7 @@ p:last-child {
   align-items: center;
   font-family: var(--font-body);
   padding: 0.75rem 1rem !important;
-  min-height: 44px;
+  min-height: 2.75rem;
   border: 1.5px solid var(--text) !important;
   color: var(--text) !important;
   border-radius: 8px !important;
@@ -820,11 +835,18 @@ p:last-child {
   overflow: hidden;
 }
 
+/* The absolute trust bar needs 89px at its 19px cap (2rem offset plus two rows); this reserves it plus a gap. */
+@media (min-width: 901px) {
+  .hero {
+    padding-bottom: calc(var(--space-4xl) + var(--space-sm));
+  }
+}
+
 .hero-grid {
   display: grid;
   grid-template-columns: 1.4fr 0.6fr;
   gap: 2rem;
-  max-width: var(--max-width);
+  max-width: calc(var(--max-width-wide) + 4rem);
   padding: 0 2rem;
   margin: 0 auto;
   align-items: end;
@@ -833,7 +855,7 @@ p:last-child {
 }
 
 .hero-text {
-  max-width: 580px;
+  max-width: 50rem;
 }
 
 .hero-desc {
@@ -841,7 +863,7 @@ p:last-child {
   line-height: 1.6;
   color: var(--text-2);
   margin-bottom: 2.5rem;
-  max-width: 480px;
+  max-width: 34rem;
 }
 
 .hero-desc strong {
@@ -872,7 +894,7 @@ p:last-child {
   bottom: 2rem;
   left: 0;
   right: 0;
-  max-width: var(--max-width);
+  max-width: calc(var(--max-width-wide) + 4rem);
   padding: 0 2rem;
   margin: 0 auto;
   display: grid;
@@ -902,14 +924,15 @@ p:last-child {
 
 /* Ten marks and a label do not fit one line at every width the bar is shown
    at, so the rows scale instead of breaking. font-size is the single scale
-   knob: 15px where the container is at its full 1120px, 11.5px at 901px where
-   the bar is about to move below the hero, and every mark and gap below is
-   sized in em off it. One clamp, no breakpoint, nothing to keep in sync.
+   knob: 11.5px at 901px where the bar is about to move below the hero, 15px
+   at 1120px, and capped at 19px so the marks stop growing on the wide track
+   while the hairline takes the rest. Every mark and gap below is sized in em
+   off it. One clamp, no breakpoint, nothing to keep in sync.
    display: contents hands both rows to the hero-bottom grid, which keeps them
    the same width. */
 .client-logos {
   display: contents;
-  font-size: clamp(11.5px, 1.6vw - 2.92px, 15px);
+  font-size: clamp(11.5px, 1.6vw - 2.92px, 19px);
 }
 
 .client-logos-row {
@@ -1311,6 +1334,21 @@ p:last-child {
   color: var(--text-3);
 }
 
+@media (min-width: 1280px) {
+  .outcome-grid {
+    grid-template-columns: minmax(0, 0.6fr) minmax(0, 1.4fr);
+  }
+
+  .outcome-rows {
+    max-width: 64rem;
+  }
+
+  /* Under the rows: the 0.3 share of the 0.6fr / 1.4fr grid above, plus its gap. */
+  .outcome-basis {
+    margin-left: calc((100% - var(--space-3xl)) * 0.3 + var(--space-3xl));
+  }
+}
+
 @media (max-width: 900px) {
   .outcome-grid {
     grid-template-columns: 1fr;
@@ -1468,6 +1506,16 @@ p:last-child {
   margin-bottom: var(--space-lg);
 }
 
+@media (min-width: 1280px) {
+  .offering-content {
+    max-width: none;
+  }
+
+  .offering-rows {
+    max-width: 46rem;
+  }
+}
+
 /* Why Claude Code: the deck's harness slide. Frame and panel share one grid
    cell, so the panel sits on the photo's lower left, clear of the horse's head,
    with no absolute positioning. The credit is a CC BY 4.0 licence term. */
@@ -1579,6 +1627,45 @@ p:last-child {
     padding: 0;
     background: none;
     border-radius: 0;
+  }
+}
+
+/* Wide track: the photo left, the headline and the text beside it. The figure
+   is a subgrid so its panel shares a column with .harness-text, which sits
+   outside it; the 1fr row bottom-aligns the pair with the photo. */
+@media (min-width: 1280px) {
+  .harness-section .container {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr);
+    grid-template-rows: 1fr auto auto;
+    column-gap: var(--space-3xl);
+  }
+
+  .harness-figure {
+    grid-area: 1 / 1 / -1 / -1;
+    grid-template-columns: subgrid;
+    grid-template-rows: subgrid;
+  }
+
+  .harness-frame {
+    grid-area: 1 / 1 / 3 / 2;
+  }
+
+  .harness-credit {
+    grid-area: 3 / 1;
+  }
+
+  .harness-panel {
+    grid-area: 1 / 2;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    background: none;
+    border-radius: 0;
+  }
+
+  .harness-text {
+    grid-area: 2 / 2;
   }
 }
 
@@ -1737,6 +1824,31 @@ p:last-child {
   grid-column: 3 / span 2;
 }
 
+/* In the right column the grid is off-centre, so the viewport-centred CV slide no longer sits flush on it. */
+@media (min-width: 1280px) {
+  .team-header {
+    text-align: left;
+  }
+
+  .team-grid {
+    margin: 0;
+  }
+}
+
+/* 4-up only once a card keeps 250px in the 1.4fr column. */
+@media (min-width: 1700px) {
+  .team-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    max-width: none;
+  }
+
+  .team-grid > .tt-seat,
+  .team-grid > .tt-seat:nth-child(3n + 1):nth-last-child(2),
+  .team-grid > .tt-seat:nth-child(3n + 1):last-child {
+    grid-column: auto;
+  }
+}
+
 .ds-page .team-card {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -1816,19 +1928,19 @@ p:last-child {
   border: 1px solid var(--border);
   border-radius: var(--rounded-2xl);
   box-shadow: 0 20px 50px rgba(28, 28, 26, 0.16);
-  padding: 28px 40px 24px;
+  padding: 1.75rem 2.5rem 1.5rem;
   text-align: left;
 }
 
 .cv-top {
   display: grid;
-  grid-template-columns: 184px 1fr;
-  gap: 36px;
+  grid-template-columns: 11.5rem 1fr;
+  gap: 2.25rem;
   align-items: start;
 }
 
 .cv-top:has(.cv-book) {
-  grid-template-columns: 184px 1fr 116px;
+  grid-template-columns: 11.5rem 1fr 7.25rem;
 }
 
 .cv-book {
@@ -1837,7 +1949,7 @@ p:last-child {
 
 .cv-book img {
   display: block;
-  width: 116px;
+  width: 7.25rem;
   height: auto;
   border: 1px solid var(--border);
   border-radius: var(--rounded-xs);
@@ -1845,7 +1957,7 @@ p:last-child {
 
 .cv-photo {
   position: relative;
-  width: 184px;
+  width: 11.5rem;
   aspect-ratio: 1;
   margin: 0;
   border-radius: var(--rounded-sm);
@@ -1867,7 +1979,7 @@ p:last-child {
   left: 0;
   right: 0;
   bottom: 0;
-  padding: 7px 10px;
+  padding: 0.4375rem 0.625rem;
   background: var(--green-dark);
   color: var(--bg);
   font-size: 0.95rem;
@@ -1887,7 +1999,7 @@ p:last-child {
 .cv[data-instructor="neeme"] .cv-photo img { transform: translateY(3%) scale(1.06); }
 
 .cv-title {
-  margin: 0 0 16px;
+  margin: 0 0 1rem;
   font-family: var(--font-display);
   font-size: 1.7rem;
   font-weight: 600;
@@ -1904,11 +2016,11 @@ p:last-child {
 .cv-cols {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 28px;
+  gap: 1.75rem;
 }
 
 .cv-cols h4 {
-  margin: 0 0 8px;
+  margin: 0 0 0.5rem;
   font-family: var(--font-body);
   font-size: 0.9rem;
   font-weight: 600;
@@ -1917,7 +2029,7 @@ p:last-child {
 
 .cv-cols ul {
   display: grid;
-  gap: 5px;
+  gap: 0.3125rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1925,7 +2037,7 @@ p:last-child {
 
 .cv-cols li {
   position: relative;
-  padding-left: 14px;
+  padding-left: 0.875rem;
   font-size: 0.95rem;
   line-height: 1.4;
   color: var(--text);
@@ -1936,8 +2048,8 @@ p:last-child {
   position: absolute;
   left: 0;
   top: 0.62em;
-  width: 5px;
-  height: 5px;
+  width: 0.3125rem;
+  height: 0.3125rem;
   border-radius: 1px;
   background: var(--text-3);
 }
@@ -1947,7 +2059,7 @@ p:last-child {
 }
 
 .cv-tags {
-  margin: 14px 0 0;
+  margin: 0.875rem 0 0;
   text-wrap: pretty;
   font-size: 0.9rem;
   line-height: 1.5;
@@ -1959,7 +2071,7 @@ p:last-child {
    ratio (--r, set on the img) so every mark covers the same ink area:
    h = sqrt(area / r), bounded in height and in width. */
 .cv-timeline {
-  margin-top: 24px;
+  margin-top: 1.5rem;
 }
 
 .cv-row {
@@ -1967,17 +2079,17 @@ p:last-child {
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 12px 24px;
-  min-height: 40px;
+  gap: 0.75rem 1.5rem;
+  min-height: 2.5rem;
   margin: 0;
-  padding: 0 6px;
+  padding: 0 0.375rem;
   list-style: none;
 }
 
 .cv-row > li {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 0.5rem;
 }
 
 .cv-row > li:only-child {
@@ -1987,15 +2099,15 @@ p:last-child {
 .cv-logo {
   display: block;
   width: auto;
-  height: 24px;
-  height: min(clamp(16px, calc(sqrt(var(--cv-logo-area) / var(--cv-logo-ratio)) * 1px), 38px), calc(118px / var(--cv-logo-ratio)));
+  height: 1.5rem;
+  height: min(clamp(1rem, calc(sqrt(var(--cv-logo-area) / var(--cv-logo-ratio)) * 0.0625rem), 2.375rem), calc(7.375rem / var(--cv-logo-ratio)));
   filter: grayscale(1) contrast(1.2) brightness(0.85);
   opacity: 0.8;
   mix-blend-mode: multiply;
 }
 
 .cv-pair .cv-logo {
-  height: 28px;
+  height: 1.75rem;
 }
 
 .cv-text {
@@ -2010,7 +2122,7 @@ p:last-child {
   display: grid;
   grid-template-columns: auto 1fr auto;
   align-items: center;
-  margin: 8px 0;
+  margin: 0.5rem 0;
   font-family: var(--font-mono);
   font-size: 0.875rem;
   font-weight: 700;
@@ -2025,16 +2137,16 @@ p:last-child {
 }
 
 .cv-axis::before {
-  height: 2px;
-  margin: 0 12px;
+  height: 0.125rem;
+  margin: 0 0.75rem;
   background: var(--text);
 }
 
 .cv-axis::after {
   justify-self: end;
-  width: 9px;
-  height: 12px;
-  margin-right: 12px;
+  width: 0.5625rem;
+  height: 0.75rem;
+  margin-right: 0.75rem;
   background: var(--text);
   clip-path: polygon(0 0, 100% 50%, 0 100%);
 }
@@ -2048,7 +2160,7 @@ p:last-child {
   grid-column: 3;
   grid-row: 1;
   display: flex;
-  gap: 10px;
+  gap: 0.625rem;
   align-items: baseline;
   color: var(--green-brand);
 }
@@ -2061,27 +2173,27 @@ p:last-child {
 
 @media (max-width: 699px) {
   .cv {
-    padding: 20px 18px;
+    padding: 1.25rem 1.125rem;
   }
 }
 
 @container (max-width: 700px) {
   .cv-top {
-    grid-template-columns: 96px 1fr;
-    gap: 6px 16px;
+    grid-template-columns: 6rem 1fr;
+    gap: 0.375rem 1rem;
     position: relative;
   }
 
   .cv-photo {
     position: static;
     grid-row: 1 / 3;
-    width: 96px;
+    width: 6rem;
   }
 
   .cv-nameplate {
     position: absolute;
     top: 0;
-    left: 112px;
+    left: 7rem;
     padding: 0;
     background: none;
     color: var(--text-2);
@@ -2095,15 +2207,15 @@ p:last-child {
   .cv-title {
     grid-column: 2;
     align-self: start;
-    margin: 30px 0 0;
+    margin: 1.875rem 0 0;
     font-size: 1.25rem;
   }
 
   .cv-cols {
     grid-column: 1 / -1;
     grid-template-columns: 1fr;
-    gap: 16px;
-    margin-top: 8px;
+    gap: 1rem;
+    margin-top: 0.5rem;
   }
 
   .cv-tags {
@@ -2112,7 +2224,7 @@ p:last-child {
   }
 
   .cv-top:has(.cv-book) {
-    grid-template-columns: 96px 1fr;
+    grid-template-columns: 6rem 1fr;
   }
 
   .cv-book {
@@ -2120,12 +2232,12 @@ p:last-child {
   }
 
   .cv-book img {
-    width: 72px;
+    width: 4.5rem;
   }
 
   .cv-row {
     justify-content: flex-start;
-    gap: 12px 22px;
+    gap: 0.75rem 1.375rem;
   }
 
   .cv-row > li:only-child {
@@ -2135,9 +2247,9 @@ p:last-child {
 
 .cv-dialog {
   margin: auto;
-  width: min(1040px, calc(100vw - 24px));
+  width: min(65rem, calc(100vw - 1.5rem));
   max-width: none;
-  max-height: calc(100dvh - 24px);
+  max-height: calc(100dvh - 1.5rem);
   padding: 0;
   border: 0;
   border-radius: var(--rounded-2xl);
@@ -2156,13 +2268,13 @@ p:last-child {
   display: flex;
   justify-content: flex-end;
   margin: 0;
-  padding: 8px 8px 0;
+  padding: 0.5rem 0.5rem 0;
   background: var(--surface);
 }
 
 .cv-close {
-  min-height: 44px;
-  padding: 0 18px;
+  min-height: 2.75rem;
+  padding: 0 1.125rem;
   border: 1px solid var(--border);
   border-radius: var(--rounded-pill);
   background: var(--surface);
@@ -2176,7 +2288,7 @@ p:last-child {
   border: 0;
   border-radius: 0;
   box-shadow: none;
-  padding-top: 8px;
+  padding-top: 0.5rem;
 }
 
 @media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
@@ -2189,7 +2301,7 @@ p:last-child {
     left: 50%;
     top: calc(var(--header-height) + (100dvh - var(--header-height)) / 2);
     translate: -50% -50%;
-    width: min(1040px, calc(100vw - 48px));
+    width: min(65rem, calc(100vw - 3rem));
     z-index: 10;
     pointer-events: none;
     visibility: hidden;
@@ -2470,7 +2582,7 @@ plepic-mark > svg {
   /* The only horizontal padding is the margin the sheet shows once it appears,
      which is why the sheet sits at inset 0 and still reads as paper wider than
      its own measure. The vertical padding keeps both rules off the cut edge. */
-  padding: 18px 24px;
+  padding: 1.125rem 1.5rem;
 }
 
 .tt-seat[data-tilt] > .tt-card {
@@ -2511,10 +2623,10 @@ plepic-mark > svg {
 /* The standing head, and the opening rule rides on it. */
 .tt-type {
   margin: 0;
-  padding-top: 12px;
+  padding-top: 0.75rem;
   border-top: 1.5px solid var(--text);
   font-family: var(--font-mono);
-  font-size: 9.5px;
+  font-size: 0.5938rem;
   /* The Line-Height Trap: body's 1.7 inherits into compact components. */
   line-height: normal;
   letter-spacing: 0.16em;
@@ -2536,7 +2648,7 @@ plepic-mark > svg {
   align-items: baseline;
   justify-content: space-between;
   gap: var(--space-sm);
-  margin: 6px 0 0;
+  margin: 0.375rem 0 0;
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 1.4rem;
@@ -2545,7 +2657,7 @@ plepic-mark > svg {
 }
 
 .tt-setglyph {
-  width: 15px;
+  width: 0.9375rem;
   flex: none;
 }
 
@@ -2559,7 +2671,7 @@ plepic-mark > svg {
 .tt-art {
   position: relative;
   flex: none;
-  margin-top: 18px;
+  margin-top: 1.125rem;
   aspect-ratio: 1;
   overflow: hidden;
   background: var(--bg-alt);
@@ -2646,8 +2758,8 @@ plepic-mark > svg {
    of unequal text. */
 .tt-role {
   flex: 1;
-  margin: 14px 0 0;
-  padding-bottom: 16px;
+  margin: 0.875rem 0 0;
+  padding-bottom: 1rem;
   border-bottom: 1px solid var(--border);
   font-family: var(--font-body);
   font-size: 1rem;
@@ -2693,6 +2805,11 @@ plepic-mark > svg {
   color: var(--text);
   padding: var(--space-lg) 0;
   border-top: 1px solid var(--border);
+}
+
+/* The header's track, so the footer lockup sits under the header lockup on every page. */
+.footer > .container {
+  max-width: calc(var(--max-width-wide) + 4rem);
 }
 
 /* One band: the brand left; the links and one line of legal fine print right.
@@ -5342,6 +5459,16 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
   border-top: 1px solid var(--border);
 }
 
+.split > .faq-list {
+  max-width: 52rem;
+}
+
+@media (min-width: 1280px) {
+  .split > .faq-list {
+    margin-top: 0;
+  }
+}
+
 /* The closing's refund line, for whenever its copy carries a link again. It
    sits on light, so it takes brand green, never vivid. */
 .closing-guarantee a {
@@ -5411,7 +5538,7 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
   padding: 0 0 var(--space-lg);
   color: var(--text-2);
   line-height: 1.75;
-  max-width: 680px;
+  max-width: 42.5rem;
 }
 
 /* ================================================================

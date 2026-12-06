@@ -123,7 +123,8 @@ USAGE = {
     "wingbeat-dur": "The wing beat a card's mark plays on hover, on top of the breath.",
     "ease-settle": "Arriving: every hover, lift, reveal and entrance. Fast off the mark, long settle.",
     "ease-calm": "Idling: perpetual loops (the breath, the bob, the antennae). Symmetrical, so a loop has no beginning.",
-    "max-width": "The content track. The container never grows past it; emptiness is vertical.",
+    "max-width": "The reading track. Interior pages never grow past it.",
+    "max-width-wide": "The wide track: the header and the footer of every page but the homepage, which sets its own book grid. Edge to edge up to a 1920px viewport, centred beyond.",
     "header-height": "The fixed header. Anchors pad by this plus space-3xl.",
 }
 
@@ -145,7 +146,7 @@ def family_of(name, value):
         return "duration"
     if name.startswith("ease-"):
         return "easing"
-    if name in ("max-width", "header-height"):
+    if name in ("max-width", "max-width-wide", "header-height"):
         return "size"
     return None
 
@@ -191,14 +192,23 @@ def style(name, size, lh, weight, sample, usage, ls=None):
     return s
 
 
-HERO_H1 = rule(".hero h1", "font-size")
+# The homepage title is the Book's .tp-title in index.html; from 901px it is min(vw, rem), shown at the rem cap.
+HERO_TITLE = re.search(r"\.hero \.tp-title \{([^}]*)\}", INDEX).group(1)
+HERO_SIZE = re.search(r"\.hero \.tp-title \{ font-size: (min\([^,]+,\s*([^)]+)\)); \}", INDEX)
+
+
+def title_prop(prop):
+    return re.search(r"(?:^|[;\s])" + prop + r":\s*([^;]+);", HERO_TITLE).group(1).strip()
+
+
 TYPE = {
     "fonts": FONTS,
     "families": {"display": VALUE["font-display"], "body": VALUE["font-body"], "mono": VALUE["font-mono"]},
     "groups": [
         {"name": "Display", "family": "display", "note": "Bitter carries every heading, always ink.", "styles": [
-            style("display-hero", HERO_H1, rule(".hero h1", "line-height"), HEADING_W,
-                  "Practitioners, not trainers", "The hero headline only.", rule(".hero h1", "letter-spacing")),
+            style("display-hero", HERO_SIZE.group(2), title_prop("line-height"), HEADING_W,
+                  "We Make Engineers Agentic", "The hero headline only. %s from 901px; shown at its cap." % HERO_SIZE.group(1),
+                  title_prop("letter-spacing")),
             style("display-h1", rule("h1", "font-size"), HEADING_LH, HEADING_W,
                   "Agentic Engineering & Claude Code", "An interior page's h1. Never the hero ramp.", HEADING_LS),
             style("heading-h2", VALUE["fs-h2"], HEADING_LH, HEADING_W,
@@ -290,8 +300,9 @@ def blob(path):
 
 
 # The logo files are exported from the header lockup and the tagline; they go stale when either changes.
-LOCKUP = re.search(r'<a href="/" class="logo-lockup".*?</a>', INDEX, re.S).group(0)
 TAGLINE = (HERE / "tagline.html").read_text().strip()
+# The homepage header carries the tagline itself; strip it so the lockup holds it once.
+LOCKUP = re.search(r'<a href="/" class="logo-lockup".*?</a>', INDEX, re.S).group(0).replace(TAGLINE, "")
 LOCKUP_FULL = LOCKUP.replace("</a>", TAGLINE + "</a>")
 LOGO_RULES = "".join(re.findall(r"^\.logo-(?:lockup|wordmark|tagline|butterfly\s)[^{]*\{[^}]*\}", CSS, re.M))
 LOGO_INPUTS = hashlib.sha256((LOCKUP_FULL + LOGO_RULES).encode() + (ROOT / "fonts" / "bitter.woff2").read_bytes()

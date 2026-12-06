@@ -1305,7 +1305,8 @@ export function init(stage, opts = {}) {
 
   // --- Sizing -------------------------------------------------------------------
   // Framing controls (all optional; defaults reproduce the original full-frame
-  // centred mark). The mark spans design 0..300 wide, 0..280 tall.
+  // centred mark). The mark spans design 0..300 wide, 0..280 tall. The px
+  // values below are at a 16px root and scale with the root font size.
   //   markPx: target on-screen mark WIDTH in CSS px. The frustum zooms so the
   //     300-unit mark renders at exactly this width, however wide the canvas
   //     box is. Lets a wide box (crawl room) hold a small resting mark.
@@ -1328,13 +1329,14 @@ export function init(stage, opts = {}) {
     renderer.setSize(w, h, false);
     let hw, viewH;
     if (markPx > 0) {
+      const ui = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16;
       // px per design unit so the 300-wide mark == markPx on screen
-      const pxPerUnit = markPx / 300;
+      const pxPerUnit = markPx * ui / 300;
       hw = (w / 2) / pxPerUnit;                 // half frustum width, design units
       viewH = h / pxPerUnit;                    // frustum height matches box aspect
       // mark right edge (design x=300) should sit markRightPx from canvas right;
       // canvas right maps to camera.right (relative to camera at x=150).
-      const rightUnits = markRightPx / pxPerUnit;   // gap in design units
+      const rightUnits = markRightPx * ui / pxPerUnit;   // gap in design units
       camera.right = 150 + rightUnits;
       camera.left = camera.right - 2 * hw;
       if (markBottomPx !== null) {
@@ -1346,7 +1348,7 @@ export function init(stage, opts = {}) {
         // (VIEW_CY + camera.bottom). Put the visible bottom markBottomPx above
         // that. MARK_BOTTOM_WORLD is derived from Appendix A, not assumed.
         const MARK_BOTTOM_WORLD = 40;
-        const bottomUnits = markBottomPx / pxPerUnit;
+        const bottomUnits = markBottomPx * ui / pxPerUnit;
         camera.bottom = (MARK_BOTTOM_WORLD - VIEW_CY) - bottomUnits;
         camera.top = camera.bottom + viewH;
       } else {

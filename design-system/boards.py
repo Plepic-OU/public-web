@@ -82,7 +82,7 @@ TOKEN_NAMES = [
     "--card-shadow-hover", "--photo-grade", "--tilt-x", "--tilt-y",
     "--lift-height", "--tilt-dur", "--tilt-perspective",
     "--dur-fast", "--dur-base", "--dur-settle", "--dur-entrance",
-    "--ease-settle", "--ease-calm", "--max-width", "--header-height",
+    "--ease-settle", "--ease-calm", "--max-width", "--max-width-wide", "--header-height",
     "--transition-fast", "--transition-base", "--transition-smooth",
     "--breath-period", "--breath-open", "--breath-offset", "--breath-bob",
     "--wingbeat-dur", "--wingbeat-open",
@@ -736,12 +736,12 @@ voice_body = """  <div class="board">
     <div class="pair">
       <div class="say">
         <h3>This</h3>
-        <p class="ex"><em>Practitioners</em>, not trainers</p>
+        <p class="ex">We Make Engineers <em>Agentic</em></p>
         <p class="why">Green marks what the page is about; ink carries the rest. Remove the green and the heading still reads.</p>
       </div>
       <div class="dont">
         <h3>Never this</h3>
-        <p class="ex ex-all">Practitioners, not trainers</p>
+        <p class="ex ex-all">We Make Engineers Agentic</p>
         <p class="why">A fully green heading emphasises nothing and leaves the next green phrase nothing to earn.</p>
       </div>
     </div>
@@ -1253,7 +1253,8 @@ BREAKS = [
     ("640px", "Below: the type ramp bottoms out"),
     ("768px", "Below: one column, nav collapses to the toggle"),
     ("900px", "Below: the hero's butterfly stage is hidden entirely"),
-    ("901 to 1014px", "Two hero columns while narrower than the container; the headline ramps"),
+    ("1024px", "Below: the homepage book grid drops its margin column"),
+    ("1101px", "From here: the homepage root follows the window, so its type and spacing scale"),
 ]
 
 layout_css = """    .sp { display: grid; grid-template-columns: 130px 92px 1fr 320px;
@@ -1289,14 +1290,14 @@ layout_css = """    .sp { display: grid; grid-template-columns: 130px 92px 1fr 3
 layout_body = """  <div class="board">
     <p class="eyebrow">Plepic &middot; Design system</p>
     <h1>Layout</h1>
-    <p class="lede">One scale, one container, one rhythm. Vertical space separates most blocks, so the scale does more work than any component.</p>
+    <p class="lede">One scale, two tracks, one rhythm. Vertical space separates most blocks, so the scale does more work than any component.</p>
 
     <h2 class="sec">The space scale</h2>
     <p class="sec-note">Eight steps, each about a third larger. A value off this list is a mistake. Group tight, separate generously; even spacing everywhere reads as an unfinished wireframe.</p>
 %s
     <hr class="rule">
     <h2 class="sec">The container</h2>
-    <p class="sec-note">%s wide at most, with a 2rem gutter that never collapses. When a page feels empty, the emptiness is vertical.</p>
+    <p class="sec-note">Interior pages read in a %s track; their header and footer take the wide track: edge to edge with the same 2rem gutter up to a 1920px viewport, centred beyond. The homepage sets its own book grid: 12 columns between page margins of 4.444vw, at most 4rem. A wider track never means a wider measure; prose stays under 75 characters.</p>
     <div class="cont"><div class="cont-inner" style="width: 79.4%%">%s content track &middot; 2rem gutter either side</div></div>
 
     <hr class="rule">
@@ -1311,7 +1312,7 @@ layout_body = """  <div class="board">
       </div>
       <div>
         <h2 class="sec">Breakpoints</h2>
-        <p class="sec-note">Four, each because something measurably broke.</p>
+        <p class="sec-note">Five, each tied to a measured change in the layout.</p>
 %s      </div>
     </div>
 
@@ -1350,8 +1351,8 @@ layout_body = """  <div class="board">
 # volatile value is left as a marked slot, because a screenshot of the live
 # hero would smuggle a price, a cohort state, a headcount and a rating into
 # the design system as pixels, where the claims gate cannot see them.
-_h1 = re.search(r'<h1 class="hero-entrance hero-entrance-2">(.*?)</h1>', INDEX, re.S)
-_desc = re.search(r'<p class="hero-desc[^"]*">\s*(.*?)\s*(?:<br>|</p>)', INDEX, re.S)
+_h1 = re.search(r'<h1 class="tp-title hero-entrance hero-entrance-2">(.*?)</h1>', INDEX, re.S)
+_desc = re.search(r'<p class="tp-desc[^"]*">\s*(.*?)\s*(?:<br>|</p>)', INDEX, re.S)
 _ctas = re.search(r'<div class="btn-group hero-entrance[^"]*">(.*?)</div>', INDEX, re.S)
 if not (_h1 and _desc and _ctas):
     raise SystemExit("homepage hero markup not found")
@@ -1363,9 +1364,9 @@ if len(HERO_CTA) != 2:
 
 hero_css = """    .hgrid { display: grid; grid-template-columns: 1.4fr 0.6fr; gap: 2rem;
              align-items: end; padding: 26px 0 10px; }
-    .htext { max-width: 580px; }
-    .hh1 { font-family: var(--font-display); font-weight: 700; font-size: 4.8rem;
-           line-height: 1.05; letter-spacing: -0.025em; margin: 0 0 2rem;
+    .htext { max-width: 50rem; }
+    .hh1 { font-family: var(--font-display); font-weight: 700; font-size: 5rem;
+           line-height: 0.92; letter-spacing: -0.03em; margin: 0 0 2rem;
            color: var(--text); }
     .hh1 .highlight { color: var(--green-brand); }
     .hdesc { font-size: var(--fs-body-lg); line-height: 1.6; color: var(--text-2);
@@ -1427,7 +1428,7 @@ hero_body = """  <div class="board">
         <p class="hqual"><span class="slot">experience floor &middot; cohort size</span></p>
       </div>
       <div class="hvis">
-        <div class="hstage"><p>the crystalline mark<br>440px stage<br>WebGL</p></div>
+        <div class="hstage"><p>the crystalline mark<br>27.5rem stage<br>WebGL</p></div>
         <p class="hcode">{ explore &rarr; act &rarr; verify }|</p>
       </div>
     </div>
@@ -1439,10 +1440,10 @@ hero_body = """  <div class="board">
     <hr class="rule">
     <h2 class="sec">What the composition fixes</h2>
     <p class="sec-note">Every number is in the stylesheet. The hero overrides the type scale, so check these first when it looks wrong.</p>
-    <div class="anno"><b>grid</b><span>1.4fr / 0.6fr, 2rem gap, aligned to the bottom, so headline and butterfly share a baseline and read as one object.</span></div>
-    <div class="anno"><b>h1</b><span>clamp(3rem, 2.5rem + 3.5vw, 4.8rem) at -0.025em and 1.05. Its own ramp; the break after the comma is markup, never a wrap.</span></div>
-    <div class="anno"><b>text track</b><span>580px, the sentence 480px. Below 1015px the headline ramps, because the 440px stage would collide with it.</span></div>
-    <div class="anno"><b>stage</b><span>440px, gone below 900px: the page loses the butterfly rather than shrink it.</span></div>
+    <div class="anno"><b>grid</b><span>The book grid, aligned to the bottom: the title across the type area, the body under it, the butterfly beside the body with its code line on the proof line&rsquo;s baseline.</span></div>
+    <div class="anno"><b>h1</b><span>Title Case. Below 901px the first line spans the type area; from there min(6.944vw, 5rem), about three fifths of the window. -0.03em and 0.92. Each line is markup, never a wrap.</span></div>
+    <div class="anno"><b>text track</b><span>The type area less the stage and two gutters, the sentence 34rem. The stage rises beside the green line, never into the first.</span></div>
+    <div class="anno"><b>stage</b><span>27.5rem by 18.75rem (440 by 300px at a 16px root), scaling with the root; gone at 900px and below: the page loses the butterfly rather than shrink it.</span></div>
     <div class="anno"><b>accent</b><span>The body CTA spends the viewport&rsquo;s accent. The nav CTA is an ink outline, and no urgency badge shares the view.</span></div>
     <div class="anno"><b>entrance</b><span>A settle: content starts 6px low and fully legible, and rises over 600ms once the fonts land. Nothing load-bearing starts invisible.</span></div>
 
