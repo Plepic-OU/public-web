@@ -5167,16 +5167,16 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
   }
 }
 
-/* From 1024px the opening matter and the plate share a row. The row grows
-   into the first viewport up to the plate's cap, the height at which the
-   plate still clears the text column; whatever is left centres the page. A
-   longer text column may outgrow the row, never the plate past its cap. */
+/* From 1024px the opening matter and the plate share a row, which takes the
+   height the first viewport leaves under the title (the 1fr of a title page
+   at least 100svh tall). The plate fills it up to its cap, the height at
+   which it still clears the text column, and never shrinks below the height
+   its facts need. */
 @media (min-width: 1024px) {
   .title-page.frontispiece { container-type: inline-size; }
   .frontispiece .book-grid {
     min-height: calc(100svh - var(--header-height));
-    grid-template-rows: auto auto minmax(min-content, calc((100cqi - 2 * var(--pm)) * 0.365));
-    align-content: center;
+    grid-template-rows: auto auto minmax(min-content, 1fr);
     padding-block: 2rem 1.75rem;
   }
   .fp-text {
@@ -5189,13 +5189,13 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
     justify-self: end;
     align-self: start;
     height: min(100%, calc((100cqi - 2 * var(--pm)) * 0.365));
+    min-height: 18rem;
     margin: 0;
   }
 }
 
 /* With the fluid root the text column takes five columns, the plate seven. */
 @media (min-width: 1101px) {
-  .frontispiece .book-grid { grid-template-rows: auto auto minmax(min-content, calc((100cqi - 2 * var(--pm)) * 0.325)); }
   .fp-text { grid-column: 1 / 6; }
   .fp-plate {
     grid-column: 6 / -1;
