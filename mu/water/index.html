@@ -161,8 +161,8 @@
     .mw-buttons { display: flex; gap: var(--space-xs); }
     .mw-buttons button { font: 500 0.85rem/normal var(--font-body); color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: var(--rounded-sm); padding: 0.4rem 0.7rem; cursor: pointer; transition: background var(--dur-fast) ease, border-color var(--dur-fast) ease; }
     .mw-buttons button:hover { background: var(--green-surface); border-color: var(--green-dark); }
-    .mw-legend { z-index: 2; position: absolute; right: var(--sl); top: var(--space-md); max-width: min(34rem, calc(100cqi - 4rem)); font: 400 0.8rem/1.45 var(--font-body); color: var(--text-2); }
-    .mw-legend summary { cursor: pointer; width: fit-content; margin-left: auto; padding: 0.1rem 0.5rem; font: 400 0.75rem/1.4 var(--font-mono); color: var(--text-2); background: rgb(from var(--bg) r g b / 0.88); }
+    .mw-legend { z-index: 2; position: absolute; left: var(--sl); bottom: var(--space-md); max-width: min(34rem, calc(100cqi - 4rem)); font: 400 0.8rem/1.45 var(--font-body); color: var(--text-2); }
+    .mw-legend summary { cursor: pointer; width: fit-content; padding: 0.1rem 0.5rem; font: 400 0.75rem/1.4 var(--font-mono); color: var(--text-2); background: rgb(from var(--bg) r g b / 0.88); }
     .mw-legend ul { list-style: none; margin: var(--space-xs) 0 0; padding: var(--space-sm) var(--space-md); background: var(--bg); border: 1px solid var(--border); border-radius: var(--rounded-sm); }
     .mw-legend li + li { margin-top: var(--space-xs); }
     .mw-legend b { font: 400 0.72rem/1 var(--font-mono); text-transform: uppercase; letter-spacing: 0.12em; color: var(--text); margin-right: var(--space-xs); }
@@ -197,8 +197,8 @@
       .mw-notice { bottom: calc(var(--band) + 0.4rem); left: var(--space-md); right: var(--space-md); max-width: none; }
       .mw-replay { display: none; }
       .mw-buttons button { min-width: 44px; min-height: 44px; }
-      .mw-legend { left: var(--space-md); right: auto; top: auto; bottom: 0; }
-      .mw-legend summary { margin-left: 0; padding: 0.7rem 0.5rem; }
+      .mw-legend { left: var(--space-md); bottom: 0; }
+      .mw-legend summary { padding: 0.7rem 0.5rem; }
       .mw-lb { font-size: 12.5px; }
     }
     @media (max-height: 880px) and (min-width: 1101px) {
