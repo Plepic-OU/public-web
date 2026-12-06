@@ -1,7 +1,7 @@
 # Panel
 
-A box for content that must lift off the page.
+A ruled block on the book grid, never a box.
 
-- Markup: `<div class="panel-white">` (or `.panel-cream`) holding a `<p class="panel-header">` and its content. Both round 14px.
-- The training page carries the older `.panel`, which rounds 16px and rises 3px on hover; do not mix it with these two.
-- Rules: the Components section, "Panels, never same on same" and "The box is optional".
+- Markup: `<div class="panel">` as a direct child of `.book-grid`, holding a `<p class="panel-header">` and its matter. The label hangs in the margin column, an ink rule opens the text column, and the matter follows under it.
+- No fill, no border box, no radius, no shadow. Below 1024px the label runs under the rule, above the matter.
+- Rules: the Components section, "Ruled, never boxed" and "No box".

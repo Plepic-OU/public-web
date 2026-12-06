@@ -212,7 +212,7 @@ test.describe('design guard @design-guard', () => {
     // The token is allowed for these small fills only.
     const ALLOWED = new Set([
       '.btn-outline:hover, .btn-secondary:hover', '.btn-ghost:hover', '.flow-badge',
-      '.cpath-final .cpath-card', '.cpath-outcome-icon',
+      '.cpath-outcome-icon',
       '.footnote:target',
     ]);
     const css = read('css/styles.css').replace(/\/\*[\s\S]*?\*\//g, '');
@@ -281,15 +281,30 @@ test.describe('design guard @design-guard', () => {
     }
   });
 
-  test('design system: cream panels only as the demonstrated variant (Cards canon)', () => {
-    // Cream-on-cream furniture is banned; .panel-cream exists only as the
-    // demonstrated variant on a white surface, tagged data-demo="panel-cream".
-    const html = stripComments(read('design-system/components/Panel/preview.html'));
-    const tags = html.match(/<[^>]*class="[^"]*\bpanel-cream\b[^"]*"[^>]*>/g) || [];
-    for (const tag of tags) {
-      expect(tag.includes('data-demo="panel-cream"'), `Panel/preview.html: unsanctioned .panel-cream (cream furniture is banned; only the tagged variant demo may use it):\n${tag.slice(0, 160)}`).toBe(true);
+  test('no white cards: --surface paints only the career page and controls (Cards canon)', () => {
+    // Content is ruled matter on the page ground: an ink rule, hairlines, no
+    // box. White is left to the instructor career page (the facing page), a
+    // filter button, a portrait disc and the badge and code components.
+    // Scopeful's stats, proposal and flow steps await the owner's ruling.
+    const ALLOWED = new Set([
+      '.instructor-cvs .cv', '.instructor-cvs .cv:nth-child(even)',
+      '.capstone-filter', '.team-strip img.team-member-photo',
+      '.badge-base', '.badge-default, .badge-urgency', '.code-block-default',
+      '.big-stat', '.proposal-excerpt, .proposal-doc', '.flow-step',
+    ]);
+    const css = (text: string) => text.replace(/\/\*[\s\S]*?\*\//g, '');
+    const sources: [string, string][] = [['css/styles.css', css(read('css/styles.css'))]];
+    for (const page of PRODUCTION_PAGES) {
+      const styleBlocks = (stripComments(read(page)).match(/<style[\s\S]*?<\/style>/gi) || []).join('\n');
+      sources.push([`${page} <style>`, css(styleBlocks.replace(/<\/?style[^>]*>/gi, ''))]);
     }
-    expect(tags.length, 'Panel/preview.html: exactly one demonstrative .panel-cream specimen is sanctioned').toBe(1);
+    for (const [label, text] of sources) {
+      for (const m of text.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+        if (!/background[^;{}]*var\(--surface\)/.test(m[2])) continue;
+        const selector = m[1].trim().replace(/\s+/g, ' ');
+        expect(ALLOWED.has(selector), `${label}: ${selector} paints a white surface. Content is ruled, never a white card: an ink rule (--rule) on top, hairline rows, no fill, radius or shadow.`).toBe(true);
+      }
+    }
   });
 
   test('living tabletop: the Card spends no accent (One Accent Element)', () => {

@@ -130,7 +130,7 @@
   --green-brand:   #137b30;   /* S73%  L28% — logo, links. AA on cream/white. */
   --green-dark:    #0d5822;   /* S73%  L20% — body text. AAA on cream/white. */
   --green-light:   #c5f6d3;   /* S73%  L87% — light fills, borders */
-  --green-surface: #edfcf1;   /* S73%  L96% — small tints: a favoured card, a badge, a hover fill. Never a section ground. */
+  --green-surface: #edfcf1;   /* S73%  L96% — small tints: a badge, a hover fill, a pictogram disc. Never a section or card ground. */
 
   /* Accent — H=15°, S=73% (saturation-matched). One per viewport. */
   --accent: #e26c45;
@@ -764,25 +764,47 @@ p:last-child {
 }
 
 /* ========================================
-   Panels (white cards)
+   Panels: a ruled block, never a box
    ======================================== */
 
 .panel {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: var(--space-xl);
-  position: relative;
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
 }
 
+.panel::before {
+  content: "";
+  grid-column: 4 / -1;
+  grid-row: 1;
+  margin-bottom: 1.1rem;
+  border-top: var(--rule);
+}
+
+.panel > * { grid-column: 4 / -1; }
+.panel > .btn { justify-self: start; }
+
 .panel-header {
+  margin: 0;
   font-family: var(--font-mono);
   font-size: 0.75rem;
+  line-height: 1.5;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--green-dark);
-  font-weight: 600;
-  margin-bottom: var(--space-sm);
+  letter-spacing: 0.16em;
+  color: var(--text-2);
+}
+
+.panel > .panel-header {
+  grid-column: 1 / 4;
+  grid-row: 2 / span 20;
+  padding-right: var(--space-xl);
+}
+
+@media (max-width: 1023px) {
+  .panel::before,
+  .panel > *,
+  .panel > .panel-header { grid-column: 1 / -1; }
+  .panel > .panel-header { grid-row: auto; margin-bottom: var(--space-sm); }
 }
 
 /* ========================================
@@ -2739,9 +2761,9 @@ plepic-mark > svg {
 }
 
 /* The syllabus: one entry per training day, set like a table of contents.
-   The pictogram and the day stand on a rail; the day's card holds its title,
-   its line and what you leave with; the open day's lessons follow its card.
-   From 1024px the rail runs down the margin column. */
+   The pictogram and the day stand on a rail; the day's ruled row holds its
+   title, its line and what you leave with; the open day's lessons follow its
+   row. From 1024px the rail runs down the margin column. */
 .cpath {
   grid-column: 1 / -1;
   display: grid;
@@ -2777,7 +2799,7 @@ plepic-mark > svg {
   width: 2.75rem;
   height: 2.75rem;
   border-radius: 50%;
-  background: var(--surface);
+  background: var(--bg);
   border: 1.5px solid var(--green-light);
   color: var(--green-dark);
   transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
@@ -2821,24 +2843,7 @@ plepic-mark > svg {
   display: flex;
   flex-direction: column;
   gap: var(--space-xs);
-  padding: var(--space-md);
   overflow-wrap: break-word;
-  background: var(--surface);
-  border: 1.5px solid var(--border);
-  border-radius: var(--rounded-xl);
-  transition: border-color var(--transition-fast), box-shadow var(--transition-base);
-}
-
-.cpath-final .cpath-card {
-  background: var(--green-surface);
-}
-
-.cpath-step:hover .cpath-card {
-  box-shadow: var(--card-shadow-hover);
-}
-
-.cpath-step[data-expanded] .cpath-card {
-  border-color: var(--text);
 }
 
 .cpath-title {
@@ -2848,6 +2853,11 @@ plepic-mark > svg {
   font-weight: 700;
   line-height: 1.25;
   color: var(--text);
+  transition: color var(--transition-fast);
+}
+
+.cpath-step:hover .cpath-title {
+  color: var(--green-brand);
 }
 
 .cpath-tagline {
@@ -2858,8 +2868,6 @@ plepic-mark > svg {
 
 .cpath-yield {
   margin-top: var(--space-sm);
-  padding-top: var(--space-sm);
-  border-top: 1px dashed var(--border);
   font-size: 0.95rem;
   line-height: 1.45;
   color: var(--text-2);
@@ -2878,8 +2886,8 @@ plepic-mark > svg {
 
 .cpath-chevron {
   position: absolute;
-  top: var(--space-md);
-  right: var(--space-md);
+  top: 0.2rem;
+  right: 0;
   width: 1.125rem;
   height: 1.125rem;
   fill: none;
@@ -2896,10 +2904,6 @@ plepic-mark > svg {
   position: relative;
   grid-column: 1 / -1;
   margin: calc(var(--space-sm) - var(--space-lg)) 0 var(--space-lg);
-  padding: var(--space-lg);
-  background: var(--surface);
-  border: 1.5px solid var(--text);
-  border-radius: var(--rounded-xl);
   font-size: 1rem;
   line-height: 1.55;
   color: var(--text-2);
@@ -2937,7 +2941,6 @@ plepic-mark > svg {
   place-items: center;
   width: 1.875rem;
   height: 1.875rem;
-  border-radius: var(--rounded-sm);
   color: var(--text);
 }
 
@@ -3007,13 +3010,16 @@ plepic-mark > svg {
 .cpath-outcomes ul {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-sm);
+  column-gap: var(--space-2xl);
+  border-top: var(--rule);
 }
 
 .cpath-outcomes li {
   display: flex;
   align-items: center;
   gap: var(--space-md);
+  padding: var(--space-md) 0;
+  border-bottom: 1px solid var(--border);
   font-size: 1rem;
   line-height: 1.45;
 }
@@ -3029,31 +3035,30 @@ plepic-mark > svg {
   color: var(--green-dark);
 }
 
-@media (max-width: 639px) {
-  .cpath-desc {
-    padding: var(--space-md);
-  }
-}
-
 @media (min-width: 640px) {
   .cpath-outcomes ul {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
 
-  .cpath-outcomes li {
-    padding: var(--space-md);
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--rounded-lg);
+/* Up to 1023px each day's row opens on its rule above the pictogram. */
+@media (max-width: 1023px) {
+  .cpath-step {
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--border);
+  }
+
+  .cpath-step:first-child {
+    border-top: var(--rule);
   }
 }
 
 /* Wide screens: the pictogram and the day stand in the margin column on a
-   rail, the card in the text column with its line and its yield side by
-   side, the open day's lessons in two tracks under it. Each step and each
-   open panel draws its own segment of the rail down to the next node; the
-   panel's segment sits three of its nine columns, plus a third of a gutter,
-   to its left. */
+   rail, the row in the text column with its line and its yield side by
+   side, the open day's lessons in two tracks under it on the same columns.
+   Each step and each open day draws its own segment of the rail down to the
+   next node; the day's segment sits three of its nine columns, plus a third
+   of a gutter, to its left. */
 @media (min-width: 1024px) {
   .cpath {
     grid-template-columns: subgrid;
@@ -3079,7 +3084,7 @@ plepic-mark > svg {
   .cpath-step {
     align-items: start;
     row-gap: 0;
-    padding-bottom: var(--space-md);
+    padding-bottom: 0;
   }
 
   .cpath-week {
@@ -3092,10 +3097,19 @@ plepic-mark > svg {
     grid-column: 4 / -1;
     grid-row: 1;
     display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     align-content: start;
     gap: var(--space-xs) var(--space-xl);
-    padding: var(--space-md) 3rem var(--space-md) var(--space-lg);
+    padding: var(--space-md) 0 var(--space-lg);
+    border-top: 1px solid var(--border);
+  }
+
+  .cpath-step:first-child .cpath-card {
+    border-top: var(--rule);
+  }
+
+  .cpath-chevron {
+    top: calc(var(--space-md) + 0.2rem);
   }
 
   .cpath-title,
@@ -3107,22 +3121,18 @@ plepic-mark > svg {
     grid-column: 2;
     grid-row: 1 / span 2;
     margin: 0;
-    padding: 0 0 0 var(--space-lg);
-    border-top: 0;
-    border-left: 1px dashed var(--border);
+    padding-right: 1.75rem;
   }
 
   .cpath-desc {
     grid-column: 4 / -1;
-    margin-top: calc(var(--space-xs) - var(--space-md));
-    margin-bottom: var(--space-md);
-    padding: var(--space-xl);
+    margin: 0;
+    padding-bottom: var(--space-lg);
   }
 
   .cpath-desc::before {
-    top: -1.5px;
-    bottom: calc(-1 * var(--space-md) - 1.5px);
-    left: calc(-100% / 3 - var(--gutter) / 3 + 1.375rem - 2.5px);
+    top: 0;
+    left: calc(-100% / 3 - var(--gutter) / 3 + 1.375rem - 1px);
   }
 
   .cpath-tracks {
@@ -3138,7 +3148,7 @@ plepic-mark > svg {
 
   .cpath-outcomes .curr-track-label {
     grid-column: 1 / 4;
-    padding-right: var(--space-xl);
+    padding: var(--space-md) var(--space-xl) 0 0;
   }
 
   .cpath-outcomes ul {
@@ -3201,7 +3211,6 @@ plepic-mark > svg {
   flex: 1 1 0;
   min-width: 0;
   padding: var(--space-sm) var(--space-xs);
-  border-radius: var(--rounded-xs);
   display: flex;
   flex-direction: column;
   gap: var(--space-xs);
@@ -3216,9 +3225,9 @@ plepic-mark > svg {
   font-variant-numeric: tabular-nums;
 }
 
-.td-watch { background: var(--surface); border: 1.5px solid var(--text); }
+.td-watch { border: 1.5px solid var(--text); }
 .td-build { background: var(--green-light); border: 1.5px solid var(--green-brand); }
-.td-share { background: repeating-linear-gradient(135deg, var(--bg-alt) 0 4px, var(--surface) 4px 8px); border: 1.5px dashed var(--text-3); }
+.td-share { background: repeating-linear-gradient(135deg, var(--bg-alt) 0 4px, var(--bg) 4px 8px); border: 1.5px dashed var(--text-3); }
 .td-lunch { border: 1.5px dotted var(--text-3); color: var(--text-3); }
 
 .typical-day-note {
@@ -3323,32 +3332,29 @@ plepic-mark > svg {
 
 .pricing-cards {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--gutter);
+  grid-template-columns: subgrid;
 }
 
 .pricing-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: var(--space-2xl);
-  text-align: center;
+  grid-column: span 4;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
+  padding-top: 1.1rem;
+  border-top: var(--rule);
 }
 
-.pricing-card-featured {
-  border-color: var(--green-vivid);
-}
+.pricing-card + .pricing-card { grid-column: 6 / span 4; }
 
 .pricing-card-header {
   margin-bottom: var(--space-md);
 }
 
 .pricing-tier {
+  display: block;
   font-family: var(--font-mono);
   font-size: 0.75rem;
+  line-height: 1.5;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -3370,37 +3376,20 @@ plepic-mark > svg {
   margin-bottom: var(--space-lg);
 }
 
-.pricing-card-features {
+.pricing-card-features,
+.pricing-card-breakdown {
   list-style: none;
-  text-align: left;
   width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-sm);
   margin-bottom: var(--space-xl);
+  border-top: 1px solid var(--border);
 }
 
-.pricing-card-features li {
+.pricing-card-features li,
+.breakdown-row {
+  padding: var(--space-sm) 0;
+  border-bottom: 1px solid var(--border);
   font-size: 0.95rem;
   color: var(--text-2);
-  padding-left: var(--space-lg);
-  position: relative;
-}
-
-.pricing-card-features li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0.4375rem;
-  width: 0.375rem;
-  height: 0.375rem;
-  background: var(--green-vivid);
-  border-radius: 50%;
-}
-
-.pricing-card-breakdown {
-  width: 100%;
-  margin-bottom: var(--space-md);
 }
 
 .breakdown-row {
@@ -3408,10 +3397,6 @@ plepic-mark > svg {
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0 var(--space-md);
-  font-size: 0.95rem;
-  padding: var(--space-xs) 0;
-  text-align: left;
-  color: var(--text-2);
 }
 
 .breakdown-row > :last-child { margin-left: auto; text-align: right; }
@@ -3483,6 +3468,18 @@ plepic-mark > svg {
   .pricing-testimonials {
     grid-template-columns: 1fr;
   }
+}
+
+@media (max-width: 1023px) {
+  .pricing-card { grid-column: 1 / 7; }
+  .pricing-card + .pricing-card { grid-column: 7 / -1; }
+}
+
+@media (max-width: 767px) {
+  .pricing-cards { row-gap: 2.25rem; }
+  .pricing-card,
+  .pricing-card + .pricing-card { grid-column: 1 / -1; }
+  .pricing-card-featured { order: -1; }
 }
 
 /* ========================================
@@ -3570,14 +3567,13 @@ plepic-mark > svg {
   width: 320px;
   padding: 0.75rem 1rem;
   padding-bottom: 10px;
-  background: var(--surface);
+  background: var(--bg);
   color: var(--text-2);
   font-size: 0.9rem;
   font-weight: 400;
   line-height: 1.5;
   text-align: left;
   border: 1px solid var(--green-light);
-  border-radius: 12px;
   box-shadow: 0 8px 24px rgba(28, 28, 26, 0.1);
   opacity: 0;
   visibility: hidden;
@@ -3691,18 +3687,6 @@ plepic-mark > svg {
   .team-inline {
     grid-template-columns: minmax(0, 1fr);
   }
-
-  .pricing-cards {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .pricing-card {
-    padding: var(--space-xl) var(--space-lg);
-  }
-
-  .pricing-card-featured {
-    order: -1;
-  }
 }
 
 /* Tablet: hero stacks at 900px */
@@ -3805,14 +3789,12 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
   }
 }
 
-/* Card hover lift — panels, team cards, terminal cards */
-.panel,
+/* Stat hover lift (Scopeful) */
 .big-stat {
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
               box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.panel:hover,
 .big-stat:hover {
   transform: translateY(-3px);
   box-shadow: 0 8px 24px rgba(28, 28, 26, 0.06);
@@ -3954,20 +3936,6 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
   flex-shrink: 0;
 }
 .badge-urgency .badge-dot { background: var(--accent); }
-
-/* ── Panel variants ── */
-.panel-white {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: var(--space-xl);
-}
-.panel-cream {
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: var(--space-xl);
-}
 
 /* ── Code blocks ────────────────────────────────────────────── */
 .code-block {

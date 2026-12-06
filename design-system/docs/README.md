@@ -3,7 +3,7 @@ The Plepic design system, generated from `css/styles.css`, `index.html` and `tra
 ## Using this system
 
 - Read the nine sections in order before you design anything: Foundations, Type, Voice, The mark, Layout, Motion, Components, The card, Hero. Each is also a showcase page under the Brand book group, where Motion, Components and The card run live.
-- Load `tokens.css`, then `components/bundle.css`, and keep `fonts/` beside `tokens.css`: its `@font-face` rules point there. Together they are the plepic.com stylesheet, so its classes (`.btn`, `.panel-white`, `.badge`, `.tt-card`, `.logo-lockup`) render as on the site. The component cards show the markup each class expects.
+- Load `tokens.css`, then `components/bundle.css`, and keep `fonts/` beside `tokens.css`: its `@font-face` rules point there. Together they are the plepic.com stylesheet, so its classes (`.btn`, `.panel`, `.badge`, `.tt-card`, `.logo-lockup`) render as on the site. The component cards show the markup each class expects.
 - Take every value from a token. A new need takes an existing step, never a new value.
 
 ## Logos

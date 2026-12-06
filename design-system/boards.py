@@ -172,7 +172,7 @@ def page(body, extra_css=""):
 # take on trust; a ramp checks itself. The accent sits after a break because
 # it is not a step on the ramp, it is the one colour that is not green.
 BRAND = [
-    ("--green-surface", "Small tints only: a favoured card, a badge, a hover fill. Never a section ground"),
+    ("--green-surface", "Small tints only: a badge, a hover fill, a pictogram disc. Never a section or card ground"),
     ("--green-light", "Quiet fill behind a green statement"),
     ("--green-vivid", "Facet light and decoration. Never text"),
     ("--green-brand", "Text on light: links and the one green phrase. The only green that clears AA on cream"),
@@ -184,7 +184,7 @@ ACCENT = ("--accent", "The ember at the mark's head, and one call to action")
 NEUTRALS = [
     ("Ground", "--bg", "What the page is made of"),
     ("Recessed", "--bg-alt", "A well cut into the ground"),
-    ("Raised", "--surface", "A sheet lifted off it"),
+    ("Raised", "--surface", "The instructor career page and controls. Never a content card"),
     ("Hairline", "--border", "The only line the page draws"),
     ("Ink", "--text", "Body and every heading"),
     ("Ink, quieter", "--text-2", "The supporting sentence"),
@@ -384,8 +384,6 @@ card_css = """    .row { display: grid; grid-template-columns: repeat(3, 300px);
     .seat { display: block; }
     .tt-card { position: relative; display: flex; flex-direction: column;
                height: 100%; padding: 18px 24px; }
-    .tt-card::before { content: ""; position: absolute; z-index: -1; inset: 0;
-                       background: var(--surface); opacity: 0; }
     .tt-type { margin: 0; padding-top: 12px; border-top: 1.5px solid var(--text);
                font-family: var(--font-mono); font-size: 9.5px; line-height: normal;
                letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-3); }
@@ -402,8 +400,7 @@ card_css = """    .row { display: grid; grid-template-columns: repeat(3, 300px);
                border-bottom: 1px solid var(--border); font-family: var(--font-body);
                font-size: 1rem; line-height: 1.5; color: var(--text-2); }
     .tt-company { color: var(--text); }
-    .lifted > .tt-card { transform: translateY(calc(-1 * var(--lift-height))); }
-    .lifted > .tt-card::before { opacity: 1; box-shadow: var(--card-shadow-hover); }
+    .lifted .tt-name { color: var(--green-brand); }
     .state { display: grid; grid-template-columns: repeat(2, 300px); gap: 88px; }
     .state-label { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.16em;
                    text-transform: uppercase; color: var(--text-3); margin: 0 0 14px; }
@@ -427,8 +424,6 @@ PARTS = [
      "An unmoving wrapper that owns the hover and the tilt hook, because a transformed card chases its own hover box out from under the pointer."),
     ("Column", ".tt-card",
      "A flex column at 18px 24px padding that fills the track it is given; the homepage team row pads it wider."),
-    ("Sheet", ".tt-card::before",
-     "The white surface and its hover shadow live on ::before, because a background would paint under both rules and hide them."),
     ("Standing head", ".tt-type",
      "Mono 9.5px uppercase in --text-3, warming on hover, at line-height normal. It carries the 1.5px ink rule on its own top edge. Names the role, never a number."),
     ("Byline", ".tt-name",
@@ -470,14 +465,14 @@ card_body = """  <div class="board">
 %s%s%s    </div>
 
     <hr class="rule">
-    <h2 class="sec">Rest and lift</h2>
-    <p class="sec-note">Only hover prints a sheet: the column rises 5px over a white surface and a soft shadow. On a fine pointer it also tilts up to 9&deg; and 11&deg;, which this page does not run. The homepage team row differs: its sheet shows at rest, and on a fine pointer from 1024px the card neither lifts nor tilts, because the instructor&rsquo;s CV opens over it.</p>
+    <h2 class="sec">Rest and hover</h2>
+    <p class="sec-note">Hover and focus turn the name green. Nothing lifts, no sheet prints and no shadow falls: the card stays ruled matter on the page. On the homepage, from 1025px on a hovering pointer, the instructor&rsquo;s career opens over the page as a facing page.</p>
     <div class="state">
       <div><p class="state-label">Rest</p>
         <div class="row" style="grid-template-columns: 300px">
 %s        </div>
       </div>
-      <div><p class="state-label">Hover &middot; lifted</p>
+      <div><p class="state-label">Hover</p>
         <div class="row" style="grid-template-columns: 300px">
 %s        </div>
       </div>
@@ -485,16 +480,16 @@ card_body = """  <div class="board">
 
     <hr class="rule">
     <h2 class="sec">Part by part, in source order</h2>
-    <p class="sec-note">Ten parts in source order. Each answers something that broke; drop one and the break returns.</p>
+    <p class="sec-note">Nine parts in source order. Each answers something that broke; drop one and the break returns.</p>
 %s
     <hr class="rule">
     <h2 class="sec">What a card never does</h2>
     <div class="anat">
-      <div><h3>Rest elevated</h3><p>Two rules at rest. The sheet and its shadow exist only under a pointer or focus.</p></div>
+      <div><h3>Lift off the page</h3><p>Two rules, at rest and under the pointer. No white sheet and no shadow, ever.</p></div>
       <div><h3>Rank a person</h3><p>No tier, score or power bar on a face. The number behind a rank cannot be verified.</p></div>
       <div><h3>Spend the accent</h3><p>Its only warm pixel is the ember inside the mark, so a row of three leaves the viewport&rsquo;s accent unspent.</p></div>
       <div><h3>Redraw a face</h3><p>A photograph is not raw material. Crop it, grade it or replace it; never triangulate a person.</p></div>
-      <div><h3>Need the script</h3><p>The lift is CSS, the tilt JavaScript. Without the module, on touch or under reduced motion, it still rises.</p></div>
+      <div><h3>Need the script</h3><p>Hover is CSS alone, so the name turns green before any script loads and under reduced motion.</p></div>
       <div><h3>Grade one face</h3><p>Every portrait takes the same <span class="mono">--photo-grade</span>. If a face needs its own number, the grade is wrong, and CI fails it.</p></div>
     </div>
   </div>""" % (
@@ -1033,17 +1028,15 @@ BTN_VARIANTS = [
     ("btn-outline", "View curriculum"),
     ("btn-ghost", "Learn more"),
 ]
-_panel = re.search(r"^\.panel-white \{[^}]*?border-radius:\s*([^;]+);", CSS, re.S | re.M)
-if not _panel:
-    raise SystemExit("missing .panel-white radius")
-PANEL_RADIUS = _panel.group(1).strip()
+# The ruled block's opening rule, read off the stylesheet so the canon cannot drift from it.
+PANEL_RULE = css_rule(".panel::before", "border-top")
 
 # The whole shadow vocabulary. The build refuses if the stylesheet carries a
 # box-shadow that is not on this list, or if a listed value has left it.
 SHADOWS = [
-    ("Hover lift", "0 8px 24px rgba(28, 28, 26, 0.06)", "Interactive cards on hover, with a 3px rise."),
+    ("Hover lift", "0 8px 24px rgba(28, 28, 26, 0.06)", "A Scopeful stat on hover, with a 3px rise."),
     ("Tooltip", "0 8px 24px rgba(28, 28, 26, 0.1)", "A floating layer."),
-    ("Lifted sheet", T["--card-shadow-hover"], "Behind a lifted card, and under the instructor career page."),
+    ("Lifted sheet", T["--card-shadow-hover"], "Under the instructor career page, the one white sheet."),
 ]
 _shadow_ok = {v for _, v, _ in SHADOWS} | {"none", "none !important", "var(--card-shadow-hover)"}
 for _v in re.findall(r"box-shadow:\s*([^;]+);", CSS):
@@ -1101,19 +1094,16 @@ comp_css = """    .demo { display: flex; align-items: flex-start; gap: 40px; fle
     .badge-dot { width: 6px; height: 6px; border-radius: 50%;
                  background: var(--green-vivid); flex-shrink: 0; }
     .badge-urgency .badge-dot { background: var(--accent); }
-    .panels { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
-    .pbox { padding: 26px; }
-    .pbox--onCream { background: var(--bg); }
-    .pbox--onWhite { background: var(--surface); }
-    .panel-white { background: var(--surface); border: 1px solid var(--border);
-                   border-radius: var(--rounded-xl); padding: var(--space-xl); }
-    .panel-cream { background: var(--bg); border: 1px solid var(--border);
-                   border-radius: var(--rounded-xl); padding: var(--space-xl); }
-    .panel-header { font-family: var(--font-mono); font-size: 0.75rem;
-                    text-transform: uppercase; letter-spacing: 0.12em;
-                    color: var(--green-dark); font-weight: 600; margin: 0 0 10px; }
-    .panel-white p, .panel-cream p { font-size: 1rem; line-height: 1.55;
-                                     color: var(--text-2); margin: 0; }
+    .ruled { display: grid; grid-template-columns: 180px 1fr 1fr; column-gap: 28px; }
+    .ruled-label { grid-column: 1; grid-row: 2 / span 9; margin: 0; font-family: var(--font-mono);
+                   font-size: 0.75rem; line-height: 1.5; letter-spacing: 0.16em;
+                   text-transform: uppercase; color: var(--text-2); }
+    .ruled-open { grid-column: 2 / -1; border-top: var(--rule); margin-bottom: 1.1rem; }
+    .ruled-row { grid-column: 2 / -1; display: grid; grid-template-columns: subgrid;
+                 padding: 0 0 1rem; margin-bottom: 1rem; border-bottom: 1px solid var(--border); }
+    .ruled-row b { font-family: var(--font-display); font-weight: 600; font-size: 1.2rem;
+                   line-height: 1.25; color: var(--text); }
+    .ruled-row span { font-size: 1rem; line-height: 1.55; color: var(--text-2); }
     .faq { max-width: 460px; }
     .faq-item { border-bottom: 1px solid var(--border); }
     .faq-item:first-child { border-top: var(--rule); }
@@ -1199,24 +1189,15 @@ comp_body = """  <div class="board">
     </div>
 
     <hr class="rule">
-    <h2 class="sec">Panels, never same on same</h2>
-    <p class="sec-note">White on cream, cream on white. A full 1px border and a %s radius; the green surface marks a favoured option only.</p>
-    <div class="panels">
-      <div class="pbox pbox--onCream">
-        <div class="panel-white">
-          <p class="panel-header">What you leave with</p>
-          <p>A working agent setup in your own repo.</p>
-        </div>
-        <p class="demo-cap">.panel-white on cream &middot; the default</p>
-      </div>
-      <div class="pbox pbox--onWhite">
-        <div class="panel-cream" data-demo="panel-cream">
-          <p class="panel-header">What you leave with</p>
-          <p>A working agent setup in your own repo.</p>
-        </div>
-        <p class="demo-cap">.panel-cream on white &middot; the inverse</p>
-      </div>
+    <h2 class="sec">Ruled, never boxed</h2>
+    <p class="sec-note">No content sits in a white card. A block is ruled matter on the page ground: an ink rule, <span class="mono" style="font-size:0.92em">%s</span>, opens it, a hairline closes each row, a row&rsquo;s heading stands left of its text, and a label hangs in the margin column. No fill, no radius, no shadow, on any page. The one white sheet is the instructor career page, which opens over the homepage as a facing page.</p>
+    <div class="ruled">
+      <span class="ruled-open"></span>
+      <p class="ruled-label">Capstone projects</p>
+      <div class="ruled-row"><b>Agent-written code nobody has checked</b><span>A review gate and a verify gate.</span></div>
+      <div class="ruled-row"><b>Slow, and nobody knows why</b><span>Profiling found the library at fault.</span></div>
     </div>
+    <p class="demo-cap">.panel, the capstone rows, the pricing columns, the syllabus</p>
 
     <hr class="rule">
     <h2 class="sec">Badges, rows, code and nav</h2>
@@ -1264,13 +1245,13 @@ comp_body = """  <div class="board">
 %s
     <hr class="rule">
     <div class="grid3">
-      <div><h3>The box is optional</h3><p>Most things are a rule and some space. Use a panel only when content must lift off the page.</p></div>
+      <div><h3>No box</h3><p>Everything is a rule and some space. Content never lifts off the page into a card.</p></div>
       <div><h3>Judge a flourish at its count</h3><p>Craft on one specimen is noise across a row. Judge a flourish at the number it ships.</p></div>
       <div><h3>A photograph carries its claim</h3><p>A photograph that is not a face comes with the headline it proves. It skips <span class="mono">--photo-grade</span>, which is for faces, and a licensed one shows its credit under the frame.</p></div>
     </div>
   </div>""" % (
     "".join(btn_row(c, spec, use) for c, spec, use in BTN_SIZES),
-    PANEL_RADIUS, T["--rounded-badge"],
+    PANEL_RULE, T["--rounded-badge"],
     "".join("    <div class=\"sh\"><b>%s</b><code>%s</code><span>%s</span></div>\n"
             % (a, b, c) for a, b, c in SHADOWS),
 )
@@ -1285,14 +1266,14 @@ SPACE_USE = {
     "--space-sm": "Wordmark to mark; label to value",
     "--space-md": "Paragraph to paragraph",
     "--space-lg": "A row's padding",
-    "--space-xl": "A panel's padding; the card grid's gutter",
+    "--space-xl": "A margin label's gap to its text; a column gap",
     "--space-2xl": "Heading to the block under it",
     "--space-3xl": "A block to the next block",
     "--space-4xl": "A section to the next section",
 }
 RADII = [("--rounded-xs", "Badge, tight corner"), ("--rounded-sm", "Code, small button"),
          ("--rounded-md", "Button"), ("--rounded-lg", "Large button"),
-         ("--rounded-xl", "Panel"), ("--rounded-2xl", "Content card, the cap"),
+         ("--rounded-xl", "Unused; published"), ("--rounded-2xl", "The career page, the cap"),
          ("--rounded-badge", "The badge"), ("--rounded-pill", "Pill")]
 BREAKS = [
     ("640px", "At and under: a frontispiece's picture crops to 3 / 2 and its facts stand under it"),
