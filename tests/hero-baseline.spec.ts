@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 // The homepage hero's code line under the butterfly sits on the same baseline
-// as the qualifier line under the CTAs. Copy edits in the left column have
+// as the proof line under the CTAs. Copy edits in the left column have
 // moved it before without anyone noticing; this measures it.
 
 test.describe('hero baseline lock @hero-baseline', () => {
@@ -26,10 +26,10 @@ test.describe('hero baseline lock @hero-baseline', () => {
           return y;
         };
         return baseline(document.querySelector('#metaCode .meta-code-line:last-child .t')!)
-          - baseline(document.querySelector('.hero-qualifier')!);
+          - baseline(document.querySelector('.hero .tp-proof')!);
       });
 
-      expect(Math.abs(delta), `code line baseline is ${delta.toFixed(1)}px off the qualifier baseline; retune .hero-visual .hero-code margin-bottom in index.html`).toBeLessThanOrEqual(1);
+      expect(Math.abs(delta), `code line baseline is ${delta.toFixed(1)}px off the proof line baseline; retune .hero-visual .hero-code margin-bottom in index.html`).toBeLessThanOrEqual(1);
     });
   }
 });

@@ -124,7 +124,7 @@ USAGE = {
     "ease-settle": "Arriving: every hover, lift, reveal and entrance. Fast off the mark, long settle.",
     "ease-calm": "Idling: perpetual loops (the breath, the bob, the antennae). Symmetrical, so a loop has no beginning.",
     "max-width": "The reading track. Interior pages never grow past it.",
-    "max-width-wide": "The wide track: the header, the footer and the homepage. Edge to edge up to a 1920px viewport, centred beyond.",
+    "max-width-wide": "The wide track: the header and the footer of every page but the homepage, which sets its own book grid. Edge to edge up to a 1920px viewport, centred beyond.",
     "header-height": "The fixed header. Anchors pad by this plus space-3xl.",
 }
 
@@ -199,7 +199,7 @@ TYPE = {
     "groups": [
         {"name": "Display", "family": "display", "note": "Bitter carries every heading, always ink.", "styles": [
             style("display-hero", HERO_H1, rule(".hero h1", "line-height"), HEADING_W,
-                  "We make engineers agentic", "The hero headline only.", rule(".hero h1", "letter-spacing")),
+                  "We Make Engineers Agentic", "The hero headline only.", rule(".hero h1", "letter-spacing")),
             style("display-h1", rule("h1", "font-size"), HEADING_LH, HEADING_W,
                   "Agentic Engineering & Claude Code", "An interior page's h1. Never the hero ramp.", HEADING_LS),
             style("heading-h2", VALUE["fs-h2"], HEADING_LH, HEADING_W,
@@ -291,8 +291,9 @@ def blob(path):
 
 
 # The logo files are exported from the header lockup and the tagline; they go stale when either changes.
-LOCKUP = re.search(r'<a href="/" class="logo-lockup".*?</a>', INDEX, re.S).group(0)
 TAGLINE = (HERE / "tagline.html").read_text().strip()
+# The homepage header carries the tagline itself; strip it so the lockup holds it once.
+LOCKUP = re.search(r'<a href="/" class="logo-lockup".*?</a>', INDEX, re.S).group(0).replace(TAGLINE, "")
 LOCKUP_FULL = LOCKUP.replace("</a>", TAGLINE + "</a>")
 LOGO_RULES = "".join(re.findall(r"^\.logo-(?:lockup|wordmark|tagline|butterfly\s)[^{]*\{[^}]*\}", CSS, re.M))
 LOGO_INPUTS = hashlib.sha256((LOCKUP_FULL + LOGO_RULES).encode() + (ROOT / "fonts" / "bitter.woff2").read_bytes()

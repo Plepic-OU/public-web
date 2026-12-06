@@ -187,8 +187,8 @@
 
   <style>
     /* ══ The Book ══════════════════════════════════════════════════════
-       The homepage set as a printed book: a title page with the mark as
-       the printer's device and the tagline as its motto, a contents page,
+       The homepage set as a printed book: a title page with the
+       metamorphosis as the printer's device, a contents page,
        numbered chapters on a 12-column type area with a 3-column margin,
        a running head, plates, marginalia, a footnote and a colophon.
        Homepage-scoped; tokens stay in css/styles.css. */
@@ -199,13 +199,6 @@
        rem; media queries still read the initial 16px. */
     @media (min-width: 1101px) {
       html { font-size: clamp(16px, min(1.3889vw, 2.2857vh), 32px); }
-    }
-
-    :root {
-      --pm: clamp(1.25rem, 4.444vw, 4rem);        /* page margin */
-      --gutter: clamp(1rem, 2.222vw, 2rem);       /* column gap */
-      --chapter-h: clamp(2.25rem, 1.2rem + 3.2vw, 4rem);
-      --rule: 1.5px solid var(--text);
     }
 
     .book-grid {
@@ -302,8 +295,10 @@
       border-top: var(--rule);
       transform: translateY(-0.3em);
     }
+    /* Bold, not only green: a link in running text needs a non-colour cue. */
     .fn-ref {
       margin-left: 0.15em;
+      font-weight: 700;
       color: var(--green-brand);
       text-decoration: none;
     }
@@ -319,10 +314,11 @@
       letter-spacing: -0.03em;
     }
     .tp-title > .tp-l3 { display: block; }
+    /* The body stops short of the device's stage, whose canvas is opaque. */
     .tp-body {
       grid-row: 4;
-      grid-column: 1 / 8;
-      padding-top: 1.75rem;
+      grid-column: 1 / -1;
+      padding: 1.75rem calc(27.5rem + 2 * var(--gutter)) 0 0;
     }
     .tp-desc {
       max-width: 44rem;
@@ -342,6 +338,13 @@
       line-height: 1.4;
       color: var(--text-2);
     }
+    /* Beside the device the first line takes about three fifths of the
+       window; the rem term binds when the root follows the window's height. */
+    @media (min-width: 901px) {
+      .hero .tp-title { font-size: min(6.944vw, 5rem); }
+      .tp-body { padding-top: 2.5rem; }
+      .tp-desc { max-width: 34rem; font-size: 1.25rem; }
+    }
 
     .footer .logo-tagline i {
       font-style: normal;
@@ -354,9 +357,11 @@
        scales its framing by the same root (markPx is CSS px at 16px). The
        canvas is opaque cream, so the stage box must clear all text. */
     .tp .hero-visual {
-      grid-row: 3 / 5;
+      grid-row: 4;
       grid-column: 1 / -1;
       justify-self: end;
+      /* Rises beside "Agentic" (0.92 is the title's line height), never into the first line. */
+      margin-top: calc(-0.92 * min(6.944vw, 5rem));
     }
     .hero-visual .meta-stage {
       position: relative;
@@ -377,14 +382,12 @@
          full frame before onLive, so it's solid underneath. */
       transition: opacity var(--dur-fast) var(--ease-calm);
     }
-    /* Match the canvas framing exactly so the pre-canvas / reduced-motion
-       poster sits in the same place as the WebGL mark: right-aligned +
-       bottom-anchored, width = markPx (18.5rem), markBottomPx above the box
-       bottom. The SVG viewBox (0 0 300 280) has empty space around the
-       visible mark: ~5% each side horizontally, and ~14% below (the lowest
-       wing is at design y=240, not 280). translateX lands the right wing on
-       the margin; translateY drops the visible mark onto the canvas bottom,
-       so the poster→canvas swap has no shift. */
+    /* Match the canvas framing so the pre-canvas / reduced-motion poster
+       sits where the WebGL mark rests: right-aligned, bottom-anchored, width
+       = markPx, markBottomPx above the box bottom. The viewBox (0 0 300 280)
+       is wider than the wings (x 15..285) and taller than the lowest wing
+       (y 240): translateX lands the right wing on the margin, translateY
+       drops the visible mark onto the canvas bottom. */
     .hero-visual .meta-stage .meta-poster .butterfly-svg {
       height: auto;
       width: 18.5rem;
@@ -430,7 +433,7 @@
       min-width: 38ch;
       min-height: 0;
       margin-top: -0.6em;
-      margin-bottom: 0.23125rem;
+      margin-bottom: 0.36rem;
       text-align: left;
       /* Optical centre: the code string is left-heavy ("while(task) {
          explore" outweighs "verify }"), so its ink centroid sits left of its
@@ -480,7 +483,7 @@
       35% { filter: brightness(1.14); }
     }
     /* The writing cursor is the pen: absolute on the survivor line, its x
-       driven by translateX from JS in em, gliding ahead of the typed text.
+       set by translateX from JS and gliding to each new insertion point.
        Without JS it anchors to the end of the line. */
     .hero-code .meta-code-line.has-cursor { position: relative; }
     .hero-code .meta-code-line.has-cursor .hero-cursor {
@@ -535,7 +538,7 @@
     }
     .tp-trust .client-logos {
       display: contents;
-      font-size: clamp(0.8rem, 1.32vw, 1.1875rem);
+      font-size: clamp(0.8rem, 1.32vw, 0.95rem);
     }
     .tp-trust .client-logos-row {
       grid-column: 4 / -1;
@@ -933,6 +936,9 @@
       line-height: 0.95;
       letter-spacing: -0.028em;
     }
+    @media (min-width: 901px) {
+      .closing-section h2 { font-size: min(6.944vw, 5rem); }
+    }
     .closing-section .closing-content {
       grid-column: 4 / 11;
       max-width: 40rem;
@@ -1011,10 +1017,10 @@
        pushes the CTA below a phone fold, and the header logo keeps the mark. */
     @media (max-width: 900px) {
       .hero-visual:has(.meta-stage) { display: none; }
+      .tp-body { grid-column: 1 / 8; padding-right: 0; }
     }
 
     @media (max-width: 1023px) and (min-width: 768px) {
-      .tp-body { grid-column: 1 / 8; }
       .tp-trust-label { grid-column: 1 / -1; grid-row: 1; }
       .tp-trust .client-logos-row { grid-column: 1 / -1; }
       .tp-trust .client-logos-row:first-child { grid-row: 2; }
@@ -1024,16 +1030,15 @@
     @media (min-width: 900px) and (max-width: 1023px) {
       .team-section .team-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     }
-    /* Four narrow plates: names that wrap keep the photographs on one line. */
+    /* Four plates: names that wrap keep the photographs on one line. */
+    @media (min-width: 900px) {
+      .team-section .tt-name { align-items: flex-end; min-height: 2.3em; }
+      .team-section .tt-name .tt-setglyph { margin-bottom: 0.3em; }
+    }
     @media (min-width: 900px) and (max-width: 1439px) {
       .team-section .tt-card { padding: 1.1rem 1rem 0.6rem; }
       .team-section .tt-type { letter-spacing: 0.1em; }
-      .team-section .tt-name {
-        align-items: flex-end;
-        min-height: 2.3em;
-        font-size: 1.4rem;
-      }
-      .team-section .tt-name .tt-setglyph { margin-bottom: 0.3em; }
+      .team-section .tt-name { font-size: 1.4rem; }
     }
 
     @media (max-width: 767px) {

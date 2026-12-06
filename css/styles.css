@@ -196,6 +196,12 @@
   --cv-logo-ratio: 1;
   --header-height: 4rem;
 
+  /* The homepage book grid: page margin, column gap, chapter heading size, the ink rule. */
+  --pm: clamp(1.25rem, 4.444vw, 4rem);
+  --gutter: clamp(1rem, 2.222vw, 2rem);
+  --chapter-h: clamp(2.25rem, 1.2rem + 3.2vw, 4rem);
+  --rule: 1.5px solid var(--text);
+
   /* Motion — durations + the signature easing. See design-system.html Section 11. */
   --dur-fast: 150ms;          /* state response: color, opacity */
   --dur-base: 300ms;          /* default transition + hover lift */
