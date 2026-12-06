@@ -172,314 +172,826 @@
        the Bitter/Hanken glyph swap never repaints mid-rise. -->
   <script>(function(g){document.fonts.ready.then(g);setTimeout(g,1500)})(function(){document.documentElement.classList.add('fonts-in')});</script>
 
-  <!-- Pinned Three.js r0.185.1, vendored locally (vendor/three.module.min.js)
-       so it loads under the site's strict same-origin CSP with no CDN and no
-       third-party runtime dependency. ~87 KB gzip; no addons, no build step;
-       the scene module is procedural (zero textures, models, images). Gated
-       in JS so reduced-motion / save-data / weak devices never download it. -->
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "/vendor/three.module.min.js"
-      }
-    }
-  </script>
-
   <style>
-    /* Metamorphosis hero: the 3D crystalline arc replaces the static
-       watermark in .hero-visual. Poster-first so the mark is correct with
-       zero JS; the module cross-fades canvas in only after its first frame.
-       Homepage-scoped; the design system lives in css/styles.css. */
-    .hero-visual .meta-stage {
-      position: relative;
+    /* The Ledger: homepage only. One 12-column track, sections opened by an
+       ink rule and a mono index, rows instead of boxes. Above 1440px the root
+       font-size follows the viewport (16px at 1440, capped at 2560), so every
+       rem and cqi value below enlarges the 1440 composition instead of adding
+       white space. Below 1440 the root stays 100%. */
+    html { font-size: clamp(100%, 1.1111vw, 28.444px); }
+
+    :root {
+      --max-width-wide: 86rem;
+      --gut: 2rem;
+      --gap: 2rem;
+      --rule: 1.5px solid var(--text);
+      --hair: 1px solid var(--border);
+      --fs-display-2: clamp(2.25rem, 4.72vw, 4.25rem);
+    }
+
+    @media (max-width: 600px) {
+      :root { --gut: 1.25rem; --gap: 1rem; }
+    }
+
+    .lg-wrap {
       width: 100%;
-      max-width: 460px;
-      aspect-ratio: 32 / 23;
+      max-width: 90rem;
       margin-inline: auto;
+      padding-inline: var(--gut);
     }
-    /* Desktop: the butterfly + code loop form ONE tight lockup. The stage
-       box is wide (crawl room) but short, with the resting butterfly pinned
-       to its bottom edge (markBottomPx in the module); the code loop sits
-       directly beneath with only a small gap, so the two read as a single
-       centred component. Height is explicit (no aspect-ratio) to keep the
-       box tight around the mark. */
-    @media (min-width: 901px) {
-      .hero-visual .meta-stage {
-        aspect-ratio: auto;
-        width: 440px; max-width: 440px; height: 300px;
-        margin-inline: 0;
-      }
+
+    .lg-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--gap);
     }
-    .meta-stage .meta-poster {
+
+    .lg-mono {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 500;
+      line-height: normal;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-3);
+    }
+
+    /* ── Header: the lockup carries the tagline; the centre shows where the
+       reader is in the ledger once the hero has scrolled away. ── */
+    .header { padding: 0.75rem 0; }
+    .header-inner { padding-inline: var(--gut); gap: var(--space-xl); }
+    .header .logo-lockup { zoom: 1.2; }
+    .header .logo-tagline { font-size: 0.6rem; }
+    .logo-lockup:not(.logo-lockup--mark-first) .logo-butterfly { width: 1.875rem; height: 1.75rem; }
+
+    .lg-where {
       position: absolute;
-      inset: 0;
-      display: flex;
+      left: 50%;
+      translate: -50% 0;
+      display: none;
       align-items: center;
-      justify-content: center;
-      opacity: 1;
-      /* Short fade (150ms) onto an already-solid canvas, not a 300ms
-         cross-dissolve. Two layers fading over the same duration superimpose
-         at the midpoint (a faint double-exposure). The canvas renders one
-         full frame before onLive, so it's solid underneath. */
-      transition: opacity var(--dur-fast) var(--ease-calm);
-    }
-    /* Poster mark = 280/VIEW_H of stage height (VIEW_H 340 in the module),
-       so poster and WebGL rest pose align pixel-for-pixel at the swap. */
-    .meta-stage .meta-poster .butterfly-svg { height: 82.35%; width: auto; }
-    /* Desktop: match the canvas framing exactly so the pre-canvas /
-       reduced-motion poster sits in the same place as the WebGL mark:
-       right-aligned + bottom-anchored, fixed width ≈ markPx (296px), a few
-       px above the box bottom (markBottomPx). Keeps the tight lockup and a
-       seamless poster→canvas swap. */
-    @media (min-width: 901px) {
-      .hero-visual .meta-stage .meta-poster {
-        align-items: flex-end;
-        justify-content: flex-end;
-        padding: 0 0 8px;
-      }
-      .hero-visual .meta-stage .meta-poster .butterfly-svg {
-        height: auto; width: 296px;
-        /* The SVG viewBox (0 0 300 280) has empty space around the visible
-           mark: ~5% each side horizontally, and ~14% below (the lowest wing
-           is at design y=240, not 280). Without correction the poster's
-           VISIBLE butterfly sits ~40px higher than the WebGL rest pose
-           (which is anchored by its visible wing tips), causing a jump when
-           the canvas fades in. translateX(15px) lands the right wing on the
-           margin; translateY(40px) drops the visible mark to match the
-           canvas bottom, so the poster→canvas swap has no vertical shift. */
-        transform: translate(15px, 40px);
-      }
-    }
-    .meta-stage canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
+      gap: 0.9rem;
+      margin: 0;
       opacity: 0;
-      /* No transition: the canvas snaps to opaque under the poster, then the
-         poster fades off it (above). Avoids the mid-crossfade double-exposure. */
-      transition: none;
-      pointer-events: none;
-    }
-    .meta-stage.is-live .meta-poster { opacity: 0; }
-    .meta-stage.is-live canvas { opacity: 1; }
-    @media (prefers-reduced-motion: reduce) {
-      .meta-stage .meta-poster { opacity: 1 !important; transition: none; }
-      .meta-stage canvas { opacity: 0 !important; transition: none; }
+      transition: opacity var(--dur-base) var(--ease-settle);
+      white-space: nowrap;
     }
 
-    /* Wider visual column than the default 0.6fr so the mark reads large. */
-    @media (min-width: 901px) {
-      .hero .hero-grid:has(.meta-stage) { grid-template-columns: 1.15fr 0.85fr; }
-      /* Right-align the whole lockup (butterfly + code) to the column's
-         right edge = the page content margin (the "Talk to Kaido" /
-         "...Rethinkers" line). align-items (the flex CROSS axis, here
-         horizontal) pins the stage+code right; gap:0 keeps them tight. */
-      .hero-visual:has(.meta-stage) { align-items: flex-end; gap: 0; }
-      /* Vertical alignment: keep the base align-self:end (grid align-items:end
-         bottom-aligns both columns) so the code block's bottom BASELINE sits
-         on the left qualifier line's baseline — a
-         deliberate, pixel-tuned lock (commit c539c6a). Do NOT centre the
-         column: that lifts the lockup off the qualifier baseline. */
+    .lg-where .lg-no { color: var(--green-brand); letter-spacing: 0.04em; }
+    .lg-where.is-on { opacity: 1; }
+
+    /* The running total: a rule under the header that draws as the page is
+       read. Scroll-linked, so it moves only when the reader does. */
+    @supports (animation-timeline: scroll()) {
+      .header::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -1px;
+        height: 2px;
+        background: var(--green-brand);
+        transform-origin: 0 50%;
+        transform: scaleX(0);
+        animation: lg-read linear both;
+        animation-timeline: scroll(root block);
+      }
+
+      @keyframes lg-read { to { transform: scaleX(1); } }
     }
 
-    /* NOTE: the hero keeps its base min-height:100vh (fills the fold, content
-       vertically centred). An earlier fixed height:900px cap was reverted: on
-       tall viewports it cut the hero short and let the next (darker cream)
-       section intrude into the opening fold, and it shifted the carefully
-       tuned vertical position of the butterfly+code lockup. */
+    @media (min-width: 1280px) {
+      .lg-where { display: inline-flex; }
+    }
 
-    /* The Refactor: the agent-loop snippet evolves with the creature.
-       Reuses .hero-code grammar; overrides its one-shot entrance so the
-       phase-driven choreography owns visibility.
+    /* ── Hero ── */
+    .hero.lg-hero {
+      min-height: 0;
+      display: block;
+      padding: calc(var(--header-height) + 1.25rem) 0 0;
+      overflow: visible;
+    }
 
-       Two invariants held together:
-       (a) ZERO layout shift: the block reserves a constant 3-line height
-           in every phase, so nothing above it (the butterfly) ever moves.
-       (b) BASELINE LOCK: at rest the visible line is the last of the three
-           slots, bottom-anchored (justify-content:flex-end), so its text
-           baseline sits on the left column's qualifier baseline (both
-           columns bottom-align via the grid's align-items:end). The
-           crawl's three lines fill upward from that same bottom line.
-       The margin-bottom nudge is tuned by in-browser measurement so the
-       two baselines match to the sub-pixel. */
-    .hero-visual .hero-code {
-      opacity: 1;
-      animation: none;
+    .lg-hero-grid {
+      container-type: inline-size;
+      align-items: end;
+    }
+
+    .lg-kicker {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md) var(--space-xl);
+      flex-wrap: wrap;
+      margin: 0 0 1.25rem;
+      padding-top: 1rem;
+      border-top: var(--rule);
+    }
+
+    .lg-code {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--text-3);
+      white-space: nowrap;
+    }
+
+    .lg-code .v {
+      color: var(--green-dark);
+      text-decoration: underline 1.5px transparent;
+      text-underline-offset: 0.3em;
+      animation: lg-verb 7.5s var(--ease-calm) infinite;
+    }
+
+    .lg-code .v:nth-child(2) { animation-delay: 2.5s; }
+    .lg-code .v:nth-child(3) { animation-delay: 5s; }
+
+    @keyframes lg-verb {
+      0%, 30% { color: var(--text); text-decoration-color: var(--green-brand); }
+      36%, 100% { color: var(--green-dark); text-decoration-color: transparent; }
+    }
+
+    .lg-code .hero-cursor { background: var(--green-dark); vertical-align: -0.15em; }
+
+    /* "We make engineers" sets 8.75 font-px per px, so 10.5cqi runs line one
+       across 92% of the track at every width from 768 up. */
+    .hero .lg-h1 {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      margin: 0;
+      font-size: 10.5cqi;
+      font-weight: 700;
+      line-height: 0.86;
+      letter-spacing: -0.03em;
+    }
+
+    .lg-h1 .highlight { display: inline-block; }
+
+    /* The locked mark, scaled uniformly; the viewBox is cropped to its ink so
+       the box is the butterfly. It takes the last quarter of the track and
+       sits on the baseline of the hero's action row. */
+    .lg-mark {
+      grid-column: 10 / -1;
+      grid-row: 2 / span 2;
+      align-self: end;
+      justify-self: end;
+      width: 100%;
+      margin: 0;
+    }
+
+    .lg-mark svg { display: block; width: 100%; height: auto; }
+
+    .lg-hero-desc {
+      grid-column: 1 / span 6;
+      grid-row: 3;
+      align-self: end;
+      max-width: 44ch;
+      margin: 2rem 0 0;
+      font-size: 1.35rem;
+      line-height: 1.55;
+      color: var(--text-2);
+    }
+
+    .lg-hero-cta {
+      grid-column: 7 / span 3;
+      grid-row: 3;
+      align-self: end;
       display: flex;
       flex-direction: column;
-      justify-content: flex-end;
-      min-height: 5.3em;   /* holds all 3 crawl lines at once: constant
-                              height in every phase, zero butterfly shift */
-      margin-bottom: 3px;  /* baseline lock, measured against qualifier */
+      align-items: flex-start;
+      gap: 0.4rem;
     }
-    /* Desktop: snug the code loop directly under the butterfly (one lockup)
-       and right-align every line so the cursor pins to the page margin.
-       Negative top margin pulls the block up into the stage box's cream
-       lower region, closing the gap left by anchoring the mark to the box
-       bottom. min-height still reserves the 3 crawl lines (no shift). */
-    @media (min-width: 901px) {
-      .hero-visual .hero-code {
-        width: fit-content;
-        text-align: right;
-        min-height: 0;
-        margin-top: -0.6em;
-        margin-bottom: 3.7px;  /* code baseline on the qualifier baseline:
-                                  -0.3px Chromium, +0.3px WebKit, measured.
-                                  tests/hero-baseline.spec.ts guards it. */
-        /* Optical centre: the code string is left-heavy ("while(task) {
-           explore" outweighs "verify }"), so its ink centroid sits ~8px
-           left of its geometric centre. Nudge right by that much so the
-           text mass, not the box, centres under the butterfly body axis. */
-        transform: translateX(8px);
-      }
-      /* Phase-scoped anchoring — LEFT-anchored in EVERY phase so the line is one
-         continuous left-to-right build with no mid-arc jump. The block reserves
-         the full production-line width (38ch of fixed-size mono, ≈263px) and
-         text starts at a fixed left edge (x≈1020, where the final "while(task)"
-         begins). Crawl draws COLLAPSED rightward under the rightward-crawling
-         caterpillar; unfurl then types "while(task) " letter-by-letter IN FRONT,
-         which PUSHES "{ explore → act → verify }" rightward to make room (a
-         continuous shift, not a teleport). Earlier this switched to text-align:
-         right at unfurl, which snapped the whole fragment to the page margin the
-         instant unfurl began — the "explore jumped right" defect. Keeping every
-         phase left-anchored at the same x removes that discontinuity; at rest
-         the full line fills the reserved width, so left-anchored looks identical
-         to the old right-anchored rest. fit-content + min-width keeps the box
-         from collapsing/re-anchoring as the text length changes. */
-      .hero-visual .hero-code[data-phase="crawl"],
-      .hero-visual .hero-code[data-phase="gather"],
-      .hero-visual .hero-code[data-phase="chrysalis"],
-      .hero-visual .hero-code[data-phase="unfurl"],
-      .hero-visual .hero-code[data-phase="rest"] {
-        width: fit-content;
-        min-width: 38ch;
-        text-align: left;
-        transform: translateX(8px);
-      }
+
+    .lg-hero-cta .btn-ghost { padding-inline: 0; }
+
+    /* The figures: numbers already on the page, set as a ledger line and
+       closed with the accountant's double rule. */
+    .lg-figures {
+      grid-column: 1 / -1;
+      grid-row: 4;
+      display: grid;
+      grid-template-columns: subgrid;
+      margin: 2.25rem 0 0;
+      border-top: var(--rule);
+      border-bottom: 4px double var(--text);
     }
-    .hero-code .meta-code-line {
-      display: block;
-      line-height: 1.3;
-      opacity: 0.8;
-      transition:
-        opacity var(--dur-base) var(--ease-settle),
-        transform var(--dur-base) var(--ease-settle);
+
+    .lg-fig {
+      grid-column: span 3;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      padding: 1rem 0 1.15rem;
     }
-    .hero-code .meta-code-line:empty { opacity: 0; }
-    /* gather: the two upper crawl lines fold down into the bottom survivor */
-    .hero-code[data-phase="gather"] .meta-code-line:nth-child(1),
-    .hero-code[data-phase="gather"] .meta-code-line:nth-child(2) {
+
+    .lg-fig + .lg-fig {
+      border-left: var(--hair);
+      padding-left: calc(var(--gap) / 2);
+      margin-left: calc(-1 * var(--gap) / 2);
+    }
+
+    .lg-num {
+      font-family: var(--font-display);
+      font-size: 3.75rem;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--text);
+    }
+
+    .lg-num small {
+      font-family: var(--font-body);
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 0;
+      color: var(--text-2);
+      margin-right: 0.15em;
+    }
+
+    .lg-fn {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0;
+      vertical-align: super;
+      margin-left: 0.2em;
+      color: var(--green-brand);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .lg-fig dd {
+      margin: 0;
+      max-width: 32ch;
+      font-size: 1rem;
+      line-height: 1.4;
+      color: var(--text-2);
+    }
+
+    .lg-trust {
+      grid-column: 1 / -1;
+      grid-row: 5;
+      display: grid;
+      grid-template-columns: subgrid;
+      align-items: center;
+      padding: 1.75rem 0 2.25rem;
+    }
+
+    .lg-trust .hero-bottom-label { grid-column: 1 / span 3; font-size: 0.8rem; text-align: left; }
+
+    .lg-trust .client-logos {
+      grid-column: 4 / -1;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      font-size: min(1.2rem, 1.35vw);
+    }
+
+    .lg-trust .client-logos-row { gap: 1.6em; }
+
+    /* ── Sections ── */
+    .lg-sec { padding-block: 7rem; }
+    .lg-sec + .lg-sec:not(.lg-close) { padding-top: 0; }
+
+    .lg-head {
+      align-items: end;
+      padding-top: 1.1rem;
+      border-top: var(--rule);
+      margin-bottom: 4.5rem;
+    }
+
+    .lg-head > .lg-label {
+      grid-column: 1 / -1;
+      display: flex;
+      gap: 1.5rem;
+      margin: 0 0 4.5rem;
+    }
+
+    .lg-label .lg-no { color: var(--green-brand); letter-spacing: 0.04em; }
+
+    .lg-head h2 {
+      grid-column: 1 / span 7;
+      margin: 0;
+      font-size: var(--fs-display-2);
+      line-height: 1.02;
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+    }
+
+    .lg-lede {
+      grid-column: 10 / -1;
+      margin: 0;
+      font-size: 1.2rem;
+      line-height: 1.55;
+      color: var(--text-2);
+    }
+
+    .lg-lede p + p { margin-top: var(--space-md); }
+
+    /* Ruled rows: an index, a heading, a sentence. No box. */
+    .lg-rows { margin: 0; padding: 0; list-style: none; }
+    .lg-figure { margin: 0; }
+
+    .lg-row {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      grid-template-columns: subgrid;
+      grid-column: 1 / -1;
+      align-items: baseline;
+      padding: 1.6rem 0;
+      border-top: var(--hair);
+    }
+
+    .lg-row:last-child { border-bottom: var(--hair); }
+
+    .lg-row::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: var(--green-surface);
       opacity: 0;
-      transform: translateY(0.35em);
+      transition: opacity var(--dur-fast) ease;
     }
-    .hero-code[data-phase="chrysalis"] .meta-code-line:last-child {
-      animation: meta-code-breathe 1.5s var(--ease-calm) infinite alternate;
+
+    .lg-row:hover::before { opacity: 1; }
+    .lg-row .lg-idx { grid-column: 1; transition: color var(--dur-fast) ease; }
+    .lg-row:hover .lg-idx { color: var(--green-brand); }
+
+    .lg-row .lg-dt {
+      grid-column: 2 / span 5;
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      transition: color var(--dur-fast) ease;
     }
-    @keyframes meta-code-breathe {
-      from { opacity: 0.8; }
-      to { opacity: 0.9; }
+
+    .lg-row:hover .lg-dt { color: var(--green-brand); }
+
+    .lg-row .lg-dd {
+      grid-column: 7 / -1;
+      max-width: 52ch;
+      margin: 0;
+      font-size: 1.15rem;
+      line-height: 1.55;
+      color: var(--text-2);
     }
-    .hero-code.is-dim .meta-code-line:last-child { opacity: 0.8; }
-    .hero-code.is-settled .meta-code-line:last-child {
-      opacity: 1;
-      animation: meta-code-tick var(--dur-settle) var(--ease-settle) 1;
+
+    .lg-rows-wrap { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; }
+
+    .lg-after {
+      grid-column: 7 / -1;
+      max-width: 60ch;
+      margin: 1.25rem 0 0;
+      font-size: 0.95rem;
+      line-height: 1.55;
+      color: var(--text-3);
     }
-    @keyframes meta-code-tick {
-      0%, 100% { filter: brightness(1); }
-      50% { filter: brightness(1.14); }
+
+    .lg-after sup { margin-right: 0.35em; font-family: var(--font-mono); color: var(--green-brand); }
+
+    #basis { scroll-margin-top: calc(var(--header-height) + 6rem); }
+
+    /* ── 01 Why Claude Code: the photograph runs edge to edge ── */
+    .lg-harness { scroll-margin-top: var(--header-height); }
+
+    .lg-photo.harness-frame {
+      border: 0;
+      border-radius: 0;
+      aspect-ratio: 16 / 7;
     }
-    /* rest: the light-shift wave exits the crystal through the text
-       (brightness only, per the Light-Shift pattern) */
-    .hero-code[data-phase="rest"] .meta-code-line:last-child {
-      opacity: 1;
-      animation: meta-code-wave 7s var(--ease-calm) 0.3s infinite;
+
+    .lg-photo picture,
+    .lg-photo img {
+      display: block;
+      width: 100%;
+      height: 100%;
     }
-    @keyframes meta-code-wave {
-      0%, 70%, 100% { filter: brightness(1); }
-      35% { filter: brightness(1.14); }
+
+    .lg-photo img { object-fit: cover; object-position: 50% 45%; }
+
+    /* 46% of the uncropped frame, moved by the 16:7 crop at 45% object-position. */
+    .lg-photo .harness-llm { top: 46.3%; }
+
+    .lg-credit.harness-credit {
+      margin: 0.6rem 0 6rem;
+      text-align: right;
+      font-size: 0.85rem;
     }
-    /* ── Biomimetic writing cursor ──────────────────────────────────────────
-       The cursor is the PEN, the text is the INK that follows it. Instead of
-       pinning to the end of the line (the old inline-flow child), it sits at
-       the live INSERTION POINT and, crucially, LEADS the typing: JS sets its
-       target x to the position the text will reach ~1s in the FUTURE, and this
-       CSS transition glides it there — so the pen reaches a spot first, then
-       the letters fill in toward it. Most visible at crawl→unfurl, where the
-       cursor travels from the right end of "{ … }" all the way to the FRONT
-       (where "while" will begin) ~1s before the first "w" is typed.
-       The survivor line becomes the positioning context; the cursor is
-       absolute so its x is driven purely by transform (independent of the
-       ever-changing text width). translateX is set by JS in char-cell units. */
-    .hero-code .meta-code-line.has-cursor { position: relative; }
-    .hero-code .meta-code-line.has-cursor .hero-cursor {
+
+    .lg-harness .lg-head { margin-bottom: 0; }
+
+    .lg-harness .lg-lede { grid-column: 8 / -1; font-size: 1.3rem; color: var(--text); }
+    .lg-harness .harness-sign { margin-top: var(--space-md); font-size: 0.95rem; color: var(--text-3); }
+
+    /* ── 02 Instructors: the cards, four to a row on the quarter lines ── */
+    #team .team-grid {
+      grid-column: 1 / -1;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-auto-rows: auto;
+      justify-content: stretch;
+      gap: 3rem var(--gap);
+      max-width: none;
+      margin: 0;
+    }
+
+    #team .team-grid > .tt-seat { grid-column: auto; }
+
+    /* The card's horizontal padding is its sheet margin; pull it back so the
+       rules land on the grid lines the rest of the page uses. */
+    #team .tt-seat { margin-inline: -1.5rem; }
+    #team .tt-name { font-size: 1.55rem; }
+    #team .tt-type { font-size: 0.66rem; }
+    #team .tt-role { font-size: 1.05rem; }
+
+    /* ── 03 Capstone ── */
+    .lg-capstone .lg-head h2 { grid-column: 1 / span 6; }
+    .lg-capstone .lg-lede { grid-column: 8 / -1; }
+
+    /* Six Fridays, the last two the capstone: the lede's own sentence, drawn. */
+    .lg-fridays {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      column-gap: 0.4rem;
+      margin: 0 0 1.5rem;
+      padding: 0;
+      list-style: none;
+    }
+
+    .lg-fridays li {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      line-height: normal;
+      color: var(--text-3);
+    }
+
+    .lg-fridays li::before {
+      content: "";
+      display: block;
+      height: 0.6rem;
+      background: var(--text);
+    }
+
+    .lg-fridays li.is-cap { color: var(--green-brand); font-weight: 600; }
+    .lg-fridays li.lg-cap-tag::before { display: none; }
+
+    /* With script, the six Fridays draw in order when the strip arrives. */
+    .js-fridays .lg-fridays li::before {
+      transform: scaleX(0);
+      transform-origin: 0 50%;
+      transition: transform 0.45s var(--ease-settle);
+    }
+
+    .js-fridays .lg-fridays.is-in li::before { transform: scaleX(1); }
+    .lg-fridays li:nth-child(3)::before { transition-delay: 0.12s; }
+    .lg-fridays li:nth-child(4)::before { transition-delay: 0.24s; }
+    .lg-fridays li:nth-child(5)::before { transition-delay: 0.36s; }
+    .lg-fridays li:nth-child(6)::before { transition-delay: 0.6s; }
+    .lg-fridays li:nth-child(7)::before { transition-delay: 0.72s; }
+    .lg-fridays li.is-cap::before { background: var(--green-brand); }
+
+    .lg-fridays .lg-cap-tag {
+      grid-column: 5 / span 2;
+      grid-row: 1;
+      margin-bottom: 0.55rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--green-brand);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--green-brand);
+    }
+
+    .lg-fridays li:not(.lg-cap-tag) { grid-row: 2; }
+
+    /* ── The one deep band: the participant's words ── */
+    .lg-band {
+      background: var(--green-dark);
+      color: var(--bg);
+      padding-block: 8.5rem 8rem;
+    }
+
+    .lg-quote { grid-column: 2 / span 10; margin: 0; }
+
+    .lg-quote p {
+      position: relative;
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3.9vw, 3.5rem);
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1.16;
+      letter-spacing: -0.012em;
+      text-wrap: balance;
+      color: var(--bg);
+    }
+
+    .lg-quote .lg-qmark {
       position: absolute;
-      /* DEFAULT (no-JS / reduced-motion / skip path): anchor to the RIGHT edge
-         of the fit-content line = end of the text, exactly like the old inline
-         after-text cursor. Once the choreography boots it adds .is-driven,
-         which flips the anchor to the left edge so translateX (set per frame in
-         char-cell units from the line's left) fully controls x. */
-      left: 100%;
-      top: 0;
-      margin-left: 1px;
-      vertical-align: baseline;
-    }
-    .hero-code .meta-code-line.has-cursor .hero-cursor.is-driven {
-      left: 0;
-      margin-left: 0;         /* x comes entirely from translateX (+cell nudge in JS) */
-      /* GLIDE: when JS updates translateX to the leading insertion x, ease the
-         pen there over ~0.9s — this is what produces the ~1s lead/travel and
-         the smooth crawl-end→front sweep. Blink is a separate opacity
-         animation (inherited from the base rule) and runs alongside untouched. */
-      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      /* no glide: the pen snaps to its target instantly, matching the rest of
-         the reduced-motion handling (text is static FINAL, cursor at end). */
-      .hero-code .meta-code-line.has-cursor .hero-cursor { transition: none; }
-    }
-    /* cursor frozen solid = held breath (never hidden: reads as broken) */
-    .hero-code.is-held .hero-cursor { animation: none; opacity: 1; }
-    @media (prefers-reduced-motion: reduce) {
-      .hero-code .meta-code-line,
-      .hero-code[data-phase] .meta-code-line { animation: none; opacity: 0.8; transform: none; }
+      right: 100%;
+      margin-right: 0.08em;
+      color: var(--green-light);
     }
 
-    /* ── Stacked layout (mobile + tablet, <=900px) ──────────────────────────
-       Fixes the inverted hierarchy (M6), the ember-vs-code offset (M4), and
-       the poster/canvas crossfade offset (M8). css/styles.css stacks the grid
-       to one column here and puts .hero-visual first (order:-1) so the
-       decorative butterfly led the fold above the value prop and pushed the
-       CTA off-screen. Homepage-scoped overrides below restore a conversion
-       hierarchy: badge + H1 + subhead + CTA first, a SMALLER butterfly+code
-       lockup after, and the mark centred on the column (over the code). */
-    @media (max-width: 900px) {
-      /* Badge clip: the base .hero-grid has margin:-5vh auto 0 which, on the
-         stacked mobile layout, pulls the first item (the badge) up UNDER the
-         fixed 64px header so its top ~21px is hidden. Neutralise the negative
-         pull here so the value prop clears the header. */
-      .hero:has(.meta-stage) .hero-grid { margin-top: 0; }
-
-      /* Mobile: DROP the metamorphosis visual entirely. It is a desktop
-         delight; stacked below the value prop it added ~213px, pushing the
-         hero to ~914px — taller than a phone fold — so the "View Full Program"
-         CTA and the qualifier line fell to/below the fold (founder saw the CTA
-         cut off on iOS Safari). Hiding it lets badge + H1 + subhead + CTA +
-         qualifier all sit clearly on one mobile screen (hero ~654px, fits a
-         ~664px Safari content area). The brand mark still shows in the header
-         logo, so the butterfly identity is not lost on mobile. The WebGL arc
-         also never boots without a visible stage, saving the mobile the
-         Three.js work. */
-      .hero-visual:has(.meta-stage) { display: none; }
+    .lg-quote cite {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 3rem;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-style: normal;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--green-light);
     }
 
-    .metamorphosis-sr {
-      position: absolute;
-      width: 1px; height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
+    .lg-quote cite::before {
+      content: "";
+      width: 3rem;
+      height: 1px;
+      background: var(--green-light);
+    }
+
+    /* ── 04 Cohorts ── */
+    .lg-offer .lg-row { padding: 2.25rem 0; align-items: center; }
+    .lg-offer .lg-row .lg-dt { font-size: clamp(1.75rem, 2.8vw, 2.5rem); font-weight: 700; letter-spacing: -0.02em; }
+    .lg-offer .lg-row .lg-dd { grid-column: 7 / span 3; font-size: 1.25rem; }
+
+    .lg-chips {
+      grid-column: 10 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 0.4rem;
+    }
+
+    .lg-chip {
+      padding: 0.3rem 0.65rem;
+      border: var(--hair);
+      border-radius: var(--rounded-pill);
+      background: var(--surface);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      line-height: normal;
+      color: var(--text-2);
       white-space: nowrap;
+    }
+
+    .lg-offer-foot {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: flex-end;
+      padding-top: 1.25rem;
+    }
+
+    .lg-offer-foot .btn-ghost { padding-right: 0; }
+
+    /* ── 05 FAQ ── */
+    .lg-faq-grid { align-items: start; }
+
+    .lg-faq-grid > h2 {
+      grid-column: 1 / span 5;
+      position: sticky;
+      top: calc(var(--header-height) + 2rem);
+      margin: 0;
+      font-size: var(--fs-display-2);
+      line-height: 1.02;
+      letter-spacing: -0.025em;
+    }
+
+    .lg-faq-grid .faq-list {
+      grid-column: 7 / -1;
+      max-width: none;
+      margin: 0;
+      border-top: 0;
+    }
+
+    .lg-faq-grid .faq-group-title {
+      margin: 3.5rem 0 0;
+      padding-bottom: 0.9rem;
+      border-bottom: var(--rule);
+      font-size: 0.8rem;
+      letter-spacing: 0.16em;
+    }
+
+    .lg-faq-grid .faq-group-title:first-child { margin-top: 0; }
+    .lg-faq-grid .faq-item summary { padding: 1.5rem 0; font-size: 1.3rem; }
+    .lg-faq-grid .faq-item summary::after { font-family: var(--font-mono); font-size: 1.4rem; }
+    .lg-faq-grid .faq-answer { max-width: 60ch; padding-bottom: 1.75rem; font-size: 1.15rem; }
+
+    /* ── 06 Book: the closing ask at headline scale ── */
+    .lg-close { background: var(--bg-alt); }
+    .lg-close .lg-head { margin-bottom: 0; }
+
+    .lg-close-grid { container-type: inline-size; align-items: end; }
+
+    .lg-close h2 {
+      grid-column: 1 / span 7;
+      margin: 0;
+      font-size: clamp(2.5rem, 7.4cqi, 9rem);
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+    }
+
+    .lg-close-body { grid-column: 9 / -1; }
+
+    .lg-close-body p {
+      font-size: 1.2rem;
+      line-height: 1.55;
+      color: var(--text-2);
+    }
+
+    .lg-close-body .btn { margin-top: 1.25rem; }
+
+    .lg-close-body .hero-qualifier { margin-top: 0.75rem; font-size: 0.9rem; color: var(--text-3); }
+
+    /* ── Footer: the lockup signs the page at full size ── */
+    .footer.lg-footer {
+      padding: 4.5rem 0 2rem;
+      border-top: 0;
+    }
+
+    .lg-footer-grid {
+      row-gap: 4rem;
+      padding-top: 1.1rem;
+      border-top: var(--rule);
+    }
+
+    .lg-footer-lockup {
+      grid-column: 1 / span 6;
+      align-self: start;
+      justify-self: start;
+      zoom: 3;
+    }
+
+    .lg-fcol {
+      grid-column: span 2;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.2rem;
+    }
+
+    .lg-fcol .lg-mono { margin: 0 0 1rem; }
+
+    .lg-fcol a,
+    .lg-fcol p {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.9;
+      color: var(--text-2);
+    }
+
+    .lg-fcol a:hover { color: var(--text); }
+    .lg-fcol strong { color: var(--text); font-weight: 600; }
+
+    .lg-fcol a[target="_blank"]::after {
+      content: "\2197";
+      margin-left: 0.25em;
+      font-size: 0.85em;
+      opacity: 0.55;
+    }
+
+    .lg-fcol .lg-privacy {
+      color: var(--green-brand);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .lg-legal {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin: 0;
+      padding-top: 1.25rem;
+      border-top: var(--hair);
+    }
+
+    .lg-legal .lg-code { font-size: 0.8rem; }
+
+    /* ── Tablet ── */
+    @media (max-width: 1023px) {
+      .lg-hero-desc { grid-column: 1 / span 8; }
+
+      .lg-hero-cta {
+        grid-column: 1 / span 8;
+        grid-row: 4;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--space-md) var(--space-lg);
+        margin-top: 1.75rem;
+      }
+
+      .lg-mark { grid-column: 9 / -1; grid-row: 2 / span 3; }
+      .lg-figures { grid-row: 5; }
+      .lg-trust { grid-row: 6; }
+      .lg-fig { grid-column: span 6; }
+      .lg-fig:nth-child(3) { border-left: 0; padding-left: 0; margin-left: 0; border-top: var(--hair); }
+      .lg-fig:nth-child(4) { border-top: var(--hair); }
+      .lg-trust .hero-bottom-label { grid-column: 1 / -1; margin-bottom: 1.25rem; }
+
+      /* The two rows give way to one ruled table of marks, read left to right. */
+      .lg-trust .client-logos {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 1.5rem 1.25rem;
+        align-items: center;
+        justify-items: start;
+        font-size: 1.05rem;
+      }
+
+      .lg-trust .client-logos-row { display: contents; }
+      .lg-head h2,
+      .lg-capstone .lg-head h2 { grid-column: 1 / -1; }
+
+      .lg-lede,
+      .lg-harness .lg-lede,
+      .lg-capstone .lg-lede { grid-column: 1 / -1; max-width: 60ch; margin-top: 2rem; }
+
+      #team .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lg-row .lg-dt { grid-column: 2 / -1; }
+      .lg-row .lg-dd,
+      .lg-offer .lg-row .lg-dd { grid-column: 2 / -1; margin-top: 0.5rem; }
+
+      .lg-chips { grid-column: 2 / -1; justify-content: flex-start; margin-top: 0.9rem; }
+      .lg-after { grid-column: 2 / -1; }
+      .lg-quote { grid-column: 1 / -1; padding-left: 0.5em; }
+      .lg-faq-grid > h2 { grid-column: 1 / -1; position: static; margin-bottom: 2.5rem; }
+      .lg-faq-grid .faq-list { grid-column: 1 / -1; }
+      .lg-close h2 { grid-column: 1 / -1; font-size: clamp(2.5rem, 10cqi, 6rem); }
+      .lg-close-body { grid-column: 1 / -1; max-width: 40rem; margin-top: 2.5rem; }
+      .lg-footer-lockup { grid-column: 1 / -1; zoom: 2.4; }
+      .lg-fcol { grid-column: span 4; }
+    }
+
+    /* ── Phone ── */
+    @media (max-width: 600px) {
+      .hero.lg-hero { padding-top: calc(var(--header-height) + 1rem); }
+      .lg-kicker { margin-bottom: 1.25rem; padding-top: 0.75rem; }
+      .lg-kicker .lg-code { display: none; }
+
+      /* Three lines here; the mark perches beside the green word. */
+      .hero .lg-h1 { font-size: 18cqi; line-height: 0.92; }
+      .lg-mark { grid-column: 1 / -1; grid-row: 2; width: 34cqi; margin-bottom: -9cqi; }
+
+      .lg-hero-desc { grid-column: 1 / -1; margin-top: 2.5rem; font-size: 1.15rem; }
+
+      .lg-hero-cta { grid-column: 1 / -1; margin-top: 1.5rem; }
+      .lg-hero-cta .btn-primary { width: 100%; margin: 0; }
+      .lg-figures { margin-top: 2.25rem; }
+      .lg-fig { padding: 1rem 0 1.1rem; }
+      .lg-fig:nth-child(3) { padding-left: 0; }
+      .lg-num { font-size: 2.6rem; }
+      .lg-fig dd { font-size: 0.9rem; }
+      .lg-trust .client-logos {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.25rem 1rem;
+        font-size: 0.95rem;
+      }
+
+      .lg-sec { padding-block: 4.5rem; }
+      .lg-label { margin-bottom: 2.5rem; gap: 1rem; }
+      .lg-head { margin-bottom: 2.5rem; }
+      .lg-photo.harness-frame { aspect-ratio: 16 / 9; }
+      .lg-photo .harness-llm { top: 46%; }
+      .lg-credit.harness-credit { margin-bottom: 3.5rem; }
+      .lg-harness { padding-bottom: 4.5rem; }
+      #team .team-grid { grid-template-columns: minmax(0, 20rem); justify-content: center; }
+      #team .tt-seat { margin-inline: 0; }
+      .lg-row { padding: 1.25rem 0; }
+      .lg-row .lg-dt { font-size: 1.3rem; }
+      .lg-band { padding-block: 5rem; }
+      .lg-quote { padding-left: 0.45em; }
+      .lg-quote cite { letter-spacing: 0.1em; }
+      .lg-footer-lockup { zoom: 1.9; }
+      .lg-fcol { grid-column: 1 / -1; }
+      .lg-legal { flex-direction: column; }
+    }
+
+    @media (max-width: 380px) {
+      .lg-footer-lockup { zoom: 1.5; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .lg-code .v { animation: none; }
+      .lg-where { transition: none; }
+      .lg-row::before { transition: none; }
+      .js-fridays .lg-fridays li::before { transform: none; transition: none; }
     }
   </style>
 </head>
@@ -489,7 +1001,8 @@
   <!-- Header -->
   <header class="header" id="header">
     <div class="header-inner">
-      <a href="/" class="logo-lockup" aria-label="Plepic home" aria-current="page"><span class="logo-wordmark">Plepic</span><svg class="logo-butterfly" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 280" width="30" height="28" shape-rendering="crispEdges" aria-hidden="true"><polygon points="147,105 110,68 55,48" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="147,105 55,48 20,72" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,105 20,72 15,108" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="147,130 147,105 15,108" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,130 15,108 28,150" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="147,165 147,130 28,150" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,165 28,150 50,178" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="147,178 50,178 82,195" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="147,178 82,195 75,220" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,195 75,220 100,240" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="147,195 100,240 135,232" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,105 190,68 245,48" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,105 245,48 280,72" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,105 280,72 285,108" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="153,130 153,105 285,108" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,130 285,108 272,150" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,165 153,130 272,150" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,165 272,150 250,178" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,178 250,178 218,195" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="153,178 218,195 225,220" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,195 225,220 200,240" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="153,195 200,240 165,232" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><path d="M150,92 C158,120 158,150 150,200 C142,150 142,120 150,92Z" fill="#0d5822"/><path d="M150,86 C146,72 140,55 136,42" fill="none" stroke="#0d5822" stroke-width="1.8" opacity="0.7"/><path d="M150,86 C154,72 160,55 164,42" fill="none" stroke="#0d5822" stroke-width="1.8" opacity="0.7"/><circle cx="136" cy="41" r="3.5" fill="#00c638"/><circle cx="164" cy="41" r="3.5" fill="#00c638"/><circle cx="150" cy="90" r="8" fill="#e26c45" stroke="#e26c45" stroke-width="0.8"/></svg></a>
+      <a href="/" class="logo-lockup" aria-label="Plepic home" aria-current="page"><span class="logo-wordmark">Plepic</span><svg class="logo-butterfly" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 280" width="30" height="28" shape-rendering="crispEdges" aria-hidden="true"><polygon points="147,105 110,68 55,48" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="147,105 55,48 20,72" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,105 20,72 15,108" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="147,130 147,105 15,108" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,130 15,108 28,150" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="147,165 147,130 28,150" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,165 28,150 50,178" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="147,178 50,178 82,195" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="147,178 82,195 75,220" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,195 75,220 100,240" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="147,195 100,240 135,232" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,105 190,68 245,48" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,105 245,48 280,72" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,105 280,72 285,108" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="153,130 153,105 285,108" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,130 285,108 272,150" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,165 153,130 272,150" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,165 272,150 250,178" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,178 250,178 218,195" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="153,178 218,195 225,220" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,195 225,220 200,240" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="153,195 200,240 165,232" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><path d="M150,92 C158,120 158,150 150,200 C142,150 142,120 150,92Z" fill="#0d5822"/><path d="M150,86 C146,72 140,55 136,42" fill="none" stroke="#0d5822" stroke-width="1.8" opacity="0.7"/><path d="M150,86 C154,72 160,55 164,42" fill="none" stroke="#0d5822" stroke-width="1.8" opacity="0.7"/><circle cx="136" cy="41" r="3.5" fill="#00c638"/><circle cx="164" cy="41" r="3.5" fill="#00c638"/><circle cx="150" cy="90" r="8" fill="#e26c45" stroke="#e26c45" stroke-width="0.8"/></svg><span class="logo-tagline"><span>Curious <i>pl</i>ay.</span> <span><i>Epic</i> growth.</span></span></a>
+      <p class="lg-where lg-mono" aria-hidden="true"><span class="lg-no"></span><span class="lg-where-name"></span></p>
       <nav class="nav">
         <a href="/training/">Training</a>
         <a href="#team">Team</a>
@@ -504,68 +1017,49 @@
 
   <main id="main">
 
-    <!-- Section 1: Hero -->
-    <section class="hero">
-      <div class="hero-grid">
-        <div class="hero-text">
-          <div class="badge-base hero-entrance hero-entrance-1">
-            <span>Graduates report a median 4.7&times; speedup on their capstone project</span>
-          </div>
+    <!-- Hero: the mantra across the track, the mark on the last quarter line,
+         and the page's figures closed with a double rule. -->
+    <section class="hero lg-hero">
+      <div class="lg-wrap lg-grid lg-hero-grid">
+        <p class="lg-kicker lg-mono hero-entrance hero-entrance-1"><span>Agentic Engineering &amp; Claude Code</span><span class="lg-code">while(task) { <span class="v">explore</span> &rarr; <span class="v">act</span> &rarr; <span class="v">verify</span> }<span class="hero-cursor"></span></span></p>
 
-          <h1 class="hero-entrance hero-entrance-2">We make<br>engineers <span class="highlight">agentic</span></h1>
+        <h1 class="lg-h1 hero-entrance hero-entrance-2">We make engineers<br><span class="highlight">agentic</span></h1>
 
-          <p class="hero-desc hero-entrance hero-entrance-3">
-            Six Fridays with engineers who ship production code every week. Each participant builds a capstone in their own codebase.
-          </p>
+        <figure class="lg-mark hero-entrance hero-entrance-2" aria-hidden="true">
+          <svg class="butterfly-svg" viewBox="14 37 272 204" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" aria-hidden="true"><polygon points="147,105 110,68 55,48" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="147,105 55,48 20,72" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,105 20,72 15,108" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="147,130 147,105 15,108" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,130 15,108 28,150" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="147,165 147,130 28,150" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,165 28,150 50,178" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="147,178 50,178 82,195" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="147,178 82,195 75,220" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,195 75,220 100,240" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="147,195 100,240 135,232" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,105 190,68 245,48" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,105 245,48 280,72" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,105 280,72 285,108" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="153,130 153,105 285,108" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,130 285,108 272,150" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,165 153,130 272,150" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,165 272,150 250,178" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,178 250,178 218,195" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="153,178 218,195 225,220" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,195 225,220 200,240" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="153,195 200,240 165,232" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><path d="M150,92 C158,120 158,150 150,200 C142,150 142,120 150,92Z" fill="#0d5822"/><path d="M150,86 C146,72 140,55 136,42" fill="none" stroke="#0d5822" stroke-width="1.8" opacity="0.7"/><path d="M150,86 C154,72 160,55 164,42" fill="none" stroke="#0d5822" stroke-width="1.8" opacity="0.7"/><circle cx="136" cy="41" r="3.5" fill="#00c638"/><circle cx="164" cy="41" r="3.5" fill="#00c638"/><circle cx="150" cy="90" r="8" fill="#e26c45" stroke="#e26c45" stroke-width="0.8"/></svg>
+        </figure>
 
-          <div class="btn-group hero-entrance hero-entrance-4">
-            <a href="https://calendar.app.google/h5sq5y19e8a11GRQ7" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">Talk to Kaido</a>
-            <a href="/training/" class="btn btn-ghost btn-lg">View the full program &rarr;</a>
-          </div>
+        <p class="lg-hero-desc hero-entrance hero-entrance-3">Six Fridays with engineers who ship production code every week. Each participant builds a capstone in their own codebase.</p>
 
-          <p class="hero-qualifier hero-entrance hero-entrance-5">Up to 80% state-refunded &middot; 350+ engineers trained &middot; 8.1/10 course rating</p>
+        <div class="lg-hero-cta hero-entrance hero-entrance-4">
+          <a href="https://calendar.app.google/h5sq5y19e8a11GRQ7" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">Talk to Kaido</a>
+          <a href="/training/" class="btn btn-ghost btn-lg">View the full program &rarr;</a>
         </div>
 
-        <div class="hero-visual">
-          <div class="meta-stage" id="metaStage">
-            <!-- Static poster: the exact locked mark. Correct with zero JS,
-                 under reduced motion, and if WebGL is unavailable. The module
-                 cross-fades it out only after its first rendered frame. -->
-            <div class="meta-poster" aria-hidden="true">
-              <svg class="butterfly-svg" viewBox="0 0 300 280" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" aria-hidden="true"><polygon points="147,105 110,68 55,48" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="147,105 55,48 20,72" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,105 20,72 15,108" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="147,130 147,105 15,108" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,130 15,108 28,150" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="147,165 147,130 28,150" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,165 28,150 50,178" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="147,178 50,178 82,195" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="147,178 82,195 75,220" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,195 75,220 100,240" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="147,195 100,240 135,232" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,105 190,68 245,48" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,105 245,48 280,72" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,105 280,72 285,108" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="153,130 153,105 285,108" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,130 285,108 272,150" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,165 153,130 272,150" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,165 272,150 250,178" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,178 250,178 218,195" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="153,178 218,195 225,220" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,195 225,220 200,240" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="153,195 200,240 165,232" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><path d="M150,92 C158,120 158,150 150,200 C142,150 142,120 150,92Z" fill="#0d5822"/><path d="M150,86 C146,72 140,55 136,42" fill="none" stroke="#0d5822" stroke-width="1.8" opacity="0.7"/><path d="M150,86 C154,72 160,55 164,42" fill="none" stroke="#0d5822" stroke-width="1.8" opacity="0.7"/><circle cx="136" cy="41" r="3.5" fill="#00c638"/><circle cx="164" cy="41" r="3.5" fill="#00c638"/><circle cx="150" cy="90" r="8" fill="#e26c45" stroke="#e26c45" stroke-width="0.8"/></svg>
-            </div>
-            <!-- The module inserts its canvas here (aria-hidden, pointer-events: none) -->
+        <dl class="lg-figures hero-entrance hero-entrance-5">
+          <div class="lg-fig">
+            <dt class="lg-num">4.7&times;<a class="lg-fn" href="#basis" aria-label="Basis of this figure">1</a></dt>
+            <dd>Graduates report a median speedup on their capstone project</dd>
           </div>
+          <div class="lg-fig">
+            <dt class="lg-num">350+</dt>
+            <dd>engineers trained</dd>
+          </div>
+          <div class="lg-fig">
+            <dt class="lg-num">8.1/10</dt>
+            <dd>course rating</dd>
+          </div>
+          <div class="lg-fig">
+            <dt class="lg-num"><small>Up to</small>80%</dt>
+            <dd>state-refunded</dd>
+          </div>
+        </dl>
 
-          <!-- The agentic loop, evolving with the creature ("The Refactor").
-               Default DOM = the canonical production line: correct with zero
-               JS, under reduced motion, and on the poster fallback. The
-               choreography script rewrites it only while the WebGL arc runs.
-               aria-hidden: 13s of text mutation must never be announced; the
-               visually-hidden static copy carries the text for readers. -->
-          <p class="hero-code" id="metaCode" data-phase="rest" aria-hidden="true">
-            <span class="meta-code-line"><span class="t"></span></span>
-            <span class="meta-code-line"><span class="t"></span></span>
-            <span class="meta-code-line has-cursor"><span class="t">while(task) { explore &rarr; act &rarr; verify }</span><span class="hero-cursor"></span></span>
-          </p>
-          <span class="metamorphosis-sr">while(task) { explore &rarr; act &rarr; verify }</span>
-        </div>
-      </div>
-
-      <!-- Trust bar. Seventeen clients, each with its own mark, in two static
-           rows. Every mark renders as one flat ink silhouette at rest
-           (grayscale + brightness(0)), so a navy wordmark and a red one carry
-           the same weight in the row; hover restores the real brand colour,
-           the same reveal the team photos use. Brand hexes live on the SVG
-           fills and nowhere else: the palette in css/styles.css is closed and
-           CI-enforced, and these are other companies' colours, not Plepic's.
-           Marks come from each company's own site where it serves an SVG
-           (Coop Pank, Werkado, TalTech) and from the client slide of the
-           Plepic deck otherwise. -->
-      <div class="hero-bottom">
-        <span class="hero-bottom-label">Trusted by</span>
-        <div class="hero-bottom-line"></div>
-        <div class="client-logos">
+        <!-- Trust bar. Every mark renders as one flat ink silhouette at rest;
+             brand hexes live on the SVG fills and nowhere else. -->
+        <div class="lg-trust">
+          <span class="hero-bottom-label lg-mono">Trusted by</span>
+          <div class="client-logos">
           <div class="client-logos-row">
             <svg class="company-logo company-logo--coop" viewBox="0 0 115.2 20" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Coop Pank"><path d="M65.7914 13.0517c-.6497.012-1.2961-.0958-1.9069-.318l-2.5582 2.7091V8.53257c0-2.34212 1.2395-4.5262 4.4651-4.5262 3.2256 0 4.4728 2.18408 4.4728 4.5262 0 2.34213-1.2395 4.51913-4.4728 4.51913Zm-19.2905 0c-3.2334 0-4.4729-2.1764-4.4729-4.51913 0-2.34276 1.2395-4.52943 4.4729-4.52943 3.2333 0 4.4728 2.18409 4.4728 4.52621 0 2.34215-1.2389 4.52235-4.4728 4.52235Zm-19.4411 0c-3.2334 0-4.4729-2.1764-4.4729-4.51913 0-2.34276 1.2395-4.52943 4.4729-4.52943 3.2333 0 4.4754 2.18731 4.4754 4.52943 0 2.34213-1.2415 4.51913-4.4754 4.51913ZM65.7914.0039262c-4.7515 0-8.1091 1.8506038-9.6459 4.6932738-1.533-2.84267-4.8938-4.6932738-9.6446-4.6932738-4.8268 0-8.223 1.9138138-9.7245 4.8377638-1.493-2.92395-4.886-4.8377638-9.7166-4.8377638-6.6417 0-10.5843 3.6212238-10.5843 8.5286438.0007.57638.0594 1.15121.1751 1.71583-.7311 1.2307-2.304 2.8033-6.0702 2.8033-3.23335 0-4.47287-2.1764-4.47287-4.51913 0-2.34276 1.24145-4.52943 4.47477-4.52943 1.8593 0 3.0505.73857 3.7263 1.8061l2.5981-4.34431C14.9548.452498 12.7795-.050009 10.5823.0039262 3.93289.0039262 0 3.62515 0 8.53257 0 13.44 3.93224 17.0619 10.5823 17.0619c4.0442 0 6.6932-1.1437 8.4456-2.6447 1.8194 1.6513 4.552 2.6447 8.0319 2.6447 4.8306 0 8.2229-1.9139 9.7179-4.8442 1.5015 2.9303 4.8912 4.8442 9.7245 4.8442 4.6717 0 8.0086-1.7952 9.5738-4.5669V20h5.2515v-3.5896c1.4455.4488 2.952.6686 4.4652.6515 6.6494 0 10.5823-3.6213 10.5823-8.52933 0-4.90806-3.9342-8.5286438-10.5836-8.5286438Z" fill="#0078d2"></path><path d="M82.3777 2.19687h1.0297V14.0436h-1.0297V2.19687Zm12.775 3.97083c.0224.39597-.0503.79155-.212 1.15352-.1617.36197-.4077.67978-.7174.92672-.7749.53454-1.7069.79198-2.6457.73082h-1.049v3.50964h-1.0407V3.5695h2.3169c2.23 0 3.3504.86564 3.3504 2.59691l-.0025.00129Zm-4.6241 1.92156h.9376c.6947.05697 1.3902-.0982 1.9951-.44507.2129-.16621.381-.38305.4891-.63085.1082-.2478.1528-.51874.1301-.78823.0178-.25042-.0256-.50143-.1265-.73121-.101-.22977-.2564-.43136-.4528-.58724-.543-.33301-1.1769-.48582-1.8116-.43669h-1.1585V8.0912l-.0025-.00194Zm9.8994 4.39914-.199-.945h-.055c-.2618.3559-.6016.6468-.9932.8502-.393.1606-.8154.2362-1.2395.2219-.567.0346-1.126-.1467-1.5652-.5077-.1922-.1894-.342-.4178-.4392-.6699-.0972-.252-.1397-.5219-.1246-.7917 0-1.35459 1.0806-2.06413 3.2411-2.12864l1.1366-.0387v-.41218c.036-.41639-.086-.83123-.3418-1.16106-.1429-.13643-.3135-.24045-.5-.305-.1866-.06455-.3848-.08812-.5812-.06912-.6602.0254-1.3062.19934-1.8902.50893l-.3102-.77017c.3411-.18772.7043-.33183 1.0812-.42895.3871-.0975.7844-.14817 1.1835-.15093.6359-.04774 1.2667.14179 1.7717.53215.209.22743.368.49594.468.78844.1.2925.138.6026.111.91058v4.56685h-.754Zm-2.2827-.7076c.2699.0153.5401-.0231.7951-.1131.2549-.09.4895-.2298.6902-.4113.1856-.1898.3296-.4164.4224-.6652.093-.2488.134-.5144.118-.7797v-.60375l-1.0166.03935c-.6012-.02176-1.1984.10681-1.7377.37412-.1736.10757-.3149.2604-.4086.44218-.0938.1818-.1365.3857-.1236.5899-.0111.1564.0131.3133.0708.459.0578.1457.1475.2765.2626.3827 .2655 .2045.5957.306.9299.2858h-.0025Zm9.1597.7063V8.16537c.034-.44106-.099-.87876-.373-1.22556-.155-.14609-.34-.25768-.541-.32749-.201-.0698-.415-.09624-.627-.07759-.284-.02467-.569.01384-.836.11275-.267.09892-.509.25579-.709.45939-.374.54779-.545 1.2095-.484 1.8706V12.48h-1.017V5.80003h.826l.159.91337h.056c.212-.33297.515-.59766.874-.76243.389-.18554.817-.27826 1.248-.27091.659-.05179 1.311.15655 1.819.58053.225.25211.395.54807.5.8693.106.32123.144.6608.112.99743v4.35918h-1.009l.002.0006Zm3.544-3.42255c.248-.33863.514-.66456.795-.97658l2.168-2.28729h1.195l-2.71 2.85105 2.903 3.83537h-1.231l-2.36-3.16066-.763.65922v2.50144h-1.001V2.99026h1.001v5.04288c0 .22254-.016.56376-.047 1.03206h.047l.003-.00065Z" fill="#0e0f0c"></path></svg>
             <svg class="company-logo company-logo--cybernetica" viewBox="0 0 1516.31 187.7" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cybernetica"><g><path fill="#1c1c1a" d="M158.41,158.37H82.16v-8.8H52.83v8.8c0,16.2,13.13,29.33,29.33,29.33h76.27c16.19,0,29.32-13.12,29.32-29.32 V90.92l-29.33,29.33V158.37z"></path><path fill="#fe5d5d" d="M105.62,0H29.36C13.19,0,0.04,13.16,0.04,29.33L0,99.72l29.31-29.33h0.06V29.33h76.25v8.8h29.33v-8.8 C134.95,13.13,121.82,0,105.62,0"></path><path fill="#fe5d5d" d="M105.62,96.78v8.8H29.37V90.84L0,120.21l29.37,29.37v-14.66h76.27c16.19,0,29.32-13.12,29.32-29.32v-8.81 H105.62z"></path><path fill="#1c1c1a" d="M187.74,67.46l-29.33-29.33v14.66H82.15c-16.19,0-29.32,13.12-29.32,29.32v8.81h29.33v-8.8h76.25v14.66 L187.74,67.46z"></path><path fill="#1c1c1a" d="M307.14,51.69c5.68-3.71,12.26-5.56,19.71-5.56c4.14,0,8.01,0.57,11.63,1.72c3.62,1.15,6.83,2.83,9.64,5.06 c2.81,2.22,5.15,4.91,7.04,8.05c1.89,3.15,3.14,6.77,3.77,10.85h26.22c-1.04-7.77-3.23-14.68-6.58-20.73 c-3.35-6.04-7.61-11.15-12.8-15.33c-5.19-4.18-11.12-7.36-17.79-9.54c-6.68-2.18-13.88-3.27-21.6-3.27 c-12.05,0-22.85,2.8-32.42,8.39c-9.57,5.59-17.15,13.68-22.72,24.26c-5.57,10.58-8.36,23.33-8.36,38.25 c0,14.88,2.77,27.6,8.29,38.19c5.53,10.58,13.07,18.68,22.62,24.3c9.55,5.62,20.41,8.43,32.59,8.43c8.36,0,15.94-1.25,22.75-3.74 c6.81-2.5,12.73-5.95,17.76-10.38c5.03-4.43,9.11-9.54,12.24-15.33c3.12-5.8,5.13-11.95,6.03-18.47l-26.22-0.07 c-0.72,3.96-2.04,7.47-3.98,10.55c-1.93,3.08-4.31,5.69-7.14,7.82c-2.83,2.14-6.03,3.74-9.61,4.82c-3.57,1.08-7.41,1.62-11.49,1.62 c-7.32,0-13.83-1.81-19.52-5.43c-5.68-3.62-10.13-8.97-13.34-16.08c-3.21-7.1-4.82-15.84-4.82-26.22c0-10.2,1.59-18.85,4.78-25.95 C297.02,60.8,301.46,55.4,307.14,51.69"></path><polygon fill="#1c1c1a" points="446.28,85.56 444.93,85.56 411.7,24.83 382.44,24.83 432.73,111.98 432.73,162.87 458.54,162.87  458.54,111.98 508.76,24.83 479.57,24.83 	"></polygon><path fill="#1c1c1a" d="M608.95,95.81c-4.54-2.74-9.28-4.22-14.22-4.45v-1.35c4.54-1.08,8.64-2.86,12.3-5.36 c3.66-2.49,6.57-5.75,8.73-9.77c2.16-4.02,3.23-8.8,3.23-14.32c0-6.87-1.66-13-4.99-18.37c-3.33-5.37-8.31-9.61-14.96-12.71 c-6.65-3.1-14.99-4.65-25.01-4.65h-53.45v138.05h56.62c10.51,0,19.26-1.65,26.22-4.95c6.97-3.3,12.2-7.8,15.7-13.48 c3.51-5.68,5.26-12.12,5.26-19.31c0-6.92-1.44-12.85-4.31-17.8C617.19,102.39,613.48,98.55,608.95,95.81 M546.53,46.13h24.6 c7.19,0,12.64,1.69,16.34,5.06c3.71,3.37,5.56,7.68,5.56,12.94c0,3.95-0.99,7.37-2.97,10.24c-1.98,2.88-4.65,5.09-8.02,6.64 c-3.37,1.55-7.19,2.33-11.46,2.33h-24.06V46.13z M592.02,136.25c-3.95,3.42-10.38,5.12-19.27,5.12h-26.22v-39.64h26.89 c5.08,0,9.44,0.92,13.08,2.77c3.64,1.84,6.46,4.37,8.46,7.58c2,3.21,3,6.84,3,10.89C597.95,128.41,595.98,132.83,592.02,136.25"></path><polygon fill="#1c1c1a" points="662.51,104.64 722.43,104.64 722.43,82.93 662.51,82.93 662.51,46.47 727.08,46.47 727.08,24.83  636.56,24.83 636.56,162.87 727.55,162.87 727.55,141.24 662.51,141.24 	"></polygon><path fill="#1c1c1a" d="M821.84,107.37c7.32-3.53,12.89-8.54,16.68-15.03c3.8-6.49,5.7-14.21,5.7-23.15c0-8.85-1.87-16.62-5.6-23.29 c-3.73-6.67-9.24-11.85-16.51-15.54c-7.28-3.68-16.18-5.53-26.69-5.53h-52.44v138.05h25.95v-50.22h24.58l26.92,50.22h28.85 l-29.83-54.55C820.23,108,821.08,107.73,821.84,107.37 M768.93,46.33h22.24c6.07,0,11.06,0.9,15,2.7c3.93,1.8,6.84,4.41,8.73,7.82 c1.89,3.42,2.83,7.53,2.83,12.34c0,4.81-0.95,8.86-2.83,12.17c-1.89,3.3-4.77,5.8-8.66,7.48c-3.89,1.68-8.87,2.53-14.93,2.53 h-22.38V46.33z"></path><polygon fill="#1c1c1a" points="949.96,117.31 948.68,117.31 884.98,24.83 861.79,24.83 861.79,162.88 887.75,162.88 887.75,70.39  888.89,70.39 952.86,162.88 975.71,162.88 975.71,24.83 949.96,24.83 	"></polygon><polygon fill="#1c1c1a" points="1019.23,104.64 1079.15,104.64 1079.15,82.93 1019.23,82.93 1019.23,46.47 1083.81,46.47  1083.81,24.83 993.28,24.83 993.28,162.87 1084.28,162.87 1084.28,141.24 1019.23,141.24 	"></polygon><polygon fill="#1c1c1a" points="1100.67,46.47 1143.27,46.47 1143.27,162.87 1168.95,162.87 1168.95,46.47 1211.55,46.47  1211.55,24.83 1100.67,24.83 	"></polygon><rect x="1227.55" y="24.83" fill="#1c1c1a" width="25.95" height="138.05"></rect><path fill="#1c1c1a" d="M1363.89,116.77c-0.72,3.95-2.04,7.47-3.98,10.55c-1.93,3.08-4.31,5.68-7.14,7.82 c-2.83,2.14-6.04,3.74-9.6,4.82c-3.57,1.08-7.41,1.62-11.49,1.62c-7.32,0-13.83-1.81-19.52-5.43c-5.68-3.61-10.13-8.97-13.34-16.07 c-3.21-7.1-4.82-15.84-4.82-26.22c0-10.2,1.59-18.85,4.78-25.95c3.19-7.1,7.63-12.5,13.32-16.21c5.68-3.71,12.26-5.56,19.71-5.56 c4.14,0,8.01,0.57,11.63,1.72c3.62,1.15,6.83,2.83,9.64,5.06c2.81,2.22,5.16,4.91,7.04,8.05c1.89,3.14,3.14,6.76,3.77,10.85h26.22 c-1.03-7.77-3.22-14.68-6.57-20.73c-3.35-6.04-7.61-11.16-12.8-15.33c-5.19-4.18-11.12-7.36-17.79-9.54 c-6.68-2.18-13.88-3.27-21.61-3.27c-12.04,0-22.85,2.8-32.42,8.39c-9.57,5.59-17.15,13.68-22.72,24.27 c-5.57,10.58-8.36,23.33-8.36,38.25c0,14.87,2.76,27.6,8.29,38.19c5.53,10.58,13.07,18.68,22.61,24.3s20.41,8.43,32.59,8.43 c8.36,0,15.94-1.25,22.75-3.74c6.81-2.49,12.73-5.95,17.76-10.38s9.11-9.54,12.24-15.34c3.12-5.8,5.13-11.95,6.03-18.47 L1363.89,116.77z"></path><path fill="#1c1c1a" d="M1488.61,162.88h27.7l-48.46-138.05h-32.29l-48.46,138.05h27.7l11.19-33.5h51.45L1488.61,162.88z M1432.9,108.68l18.3-54.8h1.08l18.27,54.8H1432.9z"></path></g></svg>
@@ -672,21 +1166,50 @@
             <path d="M541.55 125.55H569.79L532.86 71.33L530.87 68.99L565.63 35.49H537.38L504.43 67.73V3.12H479.63V125.55H504.43V94.57L514.75 84.48L541.55 125.55Z" fill="#090909"/>
           </svg>
           </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 2: The people, proven by current practice, not tenure. One
+    <!-- 01 Why Claude Code: the harness photograph, edge to edge. CC BY 4.0, so
+         the credit under it is a licence term, not decoration. -->
+    <section id="why-claude-code" class="lg-harness" data-no="§ 01" data-label="Why Claude Code">
+      <figure class="lg-figure">
+        <div class="harness-frame lg-photo">
+          <picture>
+            <source srcset="images/harness-horse-800.webp 800w, images/harness-horse-1600.webp 1600w" sizes="100vw" type="image/webp">
+            <img src="images/harness-horse-1600.webp" alt="A wet draft horse labelled LLM, in working harness, stands among cut spruce logs in a forest, chained to its load" width="1600" height="900" loading="lazy" decoding="async">
+          </picture>
+          <span class="harness-llm" aria-hidden="true">LLM</span>
+        </div>
+        <figcaption class="lg-wrap">
+          <p class="harness-credit lg-credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Draft_horse_pulling_logs_in_Parc_naturel_Hautes_Fagnes,_Eupen,_Belgium_(VeloTour_54_to_55,_DSCF3703).jpg" target="_blank" rel="noopener noreferrer">Trougnouf</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer license">CC BY 4.0</a>, cropped</p>
+        </figcaption>
+      </figure>
+      <div class="lg-wrap">
+        <div class="lg-head lg-grid">
+          <p class="lg-label lg-mono"><span class="lg-no">§ 01</span>Why Claude Code</p>
+          <h2>A harness turns raw power <span class="highlight">into work</span></h2>
+          <div class="lg-lede">
+            <p>The model is raw power. Claude Code is the harness: instructions, hooks and checks in plain files your team can read and version. I believe it is the best coding harness in the world, so it is the one we teach.</p>
+            <p class="harness-sign">Kaido Koort, founder</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 The people, proven by current practice, not tenure. One
          present-tense line per instructor, naming where that person ships
          code now. -->
-    <section id="team" class="team-section section reveal">
-      <div class="container container--wide split">
-        <div class="team-header reveal">
+    <section id="team" class="team-section lg-sec" data-no="§ 02" data-label="Instructors">
+      <div class="lg-wrap">
+        <div class="lg-head lg-grid">
+          <p class="lg-label lg-mono"><span class="lg-no">§ 02</span>Instructors</p>
           <h2>Every instructor <span class="highlight">ships code by day</span></h2>
         </div>
 
-        <div class="team-showcase">
-          <div class="team-grid reveal reveal-delay-1">
+        <div class="team-showcase lg-grid">
+          <div class="team-grid">
             <!-- Living tabletop cards. Each article carries BOTH classes on
                  purpose: .tt-card is the component, and .team-card plus
                  data-instructor are what the career-slide :has() rules in
@@ -791,100 +1314,82 @@
               </article>
             </div>
           </div>
-
         </div>
       </div>
     </section>
 
-    <!-- Section 3: What participants ship. Rows come from the "Capstone project
-         ideas" doc in the session notes' wording. The 5x basis line stays in this
-         section because the hero badge cites it. -->
-    <section class="outcome-section section reveal">
-      <div class="container container--wide">
-        <div class="outcome-grid">
-          <div class="outcome-intro reveal">
-            <h2>You ship <span class="highlight">a real feature in your own codebase</span></h2>
-
+    <!-- 03 What participants ship. Rows come from the "Capstone project ideas"
+         doc in the session notes' wording. The basis line stays here because
+         the hero's first figure cites it. -->
+    <section class="outcome-section lg-sec lg-capstone" data-no="§ 03" data-label="Capstone">
+      <div class="lg-wrap">
+        <div class="lg-head lg-grid">
+          <p class="lg-label lg-mono"><span class="lg-no">§ 03</span>Capstone</p>
+          <h2>You ship <span class="highlight">a real feature in your own codebase</span></h2>
+          <div class="lg-lede">
+            <ol class="lg-fridays" aria-hidden="true">
+              <li class="lg-cap-tag">Capstone</li>
+              <li>01</li><li>02</li><li>03</li><li>04</li><li class="is-cap">05</li><li class="is-cap">06</li>
+            </ol>
             <p>The capstone project, weeks 5 and 6: built on Fridays, shipped on Monday.</p>
-
-            <blockquote class="perspective-shift-quote">
-              <p>&ldquo;The biggest value was a mindset shift: not using AI as a tool, but building architecture around it. An entirely new perspective on applying AI systematically.&rdquo;</p>
-              <cite>Kristina Krist, Mindworks Industries</cite>
-            </blockquote>
-          </div>
-
-          <div class="reveal reveal-delay-1">
-            <dl class="outcome-rows">
-              <div class="outcome-row"><dt>Agent-written code nobody has checked</dt><dd>A review gate and a verify gate. The verify gate breaks the code on purpose to see whether the tests notice.</dd></div>
-              <div class="outcome-row"><dt>No tests at all</dt><dd>Tests for a <span class="proposal-fig">164,000</span>-line application that had none, riskiest business logic first.</dd></div>
-              <div class="outcome-row"><dt>Slow, and nobody knows why</dt><dd>Profiling found a library compiling a regular expression on every event. The fix halved CPU use.</dd></div>
-              <div class="outcome-row"><dt>A migration nobody wants to own</dt><dd>A business-critical database migration, planned with old and new running side by side to compare results.</dd></div>
-              <div class="outcome-row"><dt>A product agents cannot reach</dt><dd>A read-only MCP server over pseudonymized data, so customers&rsquo; agents can ask how the system is set up.</dd></div>
-              <div class="outcome-row"><dt>And something for fun</dt><dd>A murder mystery: Claude plays every suspect, only the killer lies, and the player has <span class="proposal-fig">20</span> questions.</dd></div>
-            </dl>
-            <p class="outcome-caption">Projects as participants presented them; employers are not named.</p>
           </div>
         </div>
 
-        <p class="outcome-basis">Graduates self-report a median 4.7&times; speedup on their capstone project, estimated at course end against their previous methods. Basis: five cohorts, 71 answered, 61 gave measurable comparisons; cohort medians from 2.3&times; to 7.5&times;.</p>
+        <div class="lg-grid">
+          <ol class="lg-rows lg-rows-wrap">
+            <li class="lg-row"><span class="lg-idx lg-mono" aria-hidden="true">01</span><h3 class="lg-dt">Agent-written code nobody has checked</h3><p class="lg-dd">A review gate and a verify gate. The verify gate breaks the code on purpose to see whether the tests notice.</p></li>
+            <li class="lg-row"><span class="lg-idx lg-mono" aria-hidden="true">02</span><h3 class="lg-dt">No tests at all</h3><p class="lg-dd">Tests for a <span class="proposal-fig">164,000</span>-line application that had none, riskiest business logic first.</p></li>
+            <li class="lg-row"><span class="lg-idx lg-mono" aria-hidden="true">03</span><h3 class="lg-dt">Slow, and nobody knows why</h3><p class="lg-dd">Profiling found a library compiling a regular expression on every event. The fix halved CPU use.</p></li>
+            <li class="lg-row"><span class="lg-idx lg-mono" aria-hidden="true">04</span><h3 class="lg-dt">A migration nobody wants to own</h3><p class="lg-dd">A business-critical database migration, planned with old and new running side by side to compare results.</p></li>
+            <li class="lg-row"><span class="lg-idx lg-mono" aria-hidden="true">05</span><h3 class="lg-dt">A product agents cannot reach</h3><p class="lg-dd">A read-only MCP server over pseudonymized data, so customers&rsquo; agents can ask how the system is set up.</p></li>
+            <li class="lg-row"><span class="lg-idx lg-mono" aria-hidden="true">06</span><h3 class="lg-dt">And something for fun</h3><p class="lg-dd">A murder mystery: Claude plays every suspect, only the killer lies, and the player has <span class="proposal-fig">20</span> questions.</p></li>
+          </ol>
+          <p class="lg-after">Projects as participants presented them; employers are not named.</p>
+          <p class="lg-after" id="basis"><sup>1</sup>Graduates self-report a median 4.7&times; speedup on their capstone project, estimated at course end against their previous methods. Basis: five cohorts, 71 answered, 61 gave measurable comparisons; cohort medians from 2.3&times; to 7.5&times;.</p>
+        </div>
       </div>
     </section>
 
-    <!-- Section 4: the two ways to buy, private cohort first because it is the
-         revenue (Strategy, Go to market). Linkless: the closing call and the
-         training page carry the next step. -->
-    <section class="offering-section section reveal">
-      <div class="container container--wide">
-        <div class="offering-content split reveal">
+    <!-- The page's one deep band: a participant, in her words. -->
+    <section class="lg-band" aria-label="Kristina Krist, Mindworks Industries">
+      <div class="lg-wrap lg-grid">
+        <blockquote class="lg-quote">
+          <p><span class="lg-qmark" aria-hidden="true">&ldquo;</span>The biggest value was a mindset shift: not using AI as a tool, but building architecture around it. An entirely new perspective on applying AI systematically.&rdquo;</p>
+          <cite>Kristina Krist, Mindworks Industries</cite>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- 04 The two ways to buy, private cohort first because it is the revenue
+         (Strategy, Go to market). -->
+    <section class="offering-section lg-sec lg-offer" data-no="§ 04" data-label="Cohorts">
+      <div class="lg-wrap">
+        <div class="lg-head lg-grid">
+          <p class="lg-label lg-mono"><span class="lg-no">§ 04</span>Cohorts</p>
           <h2>Two ways to <span class="highlight">train your team</span></h2>
-
-          <dl class="proposal-doc-rows offering-rows">
-            <div class="proposal-doc-row">
-              <dt>Private cohort</dt>
-              <dd>Your company alone: 20 engineers, six Fridays, each in their own repo.</dd>
-            </div>
-            <div class="proposal-doc-row">
-              <dt>Open cohort</dt>
-              <dd>Send one engineer or a few to train beside teams from other companies.</dd>
-            </div>
-          </dl>
         </div>
-      </div>
-    </section>
-
-    <!-- Why Claude Code: the harness band. The photo is CC BY 4.0, so the
-         credit line under it is a licence term, not decoration. -->
-    <section id="why-claude-code" class="harness-section section reveal">
-      <div class="container container--wide">
-        <figure class="harness-figure">
-          <div class="harness-frame">
-            <picture>
-              <source srcset="images/harness-horse-800.webp 800w, images/harness-horse-1600.webp 1600w" sizes="(max-width: 767px) 100vw, 1120px" type="image/webp">
-              <img src="images/harness-horse-1600.webp" alt="A wet draft horse labelled LLM, in working harness, stands among cut spruce logs in a forest, chained to its load" width="1600" height="900" loading="lazy" decoding="async">
-            </picture>
-            <span class="harness-llm" aria-hidden="true">LLM</span>
+        <div class="lg-grid">
+          <ol class="lg-rows lg-rows-wrap">
+            <li class="lg-row"><span class="lg-idx lg-mono" aria-hidden="true">01</span><h3 class="lg-dt">Private cohort</h3><p class="lg-dd">Your company alone: 20 engineers, six Fridays, each in their own repo.</p><span class="lg-chips"><span class="lg-chip">20 engineers</span><span class="lg-chip">six Fridays</span></span></li>
+            <li class="lg-row"><span class="lg-idx lg-mono" aria-hidden="true">02</span><h3 class="lg-dt">Open cohort</h3><p class="lg-dd">Send one engineer or a few to train beside teams from other companies.</p><span class="lg-chips"><span class="lg-chip">one engineer or a few</span></span></li>
+          </ol>
+          <div class="lg-offer-foot">
+            <a href="/training/" class="btn btn-ghost btn-lg">View the full program &rarr;</a>
           </div>
-          <p class="harness-credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Draft_horse_pulling_logs_in_Parc_naturel_Hautes_Fagnes,_Eupen,_Belgium_(VeloTour_54_to_55,_DSCF3703).jpg" target="_blank" rel="noopener noreferrer">Trougnouf</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer license">CC BY 4.0</a>, cropped</p>
-          <figcaption class="harness-panel">
-            <p class="label">Why Claude Code</p>
-            <h2>A harness turns raw power <span class="highlight">into work</span></h2>
-          </figcaption>
-        </figure>
-        <div class="harness-text">
-          <p>The model is raw power. Claude Code is the harness: instructions, hooks and checks in plain files your team can read and version. I believe it is the best coding harness in the world, so it is the one we teach.</p>
-          <p class="harness-sign">Kaido Koort, founder</p>
         </div>
       </div>
     </section>
 
-    <!-- Section 5: FAQ -->
-    <section class="faq-section section reveal">
-      <div class="container container--wide">
-        <div class="split reveal">
+    <!-- 05 FAQ -->
+    <section class="faq-section lg-sec" data-no="§ 05" data-label="FAQ">
+      <div class="lg-wrap">
+        <div class="lg-head lg-grid">
+          <p class="lg-label lg-mono"><span class="lg-no">§ 05</span>FAQ</p>
+        </div>
+        <div class="lg-grid lg-faq-grid">
           <h2>Before you book</h2>
 
           <div class="faq-list" itemscope itemtype="https://schema.org/FAQPage">
-
             <h3 class="faq-group-title">The program</h3>
 
             <details class="faq-item" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
@@ -944,55 +1449,62 @@
                 <p itemprop="text">Yes. The training runs online via Google Meet, in English, open to European teams at the standard price of &euro;2,520 per developer. The Estonian state subsidy applies only to Estonian-registered employers.</p>
               </div>
             </details>
-
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 6: Closing CTA — the booking decision is the last content block -->
-    <section class="closing-section section reveal">
-      <div class="container container--wide">
-        <div class="closing-content reveal">
+    <!-- 06 Closing CTA: the booking decision is the last content block -->
+    <section class="closing-section lg-sec lg-close" data-no="§ 06" data-label="Book">
+      <div class="lg-wrap">
+        <div class="lg-head lg-grid">
+          <p class="lg-label lg-mono"><span class="lg-no">§ 06</span>Book</p>
+        </div>
+        <div class="lg-grid lg-close-grid">
           <h2>See the shift on <span class="highlight">your codebase</span></h2>
-          <p>A 20-minute call with Kaido. No prep, no slides, no obligation: bring one real task from your backlog and we'll sketch what an agent would do with it.</p>
-          <p>Bringing the whole team? Kaido shows how Estonian state aid funds it and shapes a private cohort around your codebase.</p>
-          <a href="https://calendar.app.google/h5sq5y19e8a11GRQ7" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">Book a 20-minute call</a>
-          <p class="hero-qualifier">Opens Google Calendar to pick a time</p>
+          <div class="lg-close-body">
+            <p>A 20-minute call with Kaido. No prep, no slides, no obligation: bring one real task from your backlog and we'll sketch what an agent would do with it.</p>
+            <p>Bringing the whole team? Kaido shows how Estonian state aid funds it and shapes a private cohort around your codebase.</p>
+            <a href="https://calendar.app.google/h5sq5y19e8a11GRQ7" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">Book a 20-minute call</a>
+            <p class="hero-qualifier">Opens Google Calendar to pick a time</p>
+          </div>
         </div>
       </div>
     </section>
 
   </main>
 
-  <!-- Footer -->
-  <footer id="contact" class="footer">
-    <div class="container">
-      <div class="footer-inner">
-        <a href="/" class="logo-lockup footer-lockup" aria-label="Plepic home"><span class="logo-wordmark">Plepic</span><svg class="logo-butterfly" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 280" width="30" height="28" shape-rendering="crispEdges" aria-hidden="true"><polygon points="147,105 110,68 55,48" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="147,105 55,48 20,72" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,105 20,72 15,108" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="147,130 147,105 15,108" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,130 15,108 28,150" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="147,165 147,130 28,150" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,165 28,150 50,178" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="147,178 50,178 82,195" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="147,178 82,195 75,220" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,195 75,220 100,240" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="147,195 100,240 135,232" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,105 190,68 245,48" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,105 245,48 280,72" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,105 280,72 285,108" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="153,130 153,105 285,108" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,130 285,108 272,150" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,165 153,130 272,150" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,165 272,150 250,178" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,178 250,178 218,195" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="153,178 218,195 225,220" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,195 225,220 200,240" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="153,195 200,240 165,232" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><path d="M150,92 C158,120 158,150 150,200 C142,150 142,120 150,92Z" fill="#0d5822"/><path d="M150,86 C146,72 140,55 136,42" fill="none" stroke="#0d5822" stroke-width="1.8" opacity="0.7"/><path d="M150,86 C154,72 160,55 164,42" fill="none" stroke="#0d5822" stroke-width="1.8" opacity="0.7"/><circle cx="136" cy="41" r="3.5" fill="#00c638"/><circle cx="164" cy="41" r="3.5" fill="#00c638"/><circle cx="150" cy="90" r="8" fill="#e26c45" stroke="#e26c45" stroke-width="0.8"/></svg><span class="logo-tagline"><span>Curious <i>pl</i>ay.</span> <span><i>Epic</i> growth.</span></span></a>
-        <div class="footer-meta">
-          <div class="footer-links">
-            <a href="/scopeful/">Scopeful</a>
-            <span class="footer-sep" aria-hidden="true"></span>
-            <a href="https://linkedin.com/in/kaidokoort/" target="_blank" rel="noopener noreferrer" aria-label="Follow on LinkedIn">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-              LinkedIn
-            </a>
-            <a href="tel:+3725077333">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
-              +372 5077 333
-            </a>
-            <a href="mailto:kaido@plepic.com">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-              kaido@plepic.com
-            </a>
-            <a href="https://discord.gg/mc4Hhh8F3p" target="_blank" rel="noopener noreferrer">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.095 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.095 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
-              #claude-code-ee
-            </a>
-          </div>
-          <p class="footer-legal">&copy; 2026 <strong>Plepic <span lang="et">OÜ</span></strong> &middot; <span lang="et">Liivalaia 7, 10118 Tallinn</span> &middot; Reg. code 11275881 &middot; VAT EE102813797 &middot; <a href="/privacy/">Privacy</a></p>
-        </div>
+  <!-- Footer: the mark-first lockup signs the page at full size; the tagline
+       decodes the name, PL(ay) + EPIC. -->
+  <footer id="contact" class="footer lg-footer">
+    <div class="lg-wrap">
+      <div class="lg-grid lg-footer-grid">
+      <a href="/" class="logo-lockup logo-lockup--mark-first lg-footer-lockup" aria-label="Plepic home"><svg class="logo-butterfly" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 280" width="30" height="28" shape-rendering="crispEdges" aria-hidden="true"><polygon points="147,105 110,68 55,48" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="147,105 55,48 20,72" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,105 20,72 15,108" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="147,130 147,105 15,108" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,130 15,108 28,150" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="147,165 147,130 28,150" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,165 28,150 50,178" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="147,178 50,178 82,195" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="147,178 82,195 75,220" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,195 75,220 100,240" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="147,195 100,240 135,232" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,105 190,68 245,48" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,105 245,48 280,72" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,105 280,72 285,108" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="153,130 153,105 285,108" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,130 285,108 272,150" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,165 153,130 272,150" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,165 272,150 250,178" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,178 250,178 218,195" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="153,178 218,195 225,220" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,195 225,220 200,240" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="153,195 200,240 165,232" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><path d="M150,92 C158,120 158,150 150,200 C142,150 142,120 150,92Z" fill="#0d5822"/><path d="M150,86 C146,72 140,55 136,42" fill="none" stroke="#0d5822" stroke-width="1.8" opacity="0.7"/><path d="M150,86 C154,72 160,55 164,42" fill="none" stroke="#0d5822" stroke-width="1.8" opacity="0.7"/><circle cx="136" cy="41" r="3.5" fill="#00c638"/><circle cx="164" cy="41" r="3.5" fill="#00c638"/><circle cx="150" cy="90" r="8" fill="#e26c45" stroke="#e26c45" stroke-width="0.8"/></svg><span class="logo-wordmark">Plepic</span><span class="logo-tagline"><span>Curious <i>pl</i>ay.</span> <span><i>Epic</i> growth.</span></span></a>
+      <nav class="lg-fcol" aria-label="Pages">
+        <p class="lg-mono">Pages</p>
+        <a href="/training/">Training</a>
+        <a href="#team">Team</a>
+        <a href="/jobs/">Jobs</a>
+        <a href="https://skill.plepic.com" target="_blank" rel="noopener noreferrer">Skill Tree</a>
+        <a href="/scopeful/">Scopeful</a>
+        <a href="/et/" lang="et" hreflang="et">EST</a>
+      </nav>
+      <div class="lg-fcol">
+        <p class="lg-mono">Contact</p>
+        <a href="https://linkedin.com/in/kaidokoort/" target="_blank" rel="noopener noreferrer" aria-label="Follow on LinkedIn">LinkedIn</a>
+        <a href="tel:+3725077333">+372 5077 333</a>
+        <a href="mailto:kaido@plepic.com">kaido@plepic.com</a>
+        <a href="https://discord.gg/mc4Hhh8F3p" target="_blank" rel="noopener noreferrer">#claude-code-ee</a>
+      </div>
+      <div class="lg-fcol">
+        <p class="lg-mono">Company</p>
+        <p><strong>Plepic <span lang="et">OÜ</span></strong></p>
+        <p lang="et">Liivalaia 7, 10118 Tallinn</p>
+        <p>Reg. code 11275881</p>
+        <p>VAT EE102813797</p>
+        <a class="lg-privacy" href="/privacy/">Privacy</a>
+      </div>
+      <p class="lg-legal lg-mono"><span>&copy; 2026 Plepic <span lang="et">OÜ</span></span><span class="lg-code">while(task) { explore &rarr; act &rarr; verify }</span></p>
       </div>
     </div>
   </footer>
@@ -1275,259 +1787,34 @@
   </script>
   <script type="module" src="/js/plepic-mark.js"></script>
   <script type="module" src="/js/tabletop.js"></script>
-
-  <!-- Metamorphosis hero: the crystalline caterpillar -> butterfly arc, with
-       the agent-loop snippet evolving alongside it ("The Refactor"). Gated
-       BEFORE the dynamic import so reduced-motion / save-data / weak devices
-       download no Three.js and keep the static poster + canonical line. -->
-  <script type="module">
-    const stage = document.getElementById('metaStage');
-    const code = document.getElementById('metaCode');
-    if (stage && code) {
-      const skip =
-        matchMedia('(prefers-reduced-motion: reduce)').matches ||
-        // Mobile (<=900px) hides .hero-visual (display:none) for a clean fold,
-        // so the stage has zero size — don't boot Three.js against a hidden box
-        // (wasted work + zero-rect framing). Mirrors the CSS breakpoint.
-        matchMedia('(max-width: 900px)').matches ||
-        (navigator.connection && navigator.connection.saveData) ||
-        (navigator.deviceMemory && navigator.deviceMemory < 2) ||
-        !document.createElement('canvas').getContext('webgl2');
-
-      if (!skip) {
-        const { init } = await import('/js/crystalline-metamorphosis.js');
-        let choreoOn = true;
-        // Mark framing. One source for two consumers: the module's camera and
-        // the replay hit-box below, which must land on the same pixels.
-        const MARK_PX = 296;         // resting mark width ≈ code-loop width
-        const MARK_RIGHT_PX = -15;   // visible right wing (design ~285) to the margin
-        const MARK_BOTTOM_PX = 8;    // mark bottom near the box bottom → code sits snug
-        // Hold the finished butterfly + code loop on load; play the
-        // metamorphosis once after a delay so it doesn't pull the eye off
-        // the headline the visitor should read first. Rests until asked again.
-        const hero = init(stage, {
-          startAtRest: true,
-          markPx: MARK_PX,
-          markRightPx: MARK_RIGHT_PX,
-          markBottomPx: MARK_BOTTOM_PX,
-          onLive() { stage.classList.add('is-live'); },
-          onFallback() {
-            // restore the poster + canonical line: a dead canvas must never
-            // stay frontmost, and the code must not freeze mid-refactor
-            stage.classList.remove('is-live');
-            choreoOn = false;
-          }
-        });
-        const METAMORPHOSIS_DELAY = 3000;
-        const PHASE_REST = 4;
-        // The one gate for every play, auto or on demand: only from rest, so
-        // the arc is never restarted mid-flight and nothing is ever queued.
-        function playArc() {
-          if (!choreoOn || hero.phaseInfo().phase !== PHASE_REST) return;
-          hero.replay();
+  <!-- The ledger index in the header: once the hero is gone, the header names
+       the section under the reading line. Decoration only (aria-hidden); the
+       section labels in the page carry the same words. -->
+  <script>
+    const where = document.querySelector('.lg-where');
+    const whereNo = where.querySelector('.lg-no');
+    const whereName = where.querySelector('.lg-where-name');
+    const whereObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const { no, label } = entry.target.dataset;
+        where.classList.toggle('is-on', Boolean(no));
+        if (no) {
+          whereNo.textContent = no;
+          whereName.textContent = label;
         }
-        // A single timer is the auto-play. No scroll trigger, no auto-loop.
-        setTimeout(playArc, METAMORPHOSIS_DELAY);
+      });
+    }, { rootMargin: '-35% 0px -60% 0px' });
+    document.querySelectorAll('.lg-hero, [data-no], .lg-band').forEach((el) => whereObserver.observe(el));
 
-        // --- Replay on demand: hover or tap the resting mark ----------------
-        // The trigger is the MARK, never the stage box: the box is 440x300 to
-        // give the caterpillar a crawl runway, and a hover over that empty
-        // runway must do nothing. The hit-box is derived from the same three
-        // framing constants the camera uses, plus the mark's painted extent in
-        // design units (Appendix A: wings span x 15..285, the lowest wing tip
-        // is y 240, the antenna tips reach y 37.5) — so it tracks the mark
-        // through any resize instead of being eyeballed once.
-        const D_LEFT = 15, D_RIGHT = 285, D_TOP = 37.5, D_BOTTOM = 240;
-        function inMarkRegion(clientX, clientY) {
-          const r = stage.getBoundingClientRect();
-          const u = MARK_PX / 300;                        // px per design unit
-          const originX = r.right - MARK_RIGHT_PX - MARK_PX;   // design x = 0
-          const originY = r.bottom - MARK_BOTTOM_PX;           // design y = D_BOTTOM
-          return clientX >= originX + D_LEFT * u &&
-                 clientX <= originX + D_RIGHT * u &&
-                 clientY >= originY - (D_BOTTOM - D_TOP) * u &&
-                 clientY <= originY;
-        }
-        // Set by the binding path below; a no-op for gated visitors.
-        let syncMarkCursor = () => {};
-        // Bind only where the rig actually booted: a gated visitor (reduced
-        // motion, save-data, weak device, no WebGL2, init failure) has already
-        // had onFallback flip choreoOn, and their static poster gets no trigger.
-        if (choreoOn) {
-          // mouseenter semantics off mousemove, because the region is a box
-          // inside an element, not an element: fire on the outside→inside edge
-          // only, so sitting on the mark does not re-fire and leaving mid-arc
-          // does not stop anything.
-          let inMark = false;
-          stage.addEventListener('mousemove', (e) => {
-            const inside = inMarkRegion(e.clientX, e.clientY);
-            if (inside === inMark) return;
-            inMark = inside;
-            if (inside) playArc();
-          });
-          stage.addEventListener('mouseleave', () => { inMark = false; });
-          // Coarse pointers get no hover, so a tap is the same gesture. (Under
-          // 901px the whole visual is hidden, so this is tablets and up.)
-          stage.addEventListener('click', (e) => {
-            if (inMarkRegion(e.clientX, e.clientY)) playArc();
-          });
-          // The only visible affordance: the pen turns to a pointer over the
-          // mark while it is resting, and nowhere else. Driven from the render
-          // loop below because rest is a clock state, not a mouse state.
-          let cursorOn = false;
-          syncMarkCursor = function () {
-            const want = inMark && choreoOn && hero.phaseInfo().phase === PHASE_REST;
-            if (want === cursorOn) return;
-            cursorOn = want;
-            stage.style.cursor = want ? 'pointer' : '';
-          };
-        }
-
-        // --- The Refactor: code choreography ----------------------------
-        // Manual repetition (turn-based: a human drives every cycle) becomes
-        // the agentic loop. All text state derives from the module's
-        // phase/tPhase, never wall clock, so creature and code cannot desync.
-        const COLLAPSED = '{ explore → act → verify }';
-        const FINAL = 'while(task) ' + COLLAPSED;
-        const PREFIX = 'while(task) ';
-        const PHASE_NAMES = ['crawl', 'gather', 'chrysalis', 'unfurl', 'rest'];
-        // Crawl duration in the module timeline (T_CRAWL). The COLLAPSED string is
-        // drawn out over this window; a slight undershoot finishes it a touch
-        // before gather begins, so the line is fully present when it dims.
-        const T_CRAWL_APPROX = 4.6;
-        const slots = [...code.querySelectorAll('.meta-code-line .t')];
-        const cursor = code.querySelector('.hero-cursor');
-        const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
-        const typed = (s, k) => s.slice(0, Math.round(clamp01(k) * s.length));
-
-        // Monospace cell width, measured live (never hardcoded — it scales with
-        // font-size/zoom). Lazily captured from the first rendered slot-2 text:
-        // full rendered width / char count = one glyph advance. The cursor's x
-        // for character index i is then i * chWidth (a small optical nudge is
-        // added so the bar sits just AFTER char i, not overlapping it).
-        let chWidth = 0;
-        const CURSOR_NUDGE = 2;   // px, so the pen sits just past the last glyph
-        function measureCh() {
-          if (chWidth) return true;
-          const txt = slots[2].textContent;
-          if (!txt.length) return false;
-          const w = slots[2].getBoundingClientRect().width;
-          if (w <= 0) return false;
-          chWidth = w / txt.length;
-          return true;
-        }
-        // Set the cursor's target x (in char-cells). Only write the style when
-        // the target actually changes, so we never restart the 0.9s CSS glide
-        // mid-transition by re-setting the same value every frame.
-        let lastCursorPx = -1;
-        let cursorDriven = false;
-        function setCursorIdx(idx) {
-          if (!measureCh()) return;
-          // Flip the anchor from the static right-edge default to left-edge +
-          // translateX the first time JS drives it (idempotent).
-          if (!cursorDriven) { cursor.classList.add('is-driven'); cursorDriven = true; }
-          const px = Math.round(idx * chWidth + CURSOR_NUDGE);
-          if (px === lastCursorPx) return;
-          lastCursorPx = px;
-          cursor.style.transform = 'translateX(' + px + 'px)';
-        }
-
-        // The block is bottom-anchored with a constant 3-line height, so the
-        // resting line lives in the LAST slot (index 2). EVERY state — crawl
-        // included — draws its text into slot 2 only (slots 0/1 stay empty), so
-        // the code sits on the SAME baseline throughout and the butterfly never
-        // shifts. Crawl grows COLLAPSED left-to-right (the caterpillar drawing
-        // the loop out beneath it); unfurl types PREFIX in front to complete it.
-        //
-        // curIdx = the character index of the CURRENT insertion point (where the
-        // next glyph lands right now). The cursor RIDES this during typing — the
-        // pen sits where the ink is landing, not ahead of it (a continuous lead
-        // made the bar float in the middle of the text). The "reach the spot
-        // BEFORE writing" beat is produced structurally, not by a future offset:
-        // when a new typing burst starts at a new place, curIdx jumps there and
-        // the cursor's 0.9s CSS glide carries the pen over ~1s while the text's
-        // own lead-in (0.25s) holds the first glyph back — so the pen arrives
-        // first, then the letters follow. Most visible at crawl→unfurl: curIdx
-        // drops from the right end of "{ … }" to 0 (the FRONT, where "while"
-        // begins) the instant unfurl starts; the pen glides to the front and the
-        // first "w" only lands after the 0.25s hold, i.e. once the pen is there.
-        function codeState(phase, t) {
-          if (phase === 0) {
-            // Crawl: draw '{ explore → act → verify }' rightward, char by char,
-            // synced to the crawl clock. By phase end the loop is fully written.
-            const kDraw = clamp01(t / T_CRAWL_APPROX);
-            const drawn = typed(COLLAPSED, kDraw);
-            // Pen rides the growing RIGHT end (the current insertion point).
-            const curIdx = Math.round(kDraw * COLLAPSED.length);
-            return { texts: ['', '', drawn], held: false, dim: false, settled: false, cur: 2, curIdx };
-          }
-          // Gather + chrysalis: the loop is already fully drawn from crawl —
-          // just hold it (dim), no swap. The pen rests at the right end of
-          // COLLAPSED (from where it will glide to the front when unfurl starts).
-          if (phase === 1) return { texts: ['', '', COLLAPSED], held: true, dim: true, settled: false, cur: 2, curIdx: COLLAPSED.length };
-          if (phase === 2) return { texts: ['', '', COLLAPSED], held: true, dim: true, settled: false, cur: 2, curIdx: COLLAPSED.length };
-          if (phase === 3) {
-            // Unfurl: type "while(task) " letter-by-letter in FRONT of the
-            // already-drawn "{ explore → act → verify }". The line is left-
-            // anchored, so each new prefix char pushes COLLAPSED rightward — a
-            // continuous shift, not a jump. Small lead-in (0.25s) so the prefix
-            // starts as the wings open, then a calm ~1.5s reveal (ease-out on
-            // the fraction so it decelerates into place), then the completed
-            // FINAL line holds through the rest of unfurl before settling.
-            const kRaw = clamp01((t - 0.25) / 1.5);
-            const k = 1 - (1 - kRaw) * (1 - kRaw);   // ease-out quad
-            const n = typed(PREFIX, k);
-            const done = kRaw >= 1;
-            const settled = t >= 2.89;
-            // Pen rides the END of the grown prefix (the current insertion point,
-            // just before "{"). At t=0 the prefix is empty → curIdx=0 = the
-            // FRONT: the cursor glides from the far-right "}" (where the prior
-            // phase left it) to the front during the 0.25s text hold, arriving
-            // before the first "w" — the reach-then-write beat. As the prefix
-            // grows, the pen advances with it, pushing COLLAPSED right.
-            const curIdx = Math.round(k * PREFIX.length);
-            return { texts: ['', '', n + COLLAPSED], held: !done, dim: !done, settled, cur: 2, curIdx };
-          }
-          // Rest: full line; the pen has finished at the end of FINAL.
-          return { texts: ['', '', FINAL], held: false, dim: false, settled: false, cur: 2, curIdx: FINAL.length };
-        }
-
-        let lastKey = '';
-        function applyCode() {
-          if (!choreoOn) {
-            if (lastKey !== 'off') {
-              lastKey = 'off';
-              slots[0].textContent = ''; slots[1].textContent = ''; slots[2].textContent = FINAL;
-              code.dataset.phase = 'rest';
-              code.classList.remove('is-held', 'is-dim', 'is-settled');
-            }
-            // Cursor is a static child of slot 2 now (no relocation): just park
-            // the pen at the end of the finished line.
-            setCursorIdx(FINAL.length);
-            return;
-          }
-          const { phase, tPhase } = hero.phaseInfo();
-          const s = codeState(phase, tPhase);
-          // Drive the cursor EVERY frame — its target (curIdx, the current
-          // insertion point) moves continuously, unlike the TEXT, which we still
-          // dedup by key so it isn't rewritten each frame. setCursorIdx only
-          // touches the DOM when the rounded px changes, so it won't restart the
-          // 0.9s CSS glide midway.
-          setCursorIdx(s.curIdx);
-          const key = phase + '|' + s.texts.join(' ') + '|' + s.held + s.dim + s.settled + s.cur;
-          if (key === lastKey) return;
-          lastKey = key;
-          for (let i = 0; i < 3; i++) {
-            if (slots[i].textContent !== s.texts[i]) slots[i].textContent = s.texts[i];
-          }
-          code.dataset.phase = PHASE_NAMES[phase];
-          code.classList.toggle('is-held', s.held);
-          code.classList.toggle('is-dim', s.dim);
-          code.classList.toggle('is-settled', s.settled);
-        }
-        (function codeLoop() { applyCode(); syncMarkCursor(); requestAnimationFrame(codeLoop); })();
-      }
-    }
+    // The six Fridays draw once, when the strip is a quarter in view.
+    const fridays = document.querySelector('.lg-fridays');
+    document.documentElement.classList.add('js-fridays');
+    new IntersectionObserver((entries, observer) => {
+      if (!entries[0].isIntersecting) return;
+      fridays.classList.add('is-in');
+      observer.disconnect();
+    }, { threshold: 0.25 }).observe(fridays);
   </script>
 </body>
 </html>
