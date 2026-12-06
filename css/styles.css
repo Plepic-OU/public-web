@@ -1940,6 +1940,7 @@ p:last-child {
 }
 
 .cv-cols li + li::before {
+  content: " · ";
   content: " · " / "";
   color: var(--text-3);
 }
@@ -2172,6 +2173,23 @@ p:last-child {
 
   .instructor-cvs .cv-timeline {
     margin-top: auto;
+  }
+
+  /* A short window sets the page tighter, so the whole career still fits. */
+  @media (max-height: 760px) {
+    .instructor-cvs .cv { top: calc(var(--header-height) + 0.5rem); bottom: 0.5rem; padding: 1.5rem 2rem 1.25rem; }
+    .instructor-cvs .cv-top { grid-template-columns: 4.5rem minmax(0, 1fr); }
+    .instructor-cvs .cv-top:has(.cv-book) { grid-template-columns: 4.5rem minmax(0, 1fr) 3.5rem; }
+    .instructor-cvs .cv-book img { width: 3.5rem; }
+    .instructor-cvs .cv-nameplate { font-size: 1.7rem; }
+    .instructor-cvs .cv-title { margin-top: 0.25rem; font-size: 1.05rem; }
+    .instructor-cvs .cv-cols { margin-top: 1rem; padding-top: 0.75rem; }
+    .instructor-cvs .cv-cols > div,
+    .instructor-cvs .cv-cols h4 { margin-bottom: 0.35rem; font-size: 0.95rem; line-height: 1.5; }
+    .instructor-cvs .cv-tags { font-size: 0.9rem; }
+    .instructor-cvs .cv-timeline { margin-top: 0.75rem; padding-top: 0.5rem; }
+    .instructor-cvs .cv-row { min-height: 2rem; gap: 0.25rem 1.25rem; }
+    .instructor-cvs .cv-axis { margin: 0.25rem 0; }
   }
 
   .cv-open {
@@ -4723,7 +4741,7 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
   user-select: none;
 }
 
-.faq-item summary:hover { color: var(--green-dark); }
+.faq-item summary:hover { color: var(--green-brand); }
 
 .faq-item summary::-webkit-details-marker {
   display: none;
