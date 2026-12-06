@@ -4446,8 +4446,8 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
   color: var(--text-2);
 }
 
-/* Phones: the groups stand side by side under the picture, figure above label. */
-@media (max-width: 620px) {
+/* Up to 640px, where the picture is too short for the Estonian facts, the groups stand under it, figure above label. */
+@media (max-width: 640px) {
   .fp-plate img { aspect-ratio: 3 / 2; }
   .fp-facts {
     display: grid;
@@ -4460,7 +4460,7 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
 }
 
 /* Tablets and up: the facts stand on the picture's calm left ground. */
-@media (min-width: 621px) {
+@media (min-width: 641px) {
   .fp-facts {
     position: absolute;
     top: 50%;
