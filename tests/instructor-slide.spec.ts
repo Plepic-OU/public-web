@@ -1,19 +1,16 @@
 import { test, expect } from '@playwright/test';
 
 /**
- * The instructor CV: one uniform HTML component per instructor.
+ * The instructor career: one uniform HTML component per instructor.
  *
- * On a fine pointer at 1024px and up, hovering or focusing a team card shows
- * that instructor's CV over the page. On touch and narrow viewports the card's
- * button opens the same CV in a native dialog. The hover path is pure CSS
- * (:has() plus a media query), so nothing else fails when it breaks. These are
- * the guards that catch it: the right CV for the right card, dismissal on
- * mouse-away, keyboard focus, a CV that always fits the viewport, and the
- * dialog on touch.
- *
- * The hover target is .cv-open, the card-sized button. Hover belongs to
- * .tt-seat, the untransformed wrapper, so the tilt cannot move the card out
- * from under the pointer and the hit test stays stable.
+ * On a hovering pointer from 1025px, hovering or focusing an instructor opens
+ * their career as the facing page across the spine, so the entry stays in
+ * view. On touch and below 1025px there is no career at all: the author list
+ * stands alone. The hover path is pure CSS (:has() plus a media query), so
+ * nothing else fails when it breaks. These are the guards: the right career
+ * for the right entry, dismissal on mouse-away and on Escape, keyboard focus,
+ * a page that fits the viewport beside its entry with the timeline on one line
+ * per row, and nothing on touch.
  */
 
 const INSTRUCTORS = ['joosep', 'kaido', 'vootele', 'jevgeni', 'aivo', 'ivo', 'andres', 'neeme'];
@@ -61,6 +58,21 @@ test.describe('instructor CV', () => {
     await expect.poll(() => visibilityOf(page, 'kaido'), { timeout: 2000 }).toBe('hidden/0');
   });
 
+  test('Escape closes the career until the reader moves to another instructor', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop', 'hover preview is desktop only');
+
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+    await page.locator('#team').scrollIntoViewIfNeeded();
+
+    await page.focus('.team-card[data-instructor="kaido"] .cv-open');
+    await expect.poll(() => visibilityOf(page, 'kaido'), { timeout: 2000 }).toBe('visible/1');
+    await page.keyboard.press('Escape');
+    await expect.poll(() => visibilityOf(page, 'kaido'), { timeout: 2000 }).toBe('hidden/0');
+    await page.keyboard.press('Tab');
+    await expect.poll(() => visibilityOf(page, 'vootele'), { timeout: 2000 }).toBe('visible/1');
+  });
+
   test('keyboard focus on a card shows its CV', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== 'desktop', 'hover preview is desktop only');
 
@@ -76,8 +88,8 @@ test.describe('instructor CV', () => {
     await expect.poll(() => visibilityOf(page, 'neeme'), { timeout: 2000 }).toBe('hidden/0');
   });
 
-  for (const viewport of [{ width: 1440, height: 900 }, { width: 1280, height: 720 }]) {
-    test(`every CV fits inside a ${viewport.width}x${viewport.height} viewport and never steals the pointer`, async ({ page }, testInfo) => {
+  for (const viewport of [{ width: 1440, height: 900 }, { width: 1280, height: 680 }, { width: 1100, height: 600 }]) {
+    test(`every career fits a ${viewport.width}x${viewport.height} viewport beside its entry, its timeline one line per row`, async ({ page }, testInfo) => {
       test.skip(testInfo.project.name !== 'desktop', 'hover preview is desktop only');
 
       await page.setViewportSize(viewport);
@@ -92,7 +104,14 @@ test.describe('instructor CV', () => {
         const geometry = await page.evaluate((selector) => {
           const el = document.querySelector(selector) as HTMLElement;
           const box = el.getBoundingClientRect();
+          const entry = document.querySelector(`.team-card[data-instructor="${el.dataset.instructor}"]`)!.getBoundingClientRect();
+          // A row is one line when every logo's centre sits at the same height.
+          const lines = [...el.querySelectorAll('.cv-row')].map((row) =>
+            new Set([...row.children].map((li) => { const r = li.getBoundingClientRect(); return Math.round(r.top + r.height / 2); })).size);
           return {
+            overlap: Math.max(0, Math.min(box.right, entry.right) - Math.max(box.left, entry.left)),
+            lines,
+            clipped: el.scrollHeight - el.clientHeight,
             pointerEvents: getComputedStyle(el).pointerEvents,
             top: box.top, bottom: box.bottom, left: box.left, right: box.right,
             timelineBottom: el.querySelector('.cv-timeline')!.getBoundingClientRect().bottom,
@@ -105,6 +124,11 @@ test.describe('instructor CV', () => {
         // pointer-events: none is what makes mouse-away dismissal reliable: the
         // panel must never own :hover, or it would keep itself open.
         expect(geometry.pointerEvents, who).toBe('none');
+        // The facing page leaves its entry in view.
+        expect(geometry.overlap, who).toBe(0);
+        // The timeline is one continuum: one row of logos above the arrow and one below.
+        expect(geometry.lines, who).toEqual([1, 1]);
+        expect(geometry.clipped, who).toBeLessThanOrEqual(0);
         // The whole CV, timeline included, is inside the viewport.
         expect(geometry.top, who).toBeGreaterThanOrEqual(0);
         expect(geometry.bottom, who).toBeLessThanOrEqual(geometry.innerHeight);
@@ -129,40 +153,21 @@ test.describe('instructor CV', () => {
     expect(parseFloat(transition)).toBeLessThan(0.001);
   });
 
-  test('touch: a tap opens the CV in a dialog, Escape closes it, and no panel is shown', async ({ page }, testInfo) => {
+  test('touch: the author list stands alone, with no career and no button', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== 'mobile', 'this is the touch-device guard');
 
     await page.goto('/');
     await page.waitForLoadState('networkidle');
     await page.locator('#team').scrollIntoViewIfNeeded();
 
-    expect(await page.evaluate(() => getComputedStyle(document.querySelector('.instructor-cvs')!).display)).toBe('none');
-
-    for (const who of INSTRUCTORS) {
-      const open = page.locator(`.team-card[data-instructor="${who}"] .cv-open`);
-      await open.scrollIntoViewIfNeeded();
-      await open.tap();
-
-      const dialog = page.locator('dialog.cv-dialog');
-      await expect(dialog).toBeVisible();
-      await expect(dialog.locator(`.cv[data-instructor="${who}"] .cv-title`)).toContainText('Instructor');
-      await expect(dialog.locator('.cv-close')).toBeVisible();
-
-      const widths = await page.evaluate(() => ({
-        scrollWidth: document.documentElement.scrollWidth,
-        innerWidth: window.innerWidth,
-        dialogScroll: document.querySelector('dialog')!.scrollWidth,
-        dialogClient: document.querySelector('dialog')!.clientWidth,
-      }));
-      expect(widths.scrollWidth, who).toBeLessThanOrEqual(widths.innerWidth);
-      expect(widths.dialogScroll, who).toBeLessThanOrEqual(widths.dialogClient);
-
-      await page.keyboard.press('Escape');
-      await expect(dialog).toBeHidden();
-    }
-
-    await page.locator('.team-card[data-instructor="kaido"] .cv-open').tap();
-    await page.locator('dialog.cv-dialog .cv-close').tap();
-    await expect(page.locator('dialog.cv-dialog')).toBeHidden();
+    const shown = await page.evaluate(() => ({
+      careers: getComputedStyle(document.querySelector('.instructor-cvs')!).display,
+      buttons: [...document.querySelectorAll('.cv-open')].map((b) => getComputedStyle(b).display),
+      scrollWidth: document.documentElement.scrollWidth,
+      innerWidth: window.innerWidth,
+    }));
+    expect(shown.careers).toBe('none');
+    expect(new Set(shown.buttons)).toEqual(new Set(['none']));
+    expect(shown.scrollWidth).toBeLessThanOrEqual(shown.innerWidth);
   });
 });

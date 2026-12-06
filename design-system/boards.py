@@ -1043,8 +1043,7 @@ PANEL_RADIUS = _panel.group(1).strip()
 SHADOWS = [
     ("Hover lift", "0 8px 24px rgba(28, 28, 26, 0.06)", "Interactive cards on hover, with a 3px rise."),
     ("Tooltip", "0 8px 24px rgba(28, 28, 26, 0.1)", "A floating layer."),
-    ("Instructor slide", "0 20px 50px rgba(28, 28, 26, 0.16)", "The slide floating over the team row."),
-    ("Card sheet", T["--card-shadow-hover"], "Behind a lifted card, on hover and focus."),
+    ("Lifted sheet", T["--card-shadow-hover"], "Behind a lifted card, and under the instructor career page."),
 ]
 _shadow_ok = {v for _, v, _ in SHADOWS} | {"none", "none !important", "var(--card-shadow-hover)"}
 for _v in re.findall(r"box-shadow:\s*([^;]+);", CSS):
@@ -1260,8 +1259,8 @@ comp_body = """  <div class="board">
     </div>
 
     <hr class="rule">
-    <h2 class="sec">Flat by default, and four shadows</h2>
-    <p class="sec-note">At rest, separation is a 1px or 1.5px border or a tint; a border plus a wide resting shadow is banned. No shadow rests on the page: every one is a state, and the build refuses a fifth.</p>
+    <h2 class="sec">Flat by default, and three shadows</h2>
+    <p class="sec-note">At rest, separation is a 1px or 1.5px border or a tint; a border plus a wide resting shadow is banned. No shadow rests on the page: every one is a state, and the build refuses a fourth.</p>
 %s
     <hr class="rule">
     <div class="grid3">
