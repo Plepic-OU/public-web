@@ -487,7 +487,6 @@
 
     /* ── Contents ─────────────────────────────────────────────────── */
     .contents { padding: 6rem 0 2rem; }
-    .contents .book-grid > * { grid-column: 4 / -1; }
     .contents .margin-label { grid-column: 1 / 4; }
     .margin-label {
       margin: 0;
@@ -535,225 +534,9 @@
     .toc a:hover { color: var(--green-brand); }
     .toc a:hover::after { border-bottom-color: var(--green-brand); }
 
-    /* I. Instructors: the cards sit in the book as tipped-in plates,
-       white sheets on the cream page, four across the full type area. */
-    .team-section .team-showcase { grid-column: 1 / -1; }
-    .team-section .team-grid {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      grid-auto-rows: 1fr;
-      justify-content: stretch;
-      gap: var(--gutter);
-      max-width: none;
-      margin: 0;
-    }
-    .team-section .team-grid > .tt-seat,
-    .team-section .team-grid > .tt-seat:nth-child(3n + 1):nth-last-child(2),
-    .team-section .team-grid > .tt-seat:nth-child(3n + 1):last-child {
-      grid-column: auto;
-    }
-    .team-section .tt-card { isolation: isolate; padding: 1.5rem 1.5rem 0.75rem; }
-    .team-section .tt-card::before { opacity: 1; }
-    .team-section .tt-name { font-size: 1.5rem; }
-    .team-section .tt-role { font-size: 1.05rem; }
-
-    /* II. Capstone: a ledger of entries, a marginal note, a pull quote
-       and the footnote the title page's asterisk points to. */
-    .outcome-section .margin-note { grid-row: 2; }
-    .outcome-section .outcome-rows {
-      grid-column: 4 / -1;
-      grid-row: 2;
-      display: grid;
-      grid-template-columns: subgrid;
-      margin: 0;
-      border-top: var(--rule);
-    }
-    .outcome-section .outcome-row {
-      grid-column: 1 / -1;
-      display: grid;
-      grid-template-columns: subgrid;
-      gap: 0 var(--gutter);
-      padding: 1.35rem 0 1.4rem;
-      border-bottom: 1px solid var(--border);
-    }
-    .outcome-section .outcome-row dt {
-      grid-column: 1 / 5;
-      font-size: 1.45rem;
-      font-weight: 600;
-      line-height: 1.25;
-    }
-    .outcome-section .outcome-row dd {
-      grid-column: 5 / -1;
-      max-width: 34rem;
-      padding-top: 0.2rem;
-      font-size: 1.1rem;
-      line-height: 1.6;
-    }
-    .pull-quote {
-      grid-column: 4 / -1;
-      margin: 6rem 0 0;
-    }
-    .pull-quote p {
-      max-width: 22em;
-      margin: 0;
-      font-family: var(--font-display);
-      font-style: italic;
-      font-weight: 400;
-      font-size: clamp(1.7rem, 0.9rem + 2.6vw, 3.1rem);
-      line-height: 1.18;
-      letter-spacing: -0.012em;
-      color: var(--text);
-      text-indent: -0.42em;
-      text-wrap: pretty;
-    }
-    .pull-quote cite {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      margin-top: 2rem;
-      font-family: var(--font-mono);
-      font-style: normal;
-      font-size: 0.75rem;
-      line-height: normal;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--text-2);
-    }
-    .pull-quote cite::before {
-      content: "";
-      width: 2.5rem;
-      border-top: var(--rule);
-    }
-    .footnote {
-      grid-column: 4 / 11;
-      position: relative;
-      max-width: 31rem;
-      margin: 5rem 0 0;
-      padding: 1rem 0 0 1.25em;
-      font-size: 0.9rem;
-      line-height: 1.6;
-      color: var(--text-3);
-      scroll-margin-top: calc(var(--header-height) + 6rem);
-      transition: background-color var(--dur-base) var(--ease-settle), outline-color var(--dur-base) var(--ease-settle);
-    }
-    .footnote::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 6rem;
-      border-top: 1px solid var(--text);
-    }
-    .fn-mark {
-      position: absolute;
-      left: 0;
-      color: var(--green-brand);
-    }
-    .footnote:target { background: var(--green-surface); outline: 0.75rem solid var(--green-surface); }
-
-    /* III. Why Claude Code: the photograph as a plate across the type
-       area, its credit as the plate caption, the text as a signed foreword. */
-    .harness-section .plate {
-      grid-column: 1 / -1;
-      margin: 0;
-    }
-    .harness-section .harness-frame {
-      border: 0;
-      border-radius: 0;
-    }
-    .harness-section .harness-frame img {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
-      object-position: center;
-    }
-    .harness-section .harness-llm { left: 72%; }
-    .harness-section .harness-credit {
-      grid-row: auto;
-      grid-column: 1 / 4;
-      margin: 1rem 0 0;
-      padding-right: 2rem;
-      text-align: left;
-      font-size: 0.9rem;
-      line-height: 1.5;
-    }
-    .harness-section .harness-text {
-      grid-row: auto;
-      grid-column: 4 / 11;
-      max-width: 40rem;
-      margin: 2.5rem 0 0;
-    }
-    .harness-text p:first-child {
-      font-size: 1.35rem;
-      line-height: 1.6;
-      color: var(--text);
-    }
-    .harness-text p:first-child::first-letter {
-      float: left;
-      margin: 0.06em 0.09em 0 0;
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 3.4em;
-      line-height: 0.82;
-      color: var(--text);
-    }
-    .harness-section .harness-text .harness-sign {
-      margin-top: 1.25rem;
-      font-family: var(--font-display);
-      font-style: italic;
-      font-size: 1.1rem;
-      color: var(--text-2);
-    }
-
-    /* IV. Two ways: two ruled columns, like two editions. */
-    .offering-section .offering-rows {
-      grid-column: 4 / -1;
-      display: grid;
-      grid-template-columns: subgrid;
-      margin: 0;
-    }
-    .offering-section .proposal-doc-row {
-      display: block;
-      grid-column: span 4;
-      padding: 1.1rem 0 0;
-      border-top: var(--rule);
-    }
-    .offering-section .proposal-doc-row + .proposal-doc-row {
-      grid-column: 6 / span 4;
-      border-top: var(--rule);
-    }
-    .offering-section .proposal-doc-row dt {
-      padding: 0;
-      font-family: var(--font-display);
-      font-size: clamp(1.5rem, 1.1rem + 1.1vw, 2.1rem);
-      font-weight: 600;
-      line-height: 1.15;
-      letter-spacing: -0.01em;
-      text-transform: none;
-      color: var(--text);
-    }
-    .offering-section .proposal-doc-row dd {
-      margin-top: 0.85rem;
-      font-size: 1.2rem;
-      line-height: 1.6;
-    }
-
     /* ── Below the full book grid ─────────────────────────────────── */
     @media (max-width: 1023px) {
-      .contents .book-grid > *,
-      .contents .margin-label,
-      .outcome-section .outcome-rows,
-      .pull-quote,
-      .footnote,
-      .harness-section .harness-credit,
-      .harness-section .harness-text,
-      .offering-section .offering-rows { grid-column: 1 / -1; }
-      .contents .margin-label { margin-bottom: 1rem; padding: 0; }
-      .outcome-section .margin-note { grid-row: 3; }
-      .outcome-section .outcome-row dt { grid-column: 1 / 6; }
-      .outcome-section .outcome-row dd { grid-column: 6 / -1; }
-      .pull-quote { margin-top: 4.5rem; padding-left: 0.5em; }
-      .offering-section .proposal-doc-row { grid-column: 1 / 7; }
-      .offering-section .proposal-doc-row + .proposal-doc-row { grid-column: 7 / -1; }
+      .contents .margin-label { grid-column: 1 / -1; margin-bottom: 1rem; padding: 0; }
     }
 
     /* The metamorphosis is a desktop delight: stacked under the value prop it
@@ -768,20 +551,6 @@
       .tp-trust .client-logos-row { grid-column: 1 / -1; }
       .tp-trust .client-logos-row:first-child { grid-row: 2; }
       .tp-trust .client-logos-row:last-child { grid-row: 3; }
-      .team-section .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (min-width: 900px) and (max-width: 1023px) {
-      .team-section .team-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    }
-    /* Four plates: names that wrap keep the photographs on one line. */
-    @media (min-width: 900px) {
-      .team-section .tt-name { align-items: flex-end; min-height: 2.3em; }
-      .team-section .tt-name .tt-setglyph { margin-bottom: 0.3em; }
-    }
-    @media (min-width: 900px) and (max-width: 1439px) {
-      .team-section .tt-card { padding: 1.1rem 1rem 0.6rem; }
-      .team-section .tt-type { letter-spacing: 0.1em; }
-      .team-section .tt-name { font-size: 1.4rem; }
     }
 
     @media (max-width: 767px) {
@@ -818,30 +587,10 @@
       .tp-trust .client-logos-row { display: contents; }
       .tp-trust .company-logo { max-width: 100%; object-fit: contain; }
       .contents { padding: 4.5rem 0 1rem; }
-      .team-section .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
-      .team-section .tt-card { padding: 0.9rem 0.85rem 0.8rem; }
-      .team-section .tt-name {
-        align-items: flex-end;
-        min-height: 2.3em;
-        font-size: 1.1rem;
-      }
-      .team-section .tt-name .tt-setglyph { margin-bottom: 0.3em; }
-      .team-section .tt-role { font-size: 1rem; }
-      .outcome-section .outcome-row dt,
-      .outcome-section .outcome-row dd { grid-column: 1 / -1; }
-      .outcome-section .outcome-row dt { font-size: 1.3rem; margin-bottom: 0.4rem; }
-      .pull-quote { margin-top: 3.5rem; }
-      .footnote { margin-top: 3.5rem; }
-      .harness-section .harness-frame img { aspect-ratio: 4 / 3; object-position: 30% center; }
-      .harness-section .harness-llm { left: 79.8%; }
-      .offering-section .proposal-doc-row,
-      .offering-section .proposal-doc-row + .proposal-doc-row { grid-column: 1 / -1; }
-      .offering-section .proposal-doc-row + .proposal-doc-row { margin-top: 2.25rem; }
     }
 
     @media (prefers-reduced-motion: reduce) {
       .running-head { transition: none; }
-      .footnote { transition: none; }
     }
   </style>
 </head>
@@ -1230,12 +979,12 @@
           <h2>Two ways to <span class="highlight">train your team</span></h2>
         </header>
 
-        <dl class="proposal-doc-rows offering-rows">
-          <div class="proposal-doc-row">
+        <dl class="offering-rows">
+          <div class="offering-row">
             <dt>Private cohort</dt>
             <dd>Your company alone: 20 engineers, six Fridays, each in their own repo.</dd>
           </div>
-          <div class="proposal-doc-row">
+          <div class="offering-row">
             <dt>Open cohort</dt>
             <dd>Send one engineer or a few to train beside teams from other companies.</dd>
           </div>

@@ -800,22 +800,6 @@ p:last-child {
   letter-spacing: 0.01em;
 }
 
-/* The client marks scale as one unit: font-size is the single knob and every
-   mark and gap below is sized in em off it. The homepage's trust line sets its
-   own size and grid over this. */
-.client-logos {
-  display: contents;
-  font-size: clamp(11.5px, 1.6vw - 2.92px, 19px);
-}
-
-.client-logos-row {
-  grid-column: 3;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.35em;
-}
-
 /* Heights are per mark against a shared cap height, never against the SVG
    box: Helmes puts its caps in 85% of its box, Bitweb's lowercase in 70%,
    Aktiva's in all of it. One shared value leaves Aktiva shouting and Bitweb
@@ -1027,61 +1011,6 @@ p:last-child {
 }
 
 /* ========================================
-   Homepage: What changes (the outcome band)
-   ======================================== */
-
-.outcome-section {
-  background: var(--bg-alt);
-}
-
-.outcome-rows {
-  margin: 0;
-  border-top: 1.5px solid var(--text);
-}
-
-.outcome-row {
-  display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  gap: var(--space-lg);
-  padding: 1.25rem 0;
-  border-bottom: 1px solid var(--border);
-}
-
-.outcome-row dt {
-  font-family: var(--font-display);
-  font-size: 1.2rem;
-  font-weight: 600;
-  line-height: 1.3;
-  color: var(--text);
-  transition: color var(--transition-fast);
-}
-
-.outcome-row:hover dt {
-  color: var(--green-brand);
-}
-
-.outcome-row dd {
-  margin: 0;
-  font-size: 1.05rem;
-  line-height: 1.55;
-  color: var(--text-2);
-}
-
-@media (min-width: 1280px) {
-  .outcome-rows {
-    max-width: 64rem;
-  }
-  }
-
-@media (max-width: 600px) {
-  .outcome-row {
-    grid-template-columns: 1fr;
-    gap: var(--space-xs);
-    padding: var(--space-md) 0;
-  }
-}
-
-/* ========================================
    Training: capstone projects, one problem at a time
    ======================================== */
 
@@ -1175,130 +1104,6 @@ p:last-child {
 }
 
 /* ========================================
-   Homepage: What Plepic does (the offering band)
-   Four label/sentence rows on the shared .proposal-doc-rows primitive, with
-   a wider label column: "Instructor seats" does not fit the 110px default.
-   The width override is min-width scoped so it never outranks the shared
-   single-column stack the phone breakpoint applies.
-   ======================================== */
-
-.offering-section {
-  background: var(--bg);
-}
-
-@media (min-width: 1280px) {
-  .offering-rows {
-    max-width: 46rem;
-  }
-}
-
-/* Why Claude Code: the deck's harness slide. Frame and panel share one grid
-   cell, so the panel sits on the photo's lower left, clear of the horse's head,
-   with no absolute positioning. The credit is a CC BY 4.0 licence term. */
-.harness-section {
-  background: var(--bg);
-  scroll-margin-top: var(--header-height);
-}
-
-.harness-frame {
-  grid-area: 1 / 1;
-  position: relative;
-  container-type: inline-size;
-  border-radius: 16px;
-  overflow: hidden;
-  border: 1px solid var(--border);
-}
-
-/* Fractions of the photo keep the label on the hindquarters, above the reins. */
-.harness-llm {
-  position: absolute;
-  left: 72%;
-  top: 46%;
-  transform: translate(-50%, -50%);
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 5cqw;
-  line-height: 1;
-  color: var(--surface);
-  pointer-events: none;
-}
-
-.harness-frame img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.harness-credit {
-  grid-area: 2 / 1;
-  margin: var(--space-sm) 0 0;
-  text-align: right;
-}
-
-.harness-credit,
-.harness-sign {
-  font-size: 0.9rem;
-  color: var(--text-3);
-}
-
-.harness-text {
-  max-width: 38rem;
-  margin-top: var(--space-lg);
-}
-
-.harness-text p {
-  text-wrap: pretty;
-}
-
-.harness-text .harness-sign {
-  margin-top: var(--space-sm);
-}
-
-/* Phones and tablets: the panel would cover the horse, so it leaves the photo
-   and follows the credit, which stays a caption under the frame. Measured:
-   at 1024px a 46% panel already reaches the horse's nose. */
-@media (max-width: 1100px) {
-  .harness-frame img {
-    aspect-ratio: 3 / 2;
-    object-fit: cover;
-    object-position: 30% center;
-  }
-
-  /* The 3:2 crop at 30% drops 4.7% of the photo's width on the left. */
-  .harness-llm {
-    left: 79.8%;
-  }
-
-  .harness-credit {
-    text-align: left;
-  }
-
-  }
-
-/* Wide track: the photo left, the headline and the text beside it. The figure
-   is a subgrid so its panel shares a column with .harness-text, which sits
-   outside it; the 1fr row bottom-aligns the pair with the photo. */
-@media (min-width: 1280px) {
-  .harness-frame {
-    grid-area: 1 / 1 / 3 / 2;
-  }
-
-  .harness-credit {
-    grid-area: 3 / 1;
-  }
-
-  .harness-text {
-    grid-area: 2 / 2;
-  }
-}
-
-@media (min-width: 769px) {
-  .offering-rows .proposal-doc-row {
-    grid-template-columns: 160px 1fr;
-  }
-}
-
-/* ========================================
    Stats
    ======================================== */
 
@@ -1377,72 +1182,6 @@ p:last-child {
   font-weight: 600;
   color: var(--text);
   line-height: normal;
-}
-
-/* ========================================
-   Team Section
-   ======================================== */
-
-.team-section {
-  background: var(--bg);
-}
-
-/* Six half-tracks in the 1040px grid box, two per card, so a short second
-   row can sit centred under the gaps of the row above. 115px caps a track, so
-   a card is 2 x 115 plus the 70px space-between spends per gap: 300px, and the
-   outer card edges stay flush with the instructor slide that covers the grid
-   on hover. The Card fills whatever span it is given. minmax(0, …) lets the
-   tracks shrink on narrower viewports instead of pushing the grid past its
-   box. The centring rules below handle a one-card and a two-card remainder;
-   a remainder of three is a full row and needs none. */
-.team-grid {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 115px));
-  justify-content: space-between;
-  gap: var(--space-xl);
-  /* stretch, not start: a day-job line that wraps to two lines would
-     otherwise make one card taller than the two beside it, and three cards
-     of three heights read as a layout accident rather than as a deck. */
-  align-items: stretch;
-  /* One height across rows too: the second row's single-line day jobs
-     would otherwise leave it 24px shorter than the row above. */
-  grid-auto-rows: 1fr;
-  max-width: 1040px;
-  margin: 0 auto;
-}
-
-/* The retired treatment. The homepage's instructor cards are .tt-card now and
-   carry .team-card only because the career-slide :has() rules select on it, so
-   this box must not reach them: a surface fill and a 1px border would print the
-   sheet the Card only shows on hover, and overflow: hidden would clip its lift.
-   It is scoped to the reference page, which still renders the specimen that
-   documents what the Card replaced. Section 10, design-system.html. */
-.team-grid > .tt-seat {
-  grid-column: span 2;
-}
-
-.team-grid > .tt-seat:nth-child(3n + 1):nth-last-child(2) {
-  grid-column: 2 / span 2;
-}
-
-/* In the right column the grid is off-centre, so the viewport-centred CV slide no longer sits flush on it. */
-@media (min-width: 1280px) {
-  .team-grid {
-    margin: 0;
-  }
-}
-
-/* 4-up only once a card keeps 250px in the 1.4fr column. */
-@media (min-width: 1700px) {
-  .team-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    max-width: none;
-  }
-
-  .team-grid > .tt-seat,
-  .team-grid > .tt-seat:nth-child(3n + 1):nth-last-child(2) {
-    grid-column: auto;
-  }
 }
 
 /* Instructor CV.
@@ -2339,6 +2078,281 @@ plepic-mark > svg {
   .tt-type {
     transition: none;
   }
+}
+
+/* ========================================
+   Homepage chapters
+   ======================================== */
+
+/* I. Instructors: the cards sit in the book as tipped-in plates, white
+   sheets on the cream page, four across the full type area. */
+.team-section .team-showcase { grid-column: 1 / -1; }
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: var(--gutter);
+}
+
+.team-section .tt-card { isolation: isolate; padding: 1.5rem 1.5rem 0.75rem; }
+.team-section .tt-card::before { opacity: 1; }
+.team-section .tt-name { font-size: 1.5rem; }
+.team-section .tt-role { font-size: 1.05rem; }
+
+/* Names that wrap keep the photographs on one line. */
+@media (min-width: 900px) {
+  .team-section .tt-name { align-items: flex-end; min-height: 2.3em; }
+  .team-section .tt-name .tt-setglyph { margin-bottom: 0.3em; }
+}
+
+@media (min-width: 900px) and (max-width: 1439px) {
+  .team-section .tt-card { padding: 1.1rem 1rem 0.6rem; }
+  .team-section .tt-type { letter-spacing: 0.1em; }
+  .team-section .tt-name { font-size: 1.4rem; }
+}
+
+@media (max-width: 899px) {
+  .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 767px) {
+  .team-grid { gap: 0.75rem; }
+  .team-section .tt-card { padding: 0.9rem 0.85rem 0.8rem; }
+  .team-section .tt-name {
+    align-items: flex-end;
+    min-height: 2.3em;
+    font-size: 1.1rem;
+  }
+  .team-section .tt-name .tt-setglyph { margin-bottom: 0.3em; }
+  .team-section .tt-role { font-size: 1rem; }
+}
+
+/* II. Capstone: a ledger of entries, a marginal note, a pull quote and the
+   footnote the title page's asterisk points to. */
+.outcome-section .margin-note { grid-row: 2; }
+
+.outcome-rows {
+  grid-row: 2;
+  display: grid;
+  grid-template-columns: subgrid;
+  border-top: var(--rule);
+}
+
+.outcome-row {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  gap: 0 var(--gutter);
+  padding: 1.35rem 0 1.4rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.outcome-row dt {
+  grid-column: 1 / 5;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text);
+  transition: color var(--transition-fast);
+}
+
+.outcome-row:hover dt {
+  color: var(--green-brand);
+}
+
+.outcome-row dd {
+  grid-column: 5 / -1;
+  max-width: 34rem;
+  padding-top: 0.2rem;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: var(--text-2);
+}
+
+.pull-quote { margin-top: 6rem; }
+.pull-quote p {
+  max-width: 22em;
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.7rem, 0.9rem + 2.6vw, 3.1rem);
+  line-height: 1.18;
+  letter-spacing: -0.012em;
+  color: var(--text);
+  text-indent: -0.42em;
+  text-wrap: pretty;
+}
+.pull-quote cite {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2rem;
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: 0.75rem;
+  line-height: normal;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+.pull-quote cite::before {
+  content: "";
+  width: 2.5rem;
+  border-top: var(--rule);
+}
+
+.footnote {
+  grid-column: 4 / 11;
+  position: relative;
+  max-width: 31rem;
+  margin: 5rem 0 0;
+  padding: 1rem 0 0 1.25em;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-3);
+  scroll-margin-top: calc(var(--header-height) + 6rem);
+  transition: background-color var(--dur-base) var(--ease-settle), outline-color var(--dur-base) var(--ease-settle);
+}
+.footnote::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 6rem;
+  border-top: 1px solid var(--text);
+}
+.fn-mark {
+  position: absolute;
+  left: 0;
+  color: var(--green-brand);
+}
+.footnote:target { background: var(--green-surface); outline: 0.75rem solid var(--green-surface); }
+
+/* III. Why Claude Code: the photograph as a plate across the type area, its
+   credit as the plate caption (a CC BY 4.0 licence term), the text as a
+   signed foreword. */
+.harness-section .plate { grid-column: 1 / -1; }
+
+.harness-frame {
+  position: relative;
+  container-type: inline-size;
+  overflow: hidden;
+}
+
+.harness-frame img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Fractions of the photo keep the label on the hindquarters, above the reins. */
+.harness-llm {
+  position: absolute;
+  left: 72%;
+  top: 46%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 5cqw;
+  line-height: 1;
+  color: var(--surface);
+  pointer-events: none;
+}
+
+.harness-credit {
+  grid-column: 1 / 4;
+  margin: 1rem 0 0;
+  padding-right: 2rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--text-3);
+}
+
+.harness-text {
+  grid-column: 4 / 11;
+  max-width: 40rem;
+  margin-top: 2.5rem;
+}
+.harness-text p { text-wrap: pretty; }
+.harness-text p:first-child {
+  font-size: 1.35rem;
+  line-height: 1.6;
+  color: var(--text);
+}
+.harness-text p:first-child::first-letter {
+  float: left;
+  margin: 0.06em 0.09em 0 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 3.4em;
+  line-height: 0.82;
+  color: var(--text);
+}
+.harness-sign {
+  margin-top: 1.25rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--text-2);
+}
+
+/* IV. Two ways: two ruled columns, like two editions. */
+.offering-rows {
+  display: grid;
+  grid-template-columns: subgrid;
+}
+.offering-row {
+  grid-column: span 4;
+  padding-top: 1.1rem;
+  border-top: var(--rule);
+}
+.offering-row + .offering-row { grid-column: 6 / span 4; }
+.offering-row dt {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.1rem + 1.1vw, 2.1rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+.offering-row dd {
+  margin-top: 0.85rem;
+  font-size: 1.2rem;
+  line-height: 1.6;
+  color: var(--text-2);
+}
+
+@media (max-width: 1023px) {
+  .outcome-section .margin-note { grid-row: 3; }
+  .outcome-row dt { grid-column: 1 / 6; }
+  .outcome-row dd { grid-column: 6 / -1; }
+  .pull-quote { margin-top: 4.5rem; padding-left: 0.5em; }
+  .footnote,
+  .harness-credit,
+  .harness-text { grid-column: 1 / -1; }
+  .offering-row { grid-column: 1 / 7; }
+  .offering-row + .offering-row { grid-column: 7 / -1; }
+}
+
+@media (max-width: 767px) {
+  .outcome-row dt,
+  .outcome-row dd { grid-column: 1 / -1; }
+  .outcome-row dt { font-size: 1.3rem; margin-bottom: 0.4rem; }
+  .pull-quote { margin-top: 3.5rem; }
+  .footnote { margin-top: 3.5rem; }
+  .harness-frame img { aspect-ratio: 4 / 3; object-position: 30% center; }
+  .harness-llm { left: 79.8%; }
+  .offering-row,
+  .offering-row + .offering-row { grid-column: 1 / -1; }
+  .offering-row + .offering-row { margin-top: 2.25rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footnote { transition: none; }
 }
 
 /* ========================================
@@ -3908,23 +3922,6 @@ plepic-mark > svg {
     margin-top: 0;
   }
 
-  /* One column, and the card keeps its own width instead of stretching to the
-     viewport, so a phone shows the same object a desktop does. */
-  .team-grid {
-    grid-template-columns: minmax(0, 300px);
-    justify-content: center;
-    gap: var(--space-lg);
-  }
-
-  .team-grid {
-    grid-auto-rows: auto;
-  }
-
-  .team-grid > .tt-seat,
-  .team-grid > .tt-seat:nth-child(3n + 1):nth-last-child(2) {
-    grid-column: auto;
-  }
-
   /* On a phone the brand, the links and the legal line stack and centre. */
   .footer-inner,
   .footer-meta {
@@ -3967,48 +3964,9 @@ plepic-mark > svg {
     align-items: center;
   }
 
-  /* The bar leaves the hero floor and follows the hero content: five marks
-     to a row, label centred, no hairline. */
   .hero {
     flex-direction: column;
     justify-content: center;
-  }
-
-  .client-logos {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 1.5rem 0.75rem;
-    align-items: center;
-    justify-items: center;
-    font-size: clamp(11px, 1.8vw, 15px);
-  }
-
-  .client-logos-row {
-    display: contents;
-  }
-
-  .client-logos .company-logo {
-    max-width: 100%;
-    object-fit: contain;
-  }
-}
-
-/* Tablet: 601-768px */
-@media (min-width: 601px) and (max-width: 768px) {
-  /* Two capped columns, centred: space-between would push the pair to the
-     viewport edges once there are only two of them. */
-  .team-grid {
-    grid-template-columns: repeat(2, minmax(0, 300px));
-    justify-content: center;
-  }
-
-  .team-grid {
-    grid-auto-rows: auto;
-  }
-
-  .team-grid > .tt-seat,
-  .team-grid > .tt-seat:nth-child(3n + 1):nth-last-child(2) {
-    grid-column: auto;
   }
 }
 
