@@ -29,6 +29,7 @@ const ASSETS = [
   'css/styles.css',
   'js/crystalline-metamorphosis.js',
   'js/plepic-mark.js',
+  'js/site.js',
   'js/tabletop.js',
   'mu/water/scene.js',
   'scripts/tracking.js',

@@ -125,8 +125,7 @@
    ======================================== */
 
 :root {
-  /* Green system — H=137°, S=73% (vivid S=100%)
-     Palette locked 2026-04-01. */
+  /* Green system: H=137°, S=73% (vivid S=100%) */
   --green-vivid:   #00c638;   /* S100% L39% — decorative on light. On dark (7.42:1 AAA): links, labels, inline emphasis. Body text on dark uses off-white #e5e2dc, not vivid. NOT text on light. */
   --green-brand:   #137b30;   /* S73%  L28% — logo, links. AA on cream/white. */
   --green-dark:    #0d5822;   /* S73%  L20% — body text. AAA on cream/white. */
@@ -154,9 +153,7 @@
   --font-body: 'Hanken Grotesk', 'Hanken Fallback', -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', 'Mono Fallback', monospace;
 
-  /* Type scale (canon: design-system.html Section 4). --fs- prefix; --text-
-     is the color namespace. At clamp minimums h3 = h4 = body by design:
-     weight carries the bottom of the hierarchy. */
+  /* --fs- names a size, because --text- is the colour namespace */
   --fs-body: 1.25rem;
   --fs-body-lg: 1.35rem;
   --fs-h2: clamp(1.75rem, 1.4rem + 2.2vw, 2.6rem);
@@ -174,7 +171,7 @@
   --space-3xl: 4rem;
   --space-4xl: 6rem;
 
-  /* Rounded scale (canon: panels 14px, content cards cap at 16px) */
+  /* Rounded scale */
   --rounded-xs: 4px;
   --rounded-sm: 8px;
   --rounded-md: 10px;
@@ -202,7 +199,7 @@
   --chapter-h: clamp(2.25rem, 1.2rem + 3.2vw, 4rem);
   --rule: 1.5px solid var(--text);
 
-  /* Motion — durations + the signature easing. See design-system.html Section 11. */
+  /* Motion: durations and the signature easing */
   --dur-fast: 150ms;          /* state response: color, opacity */
   --dur-base: 300ms;          /* default transition + hover lift */
   --dur-settle: 550ms;        /* crystalline assembly, wing flap */
@@ -215,14 +212,7 @@
   --transition-base: var(--dur-base) ease;
   --transition-smooth: var(--dur-base) var(--ease-settle);
 
-  /* Living tabletop, phase 1. Canon: design-system.html sections 6, 8, 11.
-     Game feel on the paper canon: weight, lift, tilt, breath. Never colour.
-     The ink shadow, the grain and the foil were the trading-card treatment
-     Kaido rejected on 2026-09-08; the card is a sheet of paper now, so its
-     elevation is a soft shadow that exists only while hovered.
-     The tilt caps are gentler than card stock's because a sheet of paper
-     flexes less, and the long perspective is what keeps a rotated photograph
-     of a face from skewing the way a rotated illustration does not. */
+  /* The card's hover lift and tilt; the long perspective keeps a tilted face from skewing */
   --card-shadow-hover: 0 1px 2px rgba(28, 28, 26, 0.05), 0 10px 28px rgba(28, 28, 26, 0.08);
   --tilt-x: 9deg;
   --tilt-y: 11deg;
@@ -230,8 +220,7 @@
   --tilt-dur: 220ms;
   --tilt-perspective: 1400px;
 
-  /* One grade, every instructor photograph, no per-person correction. The
-     numbers are measured, not chosen; the reasoning is on .tt-portrait. */
+  /* One measured grade for every instructor photograph */
   --photo-grade: saturate(0.58) sepia(0.18) contrast(1.07) brightness(1.04);
   --breath-period: 4.6s;
   --breath-open: 34deg;
@@ -363,11 +352,6 @@ p:last-child {
   padding: 0 2rem;
 }
 
-.section {
-  padding: var(--space-4xl) 0;
-  position: relative;
-}
-
 /* ========================================
    Skip Link (a11y)
    ======================================== */
@@ -430,6 +414,39 @@ p:last-child {
 
 @media (max-width: 767px) {
   .header .logo-lockup { zoom: 1.1; }
+}
+
+/* The running head: the middle column names the chapter being read. */
+.running-head {
+  grid-column: 2;
+  justify-self: center;
+  max-width: 100%;
+  margin: 0;
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.9rem;
+  line-height: normal;
+  color: var(--text-3);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-settle);
+  display: none;
+}
+.running-head.is-on { opacity: 1; }
+.rh-num {
+  font-style: normal;
+  margin-right: 0.75em;
+  color: var(--text);
+}
+
+@media (min-width: 1280px) {
+  .running-head { display: block; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .running-head { transition: none; }
 }
 
 /* Logo lockup: wordmark, crystalline butterfly, tagline. One row by default. */
@@ -516,21 +533,8 @@ p:last-child {
 .logo-lockup--mark-first .logo-tagline::before { display: none; }
 .logo-lockup--stacked .logo-tagline > span,
 .logo-lockup--mark-first .logo-tagline > span { display: inline; }
-.logo-butterfly--hero { shape-rendering: crispEdges; }
 
-@keyframes wing-breathe-left  { 0%,100% { transform: rotate(0) scaleX(1); } 50% { transform: rotate(-2deg) scaleX(0.97); } }
-
-@keyframes wing-breathe-right { 0%,100% { transform: rotate(0) scaleX(1); } 50% { transform: rotate(2deg)  scaleX(0.97); } }
-.logo-butterfly--hero .wing-left  { transform-origin: 147px 140px; animation: wing-breathe-left 4s ease-in-out infinite; }
-.logo-butterfly--hero .wing-right { transform-origin: 153px 140px; animation: wing-breathe-right 4s ease-in-out infinite; }
-
-@media (prefers-reduced-motion: reduce) {
-  .logo-butterfly--hero .wing-left,
-  .logo-butterfly--hero .wing-right { animation: none; }
-}
-
-/* Heading highlight — ink everywhere (Green Rationing L3, 2026-07). Markup
-   spans stay for reversibility; green is never heading decoration. */
+/* The one green phrase a heading may carry */
 .highlight { color: var(--green-brand); }
 
 .nav {
@@ -639,16 +643,7 @@ p:last-child {
 }
 
 /* ========================================
-   Buttons
-   ======================================== */
-
-/* ========================================
-   Buttons — design system v2 (locked)
-   System:
-   - Default:  font 1.05rem · padding 0.7rem 1.4rem · radius 10px
-   - .btn-lg:  font 1.15rem · padding 0.95rem 1.9rem · radius 12px (heroes only)
-   - .btn-sm:  font 0.9rem  · padding 0.5rem 1rem    · radius 8px
-   Variants add color only; never change size.
+   Buttons: variants add colour only, never size
    ======================================== */
 
 .btn {
@@ -723,21 +718,10 @@ p:last-child {
   filter: none;
 }
 
-.btn-pulse { animation: btn-pulse 3s ease-in-out infinite; }
-
-@keyframes btn-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(226, 108, 69, 0.3); }  /* --accent #e26c45 */
-  50%      { box-shadow: 0 0 0 8px rgba(226, 108, 69, 0); }
-}
-
 .btn-group {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-md);
-}
-
-.text-center .btn-group {
-  justify-content: center;
 }
 
 /* ========================================
@@ -780,28 +764,6 @@ p:last-child {
 }
 
 /* ========================================
-   Code Snippet
-   ======================================== */
-
-.code-snippet {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  line-height: normal;
-  color: var(--green-dark);
-  background: var(--surface);
-  padding: 0.5rem 1rem;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  box-shadow: 0 2px 8px rgba(28, 28, 26, 0.04);
-}
-
-.code-snippet--orange {
-  color: var(--text-3);
-  border-color: var(--border);
-}
-
-/* ========================================
    Panels (white cards)
    ======================================== */
 
@@ -811,11 +773,6 @@ p:last-child {
   border-radius: 16px;
   padding: var(--space-xl);
   position: relative;
-}
-
-.panel::before,
-.panel::after {
-  display: none;
 }
 
 .panel-header {
@@ -832,11 +789,7 @@ p:last-child {
    Hero Section (Homepage)
    ======================================== */
 
-/* Center the hero content within a top-padded box. align-items:center centers
-   within the PADDING box, so the header-height top padding acts as a floor the
-   content cannot rise above: the badge stays clear of the fixed nav even when
-   content height approaches viewport height, while tall viewports keep the
-   content centered (no bottom void above the trust bar). */
+/* align-items centres within the padding box, so the top padding keeps the content clear of the fixed header */
 .hero {
   min-height: 100vh;
   display: flex;
@@ -854,28 +807,7 @@ p:last-child {
   letter-spacing: 0.01em;
 }
 
-/* The client marks scale as one unit: font-size is the single knob and every
-   mark and gap below is sized in em off it. The homepage's trust line sets its
-   own size and grid over this. */
-.client-logos {
-  display: contents;
-  font-size: clamp(11.5px, 1.6vw - 2.92px, 19px);
-}
-
-.client-logos-row {
-  grid-column: 3;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.35em;
-}
-
-/* Heights are per mark against a shared cap height, never against the SVG
-   box: Helmes puts its caps in 85% of its box, Bitweb's lowercase in 70%,
-   Aktiva's in all of it. One shared value leaves Aktiva shouting and Bitweb
-   whispering. Marks whose own box carries padding (Merit, Aktiva, Thorgate)
-   have it cropped out of the viewBox instead, so no height here is fighting
-   an exporter's artboard. The /training and /et grids reuse these heights. */
+/* Each mark's height matches its cap height, never its SVG box */
 :is(.client-logos, .trained-logos) .company-logo { height: 1em; }
 :is(.client-logos, .trained-logos) .company-logo--datel,
 :is(.client-logos, .trained-logos) .company-logo--thorgate { height: 1.07em; }
@@ -964,37 +896,14 @@ p:last-child {
   justify-content: flex-end;
   position: relative;
   align-self: end;
+  transform: translateY(0.75rem);
 }
 
-/* ── Hero butterfly: the crystalline mark, brought to life ──
-   In the hero the locked mark sits as an ambient watermark (low group opacity,
-   solid facets); the logo lockup and the /design-system specimen render it at
-   full presence. On load it performs the Crystalline Assembly, then breathes
-   perpetually with a slow light-shift across the facets. Every layer collapses
-   to the static mark under prefers-reduced-motion. See design-system.html
-   Section 11. */
+/* The hero's still mark assembles facet by facet, then a light wave crosses it. */
 .butterfly-svg {
   width: 100%;
   height: 100%;
-  opacity: 1;
 }
-
-/* Hero context: the mark is an ambient watermark, not the full logo lockup.
-   This is a low group opacity on the complete solid mark, not dimmed facets. */
-.hero-visual .butterfly-svg {
-  opacity: 0.28;
-}
-
-/* Metamorphosis hero poster: the poster IS the mark at first paint, under
-   reduced motion, and on the WebGL fallback, so it must render at full
-   presence (the WebGL canvas is opacity 1). The 0.28 ambient watermark above
-   is a legacy rule for the old static hero; scope it out of the poster with a
-   higher-specificity override rather than deleting it. */
-.hero-visual .meta-poster .butterfly-svg {
-  opacity: 1;
-}
-
-.hero-visual { transform: translateY(0.75rem); }
 
 .hero-code {
   font-family: var(--font-mono);
@@ -1023,18 +932,6 @@ p:last-child {
     facet-settle var(--dur-settle) var(--ease-settle) both,
     facet-shift 7s var(--ease-calm) 1.4s infinite;
 }
-.butterfly-svg g polygon:nth-child(1)  { animation-delay: 0.10s, 1.40s; }
-.butterfly-svg g polygon:nth-child(2)  { animation-delay: 0.14s, 1.55s; }
-.butterfly-svg g polygon:nth-child(3)  { animation-delay: 0.18s, 1.70s; }
-.butterfly-svg g polygon:nth-child(4)  { animation-delay: 0.22s, 1.85s; }
-.butterfly-svg g polygon:nth-child(5)  { animation-delay: 0.26s, 2.00s; }
-.butterfly-svg g polygon:nth-child(6)  { animation-delay: 0.30s, 2.15s; }
-.butterfly-svg g polygon:nth-child(7)  { animation-delay: 0.34s, 2.30s; }
-.butterfly-svg g polygon:nth-child(8)  { animation-delay: 0.38s, 2.45s; }
-.butterfly-svg g polygon:nth-child(9)  { animation-delay: 0.42s, 2.60s; }
-.butterfly-svg g polygon:nth-child(10) { animation-delay: 0.46s, 2.75s; }
-.butterfly-svg g polygon:nth-child(11) { animation-delay: 0.50s, 2.90s; }
-
 /* Body + antennae settle early; the ember head and vivid antenna tips pop in
    as the final beat. */
 .butterfly-svg > path {
@@ -1063,34 +960,10 @@ p:last-child {
   35% { filter: brightness(1.14); }
 }
 
-/* Wing-breathe — the perpetual idle, on the wing groups. Starts after the
-   assembly so the two motions never compete. */
-.butterfly-svg .wing-left {
-  transform-origin: 150px 140px;
-  animation: wing-breathe-left 4s var(--ease-calm) 0.7s infinite;
-}
-
-.butterfly-svg .wing-right {
-  transform-origin: 150px 140px;
-  animation: wing-breathe-right 4s var(--ease-calm) 0.7s infinite;
-}
-
-@keyframes wing-breathe-left {
-  0%, 100% { transform: rotate(0deg) scaleX(1); }
-  50% { transform: rotate(-2deg) scaleX(0.97); }
-}
-
-@keyframes wing-breathe-right {
-  0%, 100% { transform: rotate(0deg) scaleX(1); }
-  50% { transform: rotate(2deg) scaleX(0.97); }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .butterfly-svg polygon,
   .butterfly-svg > path,
-  .butterfly-svg > circle,
-  .butterfly-svg .wing-left,
-  .butterfly-svg .wing-right {
+  .butterfly-svg > circle {
     opacity: 1;
     transform: none;
     filter: none;
@@ -1114,208 +987,6 @@ p:last-child {
 @keyframes cursor-blink {
   0%, 100% { opacity: 1; }
   50% { opacity: 0; }
-}
-
-/* ========================================
-   Comparison + pull-quote specimens
-   (the homepage perspective-shift section was removed 2026-08-27; these
-   rules stay because design-system.html documents them and the homepage
-   outcome section still uses .perspective-shift-quote)
-   ======================================== */
-
-.perspective-shift-comparison {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-lg);
-  margin-bottom: var(--space-2xl);
-}
-
-.shift-col {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: var(--space-xl);
-}
-
-/* Column kickers follow the mono-label grammar (the one sanctioned uppercase). */
-.shift-col h3 {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 600;
-  line-height: normal;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  margin-bottom: var(--space-sm);
-}
-
-.shift-col p {
-  font-size: 1rem;
-  color: var(--text-2);
-  margin-bottom: var(--space-md);
-}
-
-.text-agent {
-  color: var(--text) !important;
-}
-
-.text-conversational,
-.shift-col--conversational h3 {
-  color: var(--text-3) !important;
-}
-
-.perspective-shift-quote {
-  margin: var(--space-2xl) 0;
-  max-width: 56ch;
-  /* Skipped until near the viewport, so its italic face is not fetched with the first screen's fonts */
-  content-visibility: auto;
-  contain-intrinsic-size: auto 200px;
-}
-
-.perspective-shift-quote p {
-  font-family: var(--font-display);
-  font-size: 1.35rem;
-  color: var(--text);
-  font-style: italic;
-  line-height: 1.45;
-}
-
-.perspective-shift-quote cite {
-  display: flex;
-  align-items: center;
-  gap: var(--space-sm);
-  margin-top: var(--space-sm);
-  font-size: 0.95rem;
-  color: var(--text-3);
-  font-style: normal;
-  font-weight: 600;
-}
-
-.perspective-shift-quote cite::before {
-  content: '';
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--green-vivid);
-}
-
-/* ========================================
-   Homepage: What changes (the outcome band)
-   ======================================== */
-
-.outcome-section {
-  background: var(--bg-alt);
-}
-
-.outcome-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: var(--space-3xl);
-  align-items: start;
-}
-
-/* The rows run longer than the intro, so the intro holds beside them. */
-.outcome-intro {
-  position: sticky;
-  top: calc(var(--header-height) + var(--space-lg));
-}
-
-.outcome-intro h2 {
-  margin-bottom: var(--space-lg);
-  text-wrap: balance;
-}
-
-.outcome-intro > p {
-  font-size: var(--fs-body);
-  color: var(--text-2);
-  line-height: 1.6;
-}
-
-.outcome-intro .perspective-shift-quote {
-  margin: var(--space-2xl) 0 0;
-}
-
-.outcome-rows {
-  margin: 0;
-  border-top: 1.5px solid var(--text);
-}
-
-.outcome-row {
-  display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  gap: var(--space-lg);
-  padding: 1.25rem 0;
-  border-bottom: 1px solid var(--border);
-}
-
-.outcome-row dt {
-  font-family: var(--font-display);
-  font-size: 1.2rem;
-  font-weight: 600;
-  line-height: 1.3;
-  color: var(--text);
-  transition: color var(--transition-fast);
-}
-
-.outcome-row:hover dt {
-  color: var(--green-brand);
-}
-
-.outcome-row dd {
-  margin: 0;
-  font-size: 1.05rem;
-  line-height: 1.55;
-  color: var(--text-2);
-}
-
-.outcome-caption {
-  margin-top: var(--space-md);
-  font-size: 0.9rem;
-  line-height: 1.5;
-  color: var(--text-3);
-}
-
-.outcome-basis {
-  max-width: 72ch;
-  margin-top: var(--space-2xl);
-  padding-top: var(--space-md);
-  border-top: 1px solid var(--border);
-  font-size: 0.9rem;
-  line-height: 1.6;
-  color: var(--text-3);
-}
-
-@media (min-width: 1280px) {
-  .outcome-grid {
-    grid-template-columns: minmax(0, 0.6fr) minmax(0, 1.4fr);
-  }
-
-  .outcome-rows {
-    max-width: 64rem;
-  }
-
-  /* Under the rows: the 0.3 share of the 0.6fr / 1.4fr grid above, plus its gap. */
-  .outcome-basis {
-    margin-left: calc((100% - var(--space-3xl)) * 0.3 + var(--space-3xl));
-  }
-}
-
-@media (max-width: 900px) {
-  .outcome-grid {
-    grid-template-columns: 1fr;
-    gap: var(--space-2xl);
-  }
-
-  .outcome-intro {
-    position: static;
-  }
-}
-
-@media (max-width: 600px) {
-  .outcome-row {
-    grid-template-columns: 1fr;
-    gap: var(--space-xs);
-    padding: var(--space-md) 0;
-  }
 }
 
 /* ========================================
@@ -1412,196 +1083,6 @@ p:last-child {
 }
 
 /* ========================================
-   Homepage: What Plepic does (the offering band)
-   Four label/sentence rows on the shared .proposal-doc-rows primitive, with
-   a wider label column: "Instructor seats" does not fit the 110px default.
-   The width override is min-width scoped so it never outranks the shared
-   single-column stack the phone breakpoint applies.
-   ======================================== */
-
-.offering-section {
-  background: var(--bg);
-}
-
-.offering-content {
-  max-width: 720px;
-  margin: 0 auto;
-}
-
-.offering-content h2 {
-  margin-bottom: var(--space-lg);
-}
-
-@media (min-width: 1280px) {
-  .offering-content {
-    max-width: none;
-  }
-
-  .offering-rows {
-    max-width: 46rem;
-  }
-}
-
-/* Why Claude Code: the deck's harness slide. Frame and panel share one grid
-   cell, so the panel sits on the photo's lower left, clear of the horse's head,
-   with no absolute positioning. The credit is a CC BY 4.0 licence term. */
-.harness-section {
-  background: var(--bg);
-  scroll-margin-top: var(--header-height);
-}
-
-.harness-figure {
-  display: grid;
-  margin: 0;
-}
-
-.harness-frame {
-  grid-area: 1 / 1;
-  position: relative;
-  container-type: inline-size;
-  border-radius: 16px;
-  overflow: hidden;
-  border: 1px solid var(--border);
-}
-
-/* Fractions of the photo keep the label on the hindquarters, above the reins. */
-.harness-llm {
-  position: absolute;
-  left: 72%;
-  top: 46%;
-  transform: translate(-50%, -50%);
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 5cqw;
-  line-height: 1;
-  color: var(--surface);
-  pointer-events: none;
-}
-
-.harness-frame img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.harness-panel {
-  grid-area: 1 / 1;
-  /* The frame is positioned for the label, so without this it paints over the panel. */
-  z-index: 1;
-  align-self: end;
-  justify-self: start;
-  width: min(520px, 46%);
-  margin: var(--space-xl);
-  padding: var(--space-xl);
-  background: var(--bg);
-  border-radius: 14px;
-}
-
-.harness-panel h2 {
-  margin: 0;
-  text-wrap: balance;
-}
-
-.harness-credit {
-  grid-area: 2 / 1;
-  margin: var(--space-sm) 0 0;
-  text-align: right;
-}
-
-.harness-credit,
-.harness-sign {
-  font-size: 0.9rem;
-  color: var(--text-3);
-}
-
-.harness-text {
-  max-width: 38rem;
-  margin-top: var(--space-lg);
-}
-
-.harness-text p {
-  text-wrap: pretty;
-}
-
-.harness-text .harness-sign {
-  margin-top: var(--space-sm);
-}
-
-/* Phones and tablets: the panel would cover the horse, so it leaves the photo
-   and follows the credit, which stays a caption under the frame. Measured:
-   at 1024px a 46% panel already reaches the horse's nose. */
-@media (max-width: 1100px) {
-  .harness-frame img {
-    aspect-ratio: 3 / 2;
-    object-fit: cover;
-    object-position: 30% center;
-  }
-
-  /* The 3:2 crop at 30% drops 4.7% of the photo's width on the left. */
-  .harness-llm {
-    left: 79.8%;
-  }
-
-  .harness-credit {
-    text-align: left;
-  }
-
-  .harness-panel {
-    grid-area: 3 / 1;
-    width: auto;
-    margin: var(--space-lg) 0 0;
-    padding: 0;
-    background: none;
-    border-radius: 0;
-  }
-}
-
-/* Wide track: the photo left, the headline and the text beside it. The figure
-   is a subgrid so its panel shares a column with .harness-text, which sits
-   outside it; the 1fr row bottom-aligns the pair with the photo. */
-@media (min-width: 1280px) {
-  .harness-section .container {
-    display: grid;
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr);
-    grid-template-rows: 1fr auto auto;
-    column-gap: var(--space-3xl);
-  }
-
-  .harness-figure {
-    grid-area: 1 / 1 / -1 / -1;
-    grid-template-columns: subgrid;
-    grid-template-rows: subgrid;
-  }
-
-  .harness-frame {
-    grid-area: 1 / 1 / 3 / 2;
-  }
-
-  .harness-credit {
-    grid-area: 3 / 1;
-  }
-
-  .harness-panel {
-    grid-area: 1 / 2;
-    width: auto;
-    margin: 0;
-    padding: 0;
-    background: none;
-    border-radius: 0;
-  }
-
-  .harness-text {
-    grid-area: 2 / 2;
-  }
-}
-
-@media (min-width: 769px) {
-  .offering-rows .proposal-doc-row {
-    grid-template-columns: 160px 1fr;
-  }
-}
-
-/* ========================================
    Stats
    ======================================== */
 
@@ -1644,26 +1125,13 @@ p:last-child {
   gap: var(--space-2xl) var(--space-3xl);
 }
 
-/* Client marks are black and white at rest and true colour on hover, the
-   same reveal the team photos use. grayscale() alone is not black and white:
-   it maps a navy wordmark to near-ink and a coral one to pale grey, so the
-   row reads as uneven weight. brightness(0) flattens every mark to one ink,
-   and opacity sets how loud that ink is. Both ends of the transition are
-   written as full filter lists because `none` is not interpolable and would
-   snap instead of fading. */
+/* One flat ink at rest, true colour on hover; both ends are full filter lists, because none does not interpolate */
 .company-logo {
   height: 24px;
   width: auto;
   filter: grayscale(1) brightness(0);
   opacity: 0.5;
   transition: filter var(--transition-smooth), opacity var(--transition-smooth);
-}
-
-.logo-row-more {
-  text-align: center;
-  font-size: 0.95rem;
-  color: var(--text-3);
-  margin-top: var(--space-xl);
 }
 
 .company-logo:hover {
@@ -1689,148 +1157,7 @@ p:last-child {
   line-height: normal;
 }
 
-/* ========================================
-   Team Section
-   ======================================== */
-
-.team-section {
-  background: var(--bg);
-}
-
-.team-header {
-  text-align: center;
-  margin-bottom: var(--space-2xl);
-}
-
-.team-header h2 {
-  margin-bottom: var(--space-md);
-}
-
-/* Six half-tracks in the 1040px grid box, two per card, so a short second
-   row can sit centred under the gaps of the row above. 115px caps a track, so
-   a card is 2 x 115 plus the 70px space-between spends per gap: 300px, and the
-   outer card edges stay flush with the instructor slide that covers the grid
-   on hover. The Card fills whatever span it is given. minmax(0, …) lets the
-   tracks shrink on narrower viewports instead of pushing the grid past its
-   box. The centring rules below handle a one-card and a two-card remainder;
-   a remainder of three is a full row and needs none. */
-.team-grid {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 115px));
-  justify-content: space-between;
-  gap: var(--space-xl);
-  /* stretch, not start: a day-job line that wraps to two lines would
-     otherwise make one card taller than the two beside it, and three cards
-     of three heights read as a layout accident rather than as a deck. */
-  align-items: stretch;
-  /* One height across rows too: the second row's single-line day jobs
-     would otherwise leave it 24px shorter than the row above. */
-  grid-auto-rows: 1fr;
-  max-width: 1040px;
-  margin: 0 auto;
-}
-
-/* The retired treatment. The homepage's instructor cards are .tt-card now and
-   carry .team-card only because the career-slide :has() rules select on it, so
-   this box must not reach them: a surface fill and a 1px border would print the
-   sheet the Card only shows on hover, and overflow: hidden would clip its lift.
-   It is scoped to the reference page, which still renders the specimen that
-   documents what the Card replaced. Section 10, design-system.html. */
-.team-grid > .tt-seat {
-  grid-column: span 2;
-}
-
-.team-grid > .tt-seat:nth-child(3n + 1):nth-last-child(2) {
-  grid-column: 2 / span 2;
-}
-
-.team-grid > .tt-seat:nth-child(3n + 1):last-child {
-  grid-column: 3 / span 2;
-}
-
-/* In the right column the grid is off-centre, so the viewport-centred CV slide no longer sits flush on it. */
-@media (min-width: 1280px) {
-  .team-header {
-    text-align: left;
-  }
-
-  .team-grid {
-    margin: 0;
-  }
-}
-
-/* 4-up only once a card keeps 250px in the 1.4fr column. */
-@media (min-width: 1700px) {
-  .team-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    max-width: none;
-  }
-
-  .team-grid > .tt-seat,
-  .team-grid > .tt-seat:nth-child(3n + 1):nth-last-child(2),
-  .team-grid > .tt-seat:nth-child(3n + 1):last-child {
-    grid-column: auto;
-  }
-}
-
-.ds-page .team-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  overflow: hidden;
-}
-
-.team-photo {
-  overflow: hidden;
-}
-
-.team-photo img {
-  width: 100%;
-  aspect-ratio: 1;
-  object-fit: cover;
-  filter: grayscale(100%) saturate(0.8);
-  transition: filter 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.team-card:hover .team-photo img {
-  filter: grayscale(0%) saturate(1);
-  transform: scale(1.02);
-}
-
-.team-info {
-  padding: var(--space-lg);
-}
-
-.team-info h3 {
-  font-family: var(--font-display);
-  font-size: 1.15rem;
-  margin-bottom: var(--space-xs);
-  color: var(--text);
-}
-
-.team-role {
-  font-size: 0.95rem;
-  color: var(--text-2);
-  margin-bottom: var(--space-md);
-}
-
-/* The role line is now the card's only sentence, so it carries no trailing
-   gap on top of .team-info's padding. */
-.team-role:last-child {
-  margin-bottom: 0;
-}
-
-/* Instructor CV.
-   One component for all eight instructors: photo with name plate, headline,
-   Experience and Focus, a keyword line, and a career timeline whose logos are
-   sized to equal ink area. Hovering or focusing a card shows its CV over the
-   page; on touch and narrow viewports the card's button opens the same CV in
-   a native dialog (js in index.html). The CVs live in .instructor-cvs at body
-   level, not beside the grid: #team carries .reveal, whose transform would make
-   a position: fixed box relative to the section, and the CV must be placed
-   against the viewport so that it always fits inside it. pointer-events: none
-   keeps the panel from owning the pointer, so :hover always belongs to the card
-   underneath and moving away dismisses the panel with no flicker. */
+/* The CVs live at body level: a revealed section's transform would trap a fixed box inside it */
 .instructor-cvs {
   display: none;
 }
@@ -2240,10 +1567,7 @@ p:last-child {
     cursor: default;
   }
 
-  /* The CV covers the card, so a tilt here would be invisible. --tilt-enabled
-     is the single source of truth: CSS owns the breakpoint, and js/tabletop.js
-     applies no rotation when it is 0. The hover override carries [data-tilt]
-     because the rule it has to outrank carries it too. */
+  /* The CV covers the card here, so the card neither tilts (js/tabletop.js reads --tilt-enabled) nor lifts */
   .team-showcase .tt-seat {
     --tilt-enabled: 0;
   }
@@ -2275,18 +1599,10 @@ p:last-child {
 }
 
 /* ========================================
-   Living Tabletop
-   ========================================
-   Game feel on the paper canon: weight, lift, tilt, breath, never colour.
-   Two components, the breathing mark and the Card. Both are built so that the
-   no-JS and the reduced-motion rendering is the authored one rather than a
-   degraded copy of it: the mark enhances an inline SVG that stays in the DOM,
-   and the Card owns its lift in CSS so JavaScript only ever adds the pointer
-   rotation. Canon: design-system.html sections 6, 8 and 11. */
+   Living Tabletop: the breathing mark and the Card
+   ======================================== */
 
-/* Before js/plepic-mark.js upgrades it, the host is a plain box around the
-   inlined mark, so the element renders the exact locked SVG with zero JS. The
-   host owns the width and the viewBox owns the ratio. */
+/* Before js/plepic-mark.js upgrades it, the host renders the locked SVG as it is */
 plepic-mark {
   display: inline-block;
 }
@@ -2297,17 +1613,12 @@ plepic-mark > svg {
   height: auto;
 }
 
-/* The four sanctioned sizes. The set glyph is on the Card; the other three are
-   utilities so the canon page can show the whole range side by side. */
+/* The host widths the design system names; the set glyph is on the Card */
 .mark-display { width: 300px; max-width: 100%; }
 .mark-art { width: 120px; }
 .mark-nav { width: 30px; }
 
-/* Upgraded. The three layers stack on top of the source SVG, which keeps the
-   layout box so the upgrade costs no reflow. The perspective lives on the host
-   because the wings hinge about the body axis, and js/plepic-mark.js keeps
-   --mark-perspective at three times the rendered width, so the hinge reads the
-   same at 15px and at 300px. */
+/* The layers stack over the source SVG, which keeps sizing the host */
 .mark-live {
   position: relative;
   perspective: var(--mark-perspective);
@@ -2325,17 +1636,7 @@ plepic-mark > svg {
   height: 100%;
 }
 
-/* The body axis is x=150 in the 300-wide viewBox, which is the layer's own
-   50%, so the hinge needs no view-box units here.
-
-   Two boxes per wing, and the reason is that CSS does not blend two animations
-   writing one property: the later name in the list takes `transform` outright
-   and the other is discarded. With the breath and the beat on one box, a hover
-   arriving mid-breath snapped the wing from wherever it was to the beat's own
-   zero, and let it snap back on the way out. Nesting makes the two rotations
-   compose instead, so the beat adds to a breath that never stops, never takes
-   a delay and never restarts. preserve-3d on the hinge is what keeps the inner
-   rotateY reading the host's perspective rather than being flattened. */
+/* Two boxes per wing, because two animations on one box cannot compose: the hinge breathes, the layer beats */
 .mark-hinge {
   position: absolute;
   inset: 0;
@@ -2360,9 +1661,7 @@ plepic-mark > svg {
   animation: mark-bob var(--breath-period) var(--ease-calm) infinite;
 }
 
-/* The antennae pivot at their root, (150, 86) in the viewBox, which is far
-   outside each group's own bounding box. transform-box: view-box is what makes
-   those numbers mean viewBox units rather than fractions of the group. */
+/* The antennae pivot at their root, (150, 86) in viewBox units */
 .mark-antenna {
   transform-box: view-box;
   transform-origin: 150px 86px;
@@ -2376,9 +1675,7 @@ plepic-mark > svg {
   animation: mark-antenna-r 6.1s var(--ease-calm) infinite;
 }
 
-/* The breath opens slow and closes a touch faster: the peak sits at 58% of the
-   period, not at half of it. Every keyframe here starts and ends closed, so a
-   hover that hands the wing from the wingbeat back to the breath never jumps. */
+/* Every keyframe starts and ends closed, so a beat hands the wing back to the breath without a jump */
 @keyframes mark-breath-left {
   0%, 100% { transform: rotateY(0deg); }
   58% { transform: rotateY(var(--breath-open)); }
@@ -2394,10 +1691,7 @@ plepic-mark > svg {
   58% { transform: translateY(calc(-1 * var(--breath-bob))); }
 }
 
-/* The antennae swing through plus and minus 2.5deg but rest at 0, the same as
-   the wings and the core. Every layer therefore starts on the frame the flat
-   SVG already draws, so the upgrade is pixel-identical rather than a 2.5deg
-   step at the antenna tips. The two are mirrored so they never track. */
+/* The antennae rest at 0, so the upgraded mark starts on the flat SVG's frame */
 @keyframes mark-antenna-l {
   0%, 100% { transform: rotate(0deg); }
   25% { transform: rotate(2.5deg); }
@@ -2421,32 +1715,8 @@ plepic-mark > svg {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  /* One wingbeat, then straight back into the breath. Two animations on the
-     same element express that with no JavaScript and no state: the beat runs
-     once, and the breath is delayed by exactly the beat's duration so it picks
-     the wing up at the moment the beat lets go. The right wing keeps its
-     --breath-offset on top of that delay, so the pair stays out of phase.
-     ORDER IS load-bearing. Both animations write transform, and the later one
-     in the list wins while it is in effect, delay or no delay. Naming the beat
-     first cost it the property for its whole run: the wing crept to the 34deg
-     of --breath-open instead of opening to the 62deg of --wingbeat-open, and
-     nothing looked broken enough to notice. The beat goes last, and its
-     fill-mode of none hands transform back the instant it ends.
-     The handover DOES jump, and this comment used to claim it did not. A
-     hovered breath keeps its clock and takes the 1.1s delay retroactively, so
-     the wing steps 6 to 34deg in one frame at hover-in and again at hover-out,
-     depending where in the 4.6s cycle the pointer arrived. Removing that needs
-     the two rotations to compose rather than compete: a hinge element carrying
-     the breath, the layer carrying the beat. Section 8 of the spec records it,
-     tests/plepic-mark.spec.ts holds the line that the beat still reaches
-     --wingbeat-open, and the header and footer adopting the mark is the PR
-     that should do the restructure. */
-  /* A hovered seat beats its card's set glyph too. The glyph is 15px inside a
-     card that lifts and rotates, so it slides out from under the pointer the
-     moment the card moves and can never hold its own hover long enough to
-     finish a beat: on the homepage, where every mark is a set glyph, the
-     wingbeat would otherwise never once play. Hovering the card is the
-     gesture that means "this card", so the card's own mark answers it. */
+  /* One wingbeat on hover. The beat must come last: both animations write transform and the later one wins */
+  /* Hovering a card beats its set glyph, which is too small to hold a hover of its own */
   .mark-live:hover .mark-layer--left,
   .tt-seat[data-tilt]:hover .mark-live .mark-layer--left {
     animation: mark-wingbeat-left var(--wingbeat-dur) var(--ease-settle) 1;
@@ -2459,9 +1729,7 @@ plepic-mark > svg {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  /* The layered mark must be indistinguishable from the flat one, so every
-     loop is off. The two hover selectors are listed because they outrank the
-     rest-state rules; leaving them out would let a hover restart the wings. */
+  /* The hover selectors are listed because they outrank the rest-state rules */
   .mark-hinge--left,
   .mark-hinge--right,
   .mark-layer--left,
@@ -2477,35 +1745,17 @@ plepic-mark > svg {
   }
 }
 
-/* ── The Card ──
-   A column of a printed page, not a piece of card stock. The trading-card
-   treatment shipped first and Kaido rejected it on 2026-09-08 by name: the
-   triangulated portraits, the shard backdrop and the black edges. What that
-   left is the register the living tabletop was always after, weight and
-   motion, carried by a sheet of paper instead of by chrome.
-   No box, no border, no shadow and no tint at rest. The column is held by two
-   rules: 1.5px of ink at the top that carries the weight, 1px of --border at
-   the foot that only stops it. That asymmetry gives the object a direction,
-   top-heavy, which is what a printed column does and a four-sided box cannot.
-   Canon: design-system.html section 6. */
+/* ── The Card: a printed column, an ink rule on top and a hairline at the foot ── */
 .tt-seat {
   display: block;
 }
 
-/* The seat owns the hover, the card owns the transform. A transformed element
-   is hit-tested against its TRANSFORMED box, so a card that tracked its own
-   hover chased itself out from under a resting pointer: measured at 86 enter
-   and leave events in two and a half seconds, a visibly buzzing card. The seat
-   never moves. Custom properties inherit, so js/tabletop.js writes the tilt
-   channels here and the card one level down reads them. */
+/* The seat owns the hover and the card the transform: a transformed box hit-tests where it moved */
 .tt-card {
   position: relative;
   display: flex;
   flex-direction: column;
   height: 100%;
-  /* The only horizontal padding is the margin the sheet shows once it appears,
-     which is why the sheet sits at inset 0 and still reads as paper wider than
-     its own measure. The vertical padding keeps both rules off the cut edge. */
   padding: 1.125rem 1.5rem;
 }
 
@@ -2514,12 +1764,7 @@ plepic-mark > svg {
   transition: transform var(--tilt-dur) var(--ease-settle);
 }
 
-/* The sheet. At rest it is not there at all. Hover fades one sheet of
-   --surface in behind the column and lifts it, so elevation is a state and
-   never a resting decoration, which is section 9's flat-by-default rule. It is
-   a ::before rather than the card's own background because a background paints
-   under the children's borders and both rules would vanish under the white the
-   moment it faded in. */
+/* The sheet is a ::before, because a background would paint under both rules */
 .tt-card::before {
   content: "";
   position: absolute;
@@ -2531,8 +1776,7 @@ plepic-mark > svg {
               box-shadow var(--dur-base) var(--ease-settle);
 }
 
-/* The lift is a CSS rule and not a JavaScript one, so it still fires under
-   reduced motion, on touch, and before js/tabletop.js loads. */
+/* The lift is CSS, so it works under reduced motion, on touch and before the script loads */
 .tt-seat[data-tilt]:hover > .tt-card,
 .tt-seat[data-tilt]:focus-within > .tt-card {
   --tt-lift: calc(-1 * var(--lift-height));
@@ -2564,9 +1808,7 @@ plepic-mark > svg {
   color: var(--text-2);
 }
 
-/* The byline. baseline alignment sits the set glyph on the name's own
-   baseline, so the two read as one printed line and not a name with a badge
-   beside it. */
+/* Baseline alignment sets the glyph on the name's own line */
 .tt-name {
   display: flex;
   align-items: baseline;
@@ -2585,13 +1827,7 @@ plepic-mark > svg {
   flex: none;
 }
 
-/* The plate. Square corners, no frame, a tone instead of an edge. The ground
-   stays --bg-alt and is not swapped for white, because multiply pulls the
-   ground's tint up into the photograph as well as dropping the studio white
-   down into the page: on a cream plate every face picks up the same faint warm
-   cast from the paper. That is not a side effect to design around, it is the
-   last step of the grade, and the one step identical for all three by
-   construction. */
+/* The plate stays --bg-alt: multiply lifts its warm tint into every portrait alike */
 .tt-art {
   position: relative;
   flex: none;
@@ -2601,36 +1837,14 @@ plepic-mark > svg {
   background: var(--bg-alt);
 }
 
-/* The blend and the filter sit on different elements on purpose: both on one
-   node is the combination engines disagree about, and a filtered image inside
-   a blending wrapper renders the same everywhere. */
+/* Blend and filter sit on different elements: engines disagree when one element carries both */
 .tt-ink {
   position: absolute;
   inset: 0;
   mix-blend-mode: multiply;
 }
 
-/* ── The grade ──
-   One chain, one selector, all three photographs, and no per-person override
-   anywhere. The three shots do not clash because they are coloured, they clash
-   because they were never graded: Joosep in a saturated yellow shirt under
-   warm studio light, Kaido in a teal jersey under neutral light, Vootele in a
-   navy tee under a cool grey window. Three white balances, one page. A press
-   run does not fix that by throwing the colour away, it fixes it by running
-   every plate through the same correction. If a face ever needs its own
-   number, the grade is wrong, not the face.
-   Every value was measured on the rendered plates, sampled over every pixel
-   that is not the plate ground. saturate(0.58) is where the 90th-percentile
-   chroma spread across the set is exactly halved, 0.108 to 0.054. sepia(0.18)
-   is a threshold, not a taste: Kaido's mean red-minus-blue crosses from cool
-   to warm just past 0.14, and below that crossing the set has two warm members
-   and one cool one, which is what the eye reads as the odd photograph out.
-   contrast(1.07) is the smallest correcting move because it is the only one
-   that widens luma spread, 0.176 to 0.189, and milky is the one thing that
-   cannot sit beside a 1.5px ink rule. brightness(1.04) is compensation: the
-   multiply returns at most 95, 94 and 91 percent of the three channels, and
-   this puts the level back and clips the studio ground to pure white so it
-   stays seamless with the plate. */
+/* One measured grade (--photo-grade) for every portrait, never a per-person correction */
 .tt-portrait {
   width: 100%;
   height: 100%;
@@ -2638,10 +1852,7 @@ plepic-mark > svg {
   filter: var(--photo-grade);
 }
 
-/* Framing, per person, because the three sources were shot at three distances
-   and a set is a set only when the heads are one size with the eyes on one
-   line. This is geometry and not colour, so the grade above stays single.
-   Scale never drops below 1, so the image always covers the plate. */
+/* Per-person framing is geometry only, so the heads are one size; scale never drops below 1 */
 .tt-card[data-instructor="joosep"] .tt-portrait {
   transform: translateY(3%) scale(1.15);
 }
@@ -2674,12 +1885,7 @@ plepic-mark > svg {
   transform: translateY(3%) scale(1.06);
 }
 
-/* The day-job line is the part that grows, and it carries the closing rule on
-   its own bottom edge. The collector line that used to sit under that rule is
-   gone: the standing head above already says INSTRUCTOR and the section
-   heading says it again, so the word was printed three times in one column.
-   Flex growth is what lands all three closing rules on one line across a row
-   of unequal text. */
+/* The role line grows, so the closing rules of a row land on one line */
 .tt-role {
   flex: 1;
   margin: 0.875rem 0 0;
@@ -2691,29 +1897,299 @@ plepic-mark > svg {
   color: var(--text-2);
 }
 
-/* The employer is the only word a reader scans for, so it is ink where the
-   rest of the line is secondary text. */
+/* The employer is ink: the one word a reader scans for */
 .tt-company {
   color: var(--text);
 }
 
-/* Nothing in the card is focusable today. The rule is here so the day a name
-   becomes a link the lift is reachable from the keyboard and the outline is
-   drawn outside the sheet rather than clipped by it. */
+/* For a focusable name: the outline is drawn outside the sheet */
 .tt-card :focus-visible {
   outline: 2px solid var(--text);
   outline-offset: 4px;
 }
 
-/* Reduced motion keeps the state and drops the travel. The grade is never
-   animated, at rest or on hover: a set that changes its correction when a
-   pointer arrives is two sets. */
+/* Reduced motion keeps the state and drops the travel */
 @media (prefers-reduced-motion: reduce) {
   .tt-card,
   .tt-card::before,
   .tt-type {
     transition: none;
   }
+}
+
+/* ========================================
+   Homepage chapters
+   ======================================== */
+
+/* I. Instructors: the cards sit in the book as tipped-in plates, white
+   sheets on the cream page, four across the full type area. */
+.team-section .team-showcase { grid-column: 1 / -1; }
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: var(--gutter);
+}
+
+.team-section .tt-card { isolation: isolate; padding: 1.5rem 1.5rem 0.75rem; }
+.team-section .tt-card::before { opacity: 1; }
+.team-section .tt-name { font-size: 1.5rem; }
+.team-section .tt-role { font-size: 1.05rem; }
+
+/* Names that wrap keep the photographs on one line. */
+@media (min-width: 900px) {
+  .team-section .tt-name { align-items: flex-end; min-height: 2.3em; }
+  .team-section .tt-name .tt-setglyph { margin-bottom: 0.3em; }
+}
+
+@media (min-width: 900px) and (max-width: 1439px) {
+  .team-section .tt-card { padding: 1.1rem 1rem 0.6rem; }
+  .team-section .tt-type { letter-spacing: 0.1em; }
+  .team-section .tt-name { font-size: 1.4rem; }
+}
+
+@media (max-width: 899px) {
+  .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 767px) {
+  .team-grid { gap: 0.75rem; }
+  .team-section .tt-card { padding: 0.9rem 0.85rem 0.8rem; }
+  .team-section .tt-name {
+    align-items: flex-end;
+    min-height: 2.3em;
+    font-size: 1.1rem;
+  }
+  .team-section .tt-name .tt-setglyph { margin-bottom: 0.3em; }
+  .team-section .tt-role { font-size: 1rem; }
+}
+
+/* II. Capstone: a ledger of entries, a marginal note, a pull quote and the
+   footnote the title page's asterisk points to. */
+.outcome-section .margin-note { grid-row: 2; }
+
+.outcome-rows {
+  grid-row: 2;
+  display: grid;
+  grid-template-columns: subgrid;
+  border-top: var(--rule);
+}
+
+.outcome-row {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  gap: 0 var(--gutter);
+  padding: 1.35rem 0 1.4rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.outcome-row dt {
+  grid-column: 1 / 5;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text);
+  transition: color var(--transition-fast);
+}
+
+.outcome-row:hover dt {
+  color: var(--green-brand);
+}
+
+.outcome-row dd {
+  grid-column: 5 / -1;
+  max-width: 34rem;
+  padding-top: 0.2rem;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: var(--text-2);
+}
+
+.pull-quote { margin-top: 6rem; }
+.pull-quote p {
+  max-width: 22em;
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.7rem, 0.9rem + 2.6vw, 3.1rem);
+  line-height: 1.18;
+  letter-spacing: -0.012em;
+  color: var(--text);
+  text-indent: -0.42em;
+  text-wrap: pretty;
+}
+.pull-quote cite {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2rem;
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: 0.75rem;
+  line-height: normal;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+.pull-quote cite::before {
+  content: "";
+  width: 2.5rem;
+  border-top: var(--rule);
+}
+
+.footnote {
+  grid-column: 4 / 11;
+  position: relative;
+  max-width: 31rem;
+  margin: 5rem 0 0;
+  padding: 1rem 0 0 1.25em;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-3);
+  scroll-margin-top: calc(var(--header-height) + 6rem);
+  transition: background-color var(--dur-base) var(--ease-settle), outline-color var(--dur-base) var(--ease-settle);
+}
+.footnote::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 6rem;
+  border-top: 1px solid var(--text);
+}
+.fn-mark {
+  position: absolute;
+  left: 0;
+  color: var(--green-brand);
+}
+.footnote:target { background: var(--green-surface); outline: 0.75rem solid var(--green-surface); }
+
+/* III. Why Claude Code: the photograph as a plate across the type area, its
+   credit as the plate caption (a CC BY 4.0 licence term), the text as a
+   signed foreword. */
+.harness-section .plate { grid-column: 1 / -1; }
+
+.harness-frame {
+  position: relative;
+  container-type: inline-size;
+  overflow: hidden;
+}
+
+.harness-frame img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Fractions of the photo keep the label on the hindquarters, above the reins. */
+.harness-llm {
+  position: absolute;
+  left: 72%;
+  top: 46%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 5cqw;
+  line-height: 1;
+  color: var(--surface);
+  pointer-events: none;
+}
+
+.harness-credit {
+  grid-column: 1 / 4;
+  margin: 1rem 0 0;
+  padding-right: 2rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--text-3);
+}
+
+.harness-text {
+  grid-column: 4 / 11;
+  max-width: 40rem;
+  margin-top: 2.5rem;
+}
+.harness-text p { text-wrap: pretty; }
+.harness-text p:first-child {
+  font-size: 1.35rem;
+  line-height: 1.6;
+  color: var(--text);
+}
+.harness-text p:first-child::first-letter {
+  float: left;
+  margin: 0.06em 0.09em 0 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 3.4em;
+  line-height: 0.82;
+  color: var(--text);
+}
+.harness-sign {
+  margin-top: 1.25rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--text-2);
+}
+
+/* IV. Two ways: two ruled columns, like two editions. */
+.offering-rows {
+  display: grid;
+  grid-template-columns: subgrid;
+}
+.offering-row {
+  grid-column: span 4;
+  padding-top: 1.1rem;
+  border-top: var(--rule);
+}
+.offering-row + .offering-row { grid-column: 6 / span 4; }
+.offering-row dt {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.1rem + 1.1vw, 2.1rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+.offering-row dd {
+  margin-top: 0.85rem;
+  font-size: 1.2rem;
+  line-height: 1.6;
+  color: var(--text-2);
+}
+
+@media (max-width: 1023px) {
+  .outcome-section .margin-note { grid-row: 3; }
+  .outcome-row dt { grid-column: 1 / 6; }
+  .outcome-row dd { grid-column: 6 / -1; }
+  .pull-quote { margin-top: 4.5rem; padding-left: 0.5em; }
+  .footnote,
+  .harness-credit,
+  .harness-text { grid-column: 1 / -1; }
+  .offering-row { grid-column: 1 / 7; }
+  .offering-row + .offering-row { grid-column: 7 / -1; }
+}
+
+@media (max-width: 767px) {
+  .outcome-row dt,
+  .outcome-row dd { grid-column: 1 / -1; }
+  .outcome-row dt { font-size: 1.3rem; margin-bottom: 0.4rem; }
+  .pull-quote { margin-top: 3.5rem; }
+  .footnote { margin-top: 3.5rem; }
+  .harness-frame img { aspect-ratio: 4 / 3; object-position: 30% center; }
+  .harness-llm { left: 79.8%; }
+  .offering-row,
+  .offering-row + .offering-row { grid-column: 1 / -1; }
+  .offering-row + .offering-row { margin-top: 2.25rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footnote { transition: none; }
 }
 
 /* ========================================
@@ -2879,93 +2355,6 @@ plepic-mark > svg {
 .sticky-cta .btn {
   width: 100%;
   justify-content: center;
-}
-
-@keyframes loop-spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-.timeline {
-  max-width: 600px;
-  position: relative;
-  padding-left: var(--space-xl);
-}
-
-.timeline::before {
-  content: '';
-  position: absolute;
-  left: 4px;
-  top: 0;
-  bottom: 0;
-  width: 2px;
-  background: var(--green-light);
-}
-
-.timeline-item {
-  position: relative;
-  padding-bottom: var(--space-2xl);
-  padding-left: var(--space-xl);
-}
-
-.timeline-item::before {
-  content: '';
-  position: absolute;
-  left: calc(-1 * var(--space-xl) + 0px);
-  top: 6px;
-  width: 10px;
-  height: 10px;
-  background: var(--green-vivid);
-  border-radius: 50%;
-  border: 2px solid var(--bg);
-}
-
-.timeline-date {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--green-dark);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  margin-bottom: var(--space-sm);
-}
-
-.timeline-content p {
-  font-size: 1.05rem;
-  color: var(--text-2);
-  line-height: 1.6;
-}
-
-.reflection-story {
-  margin: 0;
-  max-width: 56ch;
-}
-
-.reflection-story p {
-  font-family: var(--font-display);
-  font-size: 1.35rem;
-  color: var(--text);
-  font-style: italic;
-  line-height: 1.45;
-}
-
-.reflection-story cite {
-  display: flex;
-  align-items: center;
-  gap: var(--space-sm);
-  margin-top: var(--space-md);
-  font-size: 0.95rem;
-  color: var(--text-3);
-  font-style: normal;
-  font-weight: 600;
-}
-
-.reflection-story cite::before {
-  content: '';
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--green-vivid);
 }
 
 /* ========================================
@@ -4131,9 +3520,7 @@ plepic-mark > svg {
   margin-top: auto;
 }
 
-/* One sentence, not a stat block. 300+ and 8.7/10 live in the hero panel, and
-   the page states no figure twice, so whatever stands here must say something
-   the panel does not. */
+/* One sentence, not a stat block: the hero facts already carry the figures */
 .pricing-proof-line {
   max-width: 48ch;
   margin: var(--space-2xl) 0 0;
@@ -4313,7 +3700,6 @@ plepic-mark > svg {
    Utility Classes
    ======================================== */
 
-.text-center { text-align: center; }
 .text-dim { color: var(--text-2); }
 .text-sm { font-size: 0.95rem; }
 
@@ -4321,24 +3707,6 @@ plepic-mark > svg {
 .mt-md { margin-top: var(--space-md); }
 .mt-xl { margin-top: var(--space-xl); }
 .mt-3xl { margin-top: var(--space-3xl); }
-.mb-4 { margin-bottom: var(--space-3xl); }
-
-.mx-auto { margin-left: auto; margin-right: auto; }
-.max-w-350 { max-width: 350px; }
-.max-w-600 { max-width: 600px; }
-
-.flex-col-center {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.underline { text-decoration: underline; }
-
-/* ========================================
-   Footer Tagline
-   ======================================== */
-
 /* ========================================
    Reduced Motion
    ======================================== */
@@ -4355,8 +3723,6 @@ plepic-mark > svg {
 /* ========================================
    Responsive — Mobile-first breakpoints
    ======================================== */
-
-/* Mobile: base styles above handle 0-479px */
 
 /* Show sticky CTA on mobile only */
 @media (max-width: 768px) {
@@ -4376,11 +3742,7 @@ plepic-mark > svg {
   }
 
   .hero {
-    /* Compact the mobile fold so the CTA clears a real phone viewport. On
-       iOS (esp. Chrome iOS, whose toolbars eat more than Safari's) the
-       visible web area is ~660-700 CSS px, and iOS renders this text taller
-       than desktop Chromium, so the default hero pushed the CTA off-screen.
-       Trim the top padding here + shrink H1/description/spacing below. */
+    /* A phone shows about 660 to 700px: compact the fold so the CTA clears it */
     padding: calc(var(--header-height) + var(--space-md)) 0 var(--space-2xl);
     min-height: auto;
   }
@@ -4389,28 +3751,6 @@ plepic-mark > svg {
     order: -1;
     align-items: center;
     margin-top: 0;
-  }
-
-  .perspective-shift-comparison {
-    grid-template-columns: 1fr;
-  }
-
-  /* One column, and the card keeps its own width instead of stretching to the
-     viewport, so a phone shows the same object a desktop does. */
-  .team-grid {
-    grid-template-columns: minmax(0, 300px);
-    justify-content: center;
-    gap: var(--space-lg);
-  }
-
-  .team-grid {
-    grid-auto-rows: auto;
-  }
-
-  .team-grid > .tt-seat,
-  .team-grid > .tt-seat:nth-child(3n + 1):nth-last-child(2),
-  .team-grid > .tt-seat:nth-child(3n + 1):last-child {
-    grid-column: auto;
   }
 
   /* On a phone the brand, the links and the legal line stack and centre. */
@@ -4429,10 +3769,6 @@ plepic-mark > svg {
 
   .footer-legal {
     text-align: center;
-  }
-
-  .agent-hero-text .code-snippet {
-    margin: 0 auto;
   }
 
   .team-inline {
@@ -4459,58 +3795,9 @@ plepic-mark > svg {
     align-items: center;
   }
 
-  /* The bar leaves the hero floor and follows the hero content: five marks
-     to a row, label centred, no hairline. */
   .hero {
     flex-direction: column;
     justify-content: center;
-  }
-
-  .client-logos {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 1.5rem 0.75rem;
-    align-items: center;
-    justify-items: center;
-    font-size: clamp(11px, 1.8vw, 15px);
-  }
-
-  .client-logos-row {
-    display: contents;
-  }
-
-  .client-logos .company-logo {
-    max-width: 100%;
-    object-fit: contain;
-  }
-}
-
-/* Tablet: 601-768px */
-@media (min-width: 601px) and (max-width: 768px) {
-  /* Two capped columns, centred: space-between would push the pair to the
-     viewport edges once there are only two of them. */
-  .team-grid {
-    grid-template-columns: repeat(2, minmax(0, 300px));
-    justify-content: center;
-  }
-
-  .team-grid {
-    grid-auto-rows: auto;
-  }
-
-  .team-grid > .tt-seat,
-  .team-grid > .tt-seat:nth-child(3n + 1):nth-last-child(2),
-  .team-grid > .tt-seat:nth-child(3n + 1):last-child {
-    grid-column: auto;
-  }
-}
-
-/* Desktop: 769px+ */
-
-/* Large desktop: 900px+ */
-@media (min-width: 900px) {
-  .section {
-    padding: var(--space-4xl) 0;
   }
 }
 
@@ -4518,9 +3805,7 @@ plepic-mark > svg {
    Animations — Scroll Reveals & Entrances
    ======================================== */
 
-/* Scroll-triggered reveal — content is visible by default. Only hidden once
-   the inline script adds `js-reveal` to <html>, so no-JS / failed-JS / crawler
-   visitors always see content. Reduced-motion users skip the animation. */
+/* Reveals hide only under .js-reveal, which the head script sets, so a reader without scripts sees everything */
 .js-reveal .reveal {
   opacity: 0;
   transform: translateY(20px);
@@ -4566,21 +3851,12 @@ plepic-mark > svg {
 .reveal-delay-2 { transition-delay: 200ms; }
 .reveal-delay-3 { transition-delay: 300ms; }
 
-/* Hero entrance — staggered on page load.
-   The conversion-critical hero content (badge, H1, subhead, CTA, qualifier)
-   must be PRESENT and readable at first paint: no load-bearing element may
-   start at opacity 0. The entrance is a subtle settle only, a small upward
-   slide with the content already legible, so a slow first frame or a paused
-   animation never hides the value prop or the CTA (FOUC). */
+/* Hero entrance: a 6px settle from a legible start, so nothing load-bearing starts hidden */
 .hero-entrance {
   opacity: 1;
   transform: translateY(6px);
   animation: hero-enter 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
-  /* Paused until <html>.fonts-in (set by the inline head script on
-     document.fonts.ready, 1.5s fallback) so the glyph swap never repaints
-     mid-rise — the swap landing during the settle read as a letter bounce
-     (founder report 2026-08-01). Without JS the hero simply holds this
-     from-state: 6px low at 0.85 opacity, fully legible. */
+  /* Paused until .fonts-in, so the font swap never lands mid-rise */
   animation-play-state: paused;
 }
 html.fonts-in .hero-entrance { animation-play-state: running; }
@@ -4614,15 +3890,13 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
 
 /* Card hover lift — panels, team cards, terminal cards */
 .panel,
-.big-stat,
-.shift-col {
+.big-stat {
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
               box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .panel:hover,
-.big-stat:hover,
-.shift-col:hover {
+.big-stat:hover {
   transform: translateY(-3px);
   box-shadow: 0 8px 24px rgba(28, 28, 26, 0.06);
 }
@@ -4733,13 +4007,9 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
   .faq-group-title ~ .faq-group-title + .faq-item { margin-top: 0; }
 }
 
-/* ================================================================
-   ============== DESIGN SYSTEM v2 — APPENDED ====================
-   Ported from design-system.css. Sections below are the canonical
-   component library used by design-system.html and reusable across
-   production. Page-specific overrides above this block win via
-   higher specificity; design system rules apply otherwise.
-   ================================================================ */
+/* ========================================
+   Design-system components
+   ======================================== */
 
 /* ── Badges ─────────────────────────────────────────────────── */
 .badge {
@@ -4752,8 +4022,7 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
   line-height: normal;
   border-radius: 20px 4px 16px;
 }
-/* Neutral chrome on both variants (founder decision 2026-08-01); the dot
-   alone carries state — green = default, accent = urgency. */
+/* Neutral chrome on both variants; the dot alone carries state */
 .badge-default,
 .badge-urgency {
   background: var(--surface);
@@ -4769,7 +4038,7 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
 }
 .badge-urgency .badge-dot { background: var(--accent); }
 
-/* ── Panel variants (production .panel base remains above) ──── */
+/* ── Panel variants ── */
 .panel-white {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -4807,193 +4076,7 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
   text-underline-offset: 3px;
   font-size: 0.95rem;
 }
-.link-separator {
-  color: var(--text-3);
-  margin: 0 0.35rem;
-}
-
-/* ── Progress bar ───────────────────────────────────────────── */
-.progress-bar {
-  height: 3px;
-  border-radius: 2px;
-  background: linear-gradient(90deg, var(--green-brand), var(--green-vivid), transparent);
-  margin-top: var(--space-sm);
-}
-
-/* ================================================================
-   DESIGN-SYSTEM.HTML REFERENCE PAGE STYLES
-   Used only by design-system.html. Kept here so we have one stylesheet.
-   ================================================================ */
-
-.ds-page { padding-top: var(--space-2xl); padding-bottom: var(--space-2xl); }
-.ds-header h1 { font-size: 2.5rem; margin-bottom: var(--space-sm); }
-.ds-header h1 .brand { color: var(--green-brand); }
-.ds-header p {
-  color: var(--text-2);
-  font-size: 1.125rem;
-  max-width: 640px;
-  line-height: 1.6;
-}
-.ds-section { margin-bottom: var(--space-3xl); }
-.ds-section-label {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--text-3);
-  margin-bottom: var(--space-lg);
-  padding-bottom: 0.75rem;
-  border-bottom: 1px solid var(--border);
-}
-.ds-note {
-  font-size: 1.125rem;
-  color: var(--text-2);
-  line-height: 1.6;
-  max-width: 640px;
-  margin-bottom: var(--space-lg);
-}
-.ds-wip {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  padding: 2px 7px;
-  border-radius: 4px;
-  margin-left: var(--space-sm);
-  vertical-align: middle;
-}
-.ds-wip    { background: #fdf0eb; color: #a3502e; }
-
-.ds-swatch-strip {
-  display: flex;
-  gap: 1px;
-  border-radius: 12px;
-  overflow: hidden;
-  margin-bottom: var(--space-sm);
-}
-.ds-sw {
-  flex: 1;
-  padding: 1.25rem 0.5rem;
-  text-align: center;
-  min-height: 90px;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  gap: 0.1rem;
-}
-.ds-sw-name { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; }
-.ds-sw-hex  { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; }
-.ds-sw-meta { font-family: var(--font-mono); font-size: 0.75rem; opacity: 0.85; }
-
-/* Jump nav — sticky TOC for the (long) reference page */
-.ds-toc {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-xs) var(--space-md);
-  padding: 0.6rem 0;
-  margin-bottom: var(--space-lg);
-  background: rgba(250, 247, 242, 0.95);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
-}
-
-.ds-toc a {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  line-height: normal;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-weight: 600;
-  color: var(--green-brand);
-  text-decoration: none;
-  padding: 0.35rem 0;
-}
-
-.ds-toc a:hover {
-  color: var(--green-dark);
-  text-decoration: underline;
-}
-
-.ds-token-table { width: 100%; border-collapse: collapse; font-size: 1.125rem; }
-.ds-token-table th {
-  text-align: left;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--text-3);
-  padding: 0.6rem 0.5rem;
-  border-bottom: 1px solid var(--border);
-}
-.ds-token-table td {
-  padding: 0.6rem 0.5rem;
-  border-bottom: 1px solid var(--bg);
-}
-.ds-token-table code { font-family: var(--font-mono); font-size: 0.9rem; }
-.ds-swatch-dot {
-  display: inline-block;
-  width: 18px;
-  height: 18px;
-  border-radius: 5px;
-  vertical-align: middle;
-  margin-right: 6px;
-  border: 1px solid var(--border);
-}
-
-.ds-ct {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 700;
-  padding: 2px 5px;
-  border-radius: 3px;
-}
-.ds-ct-warn { background: var(--bg-alt); color: var(--text-3); }
-.ds-ct-fail { background: #fdf0eb; color: #a3502e; }
-
-.ds-grid-2 { display: grid; grid-template-columns: 1fr 1fr;        gap: var(--space-lg); }
-.ds-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-lg); }
-.ds-grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.25rem; }
-
-@media (max-width: 900px) {
-  .ds-grid-2, .ds-grid-3 { grid-template-columns: 1fr; }
-  .ds-grid-5 { grid-template-columns: 1fr 1fr; }
-}
-
-.ds-rules { font-size: 1.125rem; color: var(--text-2); line-height: 1.8; padding-left: 1.25rem; max-width: 70ch; }
-.ds-rules strong { color: var(--text); }
-
-.ds-btn-row { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; }
-
-.ds-spacing-row {
-  display: flex;
-  align-items: flex-end;
-  gap: var(--space-lg);
-  flex-wrap: wrap;
-}
-.ds-spacing-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-xs);
-}
-.ds-spacing-block {
-  background: var(--green-light);
-  border: 1px solid var(--green-brand);
-  border-radius: 4px;
-}
-.ds-spacing-label { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-3); }
-
-/* ================================================================
-   MOBILE TOUCH TARGETS — coarse pointer / narrow viewport
-   Apple HIG / Material guideline: 44×44px minimum.
-   Desktop CTAs stay refined; mobile gets a min-height floor.
-   ================================================================ */
+/* Touch targets: 44px on a coarse pointer or a narrow screen */
 @media (pointer: coarse), (max-width: 768px) {
   .btn,
   .nav-cta {
@@ -5004,9 +4087,7 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
   }
 }
 
-/* ================================================================
-   REDUCED MOTION — respects OS-level vestibular preference
-   ================================================================ */
+/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -5141,8 +4222,8 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
   color: var(--text-2);
 }
 
-/* Phones: the groups stand side by side under the picture, figure above label. */
-@media (max-width: 620px) {
+/* Up to 640px, where the picture is too short for the Estonian facts, the groups stand under it, figure above label. */
+@media (max-width: 640px) {
   .fp-plate img { aspect-ratio: 3 / 2; }
   .fp-facts {
     display: grid;
@@ -5155,7 +4236,7 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
 }
 
 /* Tablets and up: the facts stand on the picture's calm left ground. */
-@media (min-width: 621px) {
+@media (min-width: 641px) {
   .fp-facts {
     position: absolute;
     top: 50%;
@@ -5252,6 +4333,7 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
 }
 .chapter-num .label {
   display: block;
+  max-width: 16em;
   margin: 1.75rem 0 0;
   font-size: 0.75rem;
   font-weight: 400;
@@ -5336,8 +4418,8 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
   .margin-note { grid-column: 1 / -1; padding: 1rem 0 0; }
   .legal .book-grid > :not(h1) { grid-column: 1 / -1; }
   .chapter-head { margin-bottom: 2.5rem; }
-  .chapter-num { grid-column: 1 / -1; grid-row: auto; font-size: 1.5rem; line-height: 1.1; margin-bottom: 0.75rem; padding: 0; }
-  .chapter-num .label { display: inline; margin: 0 0 0 1rem; }
+  .chapter-num { grid-column: 1 / -1; grid-row: auto; display: flex; align-items: baseline; gap: 1rem; font-size: 1.5rem; line-height: 1.1; margin-bottom: 0.75rem; padding: 0; }
+  .chapter-num .label { max-width: none; margin: 0; }
   .chapter-head > :not(.chapter-num) { grid-column: 1 / -1; }
   .closing-section .closing-content { grid-column: 1 / -1; }
 }

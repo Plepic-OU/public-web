@@ -134,9 +134,9 @@
 
   <!-- Styles -->
   <link rel="stylesheet" href="../css/styles.css">
-  <!-- Entrance gate: hold .hero-entrance until webfonts are in (1.5s cap) so
-       the Bitter/Hanken glyph swap never repaints mid-rise. -->
-  <script>(function(g){document.fonts.ready.then(g);setTimeout(g,1500)})(function(){document.documentElement.classList.add('fonts-in')});</script>
+  <!-- Before the first paint: hide the scroll reveals, and hold .hero-entrance
+       until webfonts are in (1.5s cap) so the glyph swap never repaints mid-rise. -->
+  <script>document.documentElement.classList.add('js-reveal');(function(g){document.fonts.ready.then(g);setTimeout(g,1500)})(function(){document.documentElement.classList.add('fonts-in')});</script>
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
@@ -145,6 +145,7 @@
   <header class="header" id="header">
     <div class="header-inner">
       <a href="/" class="logo-lockup" aria-label="Plepic home"><span class="logo-wordmark">Plepic</span><svg class="logo-butterfly" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 280" width="30" height="28" shape-rendering="crispEdges" aria-hidden="true"><polygon points="147,105 110,68 55,48" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="147,105 55,48 20,72" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,105 20,72 15,108" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="147,130 147,105 15,108" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,130 15,108 28,150" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="147,165 147,130 28,150" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,165 28,150 50,178" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="147,178 50,178 82,195" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="147,178 82,195 75,220" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,195 75,220 100,240" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="147,195 100,240 135,232" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,105 190,68 245,48" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,105 245,48 280,72" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,105 280,72 285,108" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="153,130 153,105 285,108" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,130 285,108 272,150" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,165 153,130 272,150" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,165 272,150 250,178" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,178 250,178 218,195" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="153,178 218,195 225,220" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,195 225,220 200,240" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="153,195 200,240 165,232" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><path d="M150,92 C158,120 158,150 150,200 C142,150 142,120 150,92Z" fill="#0d5822"/><path d="M150,86 C146,72 140,55 136,42" fill="none" stroke="#0d5822" stroke-width="1.8" opacity="0.7"/><path d="M150,86 C154,72 160,55 164,42" fill="none" stroke="#0d5822" stroke-width="1.8" opacity="0.7"/><circle cx="136" cy="41" r="3.5" fill="#00c638"/><circle cx="164" cy="41" r="3.5" fill="#00c638"/><circle cx="150" cy="90" r="8" fill="#e26c45" stroke="#e26c45" stroke-width="0.8"/></svg><span class="logo-tagline"><span>Curious <i>pl</i>ay.</span> <span><i>Epic</i> growth.</span></span></a>
+      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
       <nav class="nav">
         <a href="/training/" aria-current="page">Training</a>
         <a href="/#team">Team</a>
@@ -153,7 +154,6 @@
         <a href="/et/" lang="et" hreflang="et">EST</a>
         <a href="https://calendar.app.google/h5sq5y19e8a11GRQ7" target="_blank" rel="noopener noreferrer" class="nav-cta">Talk to Kaido</a>
       </nav>
-      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
     </div>
   </header>
 
@@ -893,122 +893,6 @@
     });
     showCapstones('0', false);
 
-    // Mobile menu toggle
-    const menuToggle = document.querySelector('.menu-toggle');
-    const nav = document.querySelector('.nav');
-    const setMenu = (open) => {
-      nav.classList.toggle('active', open);
-      menuToggle.setAttribute('aria-expanded', open);
-      menuToggle.textContent = open ? '✕' : '☰';
-    };
-    menuToggle.addEventListener('click', () => setMenu(!nav.classList.contains('active')));
-
-    // Close mobile menu when clicking a link
-    nav.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => setMenu(false));
-    });
-
-    // Escape closes the mobile menu first, otherwise it dismisses a shown
-    // tooltip. WCAG 2.1 SC 1.4.13 forbids moving focus on dismissal, so the
-    // tooltip branch only flags the trigger; styles.css hides the panel while
-    // the trigger carries data-tip-open="false".
-    document.addEventListener('keydown', (e) => {
-      if (e.key !== 'Escape') return;
-      if (nav.classList.contains('active')) {
-        setMenu(false);
-        menuToggle.focus();
-        return;
-      }
-      const shownTip = document.querySelector('.tooltip-trigger:hover, .tooltip-trigger:focus, .tooltip-trigger:focus-within');
-      if (shownTip) shownTip.setAttribute('data-tip-open', 'false');
-    });
-
-    // A later hover or focus shows a dismissed tooltip again
-    document.querySelectorAll('.tooltip-trigger').forEach(trigger => {
-      const restore = () => trigger.removeAttribute('data-tip-open');
-      trigger.addEventListener('mouseleave', restore);
-      trigger.addEventListener('blur', restore);
-    });
-
-    // Sticky CTA visibility: yields while the hero or any other primary CTA
-    // is on screen (one accent per viewport)
-    const stickyCta = document.getElementById('stickyCta');
-    const heroSection = document.querySelector('.training-hero');
-
-    if (stickyCta && heroSection) {
-      const accentTargets = [heroSection, ...document.querySelectorAll('.btn-primary')]
-        .filter(el => !stickyCta.contains(el));
-      const onScreen = new Set();
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) onScreen.add(entry.target);
-          else onScreen.delete(entry.target);
-        });
-        const show = onScreen.size === 0;
-        stickyCta.classList.toggle('visible', show);
-        document.body.classList.toggle('has-sticky-cta', show);
-      }, { threshold: 0 });
-
-      accentTargets.forEach(target => observer.observe(target));
-    }
-
-    // Scroll-triggered reveal animations. Threshold 0: on a phone a chapter can run
-    // taller than any share of it the viewport could ever show.
-    document.documentElement.classList.add('js-reveal');
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0 });
-
-    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-
-    // Curriculum path: one day open at a time. The markup ships every day open,
-    // so a reader without the script still sees the whole syllabus.
-    const cpathSteps = [...document.querySelectorAll('.cpath-step')];
-    const showWeek = (step) => {
-      cpathSteps.forEach(s => {
-        const open = s === step;
-        s.setAttribute('aria-expanded', open);
-        s.toggleAttribute('data-expanded', open);
-        document.getElementById(s.getAttribute('aria-controls')).hidden = !open;
-      });
-      // An open panel's tooltips count toward page width even while invisible.
-      document.querySelectorAll('.cpath-desc:not([hidden]) .tooltip-trigger').forEach(fitTip);
-    };
-    cpathSteps.forEach(step => {
-      step.addEventListener('click', () => {
-        showWeek(step.getAttribute('aria-expanded') === 'true' ? null : step);
-      });
-    });
-    showWeek(cpathSteps[0]);
-    document.querySelectorAll('.cpath-next').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const step = document.getElementById(btn.dataset.next);
-        showWeek(step);
-        step.focus({ preventScroll: true });
-        step.scrollIntoView({ block: 'nearest' });
-      });
-    });
-
-    // Glossary tooltips are 320px wide; near a screen edge, slide the panel
-    // back inside the viewport. --tip-dx moves the panel and counter-moves its arrow.
-    function fitTip(trigger) {
-      const tip = trigger.querySelector('.tooltip');
-      trigger.style.setProperty('--tip-dx', '0px');
-      const box = tip.getBoundingClientRect();
-      const dx = Math.max(12 - box.left, 0) - Math.max(box.right - (document.documentElement.clientWidth - 12), 0);
-      trigger.style.setProperty('--tip-dx', `${dx}px`);
-    }
-    document.querySelectorAll('.cpath .tooltip-trigger').forEach(trigger => {
-      trigger.addEventListener('mouseenter', () => fitTip(trigger));
-      trigger.addEventListener('focus', () => fitTip(trigger));
-      fitTip(trigger);
-    });
-
     // Console easter egg for developers
     console.log(
       '%cwhile(curious) { explore \u2192 apply \u2192 transform }',
@@ -1019,5 +903,6 @@
       'color: #4a4a45; font-size: 11px;'
     );
   </script>
+  <script src="/js/site.js" defer></script>
 </body>
 </html>

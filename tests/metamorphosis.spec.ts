@@ -51,9 +51,10 @@ async function openHero(opts: Parameters<Browser['newPage']>[0] = {}): Promise<P
   const page = await browser.newPage({
     viewport: { width: 1440, height: 900 },
     deviceScaleFactor: 2,
+    baseURL: test.info().project.use.baseURL,
     ...opts,
   });
-  await page.goto(`http://localhost:8080${PAGE}`, { waitUntil: 'networkidle' });
+  await page.goto(PAGE, { waitUntil: 'networkidle' });
   return page;
 }
 

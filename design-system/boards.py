@@ -112,11 +112,11 @@ TOKEN_NAMES = [
     "--space-xs", "--space-sm", "--space-md", "--space-lg", "--space-xl",
     "--space-2xl", "--space-3xl", "--space-4xl",
     "--card-shadow-hover", "--photo-grade", "--tilt-x", "--tilt-y",
-    "--lift-height", "--tilt-dur", "--tilt-perspective",
+    "--lift-height", "--tilt-dur",
     "--dur-fast", "--dur-base", "--dur-settle", "--dur-entrance",
-    "--ease-settle", "--ease-calm", "--max-width", "--max-width-wide", "--header-height",
+    "--ease-settle", "--ease-calm", "--header-height",
     "--pm", "--gutter", "--chapter-h", "--rule",
-    "--transition-fast", "--transition-base", "--transition-smooth",
+    "--transition-fast",
     "--breath-period", "--breath-open", "--breath-offset", "--breath-bob",
     "--wingbeat-dur", "--wingbeat-open",
 ]
@@ -323,9 +323,9 @@ type_body = """  <div class="board">
     <p class="lede">Three faces, one job each. Bitter carries every heading, Hanken Grotesk every sentence, JetBrains Mono every label and every line of code. A face never borrows another's job.</p>
 
     <div class="stack">
-      <div><h3>Bitter</h3><p>Display. 400&ndash;700 upright, 400&ndash;500 italic. Headings only, always at &minus;0.01em and 1.15 line height.</p></div>
+      <div><h3>Bitter</h3><p>Display. 400&ndash;700 upright, 400&ndash;500 italic. Headings, chapter numerals, the running head, the colophon and FAQ questions. A plain heading sets &minus;0.01em and 1.15; the chapter and title scales set their own.</p></div>
       <div><h3>Hanken Grotesk</h3><p>Body. 400&ndash;700 upright, 400 italic. Running text at 1.7 line height; UI text at 1.5.</p></div>
-      <div><h3>JetBrains Mono</h3><p>Label and code. Uppercase eyebrows at 0.16em; code at its natural tracking.</p></div>
+      <div><h3>JetBrains Mono</h3><p>Label and code. Uppercase labels at 0.12em to 0.16em; code at its natural tracking.</p></div>
     </div>
 
     <hr class="rule">
@@ -426,7 +426,7 @@ PARTS = [
     ("Seat", ".tt-seat",
      "An unmoving wrapper that owns the hover and the tilt hook, because a transformed card chases its own hover box out from under the pointer."),
     ("Column", ".tt-card",
-     "A flex column at 18px 24px padding that fills the track it is given; the homepage grid caps that track at 300px."),
+     "A flex column at 18px 24px padding that fills the track it is given; the homepage team row pads it wider."),
     ("Sheet", ".tt-card::before",
      "The white surface and its hover shadow live on ::before, because a background would paint under both rules and hide them."),
     ("Standing head", ".tt-type",
@@ -471,7 +471,7 @@ card_body = """  <div class="board">
 
     <hr class="rule">
     <h2 class="sec">Rest and lift</h2>
-    <p class="sec-note">Only hover prints a sheet: the column rises 5px over a white surface and a soft shadow. On a fine pointer it also tilts up to 9&deg; and 11&deg;, which this page does not run.</p>
+    <p class="sec-note">Only hover prints a sheet: the column rises 5px over a white surface and a soft shadow. On a fine pointer it also tilts up to 9&deg; and 11&deg;, which this page does not run. The homepage team row differs: its sheet shows at rest, and on a fine pointer from 1024px the card neither lifts nor tilts, because the instructor&rsquo;s CV opens over it.</p>
     <div class="state">
       <div><p class="state-label">Rest</p>
         <div class="row" style="grid-template-columns: 300px">
@@ -689,7 +689,6 @@ voice_css = """    .slogan { font-family: var(--font-body); font-weight: 500;
                font-family: var(--font-display); font-weight: 700;
                font-size: 2.6rem; line-height: 1.15; letter-spacing: -0.01em;
                margin: 0 0 6px; }
-    .decoder .lit { color: var(--text); }
     .decoder .dim { color: var(--text-3); font-weight: 400; }
     .decoder .g { color: var(--green-brand); }
     .slogan-note { font-size: 0.9rem; line-height: 1.5; color: var(--text-3);
@@ -1042,15 +1041,12 @@ PANEL_RADIUS = _panel.group(1).strip()
 # The whole shadow vocabulary. The build refuses if the stylesheet carries a
 # box-shadow that is not on this list, or if a listed value has left it.
 SHADOWS = [
-    ("Code ambient", "0 2px 8px rgba(28, 28, 26, 0.04)", "The one resting shadow, under inline code."),
-    ("Hover lift", "0 8px 24px rgba(28, 28, 26, 0.06)", "Interactive cards on hover, with a 2px rise."),
+    ("Hover lift", "0 8px 24px rgba(28, 28, 26, 0.06)", "Interactive cards on hover, with a 3px rise."),
     ("Tooltip", "0 8px 24px rgba(28, 28, 26, 0.1)", "A floating layer."),
     ("Instructor slide", "0 20px 50px rgba(28, 28, 26, 0.16)", "The slide floating over the team row."),
-    ("Accent pulse", "0 0 0 0 rgba(226, 108, 69, 0.3)", "The CTA ring, keyframed to transparent."),
     ("Card sheet", T["--card-shadow-hover"], "Behind a lifted card, on hover and focus."),
 ]
-_shadow_ok = {v for _, v, _ in SHADOWS} | {"0 0 0 8px rgba(226, 108, 69, 0)", "none", "none !important",
-                                         "var(--card-shadow-hover)"}
+_shadow_ok = {v for _, v, _ in SHADOWS} | {"none", "none !important", "var(--card-shadow-hover)"}
 for _v in re.findall(r"box-shadow:\s*([^;]+);", CSS):
     if " ".join(_v.split()) not in _shadow_ok:
         raise SystemExit("box-shadow outside the vocabulary: " + _v)
@@ -1121,25 +1117,28 @@ comp_css = """    .demo { display: flex; align-items: flex-start; gap: 40px; fle
                                      color: var(--text-2); margin: 0; }
     .faq { max-width: 460px; }
     .faq-item { border-bottom: 1px solid var(--border); }
-    .faq-row { display: flex; justify-content: space-between; align-items: center;
-               gap: var(--space-md); padding: var(--space-lg) 0; font-weight: 600;
-               font-size: var(--fs-faq-q); color: var(--text); }
-    .faq-row::after { content: '+'; font-size: 1.25rem; color: var(--green-brand);
+    .faq-item:first-child { border-top: var(--rule); }
+    .faq-row { display: flex; align-items: last baseline; gap: 0.75rem; padding: 1.25rem 0;
+               font-family: var(--font-display); font-weight: 500;
+               font-size: var(--fs-faq-q); line-height: 1.3; color: var(--text); }
+    .faq-row::before { content: ""; order: 1; flex: 1 1 2rem; min-width: 2rem;
+                       border-bottom: 0.12rem dotted var(--text-3); transform: translateY(-0.28em); }
+    .faq-row::after { content: '+'; order: 2; min-width: 1em; text-align: right;
+                      font-family: var(--font-mono); font-size: 1.1rem; color: var(--green-brand);
                       flex-shrink: 0; font-weight: 400; line-height: 1; }
     .faq-item--open .faq-row::after { content: '\\2212'; }
-    .faq-body { font-size: 1rem; line-height: 1.55; color: var(--text-2);
-                margin: 0 0 var(--space-lg); }
-    .navdemo { display: flex; align-items: center; gap: 2rem; }
+    .faq-body { font-size: 1.25rem; line-height: 1.75; color: var(--text-2);
+                margin: 0 0 1.75rem; }
+    .navdemo { display: flex; align-items: center; gap: 1.75rem; }
     .navdemo a { font-size: 1rem; line-height: normal; color: var(--text-2);
                  text-decoration: none; font-weight: 500; }
     .navdemo a.cur { color: var(--green-brand); text-decoration: underline;
                      text-underline-offset: 6px; text-decoration-thickness: 1.5px; }
     .navdemo a.ext::after { content: "\\2197"; margin-left: 0.25em;
                             font-size: 0.85em; opacity: 0.55; }
-    .codeb { font-family: var(--font-mono); font-size: 0.75rem; line-height: 1.7;
-             border-radius: 8px; padding: 0.75rem 1rem;
-             box-shadow: 0 2px 8px rgba(28, 28, 26, 0.04);
-             background: var(--surface); color: var(--text-2); max-width: 360px; }
+    .codeb { font-family: var(--font-mono); font-size: 0.75rem; line-height: normal;
+             border-radius: 8px; padding: 0.75rem 1rem; border: 1px solid var(--border);
+             background: var(--surface); color: var(--text); max-width: 360px; }
     .codeb .cm { color: var(--text-3); }
     .grid3 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px;
              border-top: 1.5px solid var(--text); padding-top: 16px; }
@@ -1249,11 +1248,11 @@ comp_body = """  <div class="board">
           <div class="faq-item"><div class="faq-row">How much of it is hands on keyboard?</div></div>
         </div>
         <p class="demo-cap">Row &middot; open and closed</p>
-        <p class="demo-note">Two hairlines and space. No box, no radius, no shadow.</p>
+        <p class="demo-note">An ink rule above the first row, a hairline under each, a dotted leader to the sign. No box, no radius, no shadow.</p>
       </div>
       <div>
         <nav class="navdemo">
-          <a href="#" class="cur">Training</a><a href="#">Scopeful</a><a href="#">Jobs</a><a href="#" class="ext">Skill Tree</a>
+          <a href="#" class="cur">Training</a><a href="#">Team</a><a href="#">Jobs</a><a href="#" class="ext">Skill Tree</a><a href="#">EST</a>
         </nav>
         <p class="demo-cap">Navigation</p>
         <p class="demo-note">Quieter ink at rest, full ink on hover, green and underlined for the current page. An external link earns an arrow, nothing more.</p>
@@ -1261,8 +1260,8 @@ comp_body = """  <div class="board">
     </div>
 
     <hr class="rule">
-    <h2 class="sec">Flat by default, and six shadows</h2>
-    <p class="sec-note">At rest, separation is a 1px or 1.5px border or a tint; a border plus a wide resting shadow is banned. Only inline code rests on a shadow; the rest are states, and the build refuses a seventh.</p>
+    <h2 class="sec">Flat by default, and four shadows</h2>
+    <p class="sec-note">At rest, separation is a 1px or 1.5px border or a tint; a border plus a wide resting shadow is banned. No shadow rests on the page: every one is a state, and the build refuses a fifth.</p>
 %s
     <hr class="rule">
     <div class="grid3">
@@ -1297,11 +1296,13 @@ RADII = [("--rounded-xs", "Badge, tight corner"), ("--rounded-sm", "Code, small 
          ("--rounded-xl", "Panel"), ("--rounded-2xl", "Content card, the cap"),
          ("--rounded-badge", "The badge"), ("--rounded-pill", "Pill")]
 BREAKS = [
-    ("640px", "Below: the type ramp bottoms out"),
-    ("768px", "Below: one column, nav collapses to the toggle"),
-    ("900px", "Below: the hero's butterfly stage is hidden entirely"),
+    ("640px", "At and under: a frontispiece's picture crops to 3 / 2 and its facts stand under it"),
+    ("768px", "At and under: the nav folds behind the toggle"),
+    ("900px", "At and under: the hero's butterfly stage is hidden entirely"),
     ("1024px", "Below: the book grid drops its margin column; numerals run inline above their heading; a frontispiece's picture moves above its opening matter"),
+    ("1100px", "From here: the header lockup shows its tagline"),
     ("1101px", "From here: every page's root follows the window, so type and spacing scale together"),
+    ("1280px", "From here: the header shows the running head"),
 ]
 
 layout_css = """    .sp { display: grid; grid-template-columns: 130px 92px 1fr 320px;
@@ -1325,8 +1326,6 @@ layout_css = """    .sp { display: grid; grid-template-columns: 130px 92px 1fr 3
                margin: 8px 0 0; }
     .rad-use { font-size: 0.8rem; line-height: 1.4; color: var(--text-3);
                margin: 2px 0 0; max-width: 15ch; }
-    .cont { position: relative; background: var(--bg-alt); height: 92px;
-            display: flex; align-items: center; justify-content: center; }
     .cols { display: grid; gap: 8px; height: 92px;
             padding: 0 32px; background: var(--bg-alt); }
     .cols span { background: var(--surface); border-top: 1.5px solid var(--text); }
@@ -1341,11 +1340,11 @@ layout_body = """  <div class="board">
     <p class="lede">One scale, one grid, one rhythm. Vertical space separates most blocks, so the scale does more work than any component.</p>
 
     <h2 class="sec">The space scale</h2>
-    <p class="sec-note">Eight steps, each about a third larger, for the space inside and between components. Group tight, separate generously; even spacing everywhere reads as an unfinished wireframe. The page's own rhythm is the book's, below.</p>
+    <p class="sec-note">Eight steps, doubling at the small end and growing by a third to a half at the large end, for the space inside and between components. Group tight, separate generously; even spacing everywhere reads as an unfinished wireframe. The page's own rhythm is the book's, below.</p>
 %s
     <hr class="rule">
     <h2 class="sec">The book grid</h2>
-    <p class="sec-note">Every page is set on one type area: %d columns between page margins of %s, with gutters of %s. The header, the footer and every chapter share it, so a lockup, a rule and a numeral line up from page to page. The first %d columns are the margin column, for chapter numerals, margin notes and group titles; text takes the other %d, and plates and wide components the full measure. A wider area never means a wider measure: prose stays under 75 characters.</p>
+    <p class="sec-note">Every page is set on one type area: %d columns between page margins of %s, with gutters of %s. The header and the footer share its page margins and every chapter shares its columns, so a lockup, a rule and a numeral line up from page to page. The first %d columns are the margin column, for chapter numerals, margin notes and group titles; text takes the other %d, and plates and wide components the full measure. A wider area never means a wider measure: prose stays under 75 characters.</p>
     <div class="cols" style="grid-template-columns: repeat(%d, 1fr)">%s</div>
     <div class="cols-cap" style="grid-template-columns: %dfr %dfr"><span>margin column &middot; %d</span><span>text column &middot; %d</span></div>
 
@@ -1353,9 +1352,12 @@ layout_body = """  <div class="board">
     <div class="two">
       <div>
         <h2 class="sec">Rhythm</h2>
-        <p class="sec-note">Six measurements set the page.</p>
+        <p class="sec-note">What sets the page.</p>
         <div class="kv"><b>.chapter</b><span>Padding %s: a chapter opens on an ink rule (%s) and its numeral, and closes on space, never on a box.</span></div>
-        <div class="kv"><b>.chapter-head</b><span>%s from the head to the chapter's matter.</span></div>
+        <div class="kv"><b>.chapter-head</b><span>%s from the head to the chapter's matter. The numeral holds the chapter's label (.chapter-num .label), at most 16em wide; below 1024px the two run on one line above the heading.</span></div>
+        <div class="kv"><b>.running-head</b><span>The header's middle column names the chapter in view, its numeral then its title, in Bitter italic. It shows from 1280px on a page whose chapters carry data-chapter.</span></div>
+        <div class="kv"><b>.margin-note</b><span>A quiet aside in the margin column beside its block, italic in text-3; below 1024px it runs full width.</span></div>
+        <div class="kv"><b>.colophon</b><span>The footer's last line, what the book is set in, in Bitter italic.</span></div>
         <div class="kv"><b>--header-height</b><span>%s. The header is fixed; a chapter scrolls to sit just under it.</span></div>
         <div class="kv"><b>fluid root</b><span>From %s the root is %s, so the whole page enlarges with the window.</span></div>
         <div class="kv"><b>backdrop-filter</b><span>12px blur at 90%% page ground, so content passes under the header legibly.</span></div>
@@ -1363,7 +1365,7 @@ layout_body = """  <div class="board">
       </div>
       <div>
         <h2 class="sec">Breakpoints</h2>
-        <p class="sec-note">Five, each tied to a measured change in the layout.</p>
+        <p class="sec-note">Each is tied to a measured change in the layout.</p>
 %s      </div>
     </div>
 
@@ -1504,18 +1506,18 @@ hero_css = """    .hgrid { display: grid; grid-template-columns: 1.4fr 0.6fr; ga
 hero_body = """  <div class="board">
     <p class="eyebrow">Plepic &middot; Design system</p>
     <h1>Hero</h1>
-    <p class="lede">One composition for every page with a hero. The words are read from the homepage at build time; the four values that change are dashed slots, because pixels would hide them from every check.</p>
+    <p class="lede">One composition for every page with a hero. The words are read from the homepage at build time; the values that change are dashed slots, because pixels would hide them from every check.</p>
 
     <div class="hgrid">
       <div class="htext">
-        <p style="margin: 0 0 0.75rem"><span class="slot">cohort state &middot; engineers trained &middot; rating</span></p>
+        <p style="margin: 0 0 0.75rem"><span class="slot">series line &middot; a claim and its footnote mark</span></p>
         <h2 class="hh1">%s</h2>
-        <p class="hdesc">%s<br><span class="slot" style="margin-top:0.5rem">price &middot; subsidy share</span></p>
+        <p class="hdesc">%s</p>
         <div class="hctas">
           <a class="hbtn hbtn--p" href="#">%s</a>
           <a class="hbtn hbtn--t" href="#">%s</a>
         </div>
-        <p class="hqual"><span class="slot">experience floor &middot; cohort size</span></p>
+        <p class="hqual"><span class="slot">proof line &middot; refund share &middot; engineers trained &middot; rating</span></p>
       </div>
       <div class="hvis">
         <div class="hstage"><p>the crystalline mark<br>27.5rem stage<br>WebGL</p></div>
@@ -1579,10 +1581,10 @@ hero_css = hero_css.replace("FP_LEFT", FP["left"]).replace("FP_WIDTH", FP["width
 # plus about five percent: surplus frame is harmless, clipping is not.
 BOARDS = [
     ("Main.dc.html", "Foundations", "Foundations", 1670),
-    ("Type.dc.html", "Type", "Type", 2340),
+    ("Type.dc.html", "Type", "Type", 2390),
     ("Voice.dc.html", "Voice", "Voice", 2510),
     ("Mark.dc.html", "TheMark", "The mark", 2690),
-    ("Layout.dc.html", "Layout", "Layout", 2180),
+    ("Layout.dc.html", "Layout", "Layout", 2520),
     ("Motion.dc.html", "Motion", "Motion", 2530),
     ("Components.dc.html", "Components", "Components", 2670),
     ("Card.dc.html", "TheCard", "The card", 2620),
