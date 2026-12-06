@@ -2012,6 +2012,22 @@ plepic-mark > svg {
    signed foreword. */
 .harness-section .plate { grid-column: 1 / -1; }
 
+/* From 1024px the plate and the foreword stand side by side, and the plate
+   gives up width on a short window, so one viewport holds both. */
+@media (min-width: 1024px) {
+  .harness-section .plate {
+    grid-row: 2;
+    width: min(calc((100% - 11 * var(--gutter)) * 2 / 3 + 7 * var(--gutter)), max(28rem, calc((100svh - var(--header-height) - 20rem) * 16 / 9)));
+  }
+  .harness-section .harness-text {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    align-self: end;
+    margin: 0 0 0 calc(min(calc((100% - 11 * var(--gutter)) * 2 / 3 + 7 * var(--gutter)), max(28rem, calc((100svh - var(--header-height) - 20rem) * 16 / 9))) + 2 * var(--gutter));
+  }
+  .harness-section .harness-credit { grid-column: 1 / -1; grid-row: 3; }
+}
+
 .harness-frame {
   position: relative;
   container-type: inline-size;
@@ -4054,6 +4070,7 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
 .title-page.frontispiece { padding-top: var(--header-height); }
 .frontispiece .book-grid { padding-block: 1.5rem 0; }
 .frontispiece h1 { margin-bottom: 1.5rem; }
+.title-page.frontispiece h1 { line-height: 1.05; }
 
 .fp-plate {
   grid-row: 3;
@@ -4153,7 +4170,7 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
     width: auto;
     max-width: 100%;
     height: auto;
-    max-height: max(19.5rem, calc(100svh - 23rem));
+    max-height: max(19.5rem, calc(100svh - 24.5rem));
     margin-left: auto;
     mask-image: linear-gradient(to right, transparent, #000 22%);
   }
@@ -4182,7 +4199,7 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
     top: 0;
     right: 0;
     grid-column: 5 / -1;
-    height: min(100%, calc((100cqi - 2 * var(--pm)) * 0.365), max(20.25rem, calc(100svh - 21.25rem)));
+    height: min(100%, calc((100cqi - 2 * var(--pm)) * 0.365), max(20.25rem, calc(100svh - 22rem)));
     margin: 0;
   }
   .fp-plate img {
@@ -4197,7 +4214,7 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
   .fp-text { grid-column: 1 / 6; }
   .fp-plate {
     grid-column: 6 / -1;
-    height: min(100%, calc((100cqi - 2 * var(--pm)) * 0.325), max(20.25rem, calc(100svh - 21.25rem)));
+    height: min(100%, calc((100cqi - 2 * var(--pm)) * 0.325), max(20.25rem, calc(100svh - 22rem)));
   }
 }
 
@@ -4205,7 +4222,8 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
 .chapter {
   padding: 6.5rem 0;
   background: var(--bg);
-  scroll-margin-top: var(--header-height);
+  /* An anchor lands on the chapter's rule, 1.5rem under the header, not on the padding above it. */
+  scroll-margin-top: calc(var(--header-height) - 5rem);
 }
 .chapter-head {
   position: relative;
@@ -4338,7 +4356,7 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
 @media (max-width: 767px) {
   .tp-series { letter-spacing: 0.12em; margin-bottom: 1rem; }
   .tp-series::before { width: 1.5rem; }
-  .chapter { padding: 4.5rem 0; }
+  .chapter { padding: 4.5rem 0; scroll-margin-top: calc(var(--header-height) - 3rem); }
   .closing-section { padding: 4.5rem 0 3rem; }
 }
 
