@@ -111,8 +111,6 @@
     .mw-lb b { font-weight: 600; }
     .mw-lb i { display: block; font: 400 0.75rem/1.3 var(--font-mono); font-style: normal; color: var(--text-2); }
     .mw-lb-city b { font-size: 0.97rem; font-weight: 700; }
-    .mw-lb-peak i { display: inline; }
-    .mw-lb-village { color: var(--text-2); }
     .mw-lb-res span, .mw-lb-zone span { text-shadow: none; }
     .mw-lb-res b, .mw-lb-res i, .mw-lb-zone b, .mw-lb-zone i { display: table; margin: 0 auto; padding: 0.05rem 0.45rem; background: rgb(from var(--surface) r g b / 0.94); }
     .mw-lb-res b, .mw-lb-zone b { border-radius: 0.4rem 0.4rem 0 0; }
@@ -148,7 +146,6 @@
     .mw-next li { counter-increment: mw-next; display: grid; grid-template-columns: 2rem 1fr; font: 400 1.05rem/1.4 var(--font-body); color: var(--text-2); }
     .mw-next li::before { content: counter(mw-next); font: 700 1.25rem/1.25 var(--font-mono); color: var(--text); }
     .mw-next li b { display: block; font: 600 1.2rem/1.25 var(--font-body); color: var(--text); }
-    .mw-next-note { margin: 0 0 var(--space-sm); font: 400 1rem/1.45 var(--font-body); color: var(--text-2); }
     .mw-next a { font: 600 1.05rem/1.4 var(--font-body); }
     .mw-caption.is-on { opacity: 1; }
     .mw-controls { position: absolute; right: var(--sl); bottom: var(--space-md); display: flex; align-items: flex-end; gap: var(--space-lg); opacity: 0; transition: opacity var(--dur-settle) var(--ease-settle); }
@@ -191,7 +188,7 @@
       .mw-next-title { font-size: 1.45rem; margin-bottom: var(--space-sm); }
       .mw-next li b { font-size: 1.08rem; }
       .mw-next ol { gap: var(--space-xs); margin-bottom: var(--space-sm); }
-      .mw-lb-village, .mw-lb-peak, .mw-lb-res:not(.is-hot) { display: none; }
+      .mw-lb-res:not(.is-hot) { display: none; }
       .mw-readout { margin-bottom: var(--space-sm); }
       .mw-controls { flex-wrap: wrap; }
       .mw-side { order: -1; flex-basis: 100cqi; grid-template-columns: 1fr auto; align-items: end; justify-items: start; }
@@ -213,7 +210,7 @@
     @media (min-width: 1101px) {
       .mw-next-title { font-size: 1.7rem; margin-bottom: var(--space-sm); }
       .mw-next ol { gap: var(--space-xs); margin-bottom: var(--space-sm); }
-      .mw-next li, .mw-next-note { font-size: 0.95rem; }
+      .mw-next li { font-size: 0.95rem; }
       .mw-next li b { font-size: 1.08rem; }
     }
     @media (prefers-reduced-motion: reduce) { .mw-replay { display: none; } }
