@@ -21,10 +21,9 @@ test.describe('the breathing mark', () => {
     // whether the old bug showed: a beat that only plays when the pointer
     // happens to land early in the 4.6s cycle is still broken.
     // The homepage, because that is the surface that ships: every mark there
-    // is a 15px set glyph on a card, and a glyph that small can never hold its
-    // own hover once the card under it moves, so the card's hover is what
-    // drives its beat. Testing the standalone specimen instead would pass
-    // while the shipping mark never beat once.
+    // is a set glyph too small to hold its own hover, so the author entry's
+    // hover drives its beat. Testing the standalone specimen instead would
+    // pass while the shipping mark never beat once.
     await page.goto('/');
     await page.waitForLoadState('networkidle');
     // Scroll the seat, not #team: a section taller than the viewport is

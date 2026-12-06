@@ -244,14 +244,12 @@ main_body = head("Foundations", "Colour names a role and holds it. Every value i
 {"".join(nrow(n) for n in NEUTRALS)}    </div>
 
     <hr class="rule">
-    <h2 class="sec">Six laws</h2>
-    <p class="sec-note">A new need takes an existing step, never a new colour.</p>
+    <h2 class="sec">Five laws</h2>
 {canon([
     ("The 73% rule", "Every green is hue 137&deg; at 73% saturation; vivid alone runs at 100%. The accent sits at hue 15&deg; and 73%, so orange and green look mixed by one hand."),
     ("One accent per viewport", "One call to action or one accent figure. Never two: the mobile sticky CTA yields, and a state uses opacity, never a second orange."),
     ("The vivid text ban", "<span class='mono'>--green-vivid</span> is never text on light: 2.5:1 on cream fails AA. It is facet light and decoration."),
     ("One mode", "Light on every page. No dark section, token or hex; a guard fails any production page that reaches for one."),
-    ("Headings are ink", "At most one green phrase carries the sentence. A fully green heading is off-canon in any medium."),
     ("Nothing shines", "No cyan, neon, glassmorphism, gradient text, glow or blur. If it could be any company, it is not this one."),
 ])}  </div>"""
 
@@ -377,18 +375,18 @@ def entry(who, name, role_html, hovered=False):
 
 
 PARTS = [
-    ("Seat", ".tt-seat", "Owns hover and focus: either turns the name green and beats the set glyph."),
+    ("Seat", ".tt-seat", "Owns hover and focus, which turn the name green."),
     ("Entry", ".tt-card", "The portrait left; the label, name and role right. A hairline closes each entry; the first line opens on the ink rule."),
     ("Label", ".tt-type", "Mono in <span class='mono'>--text-3</span>. It names the role, never a number."),
-    ("Name", ".tt-name", "Bitter, balanced. The set glyph follows the last word, and its ember spends no accent."),
-    ("Portrait", ".tt-art .tt-ink .tt-portrait", "A square on <span class='mono'>--bg-alt</span>, no frame. Multiply pulls the cream in, and <span class='mono'>--photo-grade</span> grades every face alike."),
+    ("Name", ".tt-name", "Bitter, balanced. The set glyph follows the last word."),
+    ("Portrait", ".tt-art .tt-ink .tt-portrait", "A square on <span class='mono'>--bg-alt</span>, no frame. Multiply pulls the cream into the photograph."),
     ("Role", ".tt-role", "Present tense in <span class='mono'>--text-2</span>, the employer in ink."),
 ]
 
 author_body = head("The author page", "The instructors are set as a book&rsquo;s page about its authors: a ruled list, "
-                   "two entries a line, the name large beside the portrait. No entry is a box.") + f"""
+                   "two entries a line, the name large beside the portrait.") + f"""
     <h2 class="sec">Entries</h2>
-    <p class="sec-note">As the stylesheet sets them. Hover and focus turn the name green, shown on the second entry.</p>
+    <p class="sec-note">As the stylesheet sets them; the second entry shows hover.</p>
     <div class="team-grid">
 {entry("joosep", "Joosep Simm", "Ships code at <span class='tt-company'>Gridraven</span>.")}{entry("kaido", "Kaido Koort", "Builds the <span class='tt-company'>Plepic</span> website and product.", hovered=True)}{entry("vootele", "Vootele R&otilde;tov", "Builds <span class='tt-company'>Balancing.services</span>.")}    </div>
 
@@ -411,7 +409,7 @@ author_body = head("The author page", "The instructors are set as a book&rsquo;s
 {kv([
     ("When", "From %s on a hovering pointer. Below that, or on touch, the list stands alone." % CV_FROM),
     ("Where", "Across the spine: an entry in the left column opens a right-hand page, one in the right column a left-hand page."),
-    ("Sheet", "<span class='mono'>--surface</span>, the spine edge square and shaded, the fore-edge <span class='mono'>--rounded-2xl</span>. <span class='mono'>--card-shadow-hover</span> falls only while it is open."),
+    ("Sheet", "<span class='mono'>--surface</span> under <span class='mono'>--card-shadow-hover</span>. The spine edge is square and shaded, the fore-edge <span class='mono'>--rounded-2xl</span>."),
     ("Turn", "It fades in over %s and turns flat from the spine over %s on <span class='mono'>%s</span>. Reduced motion shows it flat." % (CV_FADE, CV_TURN.group(1), CV_TURN.group(2))),
     ("Fit", "Under %s of window height it sets tighter, so the whole career fits." % CV_SHORT),
     ("Close", "It never takes the pointer, so moving away closes it. Escape closes it until the reader moves to another entry."),
@@ -423,9 +421,8 @@ author_body = head("The author page", "The instructors are set as a book&rsquo;s
     ("Rank a person", "No tier, score or power bar on a face. The number behind a rank cannot be verified."),
     ("Spend the accent", "Its only warm pixel is the ember inside the mark, so the list leaves the viewport&rsquo;s accent unspent."),
     ("Redraw a face", "A photograph is not raw material. Crop it, grade it or replace it; never triangulate a person."),
-    ("Need the script", "Hover is CSS alone, so the name turns green before any script loads and under reduced motion."),
+    ("Need the script", "Hover is CSS alone, so it works before any script loads and under reduced motion."),
     ("Grade one face", "Every portrait takes the same <span class='mono'>--photo-grade</span>. If a face needs its own number, the grade is wrong, and CI fails it."),
-    ("Lift", "No entry paints a fill, a radius or a shadow, at rest or on hover."),
 ])}  </div>"""
 
 (OUT / "Author.dc.html").write_text(page(author_body, author_css))
@@ -569,7 +566,7 @@ voice_css = """    .slogan { font-family: var(--font-body); font-weight: 500; fo
     .line em, .ex em { font-style: normal; color: var(--green-brand); }
     .ex-all { color: var(--green-brand); }
     .why { font-size: 0.88rem; line-height: 1.5; color: var(--text-2); margin: 0; }
-    .never { background: var(--bg-alt); padding: 22px 26px; }
+    .never { border-top: 1.5px solid var(--text); padding-top: 16px; }
     .never p { font-size: 0.9rem; line-height: 1.55; color: var(--text-2); margin: 0 0 10px; }
     .never ul { margin: 0; padding-left: 18px; }
     .never li { font-size: 0.88rem; line-height: 1.6; color: var(--text-2); }
@@ -820,7 +817,7 @@ FILTER = {p: css_rule(".capstone-filter", p) for p in ("background", "border", "
 # The whole shadow vocabulary. The build refuses a box-shadow outside it, or a listed value that left the stylesheet.
 SHADOWS = [
     ("Tooltip", "0 8px 24px rgba(28, 28, 26, 0.1)", "A floating note above the page."),
-    ("Lifted sheet", T["--card-shadow-hover"], "Under the career page while it is open."),
+    ("Lifted sheet", T["--card-shadow-hover"], use("--card-shadow-hover")),
 ]
 _shadow_ok = {v for _, v, _ in SHADOWS} | {"none", "none !important", "var(--card-shadow-hover)"}
 for _v in re.findall(r"box-shadow:\s*([^;]+);", CSS):
@@ -1138,7 +1135,7 @@ title_css = """    .hgrid { display: grid; grid-template-columns: 1.4fr 0.6fr; g
     .ffacts { position: absolute; left: FP_LEFT; top: 50%; transform: translateY(-50%); max-width: FP_WIDTH;
               padding-left: 0.75rem; border-left: 1px solid var(--text-3); }
     .ffacts p { margin: 0 0 0.4rem; }
-    .cant { background: var(--bg-alt); padding: 22px 26px; }
+    .cant { border-top: 1.5px solid var(--text); padding-top: 16px; }
     .cant p { font-size: 0.9rem; line-height: 1.55; color: var(--text-2); margin: 0; }
 """.replace("FP_LEFT", FP["left"]).replace("FP_WIDTH", FP["width"])
 
@@ -1206,13 +1203,13 @@ title_body = head("Title page", "Every page opens on a title page: a series line
 # --- pages ------------------------------------------------------------------
 # Order is reading order. Each height is the measured content height at 1120px plus about five percent.
 BOARDS = [
-    ("Main.dc.html", "Foundations", "Foundations", 1690),
+    ("Main.dc.html", "Foundations", "Foundations", 1630),
     ("Type.dc.html", "Type", "Type", 2300),
     ("Voice.dc.html", "Voice", "Voice", 2360),
     ("Mark.dc.html", "TheMark", "The mark", 2710),
-    ("Layout.dc.html", "Layout", "Layout", 2370),
-    ("Motion.dc.html", "Motion", "Motion", 2160),
+    ("Layout.dc.html", "Layout", "Layout", 2320),
+    ("Motion.dc.html", "Motion", "Motion", 2230),
     ("Components.dc.html", "Components", "Components", 2730),
-    ("Author.dc.html", "AuthorPage", "The author page", 2580),
+    ("Author.dc.html", "AuthorPage", "The author page", 2530),
     ("Title.dc.html", "TitlePage", "Title page", 2640),
 ]

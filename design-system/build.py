@@ -83,7 +83,7 @@ USAGE = {
     "green-dark": "Green that needs AAA: the facet shadow, the mark's body, the focus ring.",
     "green-light": "Quiet fill behind a green statement.",
     "green-surface": "Small tints only: a button's hover fill, a pictogram disc, a footnote in focus. Never a ground.",
-    "accent": "The ember at the mark's head and one call to action. One accent element per viewport.",
+    "accent": "The ember at the mark's head and the one call to action.",
     "bg": "Ground: what the page is made of.",
     "bg-alt": "Recessed: the closing chapter and the portrait plate.",
     "surface": "Raised: the career page and controls. Never content.",
@@ -243,7 +243,7 @@ TYPE = {
         ]},
         {"name": "Label", "family": "mono", "note": "JetBrains Mono carries every label and every line of code.", "styles": [
             style("label", rule(".label", "font-size"), rule(".label", "line-height"), int(rule(".label", "font-weight")),
-                  "WHAT YOU LEAVE WITH", "Section labels and the margin label of a ruled block. Uppercase belongs here, never to a heading.",
+                  "WHAT YOU LEAVE WITH", "Section labels and the margin label of a ruled block.",
                   rule(".label", "letter-spacing")),
             style("series-line", rule(".tp-series", "font-size"), rule(".tp-series", "line-height"), 400,
                   "EVERY COHORT SO FAR SOLD OUT", "A title page's series line, after an ink rule, in text-2.",

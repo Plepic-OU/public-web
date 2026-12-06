@@ -1,4 +1,4 @@
-The Plepic design system, generated from `css/styles.css`, `index.html` and `training/index.html` by `design-system/build.py`. If a value here disagrees with the stylesheet, the stylesheet is right. No page carries a price, a date or any value that moves; Voice lists what stays in the page.
+The Plepic design system, generated from `css/styles.css`, `index.html` and `training/index.html` by `design-system/build.py`. If a value here disagrees with the stylesheet, the stylesheet is right. Voice lists the values that never enter it.
 
 ## Using this system
 

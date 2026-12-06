@@ -1,6 +1,6 @@
 # Crystalline Metamorphosis hero — integration note
 
-Live demo: `/metamorphosis-hero.html` (mirrors the production hero; noindex).
+Test fixture: `/metamorphosis-hero.html`, served from the repository; the deploy drops it.
 Spec: [metamorphosis-hero-prompt.md](metamorphosis-hero-prompt.md). CI: `tests/metamorphosis.spec.ts`.
 
 ## Mount
