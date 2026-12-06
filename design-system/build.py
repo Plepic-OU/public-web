@@ -78,22 +78,22 @@ PROPS = re.findall(r"^\s*--([a-z0-9-]+):\s*(.+?);", ROOT_BLOCK.group(1), re.M)
 VALUE = dict(PROPS)
 
 USAGE = {
-    "green-vivid": "Facet light and decoration. Never text on bg, bg-alt or surface: 2.5:1 on cream fails AA.",
-    "green-brand": "Text on bg, bg-alt and surface: links and the one green phrase in a heading. The only green that clears AA on cream.",
+    "green-vivid": "Facet light and decoration. Never text on bg, bg-alt or surface: about 2 to 1 there, far under AA.",
+    "green-brand": "Text on bg, bg-alt and surface: links and the one green phrase in a heading. The lightest green that clears AA there.",
     "green-dark": "Body green that needs AAA on bg and surface; the facet shadow, the mark's body, the focus ring.",
     "green-light": "Quiet fill behind a green statement.",
-    "green-surface": "Ground for a block that must lift off the page; the hover fill of outline and ghost buttons.",
+    "green-surface": "Small tints only: a favoured card, the hover fill of outline and ghost buttons. Never a section ground.",
     "accent": "The ember at the mark's head and one call to action. One accent element per viewport.",
     "bg": "Ground: what the page is made of.",
-    "bg-alt": "Recessed: a well cut into the ground, and the plate behind a card portrait.",
+    "bg-alt": "Recessed: the closing chapter's ground, and the plate behind a card portrait.",
     "surface": "Raised: a sheet lifted off the ground. White panels sit on bg, cream panels on surface.",
     "text": "Ink: body copy and every heading, on bg, bg-alt and surface.",
     "text-2": "Quieter ink: the supporting sentence, on bg, bg-alt and surface.",
     "text-3": "Label ink: eyebrow, caption, token. The floor: nothing lighter carries readable text.",
-    "border": "Hairline: the only line the page draws, 1px.",
+    "border": "Hairline: the quiet 1px line. The one heavier line is the 1.5px ink rule, --rule.",
     "fs-body": "Running text. Does not ramp with the viewport.",
     "fs-body-lg": "The lead paragraph under a section heading.",
-    "fs-h2": "Section headings; ramps with the viewport up to its cap.",
+    "fs-h2": "An h2 outside a chapter head; ramps with the viewport up to its cap.",
     "fs-h3": "Subsection headings; at its minimum it equals body, so weight carries it.",
     "fs-h4": "Minor headings; same size as body, set apart by Bitter 700.",
     "fs-faq-q": "The question line of an FAQ row.",
@@ -109,7 +109,7 @@ USAGE = {
     "rounded-sm": "Code blocks and the small button.",
     "rounded-md": "The default button.",
     "rounded-lg": "The large button.",
-    "rounded-xl": "Panels.",
+    "rounded-xl": "The curriculum day cards; .panel-white and .panel-cream write the same 14px.",
     "rounded-2xl": "Content cards; the cap. Nothing rounds further except a pill.",
     "rounded-pill": "Pills.",
     "card-shadow-hover": "The sheet behind a lifted card, on hover and focus only. Never at rest.",
@@ -125,7 +125,7 @@ USAGE = {
     "ease-calm": "Idling: perpetual loops (the breath, the bob, the antennae). Symmetrical, so a loop has no beginning.",
     "max-width": "The reading track of .container. Book pages set their measure on the book grid instead.",
     "max-width-wide": "Retired from plepic.com: every page sets its measure with the page margin. Stays published in tokens.css.",
-    "header-height": "The fixed running head. A chapter scrolls to sit just under it.",
+    "header-height": "The fixed header. A chapter scrolls to sit just under it.",
 }
 
 
