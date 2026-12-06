@@ -123,9 +123,9 @@ USAGE = {
     "wingbeat-dur": "The wing beat a card's mark plays on hover, on top of the breath.",
     "ease-settle": "Arriving: every hover, lift, reveal and entrance. Fast off the mark, long settle.",
     "ease-calm": "Idling: perpetual loops (the breath, the bob, the antennae). Symmetrical, so a loop has no beginning.",
-    "max-width": "The reading track. Interior pages never grow past it.",
-    "max-width-wide": "The wide track: the header and the footer of every page but the homepage, which sets its own book grid. Edge to edge up to a 1920px viewport, centred beyond.",
-    "header-height": "The fixed header. Anchors pad by this plus space-3xl.",
+    "max-width": "The reading track of .container. Book pages set their measure on the book grid instead.",
+    "max-width-wide": "Retired from plepic.com: every page sets its measure with the page margin. Stays published in tokens.css.",
+    "header-height": "The fixed running head. A chapter scrolls to sit just under it.",
 }
 
 
@@ -195,10 +195,13 @@ def style(name, size, lh, weight, sample, usage, ls=None):
 # The homepage title is the Book's .tp-title in index.html; from 901px it is min(vw, rem), shown at the rem cap.
 HERO_TITLE = re.search(r"\.hero \.tp-title \{([^}]*)\}", INDEX).group(1)
 HERO_SIZE = re.search(r"\.hero \.tp-title \{ font-size: (min\([^,]+,\s*([^)]+)\)); \}", INDEX)
+# Every other title page, and the closing chapter, share one title scale in css/styles.css.
+TITLE_RULE = re.search(r"^\.title-page h1,\n\.closing-section h2 \{([^}]*)\}", CSS, re.M).group(1)
+TITLE_SIZE = re.search(r"\.title-page h1,\n  \.closing-section h2 \{ font-size: (min\([^,]+,\s*([^)]+)\)); \}", CSS)
 
 
-def title_prop(prop):
-    return re.search(r"(?:^|[;\s])" + prop + r":\s*([^;]+);", HERO_TITLE).group(1).strip()
+def title_prop(prop, block=HERO_TITLE):
+    return re.search(r"(?:^|[;\s])" + prop + r":\s*([^;]+);", block).group(1).strip()
 
 
 TYPE = {
@@ -209,10 +212,22 @@ TYPE = {
             style("display-hero", HERO_SIZE.group(2), title_prop("line-height"), HEADING_W,
                   "We Make Engineers Agentic", "The hero headline only. %s from 901px; shown at its cap." % HERO_SIZE.group(1),
                   title_prop("letter-spacing")),
+            style("display-title", TITLE_SIZE.group(2), title_prop("line-height", TITLE_RULE), HEADING_W,
+                  "Agentic Engineering & Claude Code",
+                  "Every other page's title page, and the closing chapter's heading. %s from 901px; shown at its cap." % TITLE_SIZE.group(1),
+                  title_prop("letter-spacing", TITLE_RULE)),
             style("display-h1", rule("h1", "font-size"), HEADING_LH, HEADING_W,
-                  "Agentic Engineering & Claude Code", "An interior page's h1. Never the hero ramp.", HEADING_LS),
+                  "Privacy Policy", "An h1 outside a title page.", HEADING_LS),
+            style("heading-chapter", VALUE["chapter-h"], rule(".chapter h2", "line-height"), HEADING_W,
+                  "Every instructor ships code by day", "A chapter's heading, beside its numeral.",
+                  rule(".chapter h2", "letter-spacing")),
+            style("chapter-numeral", rule(".chapter-num", "font-size"), rule(".chapter-num", "line-height"),
+                  int(rule(".chapter-num", "font-weight")), "IV",
+                  "The roman numeral that opens a chapter in the margin column. Bitter 400, ink.",
+                  rule(".chapter-num", "letter-spacing")),
             style("heading-h2", VALUE["fs-h2"], HEADING_LH, HEADING_W,
-                  "Learn the craft from people who ship", "Section headings.", HEADING_LS),
+                  "Operations software for a logistics company",
+                  "An h2 outside a chapter head: a document's title, a legal page's section.", HEADING_LS),
             style("heading-h3", VALUE["fs-h3"], HEADING_LH, HEADING_W,
                   "Three instructors, one tabletop", "Subsections. Never weight 400.", HEADING_LS),
             style("heading-h4", VALUE["fs-h4"], HEADING_LH, HEADING_W,
@@ -233,6 +248,9 @@ TYPE = {
             style("label", rule(".label", "font-size"), rule(".label", "line-height"), int(rule(".label", "font-weight")),
                   "WHAT YOU LEAVE WITH", "Section labels in text, panel headers in green-dark. Uppercase belongs here, never to a heading.",
                   rule(".label", "letter-spacing")),
+            style("series-line", rule(".tp-series", "font-size"), rule(".tp-series", "line-height"), 400,
+                  "EVERY COHORT SO FAR SOLD OUT", "A title page's series line, after an ink rule, in text-2.",
+                  rule(".tp-series", "letter-spacing")),
             style("card-eyebrow", rule(".tt-type", "font-size"), rule(".tt-type", "line-height"), 400,
                   "INSTRUCTOR · PRACTITIONER", "The instructor card's standing head, in text-3. Too small for any other use.",
                   rule(".tt-type", "letter-spacing")),
