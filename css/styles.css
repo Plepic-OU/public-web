@@ -910,13 +910,19 @@ p:last-child {
   letter-spacing: 0.16em;
 }
 
+/* Columns are counted so the widest mark (Cybernetica) keeps its cap height:
+   four to a row until the fluid root, five from there. */
 .trained-logos {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   align-items: center;
   justify-items: start;
   gap: 1.75rem 1.25rem;
   font-size: 1.25rem;
+}
+
+@media (min-width: 1101px) {
+  .trained-logos { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
 
 /* From 1024px the label hangs in the margin column beside the marks. */
@@ -945,9 +951,8 @@ p:last-child {
 
 @media (max-width: 600px) {
   .trained-logos {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 1.4rem 1rem;
-    font-size: clamp(0.72rem, 3.2vw, 0.9rem);
+    gap: 1.25rem 1rem;
+    font-size: 0.6875rem;
   }
 }
 
@@ -3453,6 +3458,7 @@ plepic-mark > svg {
   color: inherit;
   text-align: left;
   cursor: pointer;
+  scroll-margin-top: calc(var(--header-height) + var(--space-md));
 }
 
 .cpath-node {
@@ -3918,10 +3924,6 @@ plepic-mark > svg {
   .typical-day-strip { flex-direction: column; gap: 0.375rem; }
   .td-block { flex: none; flex-direction: row; align-items: baseline; gap: var(--space-md); font-size: 0.95rem; }
   .td-block time { flex: 0 0 3.5em; }
-}
-
-.typical-day-icons {
-  max-width: none;
 }
 
 .typical-day-icons .td-block time {
@@ -5069,8 +5071,10 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
 /* The series line and the title, then the opening matter (.fp-text) beside a
    plate whose picture carries a facts block on its calm ground. The plate's
    row is what the first viewport leaves under the title, so the title, the
-   picture and the facts open the page together; below 901px the plate moves
-   above the opening matter. */
+   picture and the facts open the page together; below 1024px the plate moves
+   above the opening matter. The picture sets the plate's ratio through its
+   width and height; it must be landscape, no wider than 16:9, with calm
+   ground over the left 40 of 100 of its width. */
 .title-page.frontispiece { padding-top: var(--header-height); }
 .frontispiece .book-grid { padding-block: 1.5rem 0; }
 .frontispiece h1 { margin-bottom: 1.5rem; }
@@ -5089,8 +5093,8 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
 .fp-lede {
   max-width: 34rem;
   margin: 0 0 1.75rem;
-  font-size: 1.15rem;
-  line-height: 1.55;
+  font-size: 1.25rem;
+  line-height: 1.5;
   color: var(--text-2);
   text-wrap: pretty;
 }
@@ -5150,12 +5154,8 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
   .fp-row { flex-direction: column; align-items: start; gap: 0.2rem; }
 }
 
-/* Tablets and up: the facts stand on the picture's calm left ground, which
-   the painting keeps clear to 37.5 of 100 of its width. */
+/* Tablets and up: the facts stand on the picture's calm left ground. */
 @media (min-width: 621px) {
-  .fp-plate { aspect-ratio: 1600 / 893; }
-  .fp-plate picture,
-  .fp-plate img { position: absolute; inset: 0; height: 100%; }
   .fp-facts {
     position: absolute;
     top: 50%;
@@ -5169,12 +5169,13 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
 
 /* From 1024px the opening matter and the plate share a row, which takes the
    height the first viewport leaves under the title (the 1fr of a title page
-   at least 100svh tall). The plate fills it up to its cap, the height at
-   which it still clears the text column, and never shrinks below the height
-   its facts need. */
+   at least 100svh tall). The plate stands in that row out of flow, so only
+   the text and its 18rem floor size the row; it fills the row up to its
+   cap, the height at which it still clears the text column. */
 @media (min-width: 1024px) {
   .title-page.frontispiece { container-type: inline-size; }
   .frontispiece .book-grid {
+    position: relative;
     min-height: calc(100svh - var(--header-height));
     grid-template-rows: auto auto minmax(min-content, 1fr);
     padding-block: 2rem 1.75rem;
@@ -5182,15 +5183,20 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
   .fp-text {
     grid-column: 1 / 5;
     grid-row: 3;
-    align-self: start;
+    min-height: 18rem;
   }
   .fp-plate {
+    position: absolute;
+    top: 0;
+    right: 0;
     grid-column: 5 / -1;
-    justify-self: end;
-    align-self: start;
     height: min(100%, calc((100cqi - 2 * var(--pm)) * 0.365));
-    min-height: 18rem;
     margin: 0;
+  }
+  .fp-plate img {
+    width: auto;
+    max-width: none;
+    height: 100%;
   }
 }
 
