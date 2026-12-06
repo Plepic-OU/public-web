@@ -131,30 +131,27 @@
 
   <style>
     /* Page-scoped layout only; all colour/type/spacing from design tokens in styles.css */
-    .jobs-lede { font-size: 1.15rem; line-height: 1.7; color: var(--text-2); max-width: 60ch; margin: var(--space-lg) 0 var(--space-xl); }
-    .jobs-hero .jobs-lede { font-size: var(--fs-body-lg); max-width: 40rem; margin: 0 0 2.5rem; }
+    .jobs-lede { font-size: var(--fs-body-lg); line-height: 1.7; color: var(--text-2); max-width: 40rem; margin: 0 0 2.5rem; }
     .jobs-cta-row { display: flex; align-items: center; gap: var(--space-lg); flex-wrap: wrap; }
     .jobs-cta-note { font-size: 1.05rem; color: var(--text-3); }
     .jobs-cta-note a { color: var(--green-brand); font-weight: 600; }
 
-    .jobs-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xl) var(--gutter); margin-top: var(--space-lg); }
+    .jobs-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xl) var(--gutter); }
     .jobs-fact { padding-top: 1.1rem; border-top: var(--rule); }
     .jobs-fact .k { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--green-brand); line-height: normal; }
     .jobs-fact .v { font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; color: var(--text); margin-top: 0.375rem; line-height: 1.1; }
     .jobs-fact .s { font-size: 1.05rem; color: var(--text-2); margin-top: 0.375rem; line-height: 1.45; }
 
-    .jobs-list { list-style: none; padding: 0; margin: 0; max-width: 64ch; }
-    .jobs-list li { position: relative; padding-left: 1.625rem; margin-bottom: var(--space-md); font-size: 1.15rem; line-height: 1.6; color: var(--text-2); }
-    .jobs-list li::before { content: ""; position: absolute; left: 0.25rem; top: 0.6em; width: 0.5rem; height: 0.5rem; background: var(--green-vivid); border-radius: var(--rounded-pill); }
+    .jobs-list { list-style: none; border-top: 1px solid var(--border); }
+    .jobs-list li { padding: var(--space-sm) 0; border-bottom: 1px solid var(--border); font-size: 1.15rem; line-height: 1.6; color: var(--text-2); }
     .jobs-list li strong { color: var(--text); font-weight: 600; }
 
-    .jobs-q { max-width: 64ch; }
-    .jobs-q .qrow { padding: var(--space-md) 0; border-bottom: 1px solid var(--border); }
-    .jobs-q .qrow:last-child { border-bottom: none; }
+    .jobs-role-section .book-grid > h3 { padding-top: 1.1rem; border-top: var(--rule); }
+    .jobs-q { border-top: 1px solid var(--border); }
+    .jobs-q .qrow { display: grid; grid-template-columns: 3rem minmax(0, 40rem); align-items: baseline; padding: var(--space-md) 0; border-bottom: 1px solid var(--border); }
     .jobs-q .qk { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--green-brand); line-height: normal; }
-    .jobs-q .qt { font-size: 1.15rem; line-height: 1.6; color: var(--text); margin-top: 0.25rem; }
+    .jobs-q .qt { font-size: 1.15rem; line-height: 1.6; color: var(--text); }
 
-    /* Role index in the hero: three cards, one per anchored role below */
     .jobs-roles { grid-column: 1 / 9; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl) var(--gutter); margin: 0 0 var(--space-xl); }
     .jobs-role { display: flex; flex-direction: column; gap: var(--space-sm); padding-top: 1.1rem; border-top: var(--rule); color: var(--text); text-decoration: none; }
     .jobs-role:focus-visible { outline: 2px solid var(--green-dark); outline-offset: 2px; }
@@ -164,18 +161,24 @@
     .jobs-role .s { font-size: 1rem; line-height: 1.45; color: var(--text-2); flex: 1; }
     .jobs-role .go { font-weight: 600; color: var(--green-brand); }
 
-    .jobs-role-section h3 { margin: var(--space-2xl) 0 var(--space-md); }
-    .jobs-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--space-2xl); }
-    .jobs-cols h3 { margin-top: var(--space-md); }
-    .jobs-why { margin-top: var(--space-2xl); }
+    .jobs-role-section h3 { margin: var(--space-3xl) 0 var(--space-md); }
+    .jobs-cols { display: grid; grid-template-columns: subgrid; row-gap: var(--space-2xl); margin-top: var(--space-3xl); }
+    .jobs-cols > div { grid-column: span 4; padding-top: 1.1rem; border-top: var(--rule); }
+    .jobs-cols > div + div { grid-column: 6 / span 4; }
+    .jobs-cols h3 { margin: 0 0 var(--space-md); }
+    .jobs-why { margin-top: var(--space-3xl); }
     .jobs-why p:not(.panel-header) { font-size: 1.15rem; line-height: 1.7; color: var(--text-2); max-width: 60ch; margin: 0; }
     .jobs-why p:not(.panel-header) + p { margin-top: var(--space-sm); }
 
     @media (max-width: 1023px) {
       .jobs-roles { grid-column: 1 / -1; }
+      .jobs-cols > div { grid-column: 1 / 7; }
+      .jobs-cols > div + div { grid-column: 7 / -1; }
     }
     @media (max-width: 720px) {
-      .jobs-grid, .jobs-roles, .jobs-cols { grid-template-columns: 1fr; }
+      .jobs-grid, .jobs-roles { grid-template-columns: 1fr; }
+      .jobs-cols > div,
+      .jobs-cols > div + div { grid-column: 1 / -1; }
     }
   </style>
 </head>
@@ -238,6 +241,7 @@
         <header class="chapter-head">
           <p class="chapter-num"><span aria-hidden="true">I</span><span class="label">Role 1</span></p>
           <h2>Agentic Engineering Instructor, <span class="highlight">multiple positions</span></h2>
+          <p class="chapter-lede">You've shipped. You can also teach. Those two things rarely coexist. If they do in you, keep reading. We train engineers to build with Claude Code, and we're hiring several instructors, with more every quarter.</p>
         </header>
         <div class="jobs-grid">
           <div class="jobs-fact">
@@ -256,7 +260,6 @@
             <div class="s">On Google Meet. English by default, Estonian for Estonian teams.</div>
           </div>
         </div>
-        <p class="jobs-lede">You've shipped. You can also teach. Those two things rarely coexist. If they do in you, keep reading. We train engineers to build with Claude Code, and we're hiring several instructors, with more every quarter.</p>
 
         <div class="jobs-cols">
           <div>
@@ -318,6 +321,7 @@
         <header class="chapter-head">
           <p class="chapter-num"><span aria-hidden="true">II</span><span class="label">Role 2</span></p>
           <h2>Business Development Representative, <span class="highlight">multiple positions</span></h2>
+          <p class="chapter-lede">You sell to CTOs and heads of engineering, and a phone does not scare you. We sell a six-week program that dev teams buy for the whole team, with 80% of the invoice reimbursed by Töötukassa. I'm hiring several reps to sell it faster than one founder can.</p>
         </header>
         <div class="jobs-grid">
           <div class="jobs-fact">
@@ -336,7 +340,6 @@
             <div class="s">Estonia first; the next markets follow the reps who open them.</div>
           </div>
         </div>
-        <p class="jobs-lede">You sell to CTOs and heads of engineering, and a phone does not scare you. We sell a six-week program that dev teams buy for the whole team, with 80% of the invoice reimbursed by Töötukassa. I'm hiring several reps to sell it faster than one founder can.</p>
 
         <div class="jobs-cols">
           <div>

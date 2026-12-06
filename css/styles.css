@@ -782,6 +782,7 @@ p:last-child {
 }
 
 .panel > * { grid-column: 4 / -1; }
+.panel > h3 { margin-bottom: var(--space-sm); }
 .panel > .btn { justify-self: start; }
 
 .panel-header {
