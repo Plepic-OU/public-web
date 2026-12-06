@@ -4248,6 +4248,22 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
   }
 }
 
+/* Between 641px and 1023px the picture keeps its ratio and gives up height
+   on a short window, so the title, the picture and the facts still open the
+   page together. It then stands at the right and fades in from the left,
+   where the facts sit. */
+@media (min-width: 641px) and (max-width: 1023px) {
+  .fp-plate img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: max(19.5rem, calc(100svh - 23rem));
+    margin-left: auto;
+    mask-image: linear-gradient(to right, transparent, #000 22%);
+  }
+}
+
 /* From 1024px the opening matter and the plate share a row, which takes the
    height the first viewport leaves under the title (the 1fr of a title page
    at least 100svh tall). The plate stands in that row out of flow, so only
@@ -4271,7 +4287,7 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
     top: 0;
     right: 0;
     grid-column: 5 / -1;
-    height: min(100%, calc((100cqi - 2 * var(--pm)) * 0.365));
+    height: min(100%, calc((100cqi - 2 * var(--pm)) * 0.365), max(20.25rem, calc(100svh - 21.25rem)));
     margin: 0;
   }
   .fp-plate img {
@@ -4286,7 +4302,7 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
   .fp-text { grid-column: 1 / 6; }
   .fp-plate {
     grid-column: 6 / -1;
-    height: min(100%, calc((100cqi - 2 * var(--pm)) * 0.325));
+    height: min(100%, calc((100cqi - 2 * var(--pm)) * 0.325), max(20.25rem, calc(100svh - 21.25rem)));
   }
 }
 
