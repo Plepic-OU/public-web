@@ -896,27 +896,46 @@ p:last-child {
 /* Client marks under the proof line on /training and /et: the same marks,
    five to a row, no motion. */
 .trained-logos-wrap {
-  margin: var(--space-2xl) 0 0;
+  margin: var(--space-3xl) 0 0;
 }
 
 .trained-logos-label {
   display: block;
-  margin-bottom: var(--space-md);
+  margin-bottom: var(--space-lg);
+  font-family: var(--font-mono);
   font-size: 0.75rem;
+  line-height: 1.5;
   color: var(--text-2);
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-weight: 600;
+  letter-spacing: 0.16em;
 }
 
 .trained-logos {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   align-items: center;
   justify-items: start;
-  gap: 1.5rem 1.25rem;
-  max-width: 47.5rem;
+  gap: 1.75rem 1.25rem;
   font-size: 1.25rem;
+}
+
+/* From 1024px the label hangs in the margin column beside the marks. */
+@media (min-width: 1024px) {
+  .trained-logos-wrap {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+  }
+
+  .trained-logos-label {
+    grid-column: 1 / 4;
+    margin: 0;
+    padding-right: var(--space-xl);
+  }
+
+  .trained-logos {
+    grid-column: 4 / -1;
+  }
 }
 
 .trained-logos .company-logo {
@@ -926,8 +945,9 @@ p:last-child {
 
 @media (max-width: 600px) {
   .trained-logos {
-    gap: 1.25rem 0.5rem;
-    font-size: 0.6875rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.4rem 1rem;
+    font-size: clamp(0.72rem, 3.2vw, 0.9rem);
   }
 }
 
@@ -3953,45 +3973,33 @@ plepic-mark > svg {
    Training Page — Requirements
    ======================================== */
 
+/* A ledger of conditions: an ink rule, then one ruled line each. */
 .detail-list {
   list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-md);
+  border-top: var(--rule);
 }
 
 .detail-list li {
+  padding: 0.95rem 0;
+  border-bottom: 1px solid var(--border);
   font-size: var(--fs-body);
-  color: var(--text-2);
   line-height: 1.5;
-  padding-left: var(--space-lg);
-  position: relative;
-}
-
-.detail-list li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0.6em;
-  width: 0.375rem;
-  height: 0.375rem;
-  background: var(--green-vivid);
-  border-radius: 50%;
+  color: var(--text);
 }
 
 .cert-line {
   display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  margin-top: var(--space-xl);
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-top: var(--space-lg);
   color: var(--text-2);
-  border-top: 1px solid var(--border);
-  padding-top: var(--space-md);
 }
 
 .cert-icon {
+  align-self: start;
   width: 1rem;
   height: 1rem;
+  margin-top: 0.2em;
   flex-shrink: 0;
   color: var(--green-dark);
   transition: color 0.3s, filter 0.3s;
@@ -4008,8 +4016,7 @@ plepic-mark > svg {
 .pricing-cards {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-xl);
-  max-width: 45rem;
+  gap: var(--gutter);
 }
 
 .pricing-card {
@@ -4025,7 +4032,6 @@ plepic-mark > svg {
 
 .pricing-card-featured {
   border-color: var(--green-vivid);
-  transform: scale(1.02);
 }
 
 .pricing-card-header {
@@ -4137,10 +4143,12 @@ plepic-mark > svg {
 .pricing-testimonials {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-lg);
-  margin-top: var(--space-2xl);
+  gap: var(--gutter);
+  margin-top: var(--space-3xl);
   text-align: left;
 }
+
+.pricing-testimonials + .panel { margin-top: var(--space-3xl); }
 
 .pricing-quote {
   margin: 0;
@@ -4187,7 +4195,7 @@ plepic-mark > svg {
 
 .team-member {
   display: flex;
-  align-items: center;
+  align-items: start;
   gap: var(--space-md);
 }
 
@@ -4227,6 +4235,8 @@ plepic-mark > svg {
 }
 
 .team-inline + .team-book-note { margin-top: var(--space-2xl); }
+
+.team-strip .chapter-head { margin-bottom: 0; }
 
 .team-book-note a {
   color: var(--green-dark);
@@ -4437,7 +4447,6 @@ plepic-mark > svg {
 
   .pricing-card-featured {
     order: -1;
-    transform: none;
   }
 }
 
@@ -4642,7 +4651,8 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
 }
 
 .faq-group-title ~ .faq-group-title { margin-top: 3rem; }
-.faq-group-title + .faq-item { border-top: var(--rule); }
+.faq-group-title + .faq-item,
+.faq-list > .faq-item:first-child { border-top: var(--rule); }
 .faq-group-title ~ .faq-group-title + .faq-item { margin-top: 3rem; }
 
 .faq-item {
