@@ -363,11 +363,6 @@ p:last-child {
   padding: 0 2rem;
 }
 
-.section {
-  padding: var(--space-4xl) 0;
-  position: relative;
-}
-
 /* ========================================
    Skip Link (a11y)
    ======================================== */
@@ -516,18 +511,6 @@ p:last-child {
 .logo-lockup--mark-first .logo-tagline::before { display: none; }
 .logo-lockup--stacked .logo-tagline > span,
 .logo-lockup--mark-first .logo-tagline > span { display: inline; }
-.logo-butterfly--hero { shape-rendering: crispEdges; }
-
-@keyframes wing-breathe-left  { 0%,100% { transform: rotate(0) scaleX(1); } 50% { transform: rotate(-2deg) scaleX(0.97); } }
-
-@keyframes wing-breathe-right { 0%,100% { transform: rotate(0) scaleX(1); } 50% { transform: rotate(2deg)  scaleX(0.97); } }
-.logo-butterfly--hero .wing-left  { transform-origin: 147px 140px; animation: wing-breathe-left 4s ease-in-out infinite; }
-.logo-butterfly--hero .wing-right { transform-origin: 153px 140px; animation: wing-breathe-right 4s ease-in-out infinite; }
-
-@media (prefers-reduced-motion: reduce) {
-  .logo-butterfly--hero .wing-left,
-  .logo-butterfly--hero .wing-right { animation: none; }
-}
 
 /* Heading highlight — ink everywhere (Green Rationing L3, 2026-07). Markup
    spans stay for reversibility; green is never heading decoration. */
@@ -639,10 +622,6 @@ p:last-child {
 }
 
 /* ========================================
-   Buttons
-   ======================================== */
-
-/* ========================================
    Buttons — design system v2 (locked)
    System:
    - Default:  font 1.05rem · padding 0.7rem 1.4rem · radius 10px
@@ -723,21 +702,10 @@ p:last-child {
   filter: none;
 }
 
-.btn-pulse { animation: btn-pulse 3s ease-in-out infinite; }
-
-@keyframes btn-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(226, 108, 69, 0.3); }  /* --accent #e26c45 */
-  50%      { box-shadow: 0 0 0 8px rgba(226, 108, 69, 0); }
-}
-
 .btn-group {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-md);
-}
-
-.text-center .btn-group {
-  justify-content: center;
 }
 
 /* ========================================
@@ -777,28 +745,6 @@ p:last-child {
    motion stops it outright rather than leaving it frozen mid-fade. */
 @media (prefers-reduced-motion: reduce) {
   .badge-base::before { animation: none; }
-}
-
-/* ========================================
-   Code Snippet
-   ======================================== */
-
-.code-snippet {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  line-height: normal;
-  color: var(--green-dark);
-  background: var(--surface);
-  padding: 0.5rem 1rem;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  box-shadow: 0 2px 8px rgba(28, 28, 26, 0.04);
-}
-
-.code-snippet--orange {
-  color: var(--text-3);
-  border-color: var(--border);
 }
 
 /* ========================================
@@ -1023,18 +969,6 @@ p:last-child {
     facet-settle var(--dur-settle) var(--ease-settle) both,
     facet-shift 7s var(--ease-calm) 1.4s infinite;
 }
-.butterfly-svg g polygon:nth-child(1)  { animation-delay: 0.10s, 1.40s; }
-.butterfly-svg g polygon:nth-child(2)  { animation-delay: 0.14s, 1.55s; }
-.butterfly-svg g polygon:nth-child(3)  { animation-delay: 0.18s, 1.70s; }
-.butterfly-svg g polygon:nth-child(4)  { animation-delay: 0.22s, 1.85s; }
-.butterfly-svg g polygon:nth-child(5)  { animation-delay: 0.26s, 2.00s; }
-.butterfly-svg g polygon:nth-child(6)  { animation-delay: 0.30s, 2.15s; }
-.butterfly-svg g polygon:nth-child(7)  { animation-delay: 0.34s, 2.30s; }
-.butterfly-svg g polygon:nth-child(8)  { animation-delay: 0.38s, 2.45s; }
-.butterfly-svg g polygon:nth-child(9)  { animation-delay: 0.42s, 2.60s; }
-.butterfly-svg g polygon:nth-child(10) { animation-delay: 0.46s, 2.75s; }
-.butterfly-svg g polygon:nth-child(11) { animation-delay: 0.50s, 2.90s; }
-
 /* Body + antennae settle early; the ember head and vivid antenna tips pop in
    as the final beat. */
 .butterfly-svg > path {
@@ -1063,34 +997,10 @@ p:last-child {
   35% { filter: brightness(1.14); }
 }
 
-/* Wing-breathe — the perpetual idle, on the wing groups. Starts after the
-   assembly so the two motions never compete. */
-.butterfly-svg .wing-left {
-  transform-origin: 150px 140px;
-  animation: wing-breathe-left 4s var(--ease-calm) 0.7s infinite;
-}
-
-.butterfly-svg .wing-right {
-  transform-origin: 150px 140px;
-  animation: wing-breathe-right 4s var(--ease-calm) 0.7s infinite;
-}
-
-@keyframes wing-breathe-left {
-  0%, 100% { transform: rotate(0deg) scaleX(1); }
-  50% { transform: rotate(-2deg) scaleX(0.97); }
-}
-
-@keyframes wing-breathe-right {
-  0%, 100% { transform: rotate(0deg) scaleX(1); }
-  50% { transform: rotate(2deg) scaleX(0.97); }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .butterfly-svg polygon,
   .butterfly-svg > path,
-  .butterfly-svg > circle,
-  .butterfly-svg .wing-left,
-  .butterfly-svg .wing-right {
+  .butterfly-svg > circle {
     opacity: 1;
     transform: none;
     filter: none;
@@ -1117,121 +1027,11 @@ p:last-child {
 }
 
 /* ========================================
-   Comparison + pull-quote specimens
-   (the homepage perspective-shift section was removed 2026-08-27; these
-   rules stay because design-system.html documents them and the homepage
-   outcome section still uses .perspective-shift-quote)
-   ======================================== */
-
-.perspective-shift-comparison {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-lg);
-  margin-bottom: var(--space-2xl);
-}
-
-.shift-col {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: var(--space-xl);
-}
-
-/* Column kickers follow the mono-label grammar (the one sanctioned uppercase). */
-.shift-col h3 {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 600;
-  line-height: normal;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  margin-bottom: var(--space-sm);
-}
-
-.shift-col p {
-  font-size: 1rem;
-  color: var(--text-2);
-  margin-bottom: var(--space-md);
-}
-
-.text-agent {
-  color: var(--text) !important;
-}
-
-.text-conversational,
-.shift-col--conversational h3 {
-  color: var(--text-3) !important;
-}
-
-.perspective-shift-quote {
-  margin: var(--space-2xl) 0;
-  max-width: 56ch;
-  /* Skipped until near the viewport, so its italic face is not fetched with the first screen's fonts */
-  content-visibility: auto;
-  contain-intrinsic-size: auto 200px;
-}
-
-.perspective-shift-quote p {
-  font-family: var(--font-display);
-  font-size: 1.35rem;
-  color: var(--text);
-  font-style: italic;
-  line-height: 1.45;
-}
-
-.perspective-shift-quote cite {
-  display: flex;
-  align-items: center;
-  gap: var(--space-sm);
-  margin-top: var(--space-sm);
-  font-size: 0.95rem;
-  color: var(--text-3);
-  font-style: normal;
-  font-weight: 600;
-}
-
-.perspective-shift-quote cite::before {
-  content: '';
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--green-vivid);
-}
-
-/* ========================================
    Homepage: What changes (the outcome band)
    ======================================== */
 
 .outcome-section {
   background: var(--bg-alt);
-}
-
-.outcome-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: var(--space-3xl);
-  align-items: start;
-}
-
-/* The rows run longer than the intro, so the intro holds beside them. */
-.outcome-intro {
-  position: sticky;
-  top: calc(var(--header-height) + var(--space-lg));
-}
-
-.outcome-intro h2 {
-  margin-bottom: var(--space-lg);
-  text-wrap: balance;
-}
-
-.outcome-intro > p {
-  font-size: var(--fs-body);
-  color: var(--text-2);
-  line-height: 1.6;
-}
-
-.outcome-intro .perspective-shift-quote {
-  margin: var(--space-2xl) 0 0;
 }
 
 .outcome-rows {
@@ -1267,48 +1067,11 @@ p:last-child {
   color: var(--text-2);
 }
 
-.outcome-caption {
-  margin-top: var(--space-md);
-  font-size: 0.9rem;
-  line-height: 1.5;
-  color: var(--text-3);
-}
-
-.outcome-basis {
-  max-width: 72ch;
-  margin-top: var(--space-2xl);
-  padding-top: var(--space-md);
-  border-top: 1px solid var(--border);
-  font-size: 0.9rem;
-  line-height: 1.6;
-  color: var(--text-3);
-}
-
 @media (min-width: 1280px) {
-  .outcome-grid {
-    grid-template-columns: minmax(0, 0.6fr) minmax(0, 1.4fr);
-  }
-
   .outcome-rows {
     max-width: 64rem;
   }
-
-  /* Under the rows: the 0.3 share of the 0.6fr / 1.4fr grid above, plus its gap. */
-  .outcome-basis {
-    margin-left: calc((100% - var(--space-3xl)) * 0.3 + var(--space-3xl));
   }
-}
-
-@media (max-width: 900px) {
-  .outcome-grid {
-    grid-template-columns: 1fr;
-    gap: var(--space-2xl);
-  }
-
-  .outcome-intro {
-    position: static;
-  }
-}
 
 @media (max-width: 600px) {
   .outcome-row {
@@ -1423,20 +1186,7 @@ p:last-child {
   background: var(--bg);
 }
 
-.offering-content {
-  max-width: 720px;
-  margin: 0 auto;
-}
-
-.offering-content h2 {
-  margin-bottom: var(--space-lg);
-}
-
 @media (min-width: 1280px) {
-  .offering-content {
-    max-width: none;
-  }
-
   .offering-rows {
     max-width: 46rem;
   }
@@ -1448,11 +1198,6 @@ p:last-child {
 .harness-section {
   background: var(--bg);
   scroll-margin-top: var(--header-height);
-}
-
-.harness-figure {
-  display: grid;
-  margin: 0;
 }
 
 .harness-frame {
@@ -1482,24 +1227,6 @@ p:last-child {
   display: block;
   width: 100%;
   height: auto;
-}
-
-.harness-panel {
-  grid-area: 1 / 1;
-  /* The frame is positioned for the label, so without this it paints over the panel. */
-  z-index: 1;
-  align-self: end;
-  justify-self: start;
-  width: min(520px, 46%);
-  margin: var(--space-xl);
-  padding: var(--space-xl);
-  background: var(--bg);
-  border-radius: 14px;
-}
-
-.harness-panel h2 {
-  margin: 0;
-  text-wrap: balance;
 }
 
 .harness-credit {
@@ -1546,48 +1273,18 @@ p:last-child {
     text-align: left;
   }
 
-  .harness-panel {
-    grid-area: 3 / 1;
-    width: auto;
-    margin: var(--space-lg) 0 0;
-    padding: 0;
-    background: none;
-    border-radius: 0;
   }
-}
 
 /* Wide track: the photo left, the headline and the text beside it. The figure
    is a subgrid so its panel shares a column with .harness-text, which sits
    outside it; the 1fr row bottom-aligns the pair with the photo. */
 @media (min-width: 1280px) {
-  .harness-section .container {
-    display: grid;
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr);
-    grid-template-rows: 1fr auto auto;
-    column-gap: var(--space-3xl);
-  }
-
-  .harness-figure {
-    grid-area: 1 / 1 / -1 / -1;
-    grid-template-columns: subgrid;
-    grid-template-rows: subgrid;
-  }
-
   .harness-frame {
     grid-area: 1 / 1 / 3 / 2;
   }
 
   .harness-credit {
     grid-area: 3 / 1;
-  }
-
-  .harness-panel {
-    grid-area: 1 / 2;
-    width: auto;
-    margin: 0;
-    padding: 0;
-    background: none;
-    border-radius: 0;
   }
 
   .harness-text {
@@ -1659,13 +1356,6 @@ p:last-child {
   transition: filter var(--transition-smooth), opacity var(--transition-smooth);
 }
 
-.logo-row-more {
-  text-align: center;
-  font-size: 0.95rem;
-  color: var(--text-3);
-  margin-top: var(--space-xl);
-}
-
 .company-logo:hover {
   filter: grayscale(0) brightness(1);
   opacity: 1;
@@ -1695,15 +1385,6 @@ p:last-child {
 
 .team-section {
   background: var(--bg);
-}
-
-.team-header {
-  text-align: center;
-  margin-bottom: var(--space-2xl);
-}
-
-.team-header h2 {
-  margin-bottom: var(--space-md);
 }
 
 /* Six half-tracks in the 1040px grid box, two per card, so a short second
@@ -1744,16 +1425,8 @@ p:last-child {
   grid-column: 2 / span 2;
 }
 
-.team-grid > .tt-seat:nth-child(3n + 1):last-child {
-  grid-column: 3 / span 2;
-}
-
 /* In the right column the grid is off-centre, so the viewport-centred CV slide no longer sits flush on it. */
 @media (min-width: 1280px) {
-  .team-header {
-    text-align: left;
-  }
-
   .team-grid {
     margin: 0;
   }
@@ -1767,57 +1440,9 @@ p:last-child {
   }
 
   .team-grid > .tt-seat,
-  .team-grid > .tt-seat:nth-child(3n + 1):nth-last-child(2),
-  .team-grid > .tt-seat:nth-child(3n + 1):last-child {
+  .team-grid > .tt-seat:nth-child(3n + 1):nth-last-child(2) {
     grid-column: auto;
   }
-}
-
-.ds-page .team-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  overflow: hidden;
-}
-
-.team-photo {
-  overflow: hidden;
-}
-
-.team-photo img {
-  width: 100%;
-  aspect-ratio: 1;
-  object-fit: cover;
-  filter: grayscale(100%) saturate(0.8);
-  transition: filter 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.team-card:hover .team-photo img {
-  filter: grayscale(0%) saturate(1);
-  transform: scale(1.02);
-}
-
-.team-info {
-  padding: var(--space-lg);
-}
-
-.team-info h3 {
-  font-family: var(--font-display);
-  font-size: 1.15rem;
-  margin-bottom: var(--space-xs);
-  color: var(--text);
-}
-
-.team-role {
-  font-size: 0.95rem;
-  color: var(--text-2);
-  margin-bottom: var(--space-md);
-}
-
-/* The role line is now the card's only sentence, so it carries no trailing
-   gap on top of .team-info's padding. */
-.team-role:last-child {
-  margin-bottom: 0;
 }
 
 /* Instructor CV.
@@ -2879,93 +2504,6 @@ plepic-mark > svg {
 .sticky-cta .btn {
   width: 100%;
   justify-content: center;
-}
-
-@keyframes loop-spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-.timeline {
-  max-width: 600px;
-  position: relative;
-  padding-left: var(--space-xl);
-}
-
-.timeline::before {
-  content: '';
-  position: absolute;
-  left: 4px;
-  top: 0;
-  bottom: 0;
-  width: 2px;
-  background: var(--green-light);
-}
-
-.timeline-item {
-  position: relative;
-  padding-bottom: var(--space-2xl);
-  padding-left: var(--space-xl);
-}
-
-.timeline-item::before {
-  content: '';
-  position: absolute;
-  left: calc(-1 * var(--space-xl) + 0px);
-  top: 6px;
-  width: 10px;
-  height: 10px;
-  background: var(--green-vivid);
-  border-radius: 50%;
-  border: 2px solid var(--bg);
-}
-
-.timeline-date {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--green-dark);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  margin-bottom: var(--space-sm);
-}
-
-.timeline-content p {
-  font-size: 1.05rem;
-  color: var(--text-2);
-  line-height: 1.6;
-}
-
-.reflection-story {
-  margin: 0;
-  max-width: 56ch;
-}
-
-.reflection-story p {
-  font-family: var(--font-display);
-  font-size: 1.35rem;
-  color: var(--text);
-  font-style: italic;
-  line-height: 1.45;
-}
-
-.reflection-story cite {
-  display: flex;
-  align-items: center;
-  gap: var(--space-sm);
-  margin-top: var(--space-md);
-  font-size: 0.95rem;
-  color: var(--text-3);
-  font-style: normal;
-  font-weight: 600;
-}
-
-.reflection-story cite::before {
-  content: '';
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--green-vivid);
 }
 
 /* ========================================
@@ -4313,7 +3851,6 @@ plepic-mark > svg {
    Utility Classes
    ======================================== */
 
-.text-center { text-align: center; }
 .text-dim { color: var(--text-2); }
 .text-sm { font-size: 0.95rem; }
 
@@ -4321,24 +3858,6 @@ plepic-mark > svg {
 .mt-md { margin-top: var(--space-md); }
 .mt-xl { margin-top: var(--space-xl); }
 .mt-3xl { margin-top: var(--space-3xl); }
-.mb-4 { margin-bottom: var(--space-3xl); }
-
-.mx-auto { margin-left: auto; margin-right: auto; }
-.max-w-350 { max-width: 350px; }
-.max-w-600 { max-width: 600px; }
-
-.flex-col-center {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.underline { text-decoration: underline; }
-
-/* ========================================
-   Footer Tagline
-   ======================================== */
-
 /* ========================================
    Reduced Motion
    ======================================== */
@@ -4355,8 +3874,6 @@ plepic-mark > svg {
 /* ========================================
    Responsive — Mobile-first breakpoints
    ======================================== */
-
-/* Mobile: base styles above handle 0-479px */
 
 /* Show sticky CTA on mobile only */
 @media (max-width: 768px) {
@@ -4391,10 +3908,6 @@ plepic-mark > svg {
     margin-top: 0;
   }
 
-  .perspective-shift-comparison {
-    grid-template-columns: 1fr;
-  }
-
   /* One column, and the card keeps its own width instead of stretching to the
      viewport, so a phone shows the same object a desktop does. */
   .team-grid {
@@ -4408,8 +3921,7 @@ plepic-mark > svg {
   }
 
   .team-grid > .tt-seat,
-  .team-grid > .tt-seat:nth-child(3n + 1):nth-last-child(2),
-  .team-grid > .tt-seat:nth-child(3n + 1):last-child {
+  .team-grid > .tt-seat:nth-child(3n + 1):nth-last-child(2) {
     grid-column: auto;
   }
 
@@ -4429,10 +3941,6 @@ plepic-mark > svg {
 
   .footer-legal {
     text-align: center;
-  }
-
-  .agent-hero-text .code-snippet {
-    margin: 0 auto;
   }
 
   .team-inline {
@@ -4499,18 +4007,8 @@ plepic-mark > svg {
   }
 
   .team-grid > .tt-seat,
-  .team-grid > .tt-seat:nth-child(3n + 1):nth-last-child(2),
-  .team-grid > .tt-seat:nth-child(3n + 1):last-child {
+  .team-grid > .tt-seat:nth-child(3n + 1):nth-last-child(2) {
     grid-column: auto;
-  }
-}
-
-/* Desktop: 769px+ */
-
-/* Large desktop: 900px+ */
-@media (min-width: 900px) {
-  .section {
-    padding: var(--space-4xl) 0;
   }
 }
 
@@ -4614,15 +4112,13 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
 
 /* Card hover lift — panels, team cards, terminal cards */
 .panel,
-.big-stat,
-.shift-col {
+.big-stat {
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
               box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .panel:hover,
-.big-stat:hover,
-.shift-col:hover {
+.big-stat:hover {
   transform: translateY(-3px);
   box-shadow: 0 8px 24px rgba(28, 28, 26, 0.06);
 }
@@ -4807,188 +4303,6 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
   text-underline-offset: 3px;
   font-size: 0.95rem;
 }
-.link-separator {
-  color: var(--text-3);
-  margin: 0 0.35rem;
-}
-
-/* ── Progress bar ───────────────────────────────────────────── */
-.progress-bar {
-  height: 3px;
-  border-radius: 2px;
-  background: linear-gradient(90deg, var(--green-brand), var(--green-vivid), transparent);
-  margin-top: var(--space-sm);
-}
-
-/* ================================================================
-   DESIGN-SYSTEM.HTML REFERENCE PAGE STYLES
-   Used only by design-system.html. Kept here so we have one stylesheet.
-   ================================================================ */
-
-.ds-page { padding-top: var(--space-2xl); padding-bottom: var(--space-2xl); }
-.ds-header h1 { font-size: 2.5rem; margin-bottom: var(--space-sm); }
-.ds-header h1 .brand { color: var(--green-brand); }
-.ds-header p {
-  color: var(--text-2);
-  font-size: 1.125rem;
-  max-width: 640px;
-  line-height: 1.6;
-}
-.ds-section { margin-bottom: var(--space-3xl); }
-.ds-section-label {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--text-3);
-  margin-bottom: var(--space-lg);
-  padding-bottom: 0.75rem;
-  border-bottom: 1px solid var(--border);
-}
-.ds-note {
-  font-size: 1.125rem;
-  color: var(--text-2);
-  line-height: 1.6;
-  max-width: 640px;
-  margin-bottom: var(--space-lg);
-}
-.ds-wip {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  padding: 2px 7px;
-  border-radius: 4px;
-  margin-left: var(--space-sm);
-  vertical-align: middle;
-}
-.ds-wip    { background: #fdf0eb; color: #a3502e; }
-
-.ds-swatch-strip {
-  display: flex;
-  gap: 1px;
-  border-radius: 12px;
-  overflow: hidden;
-  margin-bottom: var(--space-sm);
-}
-.ds-sw {
-  flex: 1;
-  padding: 1.25rem 0.5rem;
-  text-align: center;
-  min-height: 90px;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  gap: 0.1rem;
-}
-.ds-sw-name { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; }
-.ds-sw-hex  { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; }
-.ds-sw-meta { font-family: var(--font-mono); font-size: 0.75rem; opacity: 0.85; }
-
-/* Jump nav — sticky TOC for the (long) reference page */
-.ds-toc {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-xs) var(--space-md);
-  padding: 0.6rem 0;
-  margin-bottom: var(--space-lg);
-  background: rgba(250, 247, 242, 0.95);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
-}
-
-.ds-toc a {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  line-height: normal;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-weight: 600;
-  color: var(--green-brand);
-  text-decoration: none;
-  padding: 0.35rem 0;
-}
-
-.ds-toc a:hover {
-  color: var(--green-dark);
-  text-decoration: underline;
-}
-
-.ds-token-table { width: 100%; border-collapse: collapse; font-size: 1.125rem; }
-.ds-token-table th {
-  text-align: left;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--text-3);
-  padding: 0.6rem 0.5rem;
-  border-bottom: 1px solid var(--border);
-}
-.ds-token-table td {
-  padding: 0.6rem 0.5rem;
-  border-bottom: 1px solid var(--bg);
-}
-.ds-token-table code { font-family: var(--font-mono); font-size: 0.9rem; }
-.ds-swatch-dot {
-  display: inline-block;
-  width: 18px;
-  height: 18px;
-  border-radius: 5px;
-  vertical-align: middle;
-  margin-right: 6px;
-  border: 1px solid var(--border);
-}
-
-.ds-ct {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 700;
-  padding: 2px 5px;
-  border-radius: 3px;
-}
-.ds-ct-warn { background: var(--bg-alt); color: var(--text-3); }
-.ds-ct-fail { background: #fdf0eb; color: #a3502e; }
-
-.ds-grid-2 { display: grid; grid-template-columns: 1fr 1fr;        gap: var(--space-lg); }
-.ds-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-lg); }
-.ds-grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.25rem; }
-
-@media (max-width: 900px) {
-  .ds-grid-2, .ds-grid-3 { grid-template-columns: 1fr; }
-  .ds-grid-5 { grid-template-columns: 1fr 1fr; }
-}
-
-.ds-rules { font-size: 1.125rem; color: var(--text-2); line-height: 1.8; padding-left: 1.25rem; max-width: 70ch; }
-.ds-rules strong { color: var(--text); }
-
-.ds-btn-row { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; }
-
-.ds-spacing-row {
-  display: flex;
-  align-items: flex-end;
-  gap: var(--space-lg);
-  flex-wrap: wrap;
-}
-.ds-spacing-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-xs);
-}
-.ds-spacing-block {
-  background: var(--green-light);
-  border: 1px solid var(--green-brand);
-  border-radius: 4px;
-}
-.ds-spacing-label { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-3); }
-
 /* ================================================================
    MOBILE TOUCH TARGETS — coarse pointer / narrow viewport
    Apple HIG / Material guideline: 44×44px minimum.

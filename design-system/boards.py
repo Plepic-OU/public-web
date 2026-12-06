@@ -1042,15 +1042,12 @@ PANEL_RADIUS = _panel.group(1).strip()
 # The whole shadow vocabulary. The build refuses if the stylesheet carries a
 # box-shadow that is not on this list, or if a listed value has left it.
 SHADOWS = [
-    ("Code ambient", "0 2px 8px rgba(28, 28, 26, 0.04)", "The one resting shadow, under inline code."),
-    ("Hover lift", "0 8px 24px rgba(28, 28, 26, 0.06)", "Interactive cards on hover, with a 2px rise."),
+    ("Hover lift", "0 8px 24px rgba(28, 28, 26, 0.06)", "Interactive cards on hover, with a 3px rise."),
     ("Tooltip", "0 8px 24px rgba(28, 28, 26, 0.1)", "A floating layer."),
     ("Instructor slide", "0 20px 50px rgba(28, 28, 26, 0.16)", "The slide floating over the team row."),
-    ("Accent pulse", "0 0 0 0 rgba(226, 108, 69, 0.3)", "The CTA ring, keyframed to transparent."),
     ("Card sheet", T["--card-shadow-hover"], "Behind a lifted card, on hover and focus."),
 ]
-_shadow_ok = {v for _, v, _ in SHADOWS} | {"0 0 0 8px rgba(226, 108, 69, 0)", "none", "none !important",
-                                         "var(--card-shadow-hover)"}
+_shadow_ok = {v for _, v, _ in SHADOWS} | {"none", "none !important", "var(--card-shadow-hover)"}
 for _v in re.findall(r"box-shadow:\s*([^;]+);", CSS):
     if " ".join(_v.split()) not in _shadow_ok:
         raise SystemExit("box-shadow outside the vocabulary: " + _v)
@@ -1136,10 +1133,9 @@ comp_css = """    .demo { display: flex; align-items: flex-start; gap: 40px; fle
                      text-underline-offset: 6px; text-decoration-thickness: 1.5px; }
     .navdemo a.ext::after { content: "\\2197"; margin-left: 0.25em;
                             font-size: 0.85em; opacity: 0.55; }
-    .codeb { font-family: var(--font-mono); font-size: 0.75rem; line-height: 1.7;
-             border-radius: 8px; padding: 0.75rem 1rem;
-             box-shadow: 0 2px 8px rgba(28, 28, 26, 0.04);
-             background: var(--surface); color: var(--text-2); max-width: 360px; }
+    .codeb { font-family: var(--font-mono); font-size: 0.75rem; line-height: normal;
+             border-radius: 8px; padding: 0.75rem 1rem; border: 1px solid var(--border);
+             background: var(--surface); color: var(--text); max-width: 360px; }
     .codeb .cm { color: var(--text-3); }
     .grid3 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px;
              border-top: 1.5px solid var(--text); padding-top: 16px; }
@@ -1261,8 +1257,8 @@ comp_body = """  <div class="board">
     </div>
 
     <hr class="rule">
-    <h2 class="sec">Flat by default, and six shadows</h2>
-    <p class="sec-note">At rest, separation is a 1px or 1.5px border or a tint; a border plus a wide resting shadow is banned. Only inline code rests on a shadow; the rest are states, and the build refuses a seventh.</p>
+    <h2 class="sec">Flat by default, and four shadows</h2>
+    <p class="sec-note">At rest, separation is a 1px or 1.5px border or a tint; a border plus a wide resting shadow is banned. No shadow rests on the page: every one is a state, and the build refuses a fifth.</p>
 %s
     <hr class="rule">
     <div class="grid3">
