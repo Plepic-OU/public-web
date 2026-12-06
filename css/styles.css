@@ -162,7 +162,7 @@
   --fs-h2: clamp(1.75rem, 1.4rem + 2.2vw, 2.6rem);
   --fs-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.65rem);
   --fs-h4: 1.25rem;
-  --fs-faq-q: 1.25rem;
+  --fs-faq-q: clamp(1.25rem, 1rem + 0.5vw, 1.4rem);
 
   /* Spacing */
   --space-xs: 0.25rem;
@@ -268,6 +268,13 @@ html {
   scroll-behavior: smooth;
 }
 
+/* The fluid root: from 1152px wide the root follows the window's width or
+   height, whichever binds first, so type and elements enlarge with the window
+   instead of adding white space. Media queries still read the initial 16px. */
+@media (min-width: 1101px) {
+  html { font-size: clamp(1rem, min(1.3889vw, 2.2857vh), 2rem); }
+}
+
 body {
   font-family: var(--font-body);
   font-weight: 400;
@@ -318,19 +325,6 @@ h1, h2, h3, h4, h5, h6 {
 
 h1 { font-size: clamp(2rem, 2rem + 3vw, 3.5rem); }
 
-/* Hero heading override — matches prototype exactly */
-.hero h1 {
-  font-size: clamp(3rem, 2.5rem + 3.5vw, 4.8rem);
-  line-height: 1.05;
-  letter-spacing: -0.025em;
-  margin-bottom: 2rem;
-}
-
-/* "engineers agentic" sets 8.07px per 1px of font, so 12cqi of the text column holds it on one line. */
-@media (min-width: 901px) {
-  .hero-text { container-type: inline-size; }
-  .hero h1 { font-size: clamp(2.5rem, 12cqi, 6rem); }
-}
 h2 { font-size: var(--fs-h2); }
 h3 { font-size: var(--fs-h3); }
 h4 { font-size: var(--fs-h4); }
@@ -369,27 +363,6 @@ p:last-child {
   padding: 0 2rem;
 }
 
-.container--wide {
-  max-width: calc(var(--max-width-wide) + 4rem);
-}
-
-/* Homepage sections on the wide track: the heading column left, the content right. */
-@media (min-width: 1280px) {
-  .split {
-    display: grid;
-    grid-template-columns: minmax(0, 0.6fr) minmax(0, 1.4fr);
-    column-gap: var(--space-3xl);
-    align-items: start;
-  }
-
-  .split > :first-child {
-    position: sticky;
-    top: calc(var(--header-height) + var(--space-lg));
-    margin-bottom: 0;
-    text-wrap: balance;
-  }
-}
-
 .section {
   padding: var(--space-4xl) 0;
   position: relative;
@@ -422,31 +395,41 @@ p:last-child {
    Header
    ======================================== */
 
+/* The running head of every page: the lockup on the left page margin, the nav
+   and the one ink CTA on the right one, a hairline under the type area. The
+   middle column holds the homepage's running head and is empty elsewhere. */
 .header {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: 100;
-  padding: 1rem 0;
+  height: var(--header-height);
   background: rgba(250, 247, 242, 0.9);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid transparent;
-  transition: border-color var(--transition-base);
-}
-
-.header.scrolled {
-  border-bottom-color: var(--border);
 }
 
 .header-inner {
-  max-width: calc(var(--max-width-wide) + 4rem);
-  margin: 0 auto;
-  padding: 0 2rem;
-  display: flex;
+  height: 100%;
+  margin: 0 var(--pm);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  justify-content: space-between;
+  column-gap: var(--gutter);
+  border-bottom: 1px solid var(--border);
+}
+
+.header .logo-lockup { zoom: 1.25; }
+.header .logo-butterfly { width: 1.875rem; height: 1.75rem; }
+.header .logo-tagline { display: none; }
+
+@media (min-width: 1100px) {
+  .header .logo-tagline { display: block; }
+}
+
+@media (max-width: 767px) {
+  .header .logo-lockup { zoom: 1.1; }
 }
 
 /* Logo lockup: wordmark, crystalline butterfly, tagline. One row by default. */
@@ -551,9 +534,10 @@ p:last-child {
 .highlight { color: var(--green-brand); }
 
 .nav {
+  grid-column: 3;
   display: flex;
   align-items: center;
-  gap: 2rem;
+  gap: 1.75rem;
 }
 
 .nav a {
@@ -616,6 +600,8 @@ p:last-child {
 
 /* Mobile menu toggle */
 .menu-toggle {
+  grid-column: 3;
+  justify-self: end;
   display: none;
   background: none;
   border: none;
@@ -625,6 +611,31 @@ p:last-child {
   padding: 0.5rem;
   min-width: 44px;
   min-height: 44px;
+}
+
+/* Up to 768px the nav folds into a full-screen menu behind the toggle. */
+@media (max-width: 768px) {
+  .nav {
+    display: none;
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    height: calc(100dvh - var(--header-height));
+    background: var(--bg);
+    flex-direction: column;
+    justify-content: center;
+    padding: var(--space-lg);
+    overflow-y: auto;
+  }
+
+  .nav.active {
+    display: flex;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
 }
 
 /* ========================================
@@ -835,49 +846,6 @@ p:last-child {
   overflow: hidden;
 }
 
-/* The absolute trust bar needs 89px at its 19px cap (2rem offset plus two rows); this reserves it plus a gap. */
-@media (min-width: 901px) {
-  .hero {
-    padding-bottom: calc(var(--space-4xl) + var(--space-sm));
-  }
-}
-
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1.4fr 0.6fr;
-  gap: 2rem;
-  max-width: calc(var(--max-width-wide) + 4rem);
-  padding: 0 2rem;
-  margin: 0 auto;
-  align-items: end;
-  width: 100%;
-  position: relative;
-}
-
-.hero-text {
-  max-width: 50rem;
-}
-
-.hero-desc {
-  font-size: var(--fs-body-lg);
-  line-height: 1.6;
-  color: var(--text-2);
-  margin-bottom: 2.5rem;
-  max-width: 34rem;
-}
-
-.hero-desc strong {
-  color: var(--text);
-  font-weight: 600;
-}
-
-.price-highlight {
-  font-family: var(--font-display);
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: var(--text);
-}
-
 .hero-qualifier {
   margin-top: 0.5rem;
   font-size: 0.9rem;
@@ -886,50 +854,9 @@ p:last-child {
   letter-spacing: 0.01em;
 }
 
-/* Trust bar at bottom of hero. The label and hairline sit on the first row of
-   marks; the second row sits under it and shares its width. The bar is pinned
-   to the hero bottom, so the second row grows the bar upward. */
-.hero-bottom {
-  position: absolute;
-  bottom: 2rem;
-  left: 0;
-  right: 0;
-  max-width: calc(var(--max-width-wide) + 4rem);
-  padding: 0 2rem;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  gap: 0.75rem 1rem;
-}
-
-/* text-2 (#4a4a45, ~8.3:1 on cream) passes AA at this size; the old
-   opacity:0.65 over text-3 dropped it to ~2.6:1. Opacity now scoped to the
-   divider hairline only, so the label text stays fully legible. */
-.hero-bottom-label {
-  font-size: 0.75rem;
-  color: var(--text-2);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.hero-bottom-line {
-  min-width: 1.5rem;
-  height: 1px;
-  background: var(--border);
-  opacity: 0.65;
-}
-
-/* Ten marks and a label do not fit one line at every width the bar is shown
-   at, so the rows scale instead of breaking. font-size is the single scale
-   knob: 11.5px at 901px where the bar is about to move below the hero, 15px
-   at 1120px, and capped at 19px so the marks stop growing on the wide track
-   while the hairline takes the rest. Every mark and gap below is sized in em
-   off it. One clamp, no breakpoint, nothing to keep in sync.
-   display: contents hands both rows to the hero-bottom grid, which keeps them
-   the same width. */
+/* The client marks scale as one unit: font-size is the single knob and every
+   mark and gap below is sized in em off it. The homepage's trust line sets its
+   own size and grid over this. */
 .client-logos {
   display: contents;
   font-size: clamp(11.5px, 1.6vw - 2.92px, 19px);
@@ -969,8 +896,7 @@ p:last-child {
 /* Client marks under the proof line on /training and /et: the same marks,
    five to a row, no motion. */
 .trained-logos-wrap {
-  margin: var(--space-md) 0;
-  text-align: center;
+  margin: var(--space-2xl) 0 0;
 }
 
 .trained-logos-label {
@@ -987,11 +913,10 @@ p:last-child {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   align-items: center;
-  justify-items: center;
+  justify-items: start;
   gap: 1.5rem 1.25rem;
-  max-width: 760px;
-  margin: 0 auto;
-  font-size: 20px;
+  max-width: 47.5rem;
+  font-size: 1.25rem;
 }
 
 .trained-logos .company-logo {
@@ -1002,7 +927,7 @@ p:last-child {
 @media (max-width: 600px) {
   .trained-logos {
     gap: 1.25rem 0.5rem;
-    font-size: 11px;
+    font-size: 0.6875rem;
   }
 }
 
@@ -1372,30 +1297,11 @@ p:last-child {
    Training: capstone projects, one problem at a time
    ======================================== */
 
-.capstones-head {
-  max-width: 720px;
-  margin: 0 auto var(--space-xl);
-  text-align: center;
-}
-
-.capstones-head h2 {
-  margin-bottom: var(--space-md);
-  text-wrap: balance;
-}
-
-.capstones-sub {
-  font-size: var(--fs-body);
-  line-height: 1.6;
-  color: var(--text-2);
-}
-
 .capstone-filters {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: var(--space-sm);
-  max-width: 900px;
-  margin: 0 auto var(--space-2xl);
+  margin: 0 0 var(--space-2xl);
 }
 
 .capstone-filter {
@@ -1434,8 +1340,7 @@ p:last-child {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: var(--space-2xl);
-  max-width: 980px;
-  margin: 0 auto;
+  margin: 0;
   padding: 0;
   list-style: none;
   border-top: 1.5px solid var(--text);
@@ -1465,12 +1370,8 @@ p:last-child {
   }
 }
 
-.capstone-caption {
-  margin-top: var(--space-xl);
-  font-size: 0.9rem;
-  line-height: 1.5;
-  text-align: center;
-  color: var(--text-3);
+@media (min-width: 1024px) {
+  .capstones-section .margin-note { grid-row: 3; }
 }
 
 @media (max-width: 768px) {
@@ -1708,14 +1609,12 @@ p:last-child {
 }
 
 .clients-header {
-  text-align: center;
   margin-bottom: var(--space-xl);
 }
 
 .logo-row {
   display: flex;
   align-items: center;
-  justify-content: center;
   flex-wrap: wrap;
   gap: var(--space-2xl) var(--space-3xl);
 }
@@ -2796,20 +2695,20 @@ plepic-mark > svg {
    Footer
    ======================================== */
 
-/* The public site is light on every page, so the footer is light too. It sits
-   on --bg while the closing section above sits on --bg-alt, and the border-top
-   keeps it reading as a distinct final band instead of bleeding into the
-   closing. */
+/* The colophon. Light on every page, like the rest of the site; an ink rule
+   across the type area closes the book, and the lockup sits under the header
+   lockup on the same page margin. */
 .footer {
   background: var(--bg);
   color: var(--text);
-  padding: var(--space-lg) 0;
-  border-top: 1px solid var(--border);
 }
 
-/* The header's track, so the footer lockup sits under the header lockup on every page. */
 .footer > .container {
-  max-width: calc(var(--max-width-wide) + 4rem);
+  max-width: none;
+  margin: 0 var(--pm);
+  width: auto;
+  padding: 1.75rem 0 2rem;
+  border-top: var(--rule);
 }
 
 /* One band: the brand left; the links and one line of legal fine print right.
@@ -2822,8 +2721,7 @@ plepic-mark > svg {
   gap: var(--space-sm) var(--space-xl);
 }
 
-/* Zoom scales the lockup's rem ratios as one unit; 1.385 sets the tagline at
-   the legal line's 0.75rem. */
+/* Zoom scales the lockup's rem ratios as one unit; 1.385 sets the tagline at 0.75rem. */
 .footer-lockup {
   display: flex;
   width: fit-content;
@@ -2848,7 +2746,7 @@ plepic-mark > svg {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  min-height: 44px;
+  min-height: 2.75rem;
   color: var(--text-2);
   font-size: 0.95rem;
   transition: color var(--transition-fast);
@@ -2860,6 +2758,8 @@ plepic-mark > svg {
 }
 
 .footer-links svg {
+  width: 1rem;
+  height: 1rem;
   opacity: 0.6;
   flex-shrink: 0;
 }
@@ -2873,7 +2773,7 @@ plepic-mark > svg {
 .footer-legal {
   margin: 0;
   text-align: right;
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   line-height: 1.5;
   color: var(--text-2);
 }
@@ -2892,6 +2792,20 @@ plepic-mark > svg {
   text-underline-offset: 3px;
 }
 
+/* The colophon line: what the book is set in. Skipped until near the viewport,
+   so its italic face is not fetched with the first screen's fonts. */
+.colophon {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1.3em;
+  margin: 0.35rem 0 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--text-3);
+  text-align: right;
+}
+
 /* Below this the brand and the links no longer fit one row: stack them left. */
 @media (max-width: 1100px) {
   .footer-inner {
@@ -2903,9 +2817,14 @@ plepic-mark > svg {
     align-items: flex-start;
   }
 
-  .footer-legal {
+  .footer-legal,
+  .colophon {
     text-align: left;
   }
+}
+
+@media (max-width: 767px) {
+  .footer > .container { padding-bottom: 1.5rem; }
 }
 
 /* ========================================
@@ -3025,135 +2944,26 @@ plepic-mark > svg {
 }
 
 /* ========================================
-   Enlist / CTA Section
-   ======================================== */
-
-.enlist-section {
-  background: var(--surface);
-  border-top: 1px solid var(--border);
-  padding: var(--space-4xl) 0;
-}
-
-.enlist-content {
-  max-width: 600px;
-  margin: 0 auto;
-  text-align: center;
-}
-
-.enlist-content h2 {
-  margin-bottom: var(--space-lg);
-}
-
-.enlist-content > p {
-  font-size: var(--fs-body);
-  color: var(--text-2);
-  margin-bottom: var(--space-2xl);
-}
-
-/* Exit-cue qualifier keeps its small muted scale inside the enlist section
-   (out-specificities .enlist-content > p above). */
-.enlist-content > .hero-qualifier {
-  font-size: 0.9rem;
-  color: var(--text-3);
-  margin-bottom: 0;
-}
-
-/* Enlist CTA — equivalent to .btn.btn-primary.btn-lg */
-.btn-enlist {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  font-family: var(--font-body);
-  font-size: 1.15rem;
-  font-weight: 600;
-  line-height: normal;
-  padding: 0.95rem 1.9rem;
-  border-radius: 12px;
-  border: 1.5px solid transparent;
-  background: var(--accent);
-  color: var(--text);
-  text-decoration: none;
-  transition: opacity var(--transition-fast);
-}
-.btn-enlist:hover {
-  filter: brightness(0.92);
-  background: var(--accent);
-  color: var(--text);
-}
-
-/* Closing CTA — the page's second and last ask. Light like the rest of the
-   site; --bg-alt separates it from the FAQ above, which sits on --bg. */
-.closing-section {
-  background: var(--bg-alt);
-}
-
-.closing-content {
-  max-width: 600px;
-  margin: 0 auto;
-  text-align: center;
-}
-
-.closing-content h2 {
-  color: var(--text);
-  margin-bottom: var(--space-lg);
-}
-
-.closing-content > p {
-  font-size: var(--fs-body);
-  color: var(--text-2);
-  margin-bottom: var(--space-2xl);
-}
-
-/* The invitation and the buyer argument read as one voice, so the pair stacks
-   tight and the argument carries the gap down to the single CTA. */
-.closing-content > p:first-of-type {
-  margin-bottom: var(--space-md);
-}
-
-/* Refund reassurance beside the closing CTA, and the #faq-refund anchor since
-   the FAQ item that used to own it was removed. The copy states the conditions
-   rather than linking them; the link treatment, for when it carries one again,
-   is set with .closing-guarantee a in the FAQ section below. */
-.closing-content > .closing-guarantee {
-  margin: var(--space-lg) auto 0;
-  font-size: 1rem;
-  max-width: 48ch;
-}
-
-/* Decodes the name for a reader who meets it only in the footer tagline:
-   PLEPIC = PL(ay) + EPIC. Quiet, and the last voiced line on the page. */
-.closing-content > .closing-etymology {
-  margin: var(--space-md) auto 0;
-  max-width: 52ch;
-  font-size: 1rem;
-  line-height: 1.7;
-  color: var(--text-2);
-}
-
-/* ========================================
    Scopeful Page
    ======================================== */
 
 /* Hero — text left, value visual right. Highlight stays green (default),
    so the single accent in this viewport is the primary CTA. */
-.scopeful-hero {
-  padding-top: calc(var(--header-height) + var(--space-3xl));
-}
-
 .scopeful-hero-grid {
+  grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: var(--space-2xl);
-  align-items: center;
+  grid-template-columns: subgrid;
+  align-items: start;
 }
 
-.scopeful-hero-text h1 {
-  margin-bottom: var(--space-lg);
-  text-wrap: balance;
-}
+.scopeful-hero-text { display: contents; }
+.scopeful-hero-text > * { grid-column: 1 / 8; }
+.scopeful-hero-text > .tp-series,
+.scopeful-hero-text > h1 { grid-column: 1 / -1; }
+.scopeful-hero-visual { grid-column: 8 / -1; grid-row: 3 / span 3; }
 
 .scopeful-hero-description {
+  max-width: 40rem;
   font-size: var(--fs-body-lg);
   color: var(--text-2);
   line-height: 1.7;
@@ -3217,8 +3027,7 @@ plepic-mark > svg {
 }
 
 .proposal-doc {
-  max-width: 720px;
-  margin: 0 auto;
+  max-width: 45rem;
   padding: var(--space-2xl);
 }
 
@@ -3226,10 +3035,12 @@ plepic-mark > svg {
   color: var(--text-3);
 }
 
-.proposal-doc-title {
+/* Inside a chapter the title outranks .chapter h2: the document keeps its own scale. */
+.proposal-doc .proposal-doc-title {
+  max-width: none;
   font-family: var(--font-display);
-  font-size: 1.35rem;
-  line-height: 1.35;
+  font-size: var(--fs-h2);
+  line-height: 1.15;
   text-wrap: balance;
   margin-bottom: var(--space-lg);
   padding-bottom: var(--space-md);
@@ -3242,7 +3053,7 @@ plepic-mark > svg {
 
 .proposal-doc-row {
   display: grid;
-  grid-template-columns: 110px 1fr;
+  grid-template-columns: 6.875rem 1fr;
   gap: var(--space-md);
   padding: var(--space-md) 0;
 }
@@ -3276,51 +3087,39 @@ plepic-mark > svg {
 }
 
 .proposal-variant {
-  max-width: 720px;
-  margin: var(--space-lg) auto 0;
+  max-width: 45rem;
+  margin: 0;
   font-size: 0.95rem;
   color: var(--text-3);
   line-height: 1.6;
 }
 
-/* Section backgrounds — alternating rhythm */
-.scopeful-method { background: var(--bg-alt); }
-.scopeful-proposals { background: var(--bg); }
-.scopeful-collab { background: var(--bg-alt); }
-
 /* Stat strip — founding-agencies proof block */
 .squeeze-stats {
   display: flex;
   align-items: center;
-  justify-content: center;
   gap: var(--space-lg);
   flex-wrap: wrap;
-  max-width: 820px;
-  margin: 0 auto;
+  max-width: 51.25rem;
 }
 
 .squeeze-stats .big-stat {
-  flex: 1 1 180px;
-  max-width: 260px;
+  flex: 1 1 11.25rem;
+  max-width: 16.25rem;
 }
 
 /* Method bridge: incentive paradox above the pull quote and H2 */
 .method-bridge {
-  max-width: 640px;
-  margin: 0 auto;
+  max-width: 40rem;
+  margin: 0;
   font-size: 1.05rem;
   color: var(--text-2);
   line-height: 1.6;
 }
 
-.scopeful-method .scopeful-pull {
-  margin: var(--space-md) auto var(--space-2xl);
-}
-
 .scopeful-pull {
-  text-align: center;
-  max-width: 640px;
-  margin: var(--space-3xl) auto 0;
+  max-width: 40rem;
+  margin: var(--space-md) 0 var(--space-2xl);
   font-family: var(--font-display);
   font-size: clamp(1.25rem, 1rem + 1.2vw, 1.75rem);
   font-weight: 600;
@@ -3332,10 +3131,7 @@ plepic-mark > svg {
 .flow {
   display: flex;
   align-items: stretch;
-  justify-content: center;
   gap: var(--space-md);
-  max-width: 900px;
-  margin: 0 auto;
 }
 
 .flow-step {
@@ -3381,7 +3177,7 @@ plepic-mark > svg {
 
 .flow-badge {
   width: fit-content;
-  margin: var(--space-2xl) auto 0;
+  margin: var(--space-2xl) 0 0;
   padding: 0.6rem 1.4rem;
   font-family: var(--font-mono);
   font-size: 0.9rem;
@@ -3402,8 +3198,8 @@ plepic-mark > svg {
    of that box, so drawing and text scale together. The fills run dark at the
    apex to light at the foundation, as in the deck. */
 .thesis {
-  max-width: 760px;
-  margin: var(--space-3xl) auto 0;
+  max-width: 47.5rem;
+  margin: var(--space-3xl) 0 0;
 }
 
 .thesis-title {
@@ -3411,16 +3207,14 @@ plepic-mark > svg {
   font-size: var(--fs-h3);
   line-height: 1.3;
   color: var(--text);
-  text-align: center;
 }
 
 .thesis-lead {
-  max-width: 620px;
-  margin: var(--space-sm) auto var(--space-xl);
+  max-width: 38.75rem;
+  margin: var(--space-sm) 0 var(--space-xl);
   font-size: 1.05rem;
   color: var(--text-2);
   line-height: 1.6;
-  text-align: center;
   text-wrap: pretty;
 }
 
@@ -3430,8 +3224,7 @@ plepic-mark > svg {
 
 .pyramid-stage {
   position: relative;
-  max-width: 600px;
-  margin: 0 auto;
+  max-width: 37.5rem;
   aspect-ratio: 1193 / 1059;
   container-type: inline-size;
 }
@@ -3518,19 +3311,16 @@ plepic-mark > svg {
   margin-top: var(--space-md);
   font-size: 0.95rem;
   line-height: 1.6;
-  text-align: center;
   color: var(--text-3);
 }
 
 .pyramid-source cite { font-style: italic; }
 
-/* Tablet: hero stacks at 900px, matching .hero-grid. Between 769 and 900px the
-   two-column grid leaves the h1 about 360px, and it breaks onto five lines. */
+/* Up to 900px the excerpt follows the CTA instead of standing beside it. */
 @media (max-width: 900px) {
-  .scopeful-hero-grid {
-    grid-template-columns: 1fr;
-    gap: var(--space-2xl);
-  }
+  .scopeful-hero-text > *,
+  .scopeful-hero-visual { grid-column: 1 / -1; grid-row: auto; }
+  .scopeful-hero-visual { margin-top: var(--space-2xl); }
 }
 
 @media (max-width: 768px) {
@@ -3557,49 +3347,20 @@ plepic-mark > svg {
    Training Page — Hero
    ======================================== */
 
-.training-hero {
-  padding-top: calc(var(--header-height) + var(--space-3xl));
-  padding-bottom: var(--space-3xl);
-  text-align: left;
-}
-
-.training-hero .btn-group {
-  justify-content: flex-start;
-}
-
-/* .btn-primary takes `margin: 0 auto` under 600px for every page. This hero
-   reads left at every width, so undo the centring here and nowhere else. */
-.training-hero .btn-primary {
-  margin-left: 0;
-  margin-right: 0;
-}
-
-.training-hero h1 {
-  margin-bottom: var(--space-xl);
-  /* Display-spec tracking (-0.025em, design-system.html Section 4): keeps the hero line
-     from wrapping into a widow; Bitter runs wider than the prior display face. */
-  letter-spacing: -0.025em;
-}
-
 .training-hero-subtitle {
+  max-width: 40rem;
+  margin: 0 0 2.5rem;
   font-size: var(--fs-body-lg);
-  color: var(--text-2);
   line-height: 1.7;
-  max-width: 640px;
-  margin: 0 0 var(--space-xl);
-}
-
-.cohort-badge {
-  margin-bottom: var(--space-lg);
+  color: var(--text-2);
 }
 
 /* Training hero figure: artwork plus the data panel it was composed to carry.
    images/agentic-harness is 1600 x 893 and the drawn subject starts no further
    left than x = 656, so the left 41 of 100 of the image is clear cream ground.
-   The panel's right edge is fixed at 304px and has to stay inside 31 of 100 of
-   the figure, which needs a figure at least 981px wide. The figure therefore
-   runs the container's full width: capped at 800px the clearance the panel was
-   measured against does not exist. */
+   The panel's right edge sits at 19rem and has to stay inside 31 of 100 of
+   the figure, so the figure runs the full measure of the type area: capped
+   narrower, the clearance the panel was measured against does not exist. */
 .hero-figure {
   max-width: none;
   margin: 0 0 var(--space-2xl);
@@ -3663,9 +3424,8 @@ plepic-mark > svg {
 }
 
 /* The hero panel: one component, two headed halves, standing on the image's
-   cream margin. Vertical is the binding constraint, not horizontal. At a
-   1120px container the panel measures 402.5px against a 590.3px figure, which
-   leaves ~94px clear above and below it. That budget exists only because every
+   cream margin. Vertical is the binding constraint, not horizontal: the panel
+   must clear the figure's top and bottom. That budget exists only because every
    row keeps its figure and its label on one baseline, which is what .hero-stat
    already does; do not stack them here to buy width. */
 .hero-panel {
@@ -3674,7 +3434,7 @@ plepic-mark > svg {
   top: 0;
   bottom: 0;
   z-index: 3;
-  width: 280px;
+  width: 17.5rem;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -3732,8 +3492,8 @@ plepic-mark > svg {
   min-width: 3.8ch;
 }
 
-/* The panel leaves the image once its fixed 304px right edge would cross 31 of
-   100 of the figure, which happens below a 1045px viewport. It drops under the
+/* The panel leaves the image once its 19rem right edge would cross 31 of 100
+   of the figure, which happens below a 1045px viewport. It drops under the
    picture as two columns rather than shrinking any data point. .hero-figure
    becomes a flex column here only so `order` can put the picture back on top:
    the panel is FIRST in the DOM, so a screen reader meets the data before the
@@ -3821,7 +3581,6 @@ plepic-mark > svg {
 .social-proof-line {
   display: flex;
   align-items: center;
-  justify-content: center;
   gap: var(--space-sm);
   color: var(--green-dark);
   font-weight: 600;
@@ -3834,10 +3593,6 @@ plepic-mark > svg {
 /* ========================================
    Training Page — Curriculum
    ======================================== */
-
-.curriculum-section {
-  background: var(--bg-alt);
-}
 
 .curriculum-section .section-subtitle {
   font-size: 1rem;
@@ -3854,17 +3609,29 @@ plepic-mark > svg {
 }
 
 .powered-badge img {
-  height: 20px;
+  height: 1.25rem;
   width: auto;
   display: inline-block;
 }
 
 /* Typical Friday: one proportional strip, 9:00-15:30. Mode is encoded by fill AND label, never colour alone. */
+/* The typical Friday is a subsection: its label hangs in the margin, its strip
+   runs the full measure so each block keeps room for its words. */
 .typical-day {
-  max-width: 960px;
-  margin: var(--space-2xl) auto 0;
+  grid-column: 1 / -1;
   display: grid;
-  gap: var(--space-md);
+  grid-template-columns: subgrid;
+  row-gap: var(--space-md);
+  margin-top: var(--space-3xl);
+}
+
+.typical-day > * { grid-column: 4 / -1; }
+.typical-day > .label { grid-column: 1 / 4; grid-row: 1; align-self: center; margin: 0; }
+.typical-day > .typical-day-strip { grid-column: 1 / -1; }
+
+@media (max-width: 1023px) {
+  .typical-day > *,
+  .typical-day > .label { grid-column: 1 / -1; grid-row: auto; }
 }
 
 .typical-day-title {
@@ -3892,11 +3659,11 @@ plepic-mark > svg {
 
 .td-key {
   display: inline-block;
-  width: 14px;
-  height: 14px;
+  width: 0.875rem;
+  height: 0.875rem;
   border-radius: var(--rounded-xs);
   margin-right: var(--space-sm);
-  vertical-align: -2px;
+  vertical-align: -0.125rem;
 }
 
 .typical-day-strip {
@@ -3904,7 +3671,7 @@ plepic-mark > svg {
   padding: 0;
   margin: 0;
   display: flex;
-  gap: 3px;
+  gap: 0.1875rem;
 }
 
 .td-block {
@@ -3937,13 +3704,13 @@ plepic-mark > svg {
 }
 
 @media (max-width: 900px) {
-  .typical-day-strip { flex-direction: column; gap: 6px; }
+  .typical-day-strip { flex-direction: column; gap: 0.375rem; }
   .td-block { flex: none; flex-direction: row; align-items: baseline; gap: var(--space-md); font-size: 0.95rem; }
   .td-block time { flex: 0 0 3.5em; }
 }
 
 .curriculum-timeline {
-  max-width: 720px;
+  max-width: 45rem;
   margin: var(--space-2xl) auto 0;
   background: var(--surface);
   border: 1px solid var(--border);
@@ -4025,7 +3792,7 @@ plepic-mark > svg {
   font-weight: 700;
   color: var(--green-dark);
   background: var(--green-light);
-  padding: 2px 8px;
+  padding: 0.125rem 0.5rem;
   border-radius: 99px;
   white-space: nowrap;
 }
@@ -4074,15 +3841,18 @@ plepic-mark > svg {
 }
 
 .curriculum-official {
-  max-width: 720px;
-  margin: var(--space-lg) auto 0;
-  text-align: center;
+  grid-column: 4 / 11;
+  margin: var(--space-xl) 0 0;
   font-size: 0.9rem;
   color: var(--text-2);
 }
 
+@media (max-width: 1023px) {
+  .curriculum-official { grid-column: 1 / -1; }
+}
+
 .curriculum-outcomes {
-  max-width: 720px;
+  max-width: 45rem;
   margin: var(--space-xl) auto 0;
   font-size: 1rem;
 }
@@ -4122,8 +3892,8 @@ plepic-mark > svg {
 }
 
 .cpath-icon {
-  width: 22px;
-  height: 22px;
+  width: 1.375rem;
+  height: 1.375rem;
   fill: none;
   stroke: currentColor;
   stroke-width: 2;
@@ -4133,14 +3903,13 @@ plepic-mark > svg {
 }
 
 .cpath-hint {
-  margin-top: var(--space-sm);
-  text-align: center;
   font-size: 0.95rem;
   color: var(--text-3);
 }
 
 /* Phones and tablets: a railed list, each panel opens under its own step. */
 .cpath {
+  grid-column: 1 / -1;
   margin-top: var(--space-xl);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -4150,7 +3919,7 @@ plepic-mark > svg {
 .cpath-step {
   position: relative;
   display: grid;
-  grid-template-columns: 44px minmax(0, 1fr);
+  grid-template-columns: 2.75rem minmax(0, 1fr);
   gap: var(--space-md);
   align-items: start;
   width: 100%;
@@ -4173,13 +3942,13 @@ plepic-mark > svg {
 }
 
 .cpath-step::before {
-  left: 21px;
-  top: 22px;
+  left: calc(1.375rem - 1px);
+  top: 1.375rem;
   bottom: calc(-1 * var(--space-md));
 }
 
 .cpath-desc::before {
-  left: calc(-1 * var(--space-md) - 23px);
+  left: calc(-1 * var(--space-md) - 1.4375rem);
   top: calc(-1 * var(--space-md));
   bottom: calc(-1 * var(--space-md));
 }
@@ -4194,8 +3963,8 @@ plepic-mark > svg {
   z-index: 1;
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 2.75rem;
+  height: 2.75rem;
   border-radius: 50%;
   background: var(--surface);
   border: 1.5px solid var(--green-light);
@@ -4277,7 +4046,7 @@ plepic-mark > svg {
 
 .cpath-yield-label {
   display: block;
-  margin-bottom: 2px;
+  margin-bottom: 0.125rem;
   font-family: var(--font-mono);
   font-size: 0.7rem;
   font-weight: 700;
@@ -4290,8 +4059,8 @@ plepic-mark > svg {
   position: absolute;
   top: var(--space-md);
   right: var(--space-md);
-  width: 18px;
-  height: 18px;
+  width: 1.125rem;
+  height: 1.125rem;
   fill: none;
   stroke: var(--text-3);
   stroke-width: 2;
@@ -4304,7 +4073,7 @@ plepic-mark > svg {
 
 .cpath-desc {
   position: relative;
-  margin-left: calc(44px + var(--space-md));
+  margin-left: calc(2.75rem + var(--space-md));
   padding: var(--space-lg);
   background: var(--surface);
   border: 1.5px solid var(--text);
@@ -4344,15 +4113,15 @@ plepic-mark > svg {
 .cpath-mode {
   display: inline-grid;
   place-items: center;
-  width: 30px;
-  height: 30px;
+  width: 1.875rem;
+  height: 1.875rem;
   border-radius: var(--rounded-sm);
   color: var(--text);
 }
 
 .cpath-mode .cpath-icon {
-  width: 18px;
-  height: 18px;
+  width: 1.125rem;
+  height: 1.125rem;
 }
 
 .cpath-desc ul,
@@ -4399,7 +4168,6 @@ plepic-mark > svg {
 
 .cpath-outcomes .curr-track-label {
   margin-bottom: var(--space-md);
-  text-align: center;
 }
 
 .cpath-outcomes ul {
@@ -4420,8 +4188,8 @@ plepic-mark > svg {
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  width: 40px;
-  height: 40px;
+  width: 2.5rem;
+  height: 2.5rem;
   border-radius: 50%;
   background: var(--green-surface);
   color: var(--green-dark);
@@ -4436,17 +4204,17 @@ plepic-mark > svg {
 }
 
 .typical-day-legend .cpath-mode {
-  width: 26px;
-  height: 26px;
+  width: 1.625rem;
+  height: 1.625rem;
   margin-right: var(--space-sm);
   vertical-align: middle;
 }
 
 .td-icon {
-  width: 14px;
-  height: 14px;
-  margin-right: 4px;
-  vertical-align: -2px;
+  width: 0.875rem;
+  height: 0.875rem;
+  margin-right: 0.25rem;
+  vertical-align: -0.125rem;
 }
 
 @media (max-width: 639px) {
@@ -4492,9 +4260,9 @@ plepic-mark > svg {
   }
 
   .cpath-step::before {
-    left: 44px;
+    left: 2.75rem;
     right: calc(-1 * var(--space-sm));
-    top: 21px;
+    top: calc(1.375rem - 1px);
     bottom: auto;
     width: auto;
     height: 2px;
@@ -4504,9 +4272,9 @@ plepic-mark > svg {
     content: "";
     position: absolute;
     left: 50%;
-    bottom: -8px;
-    width: 14px;
-    height: 14px;
+    bottom: -0.5rem;
+    width: 0.875rem;
+    height: 0.875rem;
     background: var(--surface);
     border-right: 1.5px solid var(--text);
     border-bottom: 1.5px solid var(--text);
@@ -4532,7 +4300,10 @@ plepic-mark > svg {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-xl);
   }
+}
 
+/* Three outcomes to a row once the text column is wide enough to hold them. */
+@media (min-width: 1280px) {
   .cpath-outcomes ul {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -4542,21 +4313,6 @@ plepic-mark > svg {
    Training Page — Requirements
    ======================================== */
 
-.details-section {
-  background: var(--bg);
-}
-
-.details-grid {
-  max-width: 720px;
-  margin: 0 auto;
-}
-
-.detail-panel h3 {
-  font-family: var(--font-display);
-  font-size: 1.15rem;
-  margin-bottom: var(--space-lg);
-}
-
 .detail-list {
   list-style: none;
   display: flex;
@@ -4565,7 +4321,7 @@ plepic-mark > svg {
 }
 
 .detail-list li {
-  font-size: 1rem;
+  font-size: var(--fs-body);
   color: var(--text-2);
   line-height: 1.5;
   padding-left: var(--space-lg);
@@ -4576,9 +4332,9 @@ plepic-mark > svg {
   content: '';
   position: absolute;
   left: 0;
-  top: 8px;
-  width: 6px;
-  height: 6px;
+  top: 0.6em;
+  width: 0.375rem;
+  height: 0.375rem;
   background: var(--green-vivid);
   border-radius: 50%;
 }
@@ -4586,13 +4342,16 @@ plepic-mark > svg {
 .cert-line {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 0.4rem;
+  margin-top: var(--space-xl);
   color: var(--text-2);
   border-top: 1px solid var(--border);
   padding-top: var(--space-md);
 }
 
 .cert-icon {
+  width: 1rem;
+  height: 1rem;
   flex-shrink: 0;
   color: var(--green-dark);
   transition: color 0.3s, filter 0.3s;
@@ -4606,22 +4365,11 @@ plepic-mark > svg {
    Training Page — Pricing
    ======================================== */
 
-.pricing-section {
-  background: var(--bg-alt);
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-}
-
-.pricing-hero {
-  text-align: center;
-}
-
 .pricing-cards {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-xl);
-  max-width: 720px;
-  margin: var(--space-2xl) auto 0;
+  max-width: 45rem;
 }
 
 .pricing-card {
@@ -4697,9 +4445,9 @@ plepic-mark > svg {
   content: '';
   position: absolute;
   left: 0;
-  top: 7px;
-  width: 6px;
-  height: 6px;
+  top: 0.4375rem;
+  width: 0.375rem;
+  height: 0.375rem;
   background: var(--green-vivid);
   border-radius: 50%;
 }
@@ -4711,11 +4459,16 @@ plepic-mark > svg {
 
 .breakdown-row {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
+  gap: 0 var(--space-md);
   font-size: 0.95rem;
   padding: var(--space-xs) 0;
+  text-align: left;
   color: var(--text-2);
 }
+
+.breakdown-row > :last-child { margin-left: auto; text-align: right; }
 
 .breakdown-row .strikethrough {
   text-decoration: line-through;
@@ -4748,7 +4501,7 @@ plepic-mark > svg {
    the panel does not. */
 .pricing-proof-line {
   max-width: 48ch;
-  margin: var(--space-xl) auto 0;
+  margin: var(--space-2xl) 0 0;
   color: var(--text-2);
   font-size: 0.95rem;
   line-height: 1.6;
@@ -4795,33 +4548,27 @@ plepic-mark > svg {
    Training Page — Team Strip (compact)
    ======================================== */
 
-.team-strip {
-  padding: var(--space-2xl) 0;
+.team-inline {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-xl) var(--space-2xl);
 }
 
-.team-inline {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: var(--space-lg) var(--space-2xl);
-  margin: var(--space-lg) 0;
+@media (max-width: 1023px) {
+  .team-inline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 .team-member {
   display: flex;
   align-items: center;
   gap: var(--space-md);
-  /* Caps the row so three instructors fit one line at laptop width; the role
-     wraps instead of pushing the third member onto an orphan second row. */
-  max-width: 300px;
 }
 
 .team-strip img.team-member-photo {
-  width: 56px;
-  max-width: 56px;
-  height: 56px;
-  min-width: 56px;
+  width: 3.5rem;
+  max-width: 3.5rem;
+  height: 3.5rem;
+  min-width: 3.5rem;
   border-radius: 50%;
   object-fit: cover;
   filter: grayscale(100%);
@@ -4851,6 +4598,8 @@ plepic-mark > svg {
   font-size: 0.9rem;
   color: var(--text-3);
 }
+
+.team-inline + .team-book-note { margin-top: var(--space-2xl); }
 
 .team-book-note a {
   color: var(--green-dark);
@@ -4987,33 +4736,6 @@ plepic-mark > svg {
     padding: 0 1.25rem;
   }
 
-  .header-inner {
-    padding: 0 1.25rem;
-  }
-
-  .nav {
-    display: none;
-    position: fixed;
-    top: var(--header-height);
-    left: 0;
-    right: 0;
-    height: calc(100dvh - var(--header-height));
-    background: var(--bg);
-    flex-direction: column;
-    justify-content: center;
-    padding: var(--space-lg);
-    gap: var(--space-lg);
-    overflow-y: auto;
-  }
-
-  .nav.active {
-    display: flex;
-  }
-
-  .menu-toggle {
-    display: block;
-  }
-
   .hero {
     /* Compact the mobile fold so the CTA clears a real phone viewport. On
        iOS (esp. Chrome iOS, whose toolbars eat more than Safari's) the
@@ -5024,50 +4746,10 @@ plepic-mark > svg {
     min-height: auto;
   }
 
-  .hero-grid {
-    grid-template-columns: 1fr;
-    text-align: center;
-    padding: 0 1.25rem;
-  }
-
-  /* Smaller headline on phones: the base clamp resolves to ~54px at 390px,
-     a 3-line ~180px block. Cap it well below that so the H1 + description +
-     CTA fit one fold. Fixed size (not clamp) for predictability on iOS. */
-  .hero h1 {
-    font-size: 2.5rem;
-    line-height: 1.1;
-    margin-bottom: 1rem;
-  }
-
-  .hero-text {
-    max-width: 600px;
-    margin: 0 auto;
-  }
-
-  .hero-desc {
-    /* Tighter type + leading so the description holds fewer, shorter lines,
-       and less bottom gap before the CTA. */
-    font-size: 1.2rem;
-    line-height: 1.45;
-    max-width: 500px;
-    margin-left: auto;
-    margin-right: auto;
-    margin-bottom: 1.5rem;
-  }
-
-  /* Trim the badge's vertical footprint above the headline. */
-  .hero .badge-base {
-    margin-bottom: 1rem;
-  }
-
   .hero-visual {
     order: -1;
     align-items: center;
     margin-top: 0;
-  }
-
-  .btn-primary {
-    margin: 0 auto;
   }
 
   .perspective-shift-comparison {
@@ -5140,11 +4822,15 @@ plepic-mark > svg {
   }
 
   .team-inline {
-    flex-direction: column;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .pricing-cards {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pricing-card {
+    padding: var(--space-xl) var(--space-lg);
   }
 
   .pricing-card-featured {
@@ -5201,23 +4887,6 @@ plepic-mark > svg {
 
 /* Tablet: hero stacks at 900px */
 @media (max-width: 900px) {
-  .hero-grid {
-    grid-template-columns: 1fr;
-    text-align: center;
-    gap: 2rem;
-  }
-
-  .hero-text {
-    max-width: 600px;
-    margin: 0 auto;
-  }
-
-  .hero-desc {
-    max-width: 500px;
-    margin-left: auto;
-    margin-right: auto;
-  }
-
   .hero-visual {
     order: -1;
     align-items: center;
@@ -5228,24 +4897,6 @@ plepic-mark > svg {
   .hero {
     flex-direction: column;
     justify-content: center;
-  }
-
-  .hero-bottom {
-    position: static;
-    display: block;
-    max-width: none;
-    margin: 0;
-    padding: 2.5rem 1.5rem 0;
-  }
-
-  .hero-bottom-label {
-    display: block;
-    margin-bottom: 1.5rem;
-    text-align: center;
-  }
-
-  .hero-bottom-line {
-    display: none;
   }
 
   .client-logos {
@@ -5269,29 +4920,6 @@ plepic-mark > svg {
 
 /* Tablet: 601-768px */
 @media (min-width: 601px) and (max-width: 768px) {
-  .nav {
-    display: none;
-    position: fixed;
-    top: var(--header-height);
-    left: 0;
-    right: 0;
-    height: calc(100dvh - var(--header-height));
-    background: var(--bg);
-    flex-direction: column;
-    justify-content: center;
-    padding: var(--space-lg);
-    gap: var(--space-lg);
-    overflow-y: auto;
-  }
-
-  .nav.active {
-    display: flex;
-  }
-
-  .menu-toggle {
-    display: block;
-  }
-
   /* Two capped columns, centred: space-between would push the pair to the
      viewport edges once there are only two of them. */
   .team-grid {
@@ -5448,51 +5076,33 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
    FAQ Section
    ======================================== */
 
-.faq-section {
-  background: var(--bg);
-}
-
+/* The FAQ is set as an index: group titles hang in the margin, each question
+   runs a dotted leader to its sign, the answers keep the text column. */
 .faq-list {
-  margin-top: var(--space-2xl);
-  display: flex;
-  flex-direction: column;
-  border-top: 1px solid var(--border);
-}
-
-.split > .faq-list {
-  max-width: 52rem;
-}
-
-@media (min-width: 1280px) {
-  .split > .faq-list {
-    margin-top: 0;
-  }
-}
-
-/* The closing's refund line, for whenever its copy carries a link again. It
-   sits on light, so it takes brand green, never vivid. */
-.closing-guarantee a {
-  color: var(--green-brand);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
 }
 
 .faq-group-title {
+  grid-column: 1 / 4;
+  margin: 0;
+  padding-top: 1.55rem;
   font-family: var(--font-mono);
   font-size: 0.75rem;
   line-height: normal;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--text);
-  font-weight: 600;
-  margin: var(--space-2xl) 0 var(--space-sm);
+  letter-spacing: 0.16em;
+  color: var(--text-2);
+  font-weight: 400;
 }
 
-.faq-group-title:first-child {
-  margin-top: var(--space-lg);
-}
+.faq-group-title ~ .faq-group-title { margin-top: 3rem; }
+.faq-group-title + .faq-item { border-top: var(--rule); }
+.faq-group-title ~ .faq-group-title + .faq-item { margin-top: 3rem; }
 
 .faq-item {
+  grid-column: 4 / -1;
   border-bottom: 1px solid var(--border);
   scroll-margin-top: calc(var(--header-height) + var(--space-lg));
 }
@@ -5500,16 +5110,21 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
 .faq-item summary {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  gap: var(--space-md);
-  padding: var(--space-lg) 0;
+  align-items: baseline;
+  align-items: last baseline;
+  gap: 0.75rem;
+  padding: 1.25rem 0;
   cursor: pointer;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-weight: 500;
   font-size: var(--fs-faq-q);
+  line-height: 1.3;
   color: var(--text);
   list-style: none;
   user-select: none;
 }
+
+.faq-item summary:hover { color: var(--green-dark); }
 
 .faq-item summary::-webkit-details-marker {
   display: none;
@@ -5521,9 +5136,22 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
   border-radius: 2px;
 }
 
+.faq-item summary::before {
+  content: "";
+  order: 1;
+  flex: 1 1 2rem;
+  min-width: 2rem;
+  border-bottom: 0.12rem dotted var(--text-3);
+  transform: translateY(-0.28em);
+}
+
 .faq-item summary::after {
   content: '+';
-  font-size: 1.25rem;
+  order: 2;
+  min-width: 1em;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
   color: var(--green-brand);
   flex-shrink: 0;
   font-weight: 400;
@@ -5535,10 +5163,18 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
 }
 
 .faq-answer {
-  padding: 0 0 var(--space-lg);
+  max-width: 44rem;
+  padding: 0 0 1.75rem;
+  font-size: 1.25rem;
   color: var(--text-2);
   line-height: 1.75;
-  max-width: 42.5rem;
+}
+
+@media (max-width: 1023px) {
+  .faq-group-title,
+  .faq-item { grid-column: 1 / -1; }
+  .faq-group-title { padding: 0 0 0.75rem; }
+  .faq-group-title ~ .faq-group-title + .faq-item { margin-top: 0; }
 }
 
 /* ================================================================
@@ -5804,8 +5440,7 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
    ================================================================ */
 @media (pointer: coarse), (max-width: 768px) {
   .btn,
-  .nav-cta,
-  .btn-enlist {
+  .nav-cta {
     min-height: 44px;
   }
   .btn-sm {
@@ -5825,4 +5460,198 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* ========================================
+   The Book
+   ======================================== */
+
+/* Every page is set on one type area: twelve columns between the page
+   margins. The first three are the margin column, for numerals and notes; a
+   block that places itself nowhere takes the text column beside it. */
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  padding-inline: var(--pm);
+}
+
+:where(.book-grid) > * { grid-column: 4 / -1; }
+:where(.title-page .book-grid) > * { grid-column: 1 / -1; }
+
+/* An interior page opens on a title page: the series line, the title at the
+   title scale, then the page's own opening matter. */
+.title-page {
+  padding: calc(var(--header-height) + 4.5rem) 0 0;
+}
+
+.title-page h1 {
+  grid-column: 1 / -1;
+  margin: 0 0 2rem;
+}
+
+.tp-series {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  margin: 0 0 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+.tp-series::before {
+  content: "";
+  flex: none;
+  width: 2.5rem;
+  border-top: var(--rule);
+  transform: translateY(-0.3em);
+}
+
+/* ── Chapters ─────────────────────────────────────────────────── */
+.chapter {
+  padding: 6.5rem 0;
+  background: var(--bg);
+  scroll-margin-top: var(--header-height);
+}
+.chapter-head {
+  position: relative;
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: start;
+  padding-top: 1.25rem;
+  margin-bottom: 3.5rem;
+}
+/* The opening rule is inked left to right as the chapter arrives. */
+.chapter-head::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  border-top: var(--rule);
+  transform-origin: left center;
+  transition: transform 1.1s var(--ease-settle) 0.1s;
+}
+.js-reveal .chapter.reveal:not(.visible) .chapter-head::before { transform: scaleX(0); }
+/* Chapter numerals are set big in the margin, the way a book opens a
+   chapter; the heading beside them still carries the sentence. */
+/* The numeral spans more rows than a head holds, so the head's text stacks
+   from the top beside it instead of waiting below it. */
+.chapter-num {
+  grid-column: 1 / 4;
+  grid-row: 1 / span 20;
+  margin: 0;
+  padding-top: 0.15rem;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(3rem, 0.5rem + 8vw, 7.7rem);
+  line-height: 0.8;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+.chapter-num .label {
+  display: block;
+  margin: 1.75rem 0 0;
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  color: var(--text-2);
+}
+.chapter-head > :not(.chapter-num) { grid-column: 4 / -1; }
+.chapter-head > h2 + * { margin-top: 1.5rem; }
+.chapter h2 {
+  max-width: 17em;
+  margin: 0;
+  font-size: var(--chapter-h);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.chapter-lede {
+  max-width: 40rem;
+  text-wrap: pretty;
+  margin: 1.5rem 0 0;
+  font-size: 1.3rem;
+  line-height: 1.55;
+  color: var(--text-2);
+}
+
+/* A legal page: the title page's title, then one reading column. */
+.legal { padding-bottom: 6.5rem; overflow-wrap: anywhere; }
+.legal .book-grid > :not(h1) { grid-column: 4 / 11; }
+.legal h2 { margin: 3rem 0 1rem; }
+.legal h3 { margin: 2rem 0 0.5rem; }
+.legal ul { margin: 0 0 1rem; padding-left: 1.25em; }
+
+/* A margin note: a quiet aside set in the margin column beside its block,
+   skipped until near the viewport for the same italic face as the colophon. */
+.margin-note {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 4.65em;
+  grid-column: 1 / 4;
+  margin: 0;
+  padding: 1.1rem 2rem 0 0;
+  font-style: italic;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--text-3);
+}
+
+/* The last chapter sits on a recessed ground. */
+.closing-section { padding: 6.5rem 0 4.5rem; background: var(--bg-alt); }
+.closing-section .chapter-head { margin-bottom: 2.5rem; }
+
+/* The title scale: a title page's title, and the last chapter's heading, so
+   the book closes the way it opened. */
+.title-page h1,
+.closing-section h2 {
+  max-width: none;
+  font-size: clamp(2.5rem, 1rem + 8vw, 8.2rem);
+  line-height: 0.95;
+  letter-spacing: -0.028em;
+}
+
+@media (min-width: 901px) {
+  .title-page h1,
+  .closing-section h2 { font-size: min(6.944vw, 5rem); }
+}
+.closing-section .closing-content {
+  grid-column: 4 / 11;
+  max-width: 40rem;
+  margin: 0;
+  text-align: left;
+}
+.closing-content > p {
+  font-size: 1.3rem;
+  line-height: 1.6;
+  color: var(--text-2);
+  margin-bottom: 2.25rem;
+}
+.closing-content > p:has(+ p) { margin-bottom: 1rem; }
+.closing-content .hero-qualifier { margin-top: 0.85rem; font-size: 0.95rem; color: var(--text-2); }
+
+@media (max-width: 1023px) {
+  :where(.book-grid) > * { grid-column: 1 / -1; }
+  .margin-note { grid-column: 1 / -1; padding: 1rem 0 0; }
+  .legal .book-grid > :not(h1) { grid-column: 1 / -1; }
+  .chapter-head { margin-bottom: 2.5rem; }
+  .chapter-num { grid-column: 1 / -1; grid-row: auto; font-size: 1.5rem; line-height: 1.1; margin-bottom: 0.75rem; padding: 0; }
+  .chapter-num .label { display: inline; margin: 0 0 0 1rem; }
+  .chapter-head > :not(.chapter-num) { grid-column: 1 / -1; }
+  .closing-section .closing-content { grid-column: 1 / -1; }
+}
+
+@media (max-width: 767px) {
+  .tp-series { letter-spacing: 0.12em; margin-bottom: 1rem; }
+  .tp-series::before { width: 1.5rem; }
+  .chapter { padding: 4.5rem 0; }
+  .closing-section { padding: 4.5rem 0 3rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chapter-head::before { transition: none; }
+  .js-reveal .chapter.reveal:not(.visible) .chapter-head::before { transform: none; }
 }

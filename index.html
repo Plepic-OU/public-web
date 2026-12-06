@@ -13,11 +13,11 @@
   <!-- Google Analytics + Google Ads -->
   <script src="/scripts/tracking.js"></script>
 
-  <meta name="description" content="Claude Code course for dev teams: 6 weeks with senior engineers, capstone project on your own codebase. €2,520 per developer. Estonian employers reclaim 80% via Töötukassa.">
+  <meta name="description" content="Claude Code course for dev teams: 6 weeks with senior engineers, capstone project on your own codebase. €2,520 per developer. ~90% state-refunded for most Estonian employers.">
 
   <!-- Open Graph -->
   <meta property="og:title" content="Claude Code training from practicing engineers | Plepic">
-  <meta property="og:description" content="Claude Code course for dev teams: 6 weeks with senior engineers, capstone project on your own codebase. €2,520 per developer. Estonian employers reclaim 80% via Töötukassa.">
+  <meta property="og:description" content="Claude Code course for dev teams: 6 weeks with senior engineers, capstone project on your own codebase. €2,520 per developer. ~90% state-refunded for most Estonian employers.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://plepic.com/">
   <meta property="og:image" content="https://plepic.com/images/plepic-og.png">
@@ -40,7 +40,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Claude Code training from practicing engineers | Plepic">
-  <meta name="twitter:description" content="Claude Code course for dev teams: 6 weeks with senior engineers, capstone project on your own codebase. €2,520 per developer. Estonian employers reclaim 80% via Töötukassa.">
+  <meta name="twitter:description" content="Claude Code course for dev teams: 6 weeks with senior engineers, capstone project on your own codebase. €2,520 per developer. ~90% state-refunded for most Estonian employers.">
   <meta name="twitter:image" content="https://plepic.com/images/plepic-og.png">
 
   <!-- PWA / Mobile -->
@@ -138,7 +138,7 @@
         "name": "How much does it cost, and how does the Estonian subsidy work?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "€2,520 +VAT per developer. For Estonian employers, Töötukassa reimburses 80% of the training invoice including VAT, capped at €2,500 per employee over three years; the employer applies in e-töötukassa before training starts and we prepare the application with them. Plepic koolitus (Plepic OÜ, reg 11275881) is the registered training provider, EHIS majandustegevusteade nr 260952."
+          "text": "€2,520 +VAT per developer. For Estonian employers, Töötukassa reimburses 80% of the training invoice including VAT, capped at €2,500 per employee over three years; the employer applies in e-töötukassa before training starts and we prepare the application with them. Most of our customers are VAT-registered and deduct the invoice's VAT as well, so almost the whole price comes back. Plepic koolitus (Plepic OÜ, reg 11275881) is the registered training provider, EHIS majandustegevusteade nr 260952."
         }
       },
       {
@@ -191,42 +191,10 @@
        metamorphosis as the printer's device, a contents page,
        numbered chapters on a 12-column type area with a 3-column margin,
        a running head, plates, marginalia, a footnote and a colophon.
-       Homepage-scoped; tokens stay in css/styles.css. */
-
-    /* Fluid root, the same formula as /mu/water/: from 1152px wide the root
-       follows the window's width or height, whichever binds first, so a
-       short wide window keeps the title page whole. Everything below is in
-       rem; media queries still read the initial 16px. */
-    @media (min-width: 1101px) {
-      html { font-size: clamp(1rem, min(1.3889vw, 2.2857vh), 2rem); }
-    }
-
-    .book-grid {
-      display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      column-gap: var(--gutter);
-      padding-inline: var(--pm);
-    }
+       The shared book (grid, header, chapters, FAQ index, closing chapter,
+       colophon) is in css/styles.css; this block holds the homepage's own. */
 
     /* ── Running head ─────────────────────────────────────────────── */
-    .header {
-      height: var(--header-height);
-      padding: 0;
-      border-bottom: 0;
-    }
-    .header-inner {
-      max-width: none;
-      height: 100%;
-      margin: 0 var(--pm);
-      padding: 0;
-      display: grid;
-      grid-template-columns: auto minmax(0, 1fr) auto;
-      column-gap: var(--gutter);
-      border-bottom: 1px solid var(--border);
-    }
-    .header .logo-lockup { zoom: 1.25; }
-    .header .logo-butterfly { width: 1.875rem; height: 1.75rem; }
-    .header .logo-tagline { display: none; }
     .running-head {
       grid-column: 2;
       justify-self: center;
@@ -251,12 +219,6 @@
       margin-right: 0.75em;
       color: var(--text);
     }
-    .nav { grid-column: 3; gap: 1.75rem; }
-    .nav a { font-size: 1rem; }
-    .menu-toggle { grid-column: 3; justify-self: end; }
-    @media (min-width: 1100px) {
-      .header .logo-tagline { display: block; }
-    }
     @media (min-width: 1280px) {
       .running-head { display: block; }
     }
@@ -274,27 +236,7 @@
       grid-template-rows: minmax(1.25rem, 1fr) auto auto auto minmax(2rem, 1.15fr) auto;
       align-items: end;
     }
-    .tp-series {
-      grid-row: 2;
-      grid-column: 1 / -1;
-      display: flex;
-      align-items: baseline;
-      gap: 1rem;
-      margin: 0 0 1.25rem;
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      line-height: 1.5;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--text-2);
-    }
-    .tp-series::before {
-      content: "";
-      flex: none;
-      width: 2.5rem;
-      border-top: var(--rule);
-      transform: translateY(-0.3em);
-    }
+    .tp-series { grid-row: 2; }
     /* Bold, not only green: a link in running text needs a non-colour cue. */
     .fn-ref {
       margin-left: 0.15em;
@@ -344,11 +286,6 @@
       .hero .tp-title { font-size: min(6.944vw, 5rem); }
       .tp-body { padding-top: 2.5rem; }
       .tp-desc { max-width: 34rem; font-size: 1.25rem; }
-    }
-
-    .footer .logo-tagline i {
-      font-style: normal;
-      color: var(--green-brand);
     }
 
     /* The printer's device: the metamorphosis hero restored as one unit,
@@ -598,70 +535,6 @@
     .toc a:hover { color: var(--green-brand); }
     .toc a:hover::after { border-bottom-color: var(--green-brand); }
 
-    /* ── Chapters ─────────────────────────────────────────────────── */
-    .chapter {
-      padding: 6.5rem 0;
-      background: var(--bg);
-      scroll-margin-top: var(--header-height);
-    }
-    .chapter-head {
-      position: relative;
-      grid-column: 1 / -1;
-      display: grid;
-      grid-template-columns: subgrid;
-      align-items: start;
-      padding-top: 1.25rem;
-      margin-bottom: 3.5rem;
-    }
-    /* The opening rule is inked left to right as the chapter arrives. */
-    .chapter-head::before {
-      content: "";
-      position: absolute;
-      inset: 0 0 auto;
-      border-top: var(--rule);
-      transform-origin: left center;
-      transition: transform 1.1s var(--ease-settle) 0.1s;
-    }
-    .js-reveal .chapter.reveal:not(.visible) .chapter-head::before { transform: scaleX(0); }
-    /* Chapter numerals are set big in the margin, the way a book opens a
-       chapter; the heading beside them still carries the sentence. */
-    .chapter-num {
-      grid-column: 1 / 4;
-      margin: 0;
-      padding-top: 0.15rem;
-      font-family: var(--font-display);
-      font-weight: 400;
-      font-size: clamp(3rem, 0.5rem + 8vw, 7.7rem);
-      line-height: 0.8;
-      letter-spacing: -0.02em;
-      color: var(--text);
-    }
-    .chapter-num .label {
-      display: block;
-      margin: 1.75rem 0 0;
-      font-size: 0.75rem;
-      font-weight: 400;
-      letter-spacing: 0.16em;
-      color: var(--text-2);
-    }
-    .chapter-head > :not(.chapter-num) { grid-column: 4 / -1; }
-    .chapter h2 {
-      max-width: 17em;
-      margin: 0;
-      font-size: var(--chapter-h);
-      line-height: 1.05;
-      letter-spacing: -0.02em;
-      text-wrap: balance;
-    }
-    .chapter-lede {
-      max-width: 40rem;
-      text-wrap: pretty;
-      margin: 1.5rem 0 0;
-      font-size: 1.3rem;
-      line-height: 1.55;
-      color: var(--text-2);
-    }
-
     /* I. Instructors: the cards sit in the book as tipped-in plates,
        white sheets on the cream page, four across the full type area. */
     .team-section .team-showcase { grid-column: 1 / -1; }
@@ -685,16 +558,7 @@
 
     /* II. Capstone: a ledger of entries, a marginal note, a pull quote
        and the footnote the title page's asterisk points to. */
-    .outcome-section .margin-note {
-      grid-column: 1 / 4;
-      grid-row: 2;
-      margin: 0;
-      padding: 1.1rem 2rem 0 0;
-      font-style: italic;
-      font-size: 0.95rem;
-      line-height: 1.55;
-      color: var(--text-3);
-    }
+    .outcome-section .margin-note { grid-row: 2; }
     .outcome-section .outcome-rows {
       grid-column: 4 / -1;
       grid-row: 2;
@@ -873,136 +737,23 @@
       line-height: 1.6;
     }
 
-    /* V. Before you book: an index. Group titles hang in the margin,
-       each question runs a leader to its sign. */
-    .faq-section .faq-list {
-      grid-column: 1 / -1;
-      display: grid;
-      grid-template-columns: subgrid;
-      margin: 0;
-      border-top: 0;
-    }
-    .faq-section .faq-group-title {
-      grid-column: 1 / 4;
-      margin: 0;
-      padding-top: 1.55rem;
-      font-weight: 400;
-      letter-spacing: 0.16em;
-      color: var(--text-2);
-    }
-    .faq-section .faq-group-title ~ .faq-group-title { margin-top: 3rem; }
-    .faq-section .faq-group-title + .faq-item { border-top: var(--rule); }
-    .faq-section .faq-group-title ~ .faq-group-title + .faq-item { margin-top: 3rem; }
-    .faq-section .faq-item { grid-column: 4 / -1; }
-    .faq-section .faq-item summary {
-      align-items: baseline;
-      align-items: last baseline;
-      gap: 0.75rem;
-      padding: 1.25rem 0;
-      font-family: var(--font-display);
-      font-weight: 500;
-      font-size: clamp(1.25rem, 1rem + 0.5vw, 1.4rem);
-      line-height: 1.3;
-    }
-    .faq-section .faq-item summary::before {
-      content: "";
-      order: 1;
-      flex: 1 1 2rem;
-      min-width: 2rem;
-      border-bottom: 0.12rem dotted var(--text-3);
-      transform: translateY(-0.28em);
-    }
-    .faq-section .faq-item summary::after {
-      order: 2;
-      min-width: 1em;
-      text-align: right;
-      font-family: var(--font-mono);
-      font-size: 1.1rem;
-    }
-    .faq-section .faq-item summary:hover { color: var(--green-dark); }
-    .faq-section .faq-answer {
-      max-width: 44rem;
-      padding-bottom: 1.75rem;
-      font-size: 1.25rem;
-    }
-
-    /* VI. The last page: the title page's scale returns, so the book
-       closes the way it opened. */
-    .closing-section { padding: 6.5rem 0 4.5rem; background: var(--bg-alt); }
-    .closing-section .chapter-head { margin-bottom: 2.5rem; }
-    .closing-section h2 {
-      max-width: none;
-      font-size: clamp(2.5rem, 1rem + 8vw, 8.2rem);
-      line-height: 0.95;
-      letter-spacing: -0.028em;
-    }
-    @media (min-width: 901px) {
-      .closing-section h2 { font-size: min(6.944vw, 5rem); }
-    }
-    .closing-section .closing-content {
-      grid-column: 4 / 11;
-      max-width: 40rem;
-      margin: 0;
-      text-align: left;
-    }
-    .closing-content > p {
-      font-size: 1.3rem;
-      line-height: 1.6;
-      margin-bottom: 2.25rem;
-    }
-    .closing-content > p:first-of-type { margin-bottom: 1rem; }
-    .closing-content .hero-qualifier { margin-top: 0.85rem; font-size: 0.95rem; color: var(--text-2); }
-
-    /* ── Colophon ─────────────────────────────────────────────────── */
-    .footer { padding: 0; border-top: 0; }
-    .footer > .container {
-      max-width: none;
-      margin: 0 var(--pm);
-      width: auto;
-      padding: 1.75rem 0 2rem;
-      border-top: var(--rule);
-    }
-    .footer-links a { font-size: 0.95rem; min-height: 2.75rem; }
-    .footer-links svg { width: 1rem; height: 1rem; }
-    .footer-legal { font-size: 0.8rem; }
-    .colophon {
-      margin: 0.35rem 0 0;
-      font-family: var(--font-display);
-      font-style: italic;
-      font-size: 0.85rem;
-      line-height: 1.5;
-      color: var(--text-3);
-      text-align: right;
-    }
-
     /* ── Below the full book grid ─────────────────────────────────── */
     @media (max-width: 1023px) {
-      .chapter-head { margin-bottom: 2.5rem; }
-      .chapter-num { grid-column: 1 / -1; font-size: 1.5rem; line-height: 1.1; margin-bottom: 0.75rem; padding: 0; }
-      .chapter-num .label { display: inline; margin: 0 0 0 1rem; }
-      .chapter-head > :not(.chapter-num),
       .contents .book-grid > *,
       .contents .margin-label,
-      .outcome-section .margin-note,
       .outcome-section .outcome-rows,
       .pull-quote,
       .footnote,
       .harness-section .harness-credit,
       .harness-section .harness-text,
-      .offering-section .offering-rows,
-      .faq-section .faq-group-title,
-      .faq-section .faq-item { grid-column: 1 / -1; }
+      .offering-section .offering-rows { grid-column: 1 / -1; }
       .contents .margin-label { margin-bottom: 1rem; padding: 0; }
-      .outcome-section .margin-note { grid-row: 3; padding: 1rem 0 0; }
+      .outcome-section .margin-note { grid-row: 3; }
       .outcome-section .outcome-row dt { grid-column: 1 / 6; }
       .outcome-section .outcome-row dd { grid-column: 6 / -1; }
       .pull-quote { margin-top: 4.5rem; padding-left: 0.5em; }
       .offering-section .proposal-doc-row { grid-column: 1 / 7; }
       .offering-section .proposal-doc-row + .proposal-doc-row { grid-column: 7 / -1; }
-      .faq-section .faq-group-title { padding: 0 0 0.75rem; }
-      .faq-section .faq-group-title ~ .faq-group-title + .faq-item { margin-top: 0; }
-      .closing-section .closing-content { grid-column: 1 / -1; }
-      .colophon { text-align: left; }
     }
 
     /* The metamorphosis is a desktop delight: stacked under the value prop it
@@ -1034,14 +785,12 @@
     }
 
     @media (max-width: 767px) {
-      .header .logo-lockup { zoom: 1.1; }
       .tp {
         grid-template-rows: auto auto auto auto auto auto;
         min-height: 0;
         padding-top: 1.5rem;
       }
-      .tp-series { grid-row: 1; letter-spacing: 0.12em; margin-bottom: 1rem; }
-      .tp-series::before { width: 1.5rem; }
+      .tp-series { grid-row: 1; }
       .hero .tp-title {
         grid-row: 2;
         font-size: clamp(2.5rem, calc((100vw - 2 * var(--pm)) / 4.75), 6rem);
@@ -1069,7 +818,6 @@
       .tp-trust .client-logos-row { display: contents; }
       .tp-trust .company-logo { max-width: 100%; object-fit: contain; }
       .contents { padding: 4.5rem 0 1rem; }
-      .chapter { padding: 4.5rem 0; }
       .team-section .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
       .team-section .tt-card { padding: 0.9rem 0.85rem 0.8rem; }
       .team-section .tt-name {
@@ -1089,13 +837,9 @@
       .offering-section .proposal-doc-row,
       .offering-section .proposal-doc-row + .proposal-doc-row { grid-column: 1 / -1; }
       .offering-section .proposal-doc-row + .proposal-doc-row { margin-top: 2.25rem; }
-      .closing-section { padding: 4.5rem 0 3rem; }
-      .footer > .container { padding-bottom: 1.5rem; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .chapter-head::before { transition: none; }
-      .js-reveal .chapter.reveal:not(.visible) .chapter-head::before { transform: none; }
       .running-head { transition: none; }
       .footnote { transition: none; }
     }
@@ -1455,7 +1199,7 @@
     <section id="why-claude-code" class="chapter harness-section reveal" data-chapter="III">
       <div class="book-grid">
         <header class="chapter-head">
-          <p class="chapter-num" aria-hidden="true">III<span class="label">Why Claude Code</span></p>
+          <p class="chapter-num"><span aria-hidden="true">III</span><span class="label">Why Claude Code</span></p>
           <h2>A harness turns raw power <span class="highlight">into work</span></h2>
         </header>
 
@@ -1558,7 +1302,7 @@
             <details class="faq-item" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
               <summary itemprop="name">How much does it cost, and how does the Estonian subsidy work?</summary>
               <div class="faq-answer" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
-                <p itemprop="text">&euro;2,520 +VAT per developer. For Estonian employers, Töötukassa reimburses 80% of the training invoice including VAT, capped at &euro;2,500 per employee over three years; the employer applies in e-töötukassa before training starts and we prepare the application with them. Plepic koolitus (Plepic <span lang="et">OÜ</span>, reg 11275881) is the registered training provider, EHIS majandustegevusteade nr 260952.</p>
+                <p itemprop="text">&euro;2,520 +VAT per developer. For Estonian employers, Töötukassa reimburses 80% of the training invoice including VAT, capped at &euro;2,500 per employee over three years; the employer applies in e-töötukassa before training starts and we prepare the application with them. Most of our customers are VAT-registered and deduct the invoice's VAT as well, so almost the whole price comes back. Plepic koolitus (Plepic <span lang="et">OÜ</span>, reg 11275881) is the registered training provider, EHIS majandustegevusteade nr 260952.</p>
               </div>
             </details>
 

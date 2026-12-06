@@ -42,6 +42,38 @@ def no_claims(label, text):
         raise SystemExit("%s carries a volatile value: %s" % (label, CLAIM_PAT.search(text).group(0)))
     return text
 
+def css_rule(selector, prop):
+    m = re.search(r"^" + re.escape(selector) + r"\s*\{([^}]*)\}", CSS, re.M)
+    if not m:
+        raise SystemExit("missing rule " + selector)
+    v = re.search(r"(?:^|[;\s])" + re.escape(prop) + r":\s*([^;]+);", m.group(1))
+    if not v:
+        raise SystemExit("missing %s in %s" % (prop, selector))
+    return v.group(1).strip()
+
+
+def cap(value):
+    m = re.fullmatch(r"(?:clamp|min)\((.+),\s*([^,]+)\)", value)
+    return m.group(2).strip() if m else value
+
+
+# The Book's page values: the fluid root, the title scale, the chapter rhythm.
+FLUID = re.search(r"@media \(min-width: (\d+px)\) \{\n  html \{ font-size: ([^;]+); \}", CSS)
+TITLE_SCALE = re.search(r"\.title-page h1,\n  \.closing-section h2 \{ font-size: (min\([^)]*\)); \}", CSS).group(1)
+_TITLE_RULE = re.search(r"^\.title-page h1,\n\.closing-section h2 \{([^}]*)\}", CSS, re.M).group(1)
+
+
+def title_prop(prop):
+    return re.search(r"(?:^|[;\s])" + prop + r":\s*([^;]+);", _TITLE_RULE).group(1).strip()
+
+
+if not FLUID:
+    raise SystemExit("missing the fluid root")
+# The grid's column count and the margin column's width, read off the rules that set them.
+GRID_COLS = int(re.search(r"^\.book-grid \{[^}]*repeat\((\d+),", CSS, re.M).group(1))
+MARGIN_COLS = int(css_rule(".chapter-num", "grid-column").split("/")[1]) - 1
+
+
 def portrait_transform(who):
     m = re.search(
         r'\.tt-card\[data-instructor="' + who + r'"\] \.tt-portrait \{\s*transform:\s*(.+?);',
@@ -83,6 +115,7 @@ TOKEN_NAMES = [
     "--lift-height", "--tilt-dur", "--tilt-perspective",
     "--dur-fast", "--dur-base", "--dur-settle", "--dur-entrance",
     "--ease-settle", "--ease-calm", "--max-width", "--max-width-wide", "--header-height",
+    "--pm", "--gutter", "--chapter-h", "--rule",
     "--transition-fast", "--transition-base", "--transition-smooth",
     "--breath-period", "--breath-open", "--breath-offset", "--breath-bob",
     "--wingbeat-dur", "--wingbeat-open",
@@ -297,18 +330,31 @@ type_body = """  <div class="board">
 
     <hr class="rule">
     <h2 class="sec">Scale</h2>
-    <p class="sec-note">Headings ramp with the viewport; body does not. The two clamps below are shown at their upper bound.</p>
-%s%s%s%s%s%s%s
+    <p class="sec-note">Headings ramp with the viewport; body does not. Every clamp below is shown at its upper bound.</p>
+%s%s%s%s%s%s%s%s%s%s
     <hr class="rule">
     <h2 class="sec">What the scale assumes</h2>
     <div class="canon">
-      <div><h3>Display is hero-only</h3><p>A non-hero h1 uses clamp(2rem, 2rem + 3vw, 3.5rem). The hero ramp on an interior page makes every page a landing page.</p></div>
+      <div><h3>One title scale</h3><p>Every page opens on a title page whose title sets at %s; the closing chapter returns to it, so the book closes the way it opened. Nothing else uses it: an h1 elsewhere takes %s.</p></div>
+      <div><h3>The root follows the window</h3><p>From %s the root is %s, so type and every rem-sized element enlarge with a wide screen instead of leaving white space. Sizes that must grow are rem, never px.</p></div>
       <div><h3>Weight carries the bottom</h3><p>At clamp minimums h3, h4 and body are one size; weight separates them, so an h3 is never 400.</p></div>
       <div><h3>Two namespaces</h3><p><span class="mono">--fs-</span> is size, <span class="mono">--text-</span> is colour. A token that sets both is wrong for one of them.</p></div>
       <div><h3>The Line-Height Trap</h3><p>A control that inherits the body&rsquo;s 1.7 grows a box nobody asked for. Buttons, badges and labels set <span class="mono">line-height: normal</span>.</p></div>
       <div><h3>No all-caps headings</h3><p>Uppercase belongs to mono labels and the trust bar, never to a heading.</p></div>
     </div>
   </div>""" % (
+    spec("title scale", TITLE_SCALE, "Bitter 700 / %s" % title_prop("line-height"), "d",
+         "font-size: %s; line-height: %s; letter-spacing: %s;" % (cap(TITLE_SCALE), title_prop("line-height"),
+                                                                 title_prop("letter-spacing")),
+         "Agentic Engineering"),
+    spec("--chapter-h", T["--chapter-h"], "Bitter 700 / %s" % css_rule(".chapter h2", "line-height"), "d",
+         "font-size: %s; line-height: %s; letter-spacing: %s;" % (cap(T["--chapter-h"]), css_rule(".chapter h2", "line-height"),
+                                                                 css_rule(".chapter h2", "letter-spacing")),
+         "Before you book"),
+    spec("chapter numeral", css_rule(".chapter-num", "font-size"), "Bitter 400 / %s" % css_rule(".chapter-num", "line-height"),
+         "d", "font-weight: 400; font-size: %s; line-height: %s;" % (cap(css_rule(".chapter-num", "font-size")),
+                                                                   css_rule(".chapter-num", "line-height")),
+         "IV"),
     spec("--fs-h2", T["--fs-h2"], "Bitter 700 / 1.15", "d", "font-size: 2.6rem;",
          "Learn the craft from people who ship"),
     spec("--fs-h3", T["--fs-h3"], "Bitter 700 / 1.15", "d", "font-size: 1.65rem;",
@@ -327,6 +373,7 @@ type_body = """  <div class="board">
          "font-size: 9.5px; line-height: normal; letter-spacing: 0.16em; "
          "text-transform: uppercase; color: var(--text-3);",
          "Instructor &middot; Practitioner"),
+    TITLE_SCALE, css_rule("h1", "font-size"), FLUID.group(1), FLUID.group(2),
 )
 
 (OUT / "Type.dc.html").write_text(page(type_body, type_css))
@@ -543,7 +590,7 @@ mark_body = """  <div class="board">
     <div class="locks">
       <div>
 %s        <p class="lcap">One row &middot; .logo-lockup</p>
-        <p class="lcap-note">Signature, document footer, slide master. The site header is this lockup without its tagline.</p>
+        <p class="lcap-note">Signature, document footer, slide master, and the site header, which shows its tagline on a wide screen.</p>
       </div>
       <div>
 %s        <p class="lcap">Stacked &middot; .logo-lockup--stacked</p>
@@ -1253,8 +1300,8 @@ BREAKS = [
     ("640px", "Below: the type ramp bottoms out"),
     ("768px", "Below: one column, nav collapses to the toggle"),
     ("900px", "Below: the hero's butterfly stage is hidden entirely"),
-    ("1024px", "Below: the homepage book grid drops its margin column"),
-    ("1101px", "From here: the homepage root follows the window, so its type and spacing scale"),
+    ("1024px", "Below: the book grid drops its margin column; numerals run inline above their heading"),
+    ("1101px", "From here: every page's root follows the window, so type and spacing scale together"),
 ]
 
 layout_css = """    .sp { display: grid; grid-template-columns: 130px 92px 1fr 320px;
@@ -1280,34 +1327,37 @@ layout_css = """    .sp { display: grid; grid-template-columns: 130px 92px 1fr 3
                margin: 2px 0 0; max-width: 15ch; }
     .cont { position: relative; background: var(--bg-alt); height: 92px;
             display: flex; align-items: center; justify-content: center; }
-    .cont-inner { background: var(--green-surface); height: 100%;
-                  border-left: 1.5px solid var(--green-brand);
-                  border-right: 1.5px solid var(--green-brand);
-                  display: flex; align-items: center; justify-content: center;
-                  font-family: var(--font-mono); font-size: 10.5px; color: var(--green-dark); }
+    .cols { display: grid; gap: 8px; height: 92px;
+            padding: 0 32px; background: var(--bg-alt); }
+    .cols span { background: var(--surface); border-top: 1.5px solid var(--text); }
+    .cols span.m { background: var(--bg); border-top-color: var(--text-3); }
+    .cols-cap { display: grid; gap: 8px; padding: 0 32px;
+                font-family: var(--font-mono); font-size: 10.5px; color: var(--text-3); margin: 8px 0 0; }
 """
 
 layout_body = """  <div class="board">
     <p class="eyebrow">Plepic &middot; Design system</p>
     <h1>Layout</h1>
-    <p class="lede">One scale, two tracks, one rhythm. Vertical space separates most blocks, so the scale does more work than any component.</p>
+    <p class="lede">One scale, one grid, one rhythm. Vertical space separates most blocks, so the scale does more work than any component.</p>
 
     <h2 class="sec">The space scale</h2>
-    <p class="sec-note">Eight steps, each about a third larger. A value off this list is a mistake. Group tight, separate generously; even spacing everywhere reads as an unfinished wireframe.</p>
+    <p class="sec-note">Eight steps, each about a third larger, for the space inside and between components. Group tight, separate generously; even spacing everywhere reads as an unfinished wireframe. The page's own rhythm is the book's, below.</p>
 %s
     <hr class="rule">
-    <h2 class="sec">The container</h2>
-    <p class="sec-note">Interior pages read in a %s track; their header and footer take the wide track: edge to edge with the same 2rem gutter up to a 1920px viewport, centred beyond. The homepage sets its own book grid: 12 columns between page margins of 4.444vw, at most 4rem. A wider track never means a wider measure; prose stays under 75 characters.</p>
-    <div class="cont"><div class="cont-inner" style="width: 79.4%%">%s content track &middot; 2rem gutter either side</div></div>
+    <h2 class="sec">The book grid</h2>
+    <p class="sec-note">Every page is set on one type area: %d columns between page margins of %s, with gutters of %s. The header, the footer and every chapter share it, so a lockup, a rule and a numeral line up from page to page. The first %d columns are the margin column, for chapter numerals, margin notes and group titles; text takes the other %d, and plates and wide components the full measure. A wider area never means a wider measure: prose stays under 75 characters.</p>
+    <div class="cols" style="grid-template-columns: repeat(%d, 1fr)">%s</div>
+    <div class="cols-cap" style="grid-template-columns: %dfr %dfr"><span>margin column &middot; %d</span><span>text column &middot; %d</span></div>
 
     <hr class="rule">
     <div class="two">
       <div>
         <h2 class="sec">Rhythm</h2>
-        <p class="sec-note">Four measurements set the page.</p>
-        <div class="kv"><b>--space-4xl</b><span>Section padding, top and bottom: why two sections read as two.</span></div>
-        <div class="kv"><b>--space-3xl</b><span>Block to block inside a section.</span></div>
-        <div class="kv"><b>--header-height</b><span>%s. The header is fixed, so anchors pad by this plus --space-3xl.</span></div>
+        <p class="sec-note">Five measurements set the page.</p>
+        <div class="kv"><b>.chapter</b><span>Padding %s: a chapter opens on an ink rule (%s) and its numeral, and closes on space, never on a box.</span></div>
+        <div class="kv"><b>.chapter-head</b><span>%s from the head to the chapter's matter.</span></div>
+        <div class="kv"><b>--header-height</b><span>%s. The header is fixed; a chapter scrolls to sit just under it.</span></div>
+        <div class="kv"><b>fluid root</b><span>From %s the root is %s, so the whole page enlarges with the window.</span></div>
         <div class="kv"><b>backdrop-filter</b><span>12px blur at 90%% page ground, so content passes under the header legibly.</span></div>
       </div>
       <div>
@@ -1319,8 +1369,8 @@ layout_body = """  <div class="board">
     <hr class="rule">
     <h2 class="sec">Two rules about arrangement</h2>
     <div class="two" style="margin-bottom: 32px">
-      <div class="kv"><b>Asymmetric</b><span>1.4fr / 0.6fr, never 50/50. A page split down the middle argues for neither side; the hero, comparisons and panel rows lean.</span></div>
-      <div class="kv"><b>Not centred</b><span>On desktop, centring is for one short thing, never a page of them.</span></div>
+      <div class="kv"><b>Asymmetric</b><span>Three columns of margin against nine of text, never 50/50. A page split down the middle argues for neither side.</span></div>
+      <div class="kv"><b>Not centred</b><span>Everything reads from the left page margin. Centring is for one short thing inside a card, never a page.</span></div>
     </div>
 
     <h2 class="sec">Radii</h2>
@@ -1336,7 +1386,11 @@ layout_body = """  <div class="board">
         % (s, T[s], round(float(T[s].replace("rem", "")) * 16),
            round(float(T[s].replace("rem", "")) * 16), SPACE_USE[s])
         for s in SPACES),
-    T["--max-width"], T["--max-width"], T["--header-height"],
+    GRID_COLS, T["--pm"], T["--gutter"], MARGIN_COLS, GRID_COLS - MARGIN_COLS, GRID_COLS,
+    "".join('<span class="m"></span>' if i < MARGIN_COLS else "<span></span>" for i in range(GRID_COLS)),
+    MARGIN_COLS, GRID_COLS - MARGIN_COLS, MARGIN_COLS, GRID_COLS - MARGIN_COLS,
+    css_rule(".chapter", "padding"), T["--rule"], css_rule(".chapter-head", "margin-bottom"), T["--header-height"],
+    FLUID.group(1), FLUID.group(2),
     "".join("        <div class=\"kv\"><b>%s</b><span>%s</span></div>\n" % (b, n)
             for b, n in BREAKS),
     "".join("      <div><div class=\"rad-box\" style=\"border-radius: %s\"></div>"
@@ -1445,6 +1499,7 @@ hero_body = """  <div class="board">
     <div class="anno"><b>text track</b><span>The type area less the stage and two gutters, the sentence 34rem. The stage rises beside the green line, never into the first.</span></div>
     <div class="anno"><b>stage</b><span>27.5rem by 18.75rem (440 by 300px at a 16px root), scaling with the root; gone at 900px and below: the page loses the butterfly rather than shrink it.</span></div>
     <div class="anno"><b>accent</b><span>The body CTA spends the viewport&rsquo;s accent. The nav CTA is an ink outline, and no urgency badge shares the view.</span></div>
+    <div class="anno"><b>other pages</b><span>Every other page opens on a title page too, without the device: the series line, the title at the title scale, then the page's opening matter on the book grid.</span></div>
     <div class="anno"><b>entrance</b><span>A settle: content starts 6px low and fully legible, and rises over 600ms once the fonts land. Nothing load-bearing starts invisible.</span></div>
 
     <hr class="rule">
@@ -1460,12 +1515,12 @@ hero_body = """  <div class="board">
 # plus about five percent: surplus frame is harmless, clipping is not.
 BOARDS = [
     ("Main.dc.html", "Foundations", "Foundations", 1670),
-    ("Type.dc.html", "Type", "Type", 1780),
+    ("Type.dc.html", "Type", "Type", 2340),
     ("Voice.dc.html", "Voice", "Voice", 2510),
     ("Mark.dc.html", "TheMark", "The mark", 2690),
-    ("Layout.dc.html", "Layout", "Layout", 1800),
+    ("Layout.dc.html", "Layout", "Layout", 2080),
     ("Motion.dc.html", "Motion", "Motion", 2530),
     ("Components.dc.html", "Components", "Components", 2670),
     ("Card.dc.html", "TheCard", "The card", 2620),
-    ("Hero.dc.html", "Hero", "Hero", 1560),
+    ("Hero.dc.html", "Hero", "Hero", 1740),
 ]
