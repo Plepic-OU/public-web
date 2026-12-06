@@ -196,5 +196,21 @@
       </div>
     </div>
   </footer>
+
+  <script>
+    // Mobile menu toggle
+    const menuToggle = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('.nav');
+    const setMenu = (open) => {
+      nav.classList.toggle('active', open);
+      menuToggle.setAttribute('aria-expanded', open);
+      menuToggle.textContent = open ? '✕' : '☰';
+    };
+    menuToggle.addEventListener('click', () => setMenu(!nav.classList.contains('active')));
+    nav.querySelectorAll('a').forEach(link => { link.addEventListener('click', () => setMenu(false)); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && nav.classList.contains('active')) { setMenu(false); menuToggle.focus(); }
+    });
+  </script>
 </body>
 </html>
