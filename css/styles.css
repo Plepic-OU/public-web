@@ -4418,8 +4418,8 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
   .margin-note { grid-column: 1 / -1; padding: 1rem 0 0; }
   .legal .book-grid > :not(h1) { grid-column: 1 / -1; }
   .chapter-head { margin-bottom: 2.5rem; }
-  .chapter-num { grid-column: 1 / -1; grid-row: auto; font-size: 1.5rem; line-height: 1.1; margin-bottom: 0.75rem; padding: 0; }
-  .chapter-num .label { display: inline; margin: 0 0 0 1rem; }
+  .chapter-num { grid-column: 1 / -1; grid-row: auto; display: flex; align-items: baseline; gap: 1rem; font-size: 1.5rem; line-height: 1.1; margin-bottom: 0.75rem; padding: 0; }
+  .chapter-num .label { max-width: none; margin: 0; }
   .chapter-head > :not(.chapter-num) { grid-column: 1 / -1; }
   .closing-section .closing-content { grid-column: 1 / -1; }
 }
