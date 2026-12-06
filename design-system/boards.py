@@ -69,6 +69,9 @@ def title_prop(prop):
 
 if not FLUID:
     raise SystemExit("missing the fluid root")
+# The grid's column count and the margin column's width, read off the rules that set them.
+GRID_COLS = int(re.search(r"^\.book-grid \{[^}]*repeat\((\d+),", CSS, re.M).group(1))
+MARGIN_COLS = int(css_rule(".chapter-num", "grid-column").split("/")[1]) - 1
 
 
 def portrait_transform(who):
@@ -587,7 +590,7 @@ mark_body = """  <div class="board">
     <div class="locks">
       <div>
 %s        <p class="lcap">One row &middot; .logo-lockup</p>
-        <p class="lcap-note">Signature, document footer, slide master, and the site header, which shows its tagline from 1100px.</p>
+        <p class="lcap-note">Signature, document footer, slide master, and the site header, which shows its tagline on a wide screen.</p>
       </div>
       <div>
 %s        <p class="lcap">Stacked &middot; .logo-lockup--stacked</p>
@@ -1324,11 +1327,11 @@ layout_css = """    .sp { display: grid; grid-template-columns: 130px 92px 1fr 3
                margin: 2px 0 0; max-width: 15ch; }
     .cont { position: relative; background: var(--bg-alt); height: 92px;
             display: flex; align-items: center; justify-content: center; }
-    .cols { display: grid; grid-template-columns: repeat(12, 1fr); gap: 8px; height: 92px;
+    .cols { display: grid; gap: 8px; height: 92px;
             padding: 0 32px; background: var(--bg-alt); }
     .cols span { background: var(--surface); border-top: 1.5px solid var(--text); }
     .cols span.m { background: var(--bg); border-top-color: var(--text-3); }
-    .cols-cap { display: grid; grid-template-columns: 3fr 9fr; gap: 8px; padding: 0 32px;
+    .cols-cap { display: grid; gap: 8px; padding: 0 32px;
                 font-family: var(--font-mono); font-size: 10.5px; color: var(--text-3); margin: 8px 0 0; }
 """
 
@@ -1342,9 +1345,9 @@ layout_body = """  <div class="board">
 %s
     <hr class="rule">
     <h2 class="sec">The book grid</h2>
-    <p class="sec-note">Every page is set on one type area: twelve columns between page margins of %s, with gutters of %s. The header, the footer and every chapter share it, so a lockup, a rule and a numeral line up from page to page. The first three columns are the margin column, for chapter numerals, margin notes and group titles; text takes the other nine, and plates and wide components the full measure. A wider area never means a wider measure: prose stays under 75 characters.</p>
-    <div class="cols">%s</div>
-    <div class="cols-cap"><span>margin column &middot; 3</span><span>text column &middot; 9</span></div>
+    <p class="sec-note">Every page is set on one type area: %d columns between page margins of %s, with gutters of %s. The header, the footer and every chapter share it, so a lockup, a rule and a numeral line up from page to page. The first %d columns are the margin column, for chapter numerals, margin notes and group titles; text takes the other %d, and plates and wide components the full measure. A wider area never means a wider measure: prose stays under 75 characters.</p>
+    <div class="cols" style="grid-template-columns: repeat(%d, 1fr)">%s</div>
+    <div class="cols-cap" style="grid-template-columns: %dfr %dfr"><span>margin column &middot; %d</span><span>text column &middot; %d</span></div>
 
     <hr class="rule">
     <div class="two">
@@ -1383,7 +1386,9 @@ layout_body = """  <div class="board">
         % (s, T[s], round(float(T[s].replace("rem", "")) * 16),
            round(float(T[s].replace("rem", "")) * 16), SPACE_USE[s])
         for s in SPACES),
-    T["--pm"], T["--gutter"], "".join('<span class="m"></span>' if i < 3 else "<span></span>" for i in range(12)),
+    GRID_COLS, T["--pm"], T["--gutter"], MARGIN_COLS, GRID_COLS - MARGIN_COLS, GRID_COLS,
+    "".join('<span class="m"></span>' if i < MARGIN_COLS else "<span></span>" for i in range(GRID_COLS)),
+    MARGIN_COLS, GRID_COLS - MARGIN_COLS, MARGIN_COLS, GRID_COLS - MARGIN_COLS,
     css_rule(".chapter", "padding"), T["--rule"], css_rule(".chapter-head", "margin-bottom"), T["--header-height"],
     FLUID.group(1), FLUID.group(2),
     "".join("        <div class=\"kv\"><b>%s</b><span>%s</span></div>\n" % (b, n)
