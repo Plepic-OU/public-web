@@ -4244,7 +4244,8 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
 .chapter {
   padding: 6.5rem 0;
   background: var(--bg);
-  scroll-margin-top: var(--header-height);
+  /* An anchor lands on the chapter's rule, 1.5rem under the header, not on the padding above it. */
+  scroll-margin-top: calc(var(--header-height) - 5rem);
 }
 .chapter-head {
   position: relative;
@@ -4377,7 +4378,7 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
 @media (max-width: 767px) {
   .tp-series { letter-spacing: 0.12em; margin-bottom: 1rem; }
   .tp-series::before { width: 1.5rem; }
-  .chapter { padding: 4.5rem 0; }
+  .chapter { padding: 4.5rem 0; scroll-margin-top: calc(var(--header-height) - 3rem); }
   .closing-section { padding: 4.5rem 0 3rem; }
 }
 
