@@ -131,33 +131,32 @@
 
   <style>
     /* Page-scoped layout only; all colour/type/spacing from design tokens in styles.css */
-    .jobs-hero { padding-top: calc(var(--space-3xl) + 40px); }
-    .jobs-hero .container { max-width: 900px; }
     .jobs-lede { font-size: 1.15rem; line-height: 1.7; color: var(--text-2); max-width: 60ch; margin: var(--space-lg) 0 var(--space-xl); }
+    .jobs-hero .jobs-lede { font-size: var(--fs-body-lg); max-width: 40rem; margin: 0 0 2.5rem; }
     .jobs-cta-row { display: flex; align-items: center; gap: var(--space-lg); flex-wrap: wrap; }
     .jobs-cta-note { font-size: 1.05rem; color: var(--text-3); }
     .jobs-cta-note a { color: var(--green-brand); font-weight: 600; }
 
     .jobs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-md); margin-top: var(--space-lg); }
-    .jobs-fact { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: var(--space-lg); }
-    .jobs-fact .k { font-family: "JetBrains Mono", monospace; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--green-brand); line-height: normal; }
-    .jobs-fact .v { font-family: "Bitter", Georgia, serif; font-weight: 700; font-size: 1.5rem; color: var(--text); margin-top: 6px; line-height: 1.1; }
-    .jobs-fact .s { font-size: 1.05rem; color: var(--text-2); margin-top: 6px; line-height: 1.45; }
+    .jobs-fact { background: var(--surface); border: 1px solid var(--border); border-radius: var(--rounded-lg); padding: var(--space-lg); }
+    .jobs-fact .k { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--green-brand); line-height: normal; }
+    .jobs-fact .v { font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; color: var(--text); margin-top: 0.375rem; line-height: 1.1; }
+    .jobs-fact .s { font-size: 1.05rem; color: var(--text-2); margin-top: 0.375rem; line-height: 1.45; }
 
     .jobs-list { list-style: none; padding: 0; margin: 0; max-width: 64ch; }
-    .jobs-list li { position: relative; padding-left: 26px; margin-bottom: var(--space-md); font-size: 1.15rem; line-height: 1.6; color: var(--text-2); }
-    .jobs-list li::before { content: ""; position: absolute; left: 4px; top: 0.6em; width: 8px; height: 8px; background: var(--green-vivid); border-radius: 50%; }
+    .jobs-list li { position: relative; padding-left: 1.625rem; margin-bottom: var(--space-md); font-size: 1.15rem; line-height: 1.6; color: var(--text-2); }
+    .jobs-list li::before { content: ""; position: absolute; left: 0.25rem; top: 0.6em; width: 0.5rem; height: 0.5rem; background: var(--green-vivid); border-radius: var(--rounded-pill); }
     .jobs-list li strong { color: var(--text); font-weight: 600; }
 
     .jobs-q { max-width: 64ch; }
     .jobs-q .qrow { padding: var(--space-md) 0; border-bottom: 1px solid var(--border); }
     .jobs-q .qrow:last-child { border-bottom: none; }
-    .jobs-q .qk { font-family: "JetBrains Mono", monospace; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--green-brand); line-height: normal; }
-    .jobs-q .qt { font-size: 1.15rem; line-height: 1.6; color: var(--text); margin-top: 4px; }
+    .jobs-q .qk { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--green-brand); line-height: normal; }
+    .jobs-q .qt { font-size: 1.15rem; line-height: 1.6; color: var(--text); margin-top: 0.25rem; }
 
     /* Role index in the hero: three cards, one per anchored role below */
-    .jobs-roles { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-md); margin: 0 0 var(--space-xl); }
-    .jobs-role { display: flex; flex-direction: column; gap: var(--space-sm); background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: var(--space-lg); color: var(--text); text-decoration: none; transition: border-color var(--transition-fast); }
+    .jobs-roles { grid-column: 1 / 10; display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-md); margin: 0 0 var(--space-xl); }
+    .jobs-role { display: flex; flex-direction: column; gap: var(--space-sm); background: var(--surface); border: 1px solid var(--border); border-radius: var(--rounded-lg); padding: var(--space-lg); color: var(--text); text-decoration: none; transition: border-color var(--transition-fast); }
     .jobs-role:hover { border-color: var(--green-brand); }
     .jobs-role:focus-visible { outline: 2px solid var(--green-dark); outline-offset: 2px; }
     .jobs-role .k { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--green-brand); line-height: normal; }
@@ -165,8 +164,6 @@
     .jobs-role .s { font-size: 1rem; line-height: 1.45; color: var(--text-2); flex: 1; }
     .jobs-role .go { font-weight: 600; color: var(--green-brand); }
 
-    /* One section per role; the anchor lands below the fixed header */
-    .jobs-role-section { scroll-margin-top: calc(var(--header-height) + var(--space-md)); border-top: 1px solid var(--border); }
     .jobs-role-section h3 { margin: var(--space-2xl) 0 var(--space-md); }
     .jobs-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--space-2xl); }
     .jobs-cols h3 { margin-top: var(--space-md); }
@@ -174,6 +171,9 @@
     .jobs-why p { font-size: 1.15rem; line-height: 1.7; color: var(--text-2); max-width: 60ch; margin: 0; }
     .jobs-why p:not(.label) + p { margin-top: var(--space-sm); }
 
+    @media (max-width: 1023px) {
+      .jobs-roles { grid-column: 1 / -1; }
+    }
     @media (max-width: 720px) {
       .jobs-grid, .jobs-roles, .jobs-cols { grid-template-columns: 1fr; }
     }
@@ -185,12 +185,13 @@
   <!-- Header -->
   <header class="header" id="header">
     <div class="header-inner">
-      <a href="/" class="logo-lockup" aria-label="Plepic home"><span class="logo-wordmark">Plepic</span><svg class="logo-butterfly" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 280" width="30" height="28" shape-rendering="crispEdges" aria-hidden="true"><polygon points="147,105 110,68 55,48" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="147,105 55,48 20,72" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,105 20,72 15,108" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="147,130 147,105 15,108" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,130 15,108 28,150" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="147,165 147,130 28,150" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,165 28,150 50,178" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="147,178 50,178 82,195" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="147,178 82,195 75,220" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,195 75,220 100,240" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="147,195 100,240 135,232" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,105 190,68 245,48" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,105 245,48 280,72" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,105 280,72 285,108" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="153,130 153,105 285,108" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,130 285,108 272,150" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,165 153,130 272,150" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,165 272,150 250,178" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,178 250,178 218,195" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="153,178 218,195 225,220" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,195 225,220 200,240" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="153,195 200,240 165,232" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><path d="M150,92 C158,120 158,150 150,200 C142,150 142,120 150,92Z" fill="#0d5822"/><path d="M150,86 C146,72 140,55 136,42" fill="none" stroke="#0d5822" stroke-width="1.8" opacity="0.7"/><path d="M150,86 C154,72 160,55 164,42" fill="none" stroke="#0d5822" stroke-width="1.8" opacity="0.7"/><circle cx="136" cy="41" r="3.5" fill="#00c638"/><circle cx="164" cy="41" r="3.5" fill="#00c638"/><circle cx="150" cy="90" r="8" fill="#e26c45" stroke="#e26c45" stroke-width="0.8"/></svg></a>
+      <a href="/" class="logo-lockup" aria-label="Plepic home"><span class="logo-wordmark">Plepic</span><svg class="logo-butterfly" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 280" width="30" height="28" shape-rendering="crispEdges" aria-hidden="true"><polygon points="147,105 110,68 55,48" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="147,105 55,48 20,72" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,105 20,72 15,108" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="147,130 147,105 15,108" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,130 15,108 28,150" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="147,165 147,130 28,150" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,165 28,150 50,178" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="147,178 50,178 82,195" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="147,178 82,195 75,220" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="147,195 75,220 100,240" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="147,195 100,240 135,232" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,105 190,68 245,48" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,105 245,48 280,72" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,105 280,72 285,108" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="153,130 153,105 285,108" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,130 285,108 272,150" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,165 153,130 272,150" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,165 272,150 250,178" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><polygon points="153,178 250,178 218,195" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="153,178 218,195 225,220" fill="#00c638" stroke="#00c638" stroke-width="0.5"/><polygon points="153,195 225,220 200,240" fill="#137b30" stroke="#137b30" stroke-width="0.5"/><polygon points="153,195 200,240 165,232" fill="#0d5822" stroke="#0d5822" stroke-width="0.5"/><path d="M150,92 C158,120 158,150 150,200 C142,150 142,120 150,92Z" fill="#0d5822"/><path d="M150,86 C146,72 140,55 136,42" fill="none" stroke="#0d5822" stroke-width="1.8" opacity="0.7"/><path d="M150,86 C154,72 160,55 164,42" fill="none" stroke="#0d5822" stroke-width="1.8" opacity="0.7"/><circle cx="136" cy="41" r="3.5" fill="#00c638"/><circle cx="164" cy="41" r="3.5" fill="#00c638"/><circle cx="150" cy="90" r="8" fill="#e26c45" stroke="#e26c45" stroke-width="0.8"/></svg><span class="logo-tagline"><span>Curious <i>pl</i>ay.</span> <span><i>Epic</i> growth.</span></span></a>
       <nav class="nav">
         <a href="/training/">Training</a>
         <a href="/#team">Team</a>
         <a href="/jobs/" aria-current="page">Jobs</a>
         <a href="https://skill.plepic.com" target="_blank" rel="noopener noreferrer">Skill Tree</a>
+        <a href="/et/" lang="et" hreflang="et">EST</a>
         <a href="https://calendar.app.google/h5sq5y19e8a11GRQ7" target="_blank" rel="noopener noreferrer" class="nav-cta">Talk to Kaido</a>
       </nav>
       <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
@@ -200,13 +201,13 @@
   <main id="main">
 
     <!-- Hero -->
-    <section class="jobs-hero section">
-      <div class="container">
-        <div class="badge-base hero-entrance hero-entrance-1">
+    <section class="jobs-hero title-page">
+      <div class="book-grid">
+        <p class="tp-series hero-entrance hero-entrance-1">
           <span>We're hiring</span>
-        </div>
+        </p>
 
-        <h1 class="hero-entrance hero-entrance-2">Two roles, one <span class="highlight">growing program</span></h1>
+        <h1 class="hero-entrance hero-entrance-2">Two Roles, One <span class="highlight">Growing Program</span></h1>
         <p class="jobs-lede hero-entrance hero-entrance-2">Plepic trains software engineers to build with Claude Code. 350+ engineers trained, an 8.1 out of 10 course rating, and the next cohorts already filling. To run many more cohorts than one founder can sell and teach, I'm hiring instructors and business development reps.</p>
 
         <div class="jobs-roles hero-entrance hero-entrance-3">
@@ -232,10 +233,12 @@
     </section>
 
     <!-- Role 1: Agentic Engineering Instructor -->
-    <section class="section reveal jobs-role-section" id="instructor">
-      <div class="container">
-        <p class="label">Role 1</p>
-        <h2>Agentic Engineering Instructor, <span class="highlight">multiple positions</span></h2>
+    <section class="chapter jobs-role-section reveal" id="instructor">
+      <div class="book-grid">
+        <header class="chapter-head">
+          <p class="chapter-num"><span aria-hidden="true">I</span><span class="label">Role 1</span></p>
+          <h2>Agentic Engineering Instructor, <span class="highlight">multiple positions</span></h2>
+        </header>
         <div class="jobs-grid">
           <div class="jobs-fact">
             <div class="k">Pay</div>
@@ -310,10 +313,12 @@
     </section>
 
     <!-- Role 2: Business Development Representative -->
-    <section class="section reveal jobs-role-section" id="sales">
-      <div class="container">
-        <p class="label">Role 2</p>
-        <h2>Business Development Representative, <span class="highlight">multiple positions</span></h2>
+    <section class="chapter jobs-role-section reveal" id="sales">
+      <div class="book-grid">
+        <header class="chapter-head">
+          <p class="chapter-num"><span aria-hidden="true">II</span><span class="label">Role 2</span></p>
+          <h2>Business Development Representative, <span class="highlight">multiple positions</span></h2>
+        </header>
         <div class="jobs-grid">
           <div class="jobs-fact">
             <div class="k">Pay</div>
@@ -386,17 +391,18 @@
     </section>
 
     <!-- Final CTA -->
-    <section class="section reveal">
-      <div class="container">
-        <div class="panel text-center">
+    <section class="chapter closing-section reveal">
+      <div class="book-grid">
+        <header class="chapter-head">
+          <p class="chapter-num" aria-hidden="true">III</p>
           <h2>Know the <span class="highlight">person</span>? Send them here.</h2>
-          <p class="mt-md" style="max-width:54ch;margin-left:auto;margin-right:auto;">If this is you, or you know the person, I'd genuinely like to talk.</p>
-          <div class="btn-group mt-xl" style="justify-content:center;">
+        </header>
+        <div class="closing-content">
+          <p>If this is you, or you know the person, I'd genuinely like to talk.</p>
             <a href="mailto:kaido@plepic.com?subject=Jobs" class="btn btn-primary btn-lg">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
               Email Kaido
             </a>
-          </div>
         </div>
       </div>
     </section>
@@ -430,18 +436,13 @@
             </a>
           </div>
           <p class="footer-legal">&copy; 2026 <strong>Plepic <span lang="et">OÜ</span></strong> &middot; <span lang="et">Liivalaia 7, 10118 Tallinn</span> &middot; Reg. code 11275881 &middot; VAT EE102813797 &middot; <a href="/privacy/">Privacy</a></p>
+          <p class="colophon">Set in Bitter, Hanken Grotesk and JetBrains Mono.</p>
         </div>
       </div>
     </div>
   </footer>
 
   <script>
-    // Header scroll effect
-    const header = document.getElementById('header');
-    window.addEventListener('scroll', () => {
-      header.classList.toggle('scrolled', window.scrollY > 10);
-    }, { passive: true });
-
     // Mobile menu toggle
     const menuToggle = document.querySelector('.menu-toggle');
     const nav = document.querySelector('.nav');
@@ -456,13 +457,14 @@
       if (e.key === 'Escape' && nav.classList.contains('active')) { setMenu(false); menuToggle.focus(); }
     });
 
-    // Scroll-triggered reveal animations
+    // Scroll-triggered reveal animations. Threshold 0: on a phone a chapter can run
+    // taller than any share of it the viewport could ever show.
     document.documentElement.classList.add('js-reveal');
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) { entry.target.classList.add('visible'); revealObserver.unobserve(entry.target); }
       });
-    }, { threshold: 0.15 });
+    }, { threshold: 0 });
     document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
     // Console easter egg for developers
