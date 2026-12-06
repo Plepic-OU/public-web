@@ -787,7 +787,27 @@
     }
 
     .lg-faq-grid .faq-group-title:first-child { margin-top: 0; }
+    .lg-faq-grid .faq-list { counter-reset: clause; }
     .lg-faq-grid .faq-item summary { padding: 1.5rem 0; font-size: 1.3rem; }
+
+    .lg-faq-grid .faq-item summary::before {
+      counter-increment: clause;
+      content: "5." counter(clause);
+      flex: none;
+      width: 3.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-3);
+      transition: color var(--dur-fast) ease;
+    }
+
+    .lg-faq-grid .faq-item summary:hover::before,
+    .lg-faq-grid .faq-item[open] summary::before { color: var(--green-brand); }
+
+    .lg-faq-grid .faq-item summary { justify-content: flex-start; }
+    .lg-faq-grid .faq-item summary::after { margin-left: auto; }
+    .lg-faq-grid .faq-answer { padding-left: 4.25rem; }
     .lg-faq-grid .faq-item summary::after { font-family: var(--font-mono); font-size: 1.4rem; }
     .lg-faq-grid .faq-answer { max-width: 60ch; padding-bottom: 1.75rem; font-size: 1.15rem; }
 
@@ -1337,12 +1357,12 @@
 
         <div class="lg-grid">
           <ol class="lg-rows lg-rows-wrap">
-            <li class="lg-row"><span class="lg-idx lg-mono" aria-hidden="true">01</span><h3 class="lg-dt">Agent-written code nobody has checked</h3><p class="lg-dd">A review gate and a verify gate. The verify gate breaks the code on purpose to see whether the tests notice.</p></li>
-            <li class="lg-row"><span class="lg-idx lg-mono" aria-hidden="true">02</span><h3 class="lg-dt">No tests at all</h3><p class="lg-dd">Tests for a <span class="proposal-fig">164,000</span>-line application that had none, riskiest business logic first.</p></li>
-            <li class="lg-row"><span class="lg-idx lg-mono" aria-hidden="true">03</span><h3 class="lg-dt">Slow, and nobody knows why</h3><p class="lg-dd">Profiling found a library compiling a regular expression on every event. The fix halved CPU use.</p></li>
-            <li class="lg-row"><span class="lg-idx lg-mono" aria-hidden="true">04</span><h3 class="lg-dt">A migration nobody wants to own</h3><p class="lg-dd">A business-critical database migration, planned with old and new running side by side to compare results.</p></li>
-            <li class="lg-row"><span class="lg-idx lg-mono" aria-hidden="true">05</span><h3 class="lg-dt">A product agents cannot reach</h3><p class="lg-dd">A read-only MCP server over pseudonymized data, so customers&rsquo; agents can ask how the system is set up.</p></li>
-            <li class="lg-row"><span class="lg-idx lg-mono" aria-hidden="true">06</span><h3 class="lg-dt">And something for fun</h3><p class="lg-dd">A murder mystery: Claude plays every suspect, only the killer lies, and the player has <span class="proposal-fig">20</span> questions.</p></li>
+            <li class="lg-row"><span class="lg-idx lg-mono" aria-hidden="true">3.1</span><h3 class="lg-dt">Agent-written code nobody has checked</h3><p class="lg-dd">A review gate and a verify gate. The verify gate breaks the code on purpose to see whether the tests notice.</p></li>
+            <li class="lg-row"><span class="lg-idx lg-mono" aria-hidden="true">3.2</span><h3 class="lg-dt">No tests at all</h3><p class="lg-dd">Tests for a <span class="proposal-fig">164,000</span>-line application that had none, riskiest business logic first.</p></li>
+            <li class="lg-row"><span class="lg-idx lg-mono" aria-hidden="true">3.3</span><h3 class="lg-dt">Slow, and nobody knows why</h3><p class="lg-dd">Profiling found a library compiling a regular expression on every event. The fix halved CPU use.</p></li>
+            <li class="lg-row"><span class="lg-idx lg-mono" aria-hidden="true">3.4</span><h3 class="lg-dt">A migration nobody wants to own</h3><p class="lg-dd">A business-critical database migration, planned with old and new running side by side to compare results.</p></li>
+            <li class="lg-row"><span class="lg-idx lg-mono" aria-hidden="true">3.5</span><h3 class="lg-dt">A product agents cannot reach</h3><p class="lg-dd">A read-only MCP server over pseudonymized data, so customers&rsquo; agents can ask how the system is set up.</p></li>
+            <li class="lg-row"><span class="lg-idx lg-mono" aria-hidden="true">3.6</span><h3 class="lg-dt">And something for fun</h3><p class="lg-dd">A murder mystery: Claude plays every suspect, only the killer lies, and the player has <span class="proposal-fig">20</span> questions.</p></li>
           </ol>
           <p class="lg-after">Projects as participants presented them; employers are not named.</p>
           <p class="lg-after" id="basis"><sup>1</sup>Graduates self-report a median 4.7&times; speedup on their capstone project, estimated at course end against their previous methods. Basis: five cohorts, 71 answered, 61 gave measurable comparisons; cohort medians from 2.3&times; to 7.5&times;.</p>
@@ -1370,8 +1390,8 @@
         </div>
         <div class="lg-grid">
           <ol class="lg-rows lg-rows-wrap">
-            <li class="lg-row"><span class="lg-idx lg-mono" aria-hidden="true">01</span><h3 class="lg-dt">Private cohort</h3><p class="lg-dd">Your company alone: 20 engineers, six Fridays, each in their own repo.</p><span class="lg-chips"><span class="lg-chip">20 engineers</span><span class="lg-chip">six Fridays</span></span></li>
-            <li class="lg-row"><span class="lg-idx lg-mono" aria-hidden="true">02</span><h3 class="lg-dt">Open cohort</h3><p class="lg-dd">Send one engineer or a few to train beside teams from other companies.</p><span class="lg-chips"><span class="lg-chip">one engineer or a few</span></span></li>
+            <li class="lg-row"><span class="lg-idx lg-mono" aria-hidden="true">4.1</span><h3 class="lg-dt">Private cohort</h3><p class="lg-dd">Your company alone: 20 engineers, six Fridays, each in their own repo.</p><span class="lg-chips"><span class="lg-chip">20 engineers</span><span class="lg-chip">six Fridays</span></span></li>
+            <li class="lg-row"><span class="lg-idx lg-mono" aria-hidden="true">4.2</span><h3 class="lg-dt">Open cohort</h3><p class="lg-dd">Send one engineer or a few to train beside teams from other companies.</p><span class="lg-chips"><span class="lg-chip">one engineer or a few</span></span></li>
           </ol>
           <div class="lg-offer-foot">
             <a href="/training/" class="btn btn-ghost btn-lg">View the full program &rarr;</a>
