@@ -198,7 +198,7 @@ async function boot() {
           L *= 1.0 - 0.26*bd.g*farT*(1.0 - lit);
           col = mix(col, cSurf, 0.5*bd.g*farT*lit);
           float q = L*4.0; float Lq = mix(L, (floor(q) + smoothstep(0.38, 0.62, fract(q)))/4.0, 0.7);
-          col = mix(col*vec3(0.50, 0.50, 0.66), col*1.08, smoothstep(0.40, 1.02, Lq));
+          col = mix(col*vec3(0.56, 0.54, 0.58), col*1.06, smoothstep(0.40, 1.02, Lq));
           col /= max(1.0, max(col.r, max(col.g, col.b)));
           vec2 sp = vW.xz / 0.028; vec2 sid = floor(sp); vec2 sj = fract(sin(vec2(dot(sid, vec2(127.1, 311.7)), dot(sid, vec2(269.5, 183.3))))*43758.5453);
           float saa = fwidth(sp.x);
@@ -302,7 +302,7 @@ async function boot() {
         float dAt(vec2 p){ vec2 uv = (p + uExt*0.5)/uExt; if (any(lessThan(uv, vec2(0.0))) || any(greaterThan(uv, vec2(1.0)))) return 6.0; return texture2D(uDist, uv).r; }
         void main(){ float d = dAt(vW.xz); vec2 suv = (vW.xz + uExt*0.5)/uExt; vec2 em = min(suv, 1.0 - suv);
           float lag = (1.0 - smoothstep(0.0, 3.2, d)) * smoothstep(0.0, 0.05, min(em.x, em.y));
-          vec3 col = mix(cBg, cSea, lag*lag*0.92 * step(0.001, d));
+          vec3 col = mix(cBg, cSea, lag*lag*0.8 * step(0.001, d));
           float sh = dAt(vW.xz - vec2(-0.28, -0.28)); col *= 1.0 - 0.06*(1.0 - smoothstep(0.0, 0.9, sh)) * step(0.001, d);
           float ink = 0.0; float fw = fwidth(d);
           for (int i=0;i<5;i++){ float r = 0.22 + float(i)*0.30 + float(i*i)*0.06; float f = abs(d - r)/max(fw,1e-4);
