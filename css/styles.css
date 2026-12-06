@@ -2772,6 +2772,12 @@ plepic-mark > svg {
   margin-top: var(--space-lg);
 }
 
+.cpath::after {
+  content: "";
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--border);
+}
+
 .cpath-step {
   position: relative;
   grid-column: 1 / -1;
@@ -3063,6 +3069,10 @@ plepic-mark > svg {
   .cpath {
     grid-template-columns: subgrid;
     column-gap: var(--gutter);
+  }
+
+  .cpath::after {
+    grid-column: 4 / -1;
   }
 
   .cpath-step::before,
