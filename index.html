@@ -535,27 +535,6 @@
     .toc a:hover { color: var(--green-brand); }
     .toc a:hover::after { border-bottom-color: var(--green-brand); }
 
-    /* I. Instructors: the cards sit in the book as tipped-in plates,
-       white sheets on the cream page, four across the full type area. */
-    .team-section .team-showcase { grid-column: 1 / -1; }
-    .team-section .team-grid {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      grid-auto-rows: 1fr;
-      justify-content: stretch;
-      gap: var(--gutter);
-      max-width: none;
-      margin: 0;
-    }
-    .team-section .team-grid > .tt-seat,
-    .team-section .team-grid > .tt-seat:nth-child(3n + 1):nth-last-child(2),
-    .team-section .team-grid > .tt-seat:nth-child(3n + 1):last-child {
-      grid-column: auto;
-    }
-    .team-section .tt-card { isolation: isolate; padding: 1.5rem 1.5rem 0.75rem; }
-    .team-section .tt-card::before { opacity: 1; }
-    .team-section .tt-name { font-size: 1.5rem; }
-    .team-section .tt-role { font-size: 1.05rem; }
-
     /* II. Capstone: a ledger of entries, a marginal note, a pull quote
        and the footnote the title page's asterisk points to. */
     .outcome-section .margin-note { grid-row: 2; }
@@ -652,13 +631,9 @@
 
     /* III. Why Claude Code: the photograph as a plate across the type
        area, its credit as the plate caption, the text as a signed foreword. */
-    .harness-section .plate {
+    .harness-section .harness-figure {
       grid-column: 1 / -1;
       margin: 0;
-    }
-    .harness-section .harness-frame {
-      border: 0;
-      border-radius: 0;
     }
     .harness-section .harness-frame img {
       width: 100%;
@@ -768,20 +743,6 @@
       .tp-trust .client-logos-row { grid-column: 1 / -1; }
       .tp-trust .client-logos-row:first-child { grid-row: 2; }
       .tp-trust .client-logos-row:last-child { grid-row: 3; }
-      .team-section .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (min-width: 900px) and (max-width: 1023px) {
-      .team-section .team-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    }
-    /* Four plates: names that wrap keep the photographs on one line. */
-    @media (min-width: 900px) {
-      .team-section .tt-name { align-items: flex-end; min-height: 2.3em; }
-      .team-section .tt-name .tt-setglyph { margin-bottom: 0.3em; }
-    }
-    @media (min-width: 900px) and (max-width: 1439px) {
-      .team-section .tt-card { padding: 1.1rem 1rem 0.6rem; }
-      .team-section .tt-type { letter-spacing: 0.1em; }
-      .team-section .tt-name { font-size: 1.4rem; }
     }
 
     @media (max-width: 767px) {
@@ -818,15 +779,6 @@
       .tp-trust .client-logos-row { display: contents; }
       .tp-trust .company-logo { max-width: 100%; object-fit: contain; }
       .contents { padding: 4.5rem 0 1rem; }
-      .team-section .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
-      .team-section .tt-card { padding: 0.9rem 0.85rem 0.8rem; }
-      .team-section .tt-name {
-        align-items: flex-end;
-        min-height: 2.3em;
-        font-size: 1.1rem;
-      }
-      .team-section .tt-name .tt-setglyph { margin-bottom: 0.3em; }
-      .team-section .tt-role { font-size: 1rem; }
       .outcome-section .outcome-row dt,
       .outcome-section .outcome-row dd { grid-column: 1 / -1; }
       .outcome-section .outcome-row dt { font-size: 1.3rem; margin-bottom: 0.4rem; }
@@ -1203,7 +1155,7 @@
           <h2>A harness turns raw power <span class="highlight">into work</span></h2>
         </header>
 
-        <figure class="plate">
+        <figure class="harness-figure">
           <div class="harness-frame">
             <picture>
               <source srcset="images/harness-horse-800.webp 800w, images/harness-horse-1600.webp 1600w" sizes="92vw" type="image/webp">
@@ -1384,7 +1336,7 @@
   <div class="instructor-cvs">
     <article class="cv" data-instructor="joosep" aria-label="Joosep Simm">
       <div class="cv-top">
-        <figure class="cv-photo"><img src="images/joosep.webp" alt="" width="400" height="400" loading="lazy" decoding="async"><figcaption class="cv-nameplate">Joosep Simm</figcaption></figure>
+        <figure class="cv-photo"><span class="cv-frame"><img src="images/joosep.webp" alt="" width="400" height="400" loading="lazy" decoding="async"></span><figcaption class="cv-nameplate">Joosep Simm</figcaption></figure>
         <div class="cv-main">
           <h3 class="cv-title"><span class="cv-lead">Instructor</span> &amp; Curriculum Co-author</h3>
           <div class="cv-cols">
@@ -1403,7 +1355,7 @@
     </article>
     <article class="cv" data-instructor="kaido" aria-label="Kaido Koort">
       <div class="cv-top">
-        <figure class="cv-photo"><img src="images/kaido.webp" alt="" width="400" height="400" loading="lazy" decoding="async"><figcaption class="cv-nameplate">Kaido Koort</figcaption></figure>
+        <figure class="cv-photo"><span class="cv-frame"><img src="images/kaido.webp" alt="" width="400" height="400" loading="lazy" decoding="async"></span><figcaption class="cv-nameplate">Kaido Koort</figcaption></figure>
         <div class="cv-main">
           <h3 class="cv-title"><span class="cv-lead">Instructor,</span> Tech Leader &amp; Product Strategist</h3>
           <div class="cv-cols">
@@ -1422,7 +1374,7 @@
     </article>
     <article class="cv" data-instructor="vootele" aria-label="Vootele Rõtov">
       <div class="cv-top">
-        <figure class="cv-photo"><img src="images/vootele.webp" alt="" width="400" height="400" loading="lazy" decoding="async"><figcaption class="cv-nameplate">Vootele Rõtov</figcaption></figure>
+        <figure class="cv-photo"><span class="cv-frame"><img src="images/vootele.webp" alt="" width="400" height="400" loading="lazy" decoding="async"></span><figcaption class="cv-nameplate">Vootele Rõtov</figcaption></figure>
         <div class="cv-main">
           <h3 class="cv-title"><span class="cv-lead">Instructor,</span> Engineer &amp; Founder</h3>
           <div class="cv-cols">
@@ -1440,7 +1392,7 @@
     </article>
     <article class="cv" data-instructor="jevgeni" aria-label="Jevgeni Bogatõrjov">
       <div class="cv-top">
-        <figure class="cv-photo"><img src="images/jevgeni.webp" alt="" width="400" height="400" loading="lazy" decoding="async"><figcaption class="cv-nameplate">Jevgeni Bogatõrjov</figcaption></figure>
+        <figure class="cv-photo"><span class="cv-frame"><img src="images/jevgeni.webp" alt="" width="400" height="400" loading="lazy" decoding="async"></span><figcaption class="cv-nameplate">Jevgeni Bogatõrjov</figcaption></figure>
         <div class="cv-main">
           <h3 class="cv-title"><span class="cv-lead">Instructor,</span> CTO &amp; Founder</h3>
           <div class="cv-cols">
@@ -1458,7 +1410,7 @@
     </article>
     <article class="cv" data-instructor="aivo" aria-label="Aivo Olev">
       <div class="cv-top">
-        <figure class="cv-photo"><img src="images/aivo.webp" alt="" width="400" height="400" loading="lazy" decoding="async"><figcaption class="cv-nameplate">Aivo Olev</figcaption></figure>
+        <figure class="cv-photo"><span class="cv-frame"><img src="images/aivo.webp" alt="" width="400" height="400" loading="lazy" decoding="async"></span><figcaption class="cv-nameplate">Aivo Olev</figcaption></figure>
         <div class="cv-main">
           <h3 class="cv-title"><span class="cv-lead">Instructor,</span> CEO, Researcher &amp; Co-founder</h3>
           <div class="cv-cols">
@@ -1476,7 +1428,7 @@
     </article>
     <article class="cv" data-instructor="ivo" aria-label="Ivo Kund">
       <div class="cv-top">
-        <figure class="cv-photo"><img src="images/ivo.webp" alt="" width="400" height="400" loading="lazy" decoding="async"><figcaption class="cv-nameplate">Ivo Kund</figcaption></figure>
+        <figure class="cv-photo"><span class="cv-frame"><img src="images/ivo.webp" alt="" width="400" height="400" loading="lazy" decoding="async"></span><figcaption class="cv-nameplate">Ivo Kund</figcaption></figure>
         <div class="cv-main">
           <h3 class="cv-title"><span class="cv-lead">Instructor,</span> CTO, Engineer &amp; Founder</h3>
           <div class="cv-cols">
@@ -1494,7 +1446,7 @@
     </article>
     <article class="cv" data-instructor="andres" aria-label="Andres Orav">
       <div class="cv-top">
-        <figure class="cv-photo"><img src="images/andres.webp" alt="" width="400" height="400" loading="lazy" decoding="async"><figcaption class="cv-nameplate">Andres Orav</figcaption></figure>
+        <figure class="cv-photo"><span class="cv-frame"><img src="images/andres.webp" alt="" width="400" height="400" loading="lazy" decoding="async"></span><figcaption class="cv-nameplate">Andres Orav</figcaption></figure>
         <div class="cv-main">
           <h3 class="cv-title"><span class="cv-lead">Instructor,</span> Architect, Engineer &amp; Founder</h3>
           <div class="cv-cols">
@@ -1512,7 +1464,7 @@
     </article>
     <article class="cv" data-instructor="neeme" aria-label="Neeme Praks">
       <div class="cv-top">
-        <figure class="cv-photo"><img src="images/neeme.webp" alt="" width="400" height="400" loading="lazy" decoding="async"><figcaption class="cv-nameplate">Neeme Praks</figcaption></figure>
+        <figure class="cv-photo"><span class="cv-frame"><img src="images/neeme.webp" alt="" width="400" height="400" loading="lazy" decoding="async"></span><figcaption class="cv-nameplate">Neeme Praks</figcaption></figure>
         <div class="cv-main">
           <h3 class="cv-title"><span class="cv-lead">Instructor,</span> Engineer &amp; Co-founder</h3>
           <div class="cv-cols">

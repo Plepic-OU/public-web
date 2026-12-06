@@ -188,7 +188,8 @@ test.describe('design guard @design-guard', () => {
     const home = stripComments(read('index.html'));
     const cvs = [...home.matchAll(/<article class="cv" data-instructor="([a-z]+)"[^>]*>([\s\S]*?)<\/article>/g)];
     const cards = [...home.matchAll(/<article class="tt-card team-card" data-instructor="([a-z]+)">/g)].map((m) => m[1]);
-    expect(cvs.map((m) => m[1]).sort()).toEqual([...cards].sort());
+    // Same order, not only the same set: the career page opens across the spine by position.
+    expect(cvs.map((m) => m[1])).toEqual(cards);
     for (const [, id, body] of cvs) {
       const text = (html: string) => html.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').trim();
       expect(text(body.match(/<h3 class="cv-title">([\s\S]*?)<\/h3>/)![1]), `${id}: headline starts with Instructor`).toMatch(/^Instructor/);
@@ -214,7 +215,7 @@ test.describe('design guard @design-guard', () => {
     // The token is allowed for these small fills only.
     const ALLOWED = new Set([
       '.btn-outline:hover, .btn-secondary:hover', '.btn-ghost:hover', '.flow-badge',
-      '.cpath-final .cpath-card', '.cpath-outcome-icon', '.cpath-final[data-expanded] .cpath-card::after',
+      '.cpath-outcome-icon', '.pricing-card-featured',
     ]);
     const css = read('css/styles.css').replace(/\/\*[\s\S]*?\*\//g, '');
     for (const m of css.matchAll(/([^{}]+)\{([^{}]*var\(--green-surface\)[^{}]*)\}/g)) {

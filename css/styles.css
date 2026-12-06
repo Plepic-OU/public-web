@@ -192,7 +192,7 @@
   /* Instructor CV logos: every mark covers this ink area in px squared, so a
      wide wordmark and a square crest weigh the same. --cv-logo-ratio is a logo's aspect
      ratio, set on each img; the default only keeps the formula valid. */
-  --cv-logo-area: 2100;
+  --cv-logo-area: 1000;
   --cv-logo-ratio: 1;
   --header-height: 4rem;
 
@@ -780,42 +780,61 @@ p:last-child {
 }
 
 /* ========================================
-   Code Snippet
-   ======================================== */
+   Surfaces
+   ========================================
+   Four, and no fifth. White on --bg is 1.07:1 and a hairline 1.21:1, so
+   neither carries grouping: space and the ink rule do.
+   Ruled row: the default for a list. An ink rule opens the group, a hairline
+   closes each row; no fill, no radius. A row that is a link or a button
+   answers hover one way: its title turns --green-brand.
+   Plate: a white sheet for the few things a reader compares, picks or holds.
+   No border, one radius. It lies flat on the page; a plate that floats over
+   text (the career page, a definition, a dialog) carries the one lifted
+   shadow.
+   Inset: a well cut into the page, for a callout or code.
+   Marginalia: .margin-note, in the margin column, with no box. */
+.ruled {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--rule);
+}
 
-.code-snippet {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  line-height: normal;
-  color: var(--green-dark);
+.ruled > * {
+  border-bottom: 1px solid var(--border);
+}
+
+.plate,
+.cv,
+.cv-dialog,
+.tooltip {
   background: var(--surface);
-  padding: 0.5rem 1rem;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  box-shadow: 0 2px 8px rgba(28, 28, 26, 0.04);
+  border-radius: var(--rounded-2xl);
 }
 
-.code-snippet--orange {
-  color: var(--text-3);
-  border-color: var(--border);
+.plate {
+  padding: 2.5rem;
 }
 
-/* ========================================
-   Panels (white cards)
-   ======================================== */
-
-.panel {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: var(--space-xl);
-  position: relative;
+.cv,
+.cv-dialog,
+.tooltip {
+  box-shadow: var(--card-shadow-hover);
 }
 
-.panel::before,
-.panel::after {
-  display: none;
+.inset {
+  padding: 1.75rem 2rem;
+  background: var(--bg-alt);
+  border-radius: var(--rounded-sm);
+}
+
+.inset h3 {
+  margin-bottom: 0.5rem;
+}
+
+@media (max-width: 767px) {
+  .plate { padding: 1.5rem; }
+  .inset { padding: 1.25rem; }
 }
 
 .panel-header {
@@ -1417,26 +1436,17 @@ p:last-child {
   }
 }
 
-/* Why Claude Code: the deck's harness slide. Frame and panel share one grid
-   cell, so the panel sits on the photo's lower left, clear of the horse's head,
-   with no absolute positioning. The credit is a CC BY 4.0 licence term. */
+/* Why Claude Code: the harness photograph, printed on the page with no frame.
+   The credit under it is a CC BY 4.0 licence term. */
 .harness-section {
   background: var(--bg);
   scroll-margin-top: var(--header-height);
 }
 
-.harness-figure {
-  display: grid;
-  margin: 0;
-}
-
 .harness-frame {
-  grid-area: 1 / 1;
   position: relative;
   container-type: inline-size;
-  border-radius: 16px;
   overflow: hidden;
-  border: 1px solid var(--border);
 }
 
 /* Fractions of the photo keep the label on the hindquarters, above the reins. */
@@ -1459,26 +1469,7 @@ p:last-child {
   height: auto;
 }
 
-.harness-panel {
-  grid-area: 1 / 1;
-  /* The frame is positioned for the label, so without this it paints over the panel. */
-  z-index: 1;
-  align-self: end;
-  justify-self: start;
-  width: min(520px, 46%);
-  margin: var(--space-xl);
-  padding: var(--space-xl);
-  background: var(--bg);
-  border-radius: 14px;
-}
-
-.harness-panel h2 {
-  margin: 0;
-  text-wrap: balance;
-}
-
 .harness-credit {
-  grid-area: 2 / 1;
   margin: var(--space-sm) 0 0;
   text-align: right;
 }
@@ -1500,74 +1491,6 @@ p:last-child {
 
 .harness-text .harness-sign {
   margin-top: var(--space-sm);
-}
-
-/* Phones and tablets: the panel would cover the horse, so it leaves the photo
-   and follows the credit, which stays a caption under the frame. Measured:
-   at 1024px a 46% panel already reaches the horse's nose. */
-@media (max-width: 1100px) {
-  .harness-frame img {
-    aspect-ratio: 3 / 2;
-    object-fit: cover;
-    object-position: 30% center;
-  }
-
-  /* The 3:2 crop at 30% drops 4.7% of the photo's width on the left. */
-  .harness-llm {
-    left: 79.8%;
-  }
-
-  .harness-credit {
-    text-align: left;
-  }
-
-  .harness-panel {
-    grid-area: 3 / 1;
-    width: auto;
-    margin: var(--space-lg) 0 0;
-    padding: 0;
-    background: none;
-    border-radius: 0;
-  }
-}
-
-/* Wide track: the photo left, the headline and the text beside it. The figure
-   is a subgrid so its panel shares a column with .harness-text, which sits
-   outside it; the 1fr row bottom-aligns the pair with the photo. */
-@media (min-width: 1280px) {
-  .harness-section .container {
-    display: grid;
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr);
-    grid-template-rows: 1fr auto auto;
-    column-gap: var(--space-3xl);
-  }
-
-  .harness-figure {
-    grid-area: 1 / 1 / -1 / -1;
-    grid-template-columns: subgrid;
-    grid-template-rows: subgrid;
-  }
-
-  .harness-frame {
-    grid-area: 1 / 1 / 3 / 2;
-  }
-
-  .harness-credit {
-    grid-area: 3 / 1;
-  }
-
-  .harness-panel {
-    grid-area: 1 / 2;
-    width: auto;
-    margin: 0;
-    padding: 0;
-    background: none;
-    border-radius: 0;
-  }
-
-  .harness-text {
-    grid-area: 2 / 2;
-  }
 }
 
 @media (min-width: 769px) {
@@ -1665,152 +1588,160 @@ p:last-child {
 }
 
 /* ========================================
-   Team Section
-   ======================================== */
-
-.team-section {
-  background: var(--bg);
+   Instructors: the author page
+   ========================================
+   The instructors are set as a book's "about the authors" page: a ruled
+   list, two entries a line, the name large in Bitter beside the portrait.
+   No box at rest or on hover. Hover and focus answer the way every ruled
+   row does: the name turns green. */
+.team-showcase {
+  grid-column: 1 / -1;
 }
 
-.team-header {
-  text-align: center;
-  margin-bottom: var(--space-2xl);
-}
-
-.team-header h2 {
-  margin-bottom: var(--space-md);
-}
-
-/* Six half-tracks in the 1040px grid box, two per card, so a short second
-   row can sit centred under the gaps of the row above. 115px caps a track, so
-   a card is 2 x 115 plus the 70px space-between spends per gap: 300px, and the
-   outer card edges stay flush with the instructor slide that covers the grid
-   on hover. The Card fills whatever span it is given. minmax(0, …) lets the
-   tracks shrink on narrower viewports instead of pushing the grid past its
-   box. The centring rules below handle a one-card and a two-card remainder;
-   a remainder of three is a full row and needs none. */
 .team-grid {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 115px));
-  justify-content: space-between;
-  gap: var(--space-xl);
-  /* stretch, not start: a day-job line that wraps to two lines would
-     otherwise make one card taller than the two beside it, and three cards
-     of three heights read as a layout accident rather than as a deck. */
-  align-items: stretch;
-  /* One height across rows too: the second row's single-line day jobs
-     would otherwise leave it 24px shorter than the row above. */
-  grid-auto-rows: 1fr;
-  max-width: 1040px;
-  margin: 0 auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: calc(2 * var(--gutter));
+  margin: 0;
 }
 
-/* The retired treatment. The homepage's instructor cards are .tt-card now and
-   carry .team-card only because the career-slide :has() rules select on it, so
-   this box must not reach them: a surface fill and a 1px border would print the
-   sheet the Card only shows on hover, and overflow: hidden would clip its lift.
-   It is scoped to the reference page, which still renders the specimen that
-   documents what the Card replaced. Section 10, design-system.html. */
-.team-grid > .tt-seat {
-  grid-column: span 2;
+.tt-seat {
+  display: block;
 }
 
-.team-grid > .tt-seat:nth-child(3n + 1):nth-last-child(2) {
-  grid-column: 2 / span 2;
+/* The first line of entries carries the group's ink rule; every entry closes
+   on a hairline. */
+.tt-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
+  grid-template-areas: "art type" "art name" "art role";
+  column-gap: 1.75rem;
+  height: 100%;
+  padding: 1.75rem 0 2.25rem;
+  border-bottom: 1px solid var(--border);
 }
 
-.team-grid > .tt-seat:nth-child(3n + 1):last-child {
-  grid-column: 3 / span 2;
+.team-grid > .tt-seat:nth-child(-n + 2) > .tt-card {
+  border-top: var(--rule);
 }
 
-/* In the right column the grid is off-centre, so the viewport-centred CV slide no longer sits flush on it. */
-@media (min-width: 1280px) {
-  .team-header {
-    text-align: left;
-  }
-
-  .team-grid {
-    margin: 0;
-  }
+.tt-type {
+  grid-area: type;
+  margin: 0;
+  padding-top: 0.15rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  /* The Line-Height Trap: body's 1.7 inherits into compact components. */
+  line-height: normal;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-3);
 }
 
-/* 4-up only once a card keeps 250px in the 1.4fr column. */
-@media (min-width: 1700px) {
-  .team-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    max-width: none;
-  }
-
-  .team-grid > .tt-seat,
-  .team-grid > .tt-seat:nth-child(3n + 1):nth-last-child(2),
-  .team-grid > .tt-seat:nth-child(3n + 1):last-child {
-    grid-column: auto;
-  }
-}
-
-.ds-page .team-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  overflow: hidden;
-}
-
-.team-photo {
-  overflow: hidden;
-}
-
-.team-photo img {
-  width: 100%;
-  aspect-ratio: 1;
-  object-fit: cover;
-  filter: grayscale(100%) saturate(0.8);
-  transition: filter 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.team-card:hover .team-photo img {
-  filter: grayscale(0%) saturate(1);
-  transform: scale(1.02);
-}
-
-.team-info {
-  padding: var(--space-lg);
-}
-
-.team-info h3 {
+/* Block, not flex: the set glyph follows the last word of a wrapped name. */
+.tt-name {
+  grid-area: name;
+  margin: 0.85rem 0 0;
   font-family: var(--font-display);
-  font-size: 1.15rem;
-  margin-bottom: var(--space-xs);
+  font-weight: 600;
+  font-size: 2.5rem;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  text-wrap: balance;
+  transition: color var(--dur-fast) var(--ease-settle);
+}
+
+.tt-seat:hover .tt-name,
+.tt-seat:focus-within .tt-name {
+  color: var(--green-brand);
+}
+
+.tt-setglyph {
+  display: inline-block;
+  width: 1.05rem;
+  margin-left: 0.45rem;
+}
+
+/* The portrait. Square corners, no frame, a tone instead of an edge: multiply
+   pulls the --bg-alt ground into the photograph, the last step of the grade. */
+.tt-art {
+  grid-area: art;
+  position: relative;
+  align-self: start;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--bg-alt);
+}
+
+/* The blend and the filter sit on different elements on purpose: engines
+   disagree about both on one node. */
+.tt-ink {
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: multiply;
+}
+
+/* One grade for every face; framing is per person, as geometry. */
+.tt-portrait {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: var(--photo-grade);
+}
+
+.tt-card[data-instructor="joosep"] .tt-portrait {
+  transform: translateY(3%) scale(1.15);
+}
+
+.tt-card[data-instructor="kaido"] .tt-portrait {
+  transform: translateY(4.2%) scale(1.28);
+}
+
+.tt-card[data-instructor="vootele"] .tt-portrait {
+  transform: translate(5.9%, 5.5%) scale(1.17);
+}
+
+.tt-card[data-instructor="jevgeni"] .tt-portrait {
+  transform: translateY(7%) scale(1.2);
+}
+
+.tt-card[data-instructor="aivo"] .tt-portrait {
+  transform: translateY(3%) scale(1.04);
+}
+
+.tt-card[data-instructor="ivo"] .tt-portrait {
+  transform: translateY(3%) scale(1.06);
+}
+
+.tt-card[data-instructor="andres"] .tt-portrait {
+  transform: translateY(3%) scale(1.06);
+}
+
+.tt-card[data-instructor="neeme"] .tt-portrait {
+  transform: translateY(3%) scale(1.06);
+}
+
+.tt-role {
+  grid-area: role;
+  max-width: 22rem;
+  margin: 1rem 0 0;
+  font-family: var(--font-body);
+  font-size: 1.2rem;
+  line-height: 1.55;
+  color: var(--text-2);
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+/* The employer is the word a reader scans for. */
+.tt-company {
   color: var(--text);
 }
 
-.team-role {
-  font-size: 0.95rem;
-  color: var(--text-2);
-  margin-bottom: var(--space-md);
-}
-
-/* The role line is now the card's only sentence, so it carries no trailing
-   gap on top of .team-info's padding. */
-.team-role:last-child {
-  margin-bottom: 0;
-}
-
-/* Instructor CV.
-   One component for all eight instructors: photo with name plate, headline,
-   Experience and Focus, a keyword line, and a career timeline whose logos are
-   sized to equal ink area. Hovering or focusing a card shows its CV over the
-   page; on touch and narrow viewports the card's button opens the same CV in
-   a native dialog (js in index.html). The CVs live in .instructor-cvs at body
-   level, not beside the grid: #team carries .reveal, whose transform would make
-   a position: fixed box relative to the section, and the CV must be placed
-   against the viewport so that it always fits inside it. pointer-events: none
-   keeps the panel from owning the pointer, so :hover always belongs to the card
-   underneath and moving away dismisses the panel with no flicker. */
-.instructor-cvs {
-  display: none;
-}
-
-/* The button is the card's keyboard stop. It covers the card and paints nothing. */
+/* The button covers the entry and paints nothing; it is the entry's keyboard stop. */
 .cv-open {
   position: absolute;
   inset: 0;
@@ -1821,45 +1752,89 @@ p:last-child {
   cursor: pointer;
 }
 
+.tt-card :focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 0.5rem;
+}
+
+@media (min-width: 1024px) and (max-width: 1439px) {
+  .tt-name { font-size: 2.2rem; }
+  .tt-type { letter-spacing: 0.12em; }
+}
+
+@media (max-width: 1023px) {
+  .tt-card { column-gap: 1.25rem; }
+  .tt-name { font-size: 1.85rem; }
+  .tt-role { font-size: 1.05rem; }
+}
+
+@media (max-width: 767px) {
+  .team-grid { grid-template-columns: minmax(0, 1fr); }
+  .team-grid > .tt-seat:nth-child(2) > .tt-card { border-top: 0; }
+  .tt-card { grid-template-columns: 7.5rem minmax(0, 1fr); column-gap: 1.1rem; padding: 1.25rem 0 1.5rem; }
+  .tt-type { font-size: 0.58rem; letter-spacing: 0.1em; }
+  .tt-name { margin-top: 0.5rem; font-size: 1.6rem; }
+  .tt-setglyph { width: 0.9375rem; }
+  .tt-role { margin-top: 0.5rem; font-size: 1rem; line-height: 1.5; }
+}
+
+@media (max-width: 359px) {
+  .tt-card { grid-template-columns: 6rem minmax(0, 1fr); column-gap: 0.9rem; }
+  .tt-name { font-size: 1.4rem; }
+}
+
+/* ========================================
+   The career page
+   ========================================
+   One component for all eight instructors, set as a page of the book: the
+   portrait and name as its head, the post in italic, Experience and Focus
+   run in as text, a keyword line, and the career timeline at the foot. It is
+   a plate. On a fine pointer from 1024px it opens as the facing page of a
+   spread (below); elsewhere the entry's button opens it in a dialog (script
+   in index.html). The pages live in .instructor-cvs at body level because
+   #team's reveal transform would make a fixed box relative to the section. */
+.instructor-cvs {
+  display: none;
+}
+
 .cv {
   container-type: inline-size;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--rounded-2xl);
-  box-shadow: 0 20px 50px rgba(28, 28, 26, 0.16);
-  padding: 1.75rem 2.5rem 1.5rem;
+  padding: 2.25rem 2.75rem 2rem;
   text-align: left;
 }
 
+/* Head: the portrait spans the name and the post; the book cover, when the
+   instructor wrote one, stands at the right. */
 .cv-top {
   display: grid;
-  grid-template-columns: 11.5rem 1fr;
-  gap: 2.25rem;
-  align-items: start;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: 1.5rem;
 }
 
 .cv-top:has(.cv-book) {
-  grid-template-columns: 11.5rem 1fr 7.25rem;
+  grid-template-columns: 5.5rem minmax(0, 1fr) 4.5rem;
 }
 
-.cv-book {
-  margin: 0;
-}
-
-.cv-book img {
-  display: block;
-  width: 7.25rem;
-  height: auto;
-  border: 1px solid var(--border);
-  border-radius: var(--rounded-xs);
+.cv-main {
+  display: contents;
 }
 
 .cv-photo {
-  position: relative;
-  width: 11.5rem;
-  aspect-ratio: 1;
+  grid-column: 1 / 3;
+  grid-row: 1 / 3;
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-template-rows: subgrid;
   margin: 0;
-  border-radius: var(--rounded-sm);
+}
+
+.cv-frame {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  align-self: start;
+  display: block;
+  aspect-ratio: 1;
   overflow: hidden;
   background: var(--bg-alt);
 }
@@ -1869,25 +1844,11 @@ p:last-child {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: grayscale(1) contrast(1.04);
+  filter: var(--photo-grade);
   mix-blend-mode: multiply;
 }
 
-.cv-nameplate {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  padding: 0.4375rem 0.625rem;
-  background: var(--green-dark);
-  color: var(--bg);
-  font-size: 0.95rem;
-  font-weight: 600;
-  text-align: center;
-}
-
-/* One crop for the set: the same per-person framing as the card portraits, so
-   the heads are one size. Geometry only; the grade is the single filter above. */
+/* The same per-person framing as the entry portraits. */
 .cv[data-instructor="joosep"] .cv-photo img { transform: translateY(3%) scale(1.15); }
 .cv[data-instructor="kaido"] .cv-photo img { transform: translateY(4.2%) scale(1.28); }
 .cv[data-instructor="vootele"] .cv-photo img { transform: translate(5.9%, 5.5%) scale(1.17); }
@@ -1897,14 +1858,29 @@ p:last-child {
 .cv[data-instructor="andres"] .cv-photo img,
 .cv[data-instructor="neeme"] .cv-photo img { transform: translateY(3%) scale(1.06); }
 
-.cv-title {
-  margin: 0 0 1rem;
+.cv-nameplate {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: start;
   font-family: var(--font-display);
-  font-size: 1.7rem;
+  font-size: 2.1rem;
   font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
   color: var(--text);
+}
+
+.cv-title {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: start;
+  margin: 0.5rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--text-2);
   text-wrap: balance;
 }
 
@@ -1912,45 +1888,60 @@ p:last-child {
   color: var(--green-brand);
 }
 
-.cv-cols {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.75rem;
+.cv-book {
+  grid-column: 3;
+  grid-row: 1 / 3;
+  margin: 0;
 }
 
-.cv-cols h4 {
-  margin: 0 0 0.5rem;
-  font-family: var(--font-body);
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--text-3);
+.cv-book img {
+  display: block;
+  width: 4.5rem;
+  height: auto;
+}
+
+/* Experience and Focus run in as text, each list one sentence of dots. */
+.cv-cols {
+  grid-column: 1 / -1;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.cv-cols > div {
+  margin: 0 0 0.6rem;
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+.cv-cols h4,
+.cv-cols ul,
+.cv-cols li {
+  display: inline;
 }
 
 .cv-cols ul {
-  display: grid;
-  gap: 0.3125rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.cv-cols li {
-  position: relative;
-  padding-left: 0.875rem;
-  font-size: 0.95rem;
-  line-height: 1.4;
+.cv-cols h4 {
+  margin: 0 0.5rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-style: italic;
+  font-weight: 600;
   color: var(--text);
 }
 
-.cv-cols li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.62em;
-  width: 0.3125rem;
-  height: 0.3125rem;
-  border-radius: 1px;
-  background: var(--text-3);
+.cv-cols li {
+  color: var(--text);
+}
+
+.cv-cols li + li::before {
+  content: " · " / "";
+  color: var(--text-3);
 }
 
 .cv-cols li span {
@@ -1958,27 +1949,32 @@ p:last-child {
 }
 
 .cv-tags {
-  margin: 0.875rem 0 0;
-  text-wrap: pretty;
-  font-size: 0.9rem;
+  grid-column: 1 / -1;
+  margin: 0.25rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-style: italic;
   line-height: 1.5;
   color: var(--text-3);
+  text-wrap: pretty;
 }
 
-/* The timeline: logos above and below one axis, start year at the left end,
-   2026 and the wordmark at the right. Each logo's height comes from its aspect
-   ratio (--r, set on the img) so every mark covers the same ink area:
+/* The timeline: logos above and below one axis, the start year at the left
+   end, 2026 and the wordmark at the right. Each logo's height comes from its
+   aspect ratio (set on the img) so every mark covers the same ink area:
    h = sqrt(area / r), bounded in height and in width. */
 .cv-timeline {
-  margin-top: 1.5rem;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
 }
 
 .cv-row {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
+  justify-content: flex-start;
   align-items: center;
-  gap: 0.75rem 1.5rem;
+  gap: 0.5rem 1.5rem;
   min-height: 2.5rem;
   margin: 0;
   padding: 0 0.375rem;
@@ -2070,78 +2066,18 @@ p:last-child {
   font-weight: 600;
 }
 
-@media (max-width: 699px) {
-  .cv {
-    padding: 1.25rem 1.125rem;
-  }
-}
-
 @container (max-width: 700px) {
-  .cv-top {
-    grid-template-columns: 6rem 1fr;
-    gap: 0.375rem 1rem;
-    position: relative;
-  }
-
-  .cv-photo {
-    position: static;
-    grid-row: 1 / 3;
-    width: 6rem;
-  }
-
-  .cv-nameplate {
-    position: absolute;
-    top: 0;
-    left: 7rem;
-    padding: 0;
-    background: none;
-    color: var(--text-2);
-    text-align: left;
-  }
-
-  .cv-main {
-    display: contents;
-  }
-
-  .cv-title {
-    grid-column: 2;
-    align-self: start;
-    margin: 1.875rem 0 0;
-    font-size: 1.25rem;
-  }
-
-  .cv-cols {
-    grid-column: 1 / -1;
-    grid-template-columns: 1fr;
-    gap: 1rem;
-    margin-top: 0.5rem;
-  }
-
-  .cv-tags {
-    grid-column: 1 / -1;
-    margin: 0;
-  }
-
-  .cv-top:has(.cv-book) {
-    grid-template-columns: 6rem 1fr;
-  }
-
-  .cv-book {
-    grid-column: 1 / -1;
-  }
-
-  .cv-book img {
-    width: 4.5rem;
-  }
-
-  .cv-row {
-    justify-content: flex-start;
-    gap: 0.75rem 1.375rem;
-  }
-
-  .cv-row > li:only-child {
-    margin-left: 0;
-  }
+  .cv-top { grid-template-columns: 5rem minmax(0, 1fr); column-gap: 1.1rem; }
+  .cv-top:has(.cv-book) { grid-template-columns: 5rem minmax(0, 1fr) 3.5rem; }
+  .cv-nameplate { font-size: 1.6rem; }
+  .cv-title { font-size: 1.05rem; }
+  .cv-book img { width: 3.5rem; }
+  .cv-cols { margin-top: 1.1rem; padding-top: 1rem; }
+  .cv-cols > div,
+  .cv-cols h4 { font-size: 0.98rem; }
+  .cv-tags { font-size: 0.92rem; }
+  .cv-row { gap: 0.75rem 1.375rem; }
+  .cv-row > li:only-child { margin-left: 0; }
 }
 
 .cv-dialog {
@@ -2151,8 +2087,6 @@ p:last-child {
   max-height: calc(100dvh - 1.5rem);
   padding: 0;
   border: 0;
-  border-radius: var(--rounded-2xl);
-  background: var(--surface);
   overflow: auto;
 }
 
@@ -2167,29 +2101,40 @@ p:last-child {
   display: flex;
   justify-content: flex-end;
   margin: 0;
-  padding: 0.5rem 0.5rem 0;
+  padding: 0.5rem 0.75rem 0;
   background: var(--surface);
 }
 
 .cv-close {
   min-height: 2.75rem;
-  padding: 0 1.125rem;
-  border: 1px solid var(--border);
-  border-radius: var(--rounded-pill);
-  background: var(--surface);
-  font: inherit;
-  font-weight: 600;
+  padding: 0 0.25rem;
+  border: 0;
+  background: none;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-style: italic;
   color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
   cursor: pointer;
 }
 
-.cv-dialog .cv {
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
-  padding-top: 0.5rem;
+.cv-close:focus-visible {
+  outline: 2px solid var(--green-dark);
+  outline-offset: 2px;
 }
 
+.cv-dialog .cv {
+  padding: 0.5rem 1.25rem 1.5rem;
+  box-shadow: none;
+}
+
+/* The spread. The career page opens across the spine from the entry being
+   read, so the hovered entry stays in view: an entry in the left column
+   (odd position) opens a right-hand page, one in the right column a
+   left-hand page. Position decides, not the name, and the CVs follow the
+   entries' order (design-guard checks it). The page turns flat from the
+   spine; its spine edge is square and shaded, its fore-edge rounded. */
 @media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
   .instructor-cvs {
     display: block;
@@ -2197,34 +2142,40 @@ p:last-child {
 
   .instructor-cvs .cv {
     position: fixed;
-    left: 50%;
-    top: calc(var(--header-height) + (100dvh - var(--header-height)) / 2);
-    translate: -50% -50%;
-    width: min(65rem, calc(100vw - 3rem));
     z-index: 10;
+    top: calc(var(--header-height) + 1rem);
+    bottom: 1rem;
+    left: 50%;
+    right: max(0.75rem, calc(var(--pm) - 1.5rem));
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 2.5rem 3rem 2rem;
+    border-radius: 0 var(--rounded-2xl) var(--rounded-2xl) 0;
+    background-image: linear-gradient(to right, rgba(28, 28, 26, 0.06), rgba(28, 28, 26, 0) 2.5rem);
     pointer-events: none;
     visibility: hidden;
     opacity: 0;
-    transform: translateY(10px);
-    transition: opacity 0.22s ease,
-                transform 0.22s var(--ease-settle),
-                visibility 0s linear 0.22s;
+    transform: perspective(200rem) rotateY(-70deg);
+    transform-origin: left center;
+    transition: opacity 0.3s ease, transform 0.55s var(--ease-settle), visibility 0s linear 0.3s;
+  }
+
+  .instructor-cvs .cv:nth-child(even) {
+    left: max(0.75rem, calc(var(--pm) - 1.5rem));
+    right: 50%;
+    border-radius: var(--rounded-2xl) 0 0 var(--rounded-2xl);
+    background-image: linear-gradient(to left, rgba(28, 28, 26, 0.06), rgba(28, 28, 26, 0) 2.5rem);
+    transform: perspective(200rem) rotateY(70deg);
+    transform-origin: right center;
+  }
+
+  .instructor-cvs .cv-timeline {
+    margin-top: auto;
   }
 
   .cv-open {
     cursor: default;
-  }
-
-  /* The CV covers the card, so a tilt here would be invisible. --tilt-enabled
-     is the single source of truth: CSS owns the breakpoint, and js/tabletop.js
-     applies no rotation when it is 0. The hover override carries [data-tilt]
-     because the rule it has to outrank carries it too. */
-  .team-showcase .tt-seat {
-    --tilt-enabled: 0;
-  }
-
-  .team-showcase .tt-seat[data-tilt]:hover > .tt-card {
-    transform: none;
   }
 
   body:has(.team-card[data-instructor="joosep"]:hover, .team-card[data-instructor="joosep"] .cv-open:focus-visible) .instructor-cvs .cv[data-instructor="joosep"],
@@ -2243,21 +2194,17 @@ p:last-child {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .instructor-cvs .cv {
-    transform: none;
-    transition: none;
-  }
+  .tt-name { transition: none; }
+  .instructor-cvs .cv,
+  .instructor-cvs .cv:nth-child(even) { transform: none; transition: none; }
 }
 
 /* ========================================
    Living Tabletop
    ========================================
-   Game feel on the paper canon: weight, lift, tilt, breath, never colour.
-   Two components, the breathing mark and the Card. Both are built so that the
-   no-JS and the reduced-motion rendering is the authored one rather than a
-   degraded copy of it: the mark enhances an inline SVG that stays in the DOM,
-   and the Card owns its lift in CSS so JavaScript only ever adds the pointer
-   rotation. Canon: design-system.html sections 6, 8 and 11. */
+   The breathing mark. The no-JS and the reduced-motion rendering is the
+   authored one rather than a degraded copy of it: the mark enhances an inline
+   SVG that stays in the DOM. */
 
 /* Before js/plepic-mark.js upgrades it, the host is a plain box around the
    inlined mark, so the element renders the exact locked SVG with zero JS. The
@@ -2416,19 +2363,16 @@ plepic-mark > svg {
      tests/plepic-mark.spec.ts holds the line that the beat still reaches
      --wingbeat-open, and the header and footer adopting the mark is the PR
      that should do the restructure. */
-  /* A hovered seat beats its card's set glyph too. The glyph is 15px inside a
-     card that lifts and rotates, so it slides out from under the pointer the
-     moment the card moves and can never hold its own hover long enough to
-     finish a beat: on the homepage, where every mark is a set glyph, the
-     wingbeat would otherwise never once play. Hovering the card is the
-     gesture that means "this card", so the card's own mark answers it. */
+  /* A hovered instructor entry beats its set glyph too: the glyph is too
+     small to be hovered on purpose, and hovering the entry is the gesture
+     that means "this person". */
   .mark-live:hover .mark-layer--left,
-  .tt-seat[data-tilt]:hover .mark-live .mark-layer--left {
+  .tt-seat:hover .mark-live .mark-layer--left {
     animation: mark-wingbeat-left var(--wingbeat-dur) var(--ease-settle) 1;
   }
 
   .mark-live:hover .mark-layer--right,
-  .tt-seat[data-tilt]:hover .mark-live .mark-layer--right {
+  .tt-seat:hover .mark-live .mark-layer--right {
     animation: mark-wingbeat-right var(--wingbeat-dur) var(--ease-settle) 1;
   }
 }
@@ -2446,248 +2390,9 @@ plepic-mark > svg {
   .mark-antenna--r,
   .mark-live:hover .mark-layer--left,
   .mark-live:hover .mark-layer--right,
-  .tt-seat[data-tilt]:hover .mark-live .mark-layer--left,
-  .tt-seat[data-tilt]:hover .mark-live .mark-layer--right {
+  .tt-seat:hover .mark-live .mark-layer--left,
+  .tt-seat:hover .mark-live .mark-layer--right {
     animation: none;
-  }
-}
-
-/* ── The Card ──
-   A column of a printed page, not a piece of card stock. The trading-card
-   treatment shipped first and Kaido rejected it on 2026-09-08 by name: the
-   triangulated portraits, the shard backdrop and the black edges. What that
-   left is the register the living tabletop was always after, weight and
-   motion, carried by a sheet of paper instead of by chrome.
-   No box, no border, no shadow and no tint at rest. The column is held by two
-   rules: 1.5px of ink at the top that carries the weight, 1px of --border at
-   the foot that only stops it. That asymmetry gives the object a direction,
-   top-heavy, which is what a printed column does and a four-sided box cannot.
-   Canon: design-system.html section 6. */
-.tt-seat {
-  display: block;
-}
-
-/* The seat owns the hover, the card owns the transform. A transformed element
-   is hit-tested against its TRANSFORMED box, so a card that tracked its own
-   hover chased itself out from under a resting pointer: measured at 86 enter
-   and leave events in two and a half seconds, a visibly buzzing card. The seat
-   never moves. Custom properties inherit, so js/tabletop.js writes the tilt
-   channels here and the card one level down reads them. */
-.tt-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  /* The only horizontal padding is the margin the sheet shows once it appears,
-     which is why the sheet sits at inset 0 and still reads as paper wider than
-     its own measure. The vertical padding keeps both rules off the cut edge. */
-  padding: 1.125rem 1.5rem;
-}
-
-.tt-seat[data-tilt] > .tt-card {
-  transform: perspective(var(--tilt-perspective)) translateY(var(--tt-lift)) rotateX(var(--tt-rx)) rotateY(var(--tt-ry));
-  transition: transform var(--tilt-dur) var(--ease-settle);
-}
-
-/* The sheet. At rest it is not there at all. Hover fades one sheet of
-   --surface in behind the column and lifts it, so elevation is a state and
-   never a resting decoration, which is section 9's flat-by-default rule. It is
-   a ::before rather than the card's own background because a background paints
-   under the children's borders and both rules would vanish under the white the
-   moment it faded in. */
-.tt-card::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background: var(--surface);
-  opacity: 0;
-  transition: opacity var(--dur-base) var(--ease-settle),
-              box-shadow var(--dur-base) var(--ease-settle);
-}
-
-/* The lift is a CSS rule and not a JavaScript one, so it still fires under
-   reduced motion, on touch, and before js/tabletop.js loads. */
-.tt-seat[data-tilt]:hover > .tt-card,
-.tt-seat[data-tilt]:focus-within > .tt-card {
-  --tt-lift: calc(-1 * var(--lift-height));
-}
-
-.tt-seat[data-tilt]:hover > .tt-card::before,
-.tt-seat[data-tilt]:focus-within > .tt-card::before {
-  box-shadow: var(--card-shadow-hover);
-  opacity: 1;
-}
-
-/* The standing head, and the opening rule rides on it. */
-.tt-type {
-  margin: 0;
-  padding-top: 0.75rem;
-  border-top: 1.5px solid var(--text);
-  font-family: var(--font-mono);
-  font-size: 0.5938rem;
-  /* The Line-Height Trap: body's 1.7 inherits into compact components. */
-  line-height: normal;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--text-3);
-  transition: color var(--transition-fast);
-}
-
-.tt-seat:hover .tt-type,
-.tt-seat:focus-within .tt-type {
-  color: var(--text-2);
-}
-
-/* The byline. baseline alignment sits the set glyph on the name's own
-   baseline, so the two read as one printed line and not a name with a badge
-   beside it. */
-.tt-name {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-sm);
-  margin: 0.375rem 0 0;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.4rem;
-  line-height: 1.15;
-  color: var(--text);
-}
-
-.tt-setglyph {
-  width: 0.9375rem;
-  flex: none;
-}
-
-/* The plate. Square corners, no frame, a tone instead of an edge. The ground
-   stays --bg-alt and is not swapped for white, because multiply pulls the
-   ground's tint up into the photograph as well as dropping the studio white
-   down into the page: on a cream plate every face picks up the same faint warm
-   cast from the paper. That is not a side effect to design around, it is the
-   last step of the grade, and the one step identical for all three by
-   construction. */
-.tt-art {
-  position: relative;
-  flex: none;
-  margin-top: 1.125rem;
-  aspect-ratio: 1;
-  overflow: hidden;
-  background: var(--bg-alt);
-}
-
-/* The blend and the filter sit on different elements on purpose: both on one
-   node is the combination engines disagree about, and a filtered image inside
-   a blending wrapper renders the same everywhere. */
-.tt-ink {
-  position: absolute;
-  inset: 0;
-  mix-blend-mode: multiply;
-}
-
-/* ── The grade ──
-   One chain, one selector, all three photographs, and no per-person override
-   anywhere. The three shots do not clash because they are coloured, they clash
-   because they were never graded: Joosep in a saturated yellow shirt under
-   warm studio light, Kaido in a teal jersey under neutral light, Vootele in a
-   navy tee under a cool grey window. Three white balances, one page. A press
-   run does not fix that by throwing the colour away, it fixes it by running
-   every plate through the same correction. If a face ever needs its own
-   number, the grade is wrong, not the face.
-   Every value was measured on the rendered plates, sampled over every pixel
-   that is not the plate ground. saturate(0.58) is where the 90th-percentile
-   chroma spread across the set is exactly halved, 0.108 to 0.054. sepia(0.18)
-   is a threshold, not a taste: Kaido's mean red-minus-blue crosses from cool
-   to warm just past 0.14, and below that crossing the set has two warm members
-   and one cool one, which is what the eye reads as the odd photograph out.
-   contrast(1.07) is the smallest correcting move because it is the only one
-   that widens luma spread, 0.176 to 0.189, and milky is the one thing that
-   cannot sit beside a 1.5px ink rule. brightness(1.04) is compensation: the
-   multiply returns at most 95, 94 and 91 percent of the three channels, and
-   this puts the level back and clips the studio ground to pure white so it
-   stays seamless with the plate. */
-.tt-portrait {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: var(--photo-grade);
-}
-
-/* Framing, per person, because the three sources were shot at three distances
-   and a set is a set only when the heads are one size with the eyes on one
-   line. This is geometry and not colour, so the grade above stays single.
-   Scale never drops below 1, so the image always covers the plate. */
-.tt-card[data-instructor="joosep"] .tt-portrait {
-  transform: translateY(3%) scale(1.15);
-}
-
-.tt-card[data-instructor="kaido"] .tt-portrait {
-  transform: translateY(4.2%) scale(1.28);
-}
-
-.tt-card[data-instructor="vootele"] .tt-portrait {
-  transform: translate(5.9%, 5.5%) scale(1.17);
-}
-
-.tt-card[data-instructor="jevgeni"] .tt-portrait {
-  transform: translateY(7%) scale(1.2);
-}
-
-.tt-card[data-instructor="aivo"] .tt-portrait {
-  transform: translateY(3%) scale(1.04);
-}
-
-.tt-card[data-instructor="ivo"] .tt-portrait {
-  transform: translateY(3%) scale(1.06);
-}
-
-.tt-card[data-instructor="andres"] .tt-portrait {
-  transform: translateY(3%) scale(1.06);
-}
-
-.tt-card[data-instructor="neeme"] .tt-portrait {
-  transform: translateY(3%) scale(1.06);
-}
-
-/* The day-job line is the part that grows, and it carries the closing rule on
-   its own bottom edge. The collector line that used to sit under that rule is
-   gone: the standing head above already says INSTRUCTOR and the section
-   heading says it again, so the word was printed three times in one column.
-   Flex growth is what lands all three closing rules on one line across a row
-   of unequal text. */
-.tt-role {
-  flex: 1;
-  margin: 0.875rem 0 0;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid var(--border);
-  font-family: var(--font-body);
-  font-size: 1rem;
-  line-height: 1.5;
-  color: var(--text-2);
-}
-
-/* The employer is the only word a reader scans for, so it is ink where the
-   rest of the line is secondary text. */
-.tt-company {
-  color: var(--text);
-}
-
-/* Nothing in the card is focusable today. The rule is here so the day a name
-   becomes a link the lift is reachable from the keyboard and the outline is
-   drawn outside the sheet rather than clipped by it. */
-.tt-card :focus-visible {
-  outline: 2px solid var(--text);
-  outline-offset: 4px;
-}
-
-/* Reduced motion keeps the state and drops the travel. The grade is never
-   animated, at rest or on hover: a set that changes its correction when a
-   pointer arrives is two sets. */
-@media (prefers-reduced-motion: reduce) {
-  .tt-card,
-  .tt-card::before,
-  .tt-type {
-    transition: none;
   }
 }
 
@@ -3932,23 +3637,24 @@ plepic-mark > svg {
   cursor: pointer;
 }
 
-/* The rail: every step and open panel draws its own segment to the next node. */
+/* The rail is the list's ink rule, and the days sit on it: every step and
+   open panel draws its own segment to the next node. */
 .cpath-step::before,
 .cpath-desc::before {
   content: "";
   position: absolute;
-  width: 2px;
-  background: var(--green-light);
+  width: 1.5px;
+  background: var(--text);
 }
 
 .cpath-step::before {
-  left: calc(1.375rem - 1px);
+  left: calc(1.375rem - 0.75px);
   top: 1.375rem;
   bottom: calc(-1 * var(--space-md));
 }
 
 .cpath-desc::before {
-  left: calc(-1 * var(--space-md) - 1.4375rem);
+  left: calc(-1 * var(--space-md) - 1.4375rem + 0.25px);
   top: calc(-1 * var(--space-md));
   bottom: calc(-1 * var(--space-md));
 }
@@ -3982,29 +3688,20 @@ plepic-mark > svg {
   color: var(--surface);
 }
 
+/* A day is a ruled row: no box, a hairline closes it. */
 .cpath-card {
   position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--space-xs);
-  padding: var(--space-md);
+  padding: 0.5rem 0 1.25rem;
   overflow-wrap: break-word;
-  background: var(--surface);
-  border: 1.5px solid var(--border);
-  border-radius: var(--rounded-xl);
-  transition: border-color var(--transition-fast), box-shadow var(--transition-base);
+  border-bottom: 1px solid var(--border);
 }
 
-.cpath-final .cpath-card {
-  background: var(--green-surface);
-}
-
-.cpath-step:hover .cpath-card {
-  box-shadow: var(--card-shadow-hover);
-}
-
-.cpath-step[data-expanded] .cpath-card {
-  border-color: var(--text);
+.cpath-step:hover .cpath-title,
+.cpath-step:focus-visible .cpath-title {
+  color: var(--green-brand);
 }
 
 .cpath-week {
@@ -4023,22 +3720,23 @@ plepic-mark > svg {
 
 .cpath-title {
   font-family: var(--font-display);
-  font-size: 1.1rem;
+  font-size: 1.3rem;
   font-weight: 700;
-  line-height: 1.25;
+  line-height: 1.2;
   color: var(--text);
+  transition: color var(--dur-fast) var(--ease-settle);
 }
 
 .cpath-tagline {
-  font-size: 0.95rem;
-  line-height: 1.4;
-  color: var(--text-3);
+  font-size: 1rem;
+  line-height: 1.45;
+  color: var(--text-2);
 }
 
 .cpath-yield {
   margin-top: var(--space-sm);
   padding-top: var(--space-sm);
-  border-top: 1px dashed var(--border);
+  border-top: 1px solid var(--border);
   font-size: 0.9rem;
   line-height: 1.4;
   color: var(--text-2);
@@ -4057,8 +3755,8 @@ plepic-mark > svg {
 
 .cpath-chevron {
   position: absolute;
-  top: var(--space-md);
-  right: var(--space-md);
+  top: 0.55rem;
+  right: 0;
   width: 1.125rem;
   height: 1.125rem;
   fill: none;
@@ -4073,11 +3771,7 @@ plepic-mark > svg {
 
 .cpath-desc {
   position: relative;
-  margin-left: calc(2.75rem + var(--space-md));
-  padding: var(--space-lg);
-  background: var(--surface);
-  border: 1.5px solid var(--text);
-  border-radius: var(--rounded-xl);
+  margin: 0 0 var(--space-md) calc(2.75rem + var(--space-md));
   font-size: 1rem;
   line-height: 1.55;
   color: var(--text-2);
@@ -4173,14 +3867,15 @@ plepic-mark > svg {
 .cpath-outcomes ul {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-sm);
+  column-gap: var(--gutter);
 }
 
 .cpath-outcomes li {
   display: flex;
   align-items: center;
   gap: var(--space-md);
-  font-size: 1rem;
+  padding: 1rem 0;
+  font-size: 1.05rem;
   line-height: 1.45;
 }
 
@@ -4217,22 +3912,9 @@ plepic-mark > svg {
   vertical-align: -0.125rem;
 }
 
-@media (max-width: 639px) {
-  .cpath-desc {
-    padding: var(--space-md);
-  }
-}
-
 @media (min-width: 640px) {
   .cpath-outcomes ul {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .cpath-outcomes li {
-    padding: var(--space-md);
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--rounded-lg);
   }
 }
 
@@ -4246,7 +3928,7 @@ plepic-mark > svg {
 @media (min-width: 1024px) {
   .cpath {
     grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: var(--space-md) var(--space-sm);
+    gap: 1.5rem var(--gutter);
   }
 
   .cpath-step {
@@ -4259,37 +3941,43 @@ plepic-mark > svg {
     grid-column: span 2;
   }
 
-  .cpath-step::before {
+  /* Across the columns the rail runs on unbroken to the last column's edge. */
+  .cpath-step::before,
+  .cpath-final::before {
+    display: block;
     left: 2.75rem;
-    right: calc(-1 * var(--space-sm));
-    top: calc(1.375rem - 1px);
+    right: calc(-1 * var(--gutter));
+    top: calc(1.375rem - 0.75px);
     bottom: auto;
     width: auto;
-    height: 2px;
+    height: 1.5px;
   }
 
+  .cpath-final::before {
+    right: 0;
+  }
+
+  .cpath-card {
+    padding: 1.25rem 0 0;
+    border-bottom: 0;
+  }
+
+  /* The open day's plate carries a notch up to its column. */
   .cpath-step[data-expanded] .cpath-card::after {
     content: "";
     position: absolute;
-    left: 50%;
-    bottom: -0.5rem;
-    width: 0.875rem;
-    height: 0.875rem;
+    left: 1.375rem;
+    bottom: -1.5rem;
+    width: 1rem;
+    height: 1rem;
     background: var(--surface);
-    border-right: 1.5px solid var(--text);
-    border-bottom: 1.5px solid var(--text);
-    transform: translateX(-50%) rotate(45deg);
-  }
-
-  .cpath-final[data-expanded] .cpath-card::after {
-    background: var(--green-surface);
+    transform: translate(-50%, 50%) rotate(45deg);
   }
 
   .cpath-desc {
     order: 1;
     grid-column: 1 / -1;
-    margin: var(--space-sm) 0 0;
-    padding: var(--space-xl);
+    margin: 0;
   }
 
   .cpath-desc::before {
@@ -4368,93 +4056,65 @@ plepic-mark > svg {
 .pricing-cards {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-xl);
-  max-width: 45rem;
+  gap: var(--gutter);
+  max-width: 56rem;
 }
 
+/* Two plates, side by side, read the same way: tier, price, what it covers,
+   the call to action at the foot. The subsidy plate is the favoured one and
+   says so with the green tint alone. */
 .pricing-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: var(--space-2xl);
-  text-align: center;
   display: flex;
   flex-direction: column;
-  align-items: center;
 }
 
 .pricing-card-featured {
-  border-color: var(--green-vivid);
-  transform: scale(1.02);
+  background: var(--green-surface);
 }
 
 .pricing-card-header {
-  margin-bottom: var(--space-md);
+  margin-bottom: 1.25rem;
 }
 
 .pricing-tier {
   font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 700;
+  line-height: normal;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.16em;
   color: var(--green-dark);
 }
 
 .pricing-card-price {
   font-family: var(--font-display);
-  font-size: 3rem;
+  font-size: 3.5rem;
   font-weight: 700;
+  letter-spacing: -0.02em;
   color: var(--text);
   line-height: 1;
 }
 
-.pricing-card-price-prefix {
-  font-family: var(--font-body);
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--text-3);
-  vertical-align: middle;
-}
-
 .pricing-card-note {
-  font-size: 0.9rem;
-  color: var(--text-3);
-  margin-top: var(--space-xs);
-  margin-bottom: var(--space-lg);
+  margin: 0.6rem 0 1.75rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--text-2);
 }
 
 .pricing-card-features {
-  list-style: none;
-  text-align: left;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-sm);
-  margin-bottom: var(--space-xl);
+  margin-bottom: 2rem;
 }
 
 .pricing-card-features li {
-  font-size: 0.95rem;
+  padding: 0.75rem 0;
+  font-size: 1rem;
+  line-height: 1.45;
   color: var(--text-2);
-  padding-left: var(--space-lg);
-  position: relative;
-}
-
-.pricing-card-features li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0.4375rem;
-  width: 0.375rem;
-  height: 0.375rem;
-  background: var(--green-vivid);
-  border-radius: 50%;
 }
 
 .pricing-card-breakdown {
-  width: 100%;
-  margin-bottom: var(--space-md);
+  margin-bottom: 1.5rem;
 }
 
 .breakdown-row {
@@ -4462,9 +4122,9 @@ plepic-mark > svg {
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0 var(--space-md);
-  font-size: 0.95rem;
-  padding: var(--space-xs) 0;
-  text-align: left;
+  padding: 0.75rem 0;
+  font-size: 1rem;
+  line-height: 1.45;
   color: var(--text-2);
 }
 
@@ -4481,10 +4141,10 @@ plepic-mark > svg {
 }
 
 .pricing-card-explainer {
-  font-size: 0.85rem;
-  color: var(--text-3);
-  line-height: 1.5;
-  margin-bottom: var(--space-xl);
+  margin-bottom: 2rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-2);
 }
 
 .pricing-card-explainer a {
@@ -4493,6 +4153,7 @@ plepic-mark > svg {
 }
 
 .pricing-card .btn {
+  align-self: flex-start;
   margin-top: auto;
 }
 
@@ -4627,15 +4288,11 @@ plepic-mark > svg {
   width: 320px;
   padding: 0.75rem 1rem;
   padding-bottom: 10px;
-  background: var(--surface);
   color: var(--text-2);
   font-size: 0.9rem;
   font-weight: 400;
   line-height: 1.5;
   text-align: left;
-  border: 1px solid var(--green-light);
-  border-radius: 12px;
-  box-shadow: 0 8px 24px rgba(28, 28, 26, 0.1);
   opacity: 0;
   visibility: hidden;
   transition: opacity var(--transition-fast), visibility var(--transition-fast);
@@ -4650,7 +4307,7 @@ plepic-mark > svg {
   left: 50%;
   transform: translateX(calc(-50% - var(--tip-dx)));
   border: 6px solid transparent;
-  border-top-color: var(--green-light);
+  border-top-color: var(--surface);
 }
 
 .tooltip-trigger:hover .tooltip,
@@ -4756,24 +4413,6 @@ plepic-mark > svg {
     grid-template-columns: 1fr;
   }
 
-  /* One column, and the card keeps its own width instead of stretching to the
-     viewport, so a phone shows the same object a desktop does. */
-  .team-grid {
-    grid-template-columns: minmax(0, 300px);
-    justify-content: center;
-    gap: var(--space-lg);
-  }
-
-  .team-grid {
-    grid-auto-rows: auto;
-  }
-
-  .team-grid > .tt-seat,
-  .team-grid > .tt-seat:nth-child(3n + 1):nth-last-child(2),
-  .team-grid > .tt-seat:nth-child(3n + 1):last-child {
-    grid-column: auto;
-  }
-
   /* On a phone the brand, the links and the legal line stack and centre. */
   .footer-inner,
   .footer-meta {
@@ -4790,10 +4429,6 @@ plepic-mark > svg {
 
   .footer-legal {
     text-align: center;
-  }
-
-  .agent-hero-text .code-snippet {
-    margin: 0 auto;
   }
 
   /* Training page */
@@ -4829,13 +4464,8 @@ plepic-mark > svg {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .pricing-card {
-    padding: var(--space-xl) var(--space-lg);
-  }
-
   .pricing-card-featured {
     order: -1;
-    transform: none;
   }
 
   .hero-stats {
@@ -4920,23 +4550,6 @@ plepic-mark > svg {
 
 /* Tablet: 601-768px */
 @media (min-width: 601px) and (max-width: 768px) {
-  /* Two capped columns, centred: space-between would push the pair to the
-     viewport edges once there are only two of them. */
-  .team-grid {
-    grid-template-columns: repeat(2, minmax(0, 300px));
-    justify-content: center;
-  }
-
-  .team-grid {
-    grid-auto-rows: auto;
-  }
-
-  .team-grid > .tt-seat,
-  .team-grid > .tt-seat:nth-child(3n + 1):nth-last-child(2),
-  .team-grid > .tt-seat:nth-child(3n + 1):last-child {
-    grid-column: auto;
-  }
-
   .hero-stats {
     left: var(--space-md);
   }
@@ -5055,21 +4668,6 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
     transform: none;
     animation: none;
   }
-}
-
-/* Card hover lift — panels, team cards, terminal cards */
-.panel,
-.big-stat,
-.shift-col {
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.panel:hover,
-.big-stat:hover,
-.shift-col:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 24px rgba(28, 28, 26, 0.06);
 }
 
 /* ========================================
