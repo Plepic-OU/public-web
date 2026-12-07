@@ -39,6 +39,9 @@ jobs:
       # fail permanently on a Linux runner and stay local-only. Never
       # switch this to bare `npm test`.
       - run: npx playwright test tests/design-guard.spec.ts tests/a11y.spec.ts tests/security.spec.ts tests/hero-baseline.spec.ts
+      # The build minifies css/styles.css in place, which design-guard cannot read, so it runs after the source suites.
+      - run: npm run build:site
+      - run: npm run test:e2e
 
   claims:
     runs-on: ubuntu-latest

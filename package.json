@@ -15,6 +15,7 @@
     "test:visual:update": "playwright test --config=playwright.config.ts --update-snapshots",
     "test:a11y": "playwright test --config=playwright.config.ts --grep @a11y",
     "test:security": "playwright test --config=playwright.config.ts --grep @security",
+    "test:e2e": "playwright test --config=playwright.config.ts tests/e2e.spec.ts",
     "test:lighthouse": "node scripts/lighthouse-gate.mjs",
     "serve": "npx serve -l 8080 .",
     "build:site": "node scripts/extract-tokens.mjs && npx --yes esbuild@0.24.2 css/styles.css --minify --outfile=css/styles.css --allow-overwrite --log-level=warning && node scripts/cache-bust.mjs"
