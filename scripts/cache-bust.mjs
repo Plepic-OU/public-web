@@ -27,6 +27,8 @@ const ROOT = resolve(process.argv[2] || process.cwd());
 // optional (they change rarely and are already immutable by version).
 const ASSETS = [
   'css/styles.css',
+  'images/plepic-og-et.png',
+  'images/plepic-og.png',
   'js/crystalline-metamorphosis.js',
   'js/plepic-mark.js',
   'js/site.js',
