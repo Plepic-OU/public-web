@@ -49,17 +49,17 @@ jobs:
           for url in $(grep -oh 'https://forms.gle/[^"]*' $pages | sort -u); do
             landed=$(curl -sSL -o /dev/null -w '%{http_code} %{url_effective}' "$url")
             echo "$url -> $landed"
-            case "$landed" in
-              "200 "*/viewform*) ;;
-              *) echo "::error::The sign-up form $url takes no answers: it lands on $landed. Reopen it in Google Forms, or link a live form from every page and from scripts/tracking.js."; exit 1 ;;
-            esac
+            if [[ "$landed" != "200 "*/viewform* ]]; then
+              echo "::error::The sign-up form $url takes no answers: it lands on $landed. Reopen it in Google Forms, or link a live form from every page and from scripts/tracking.js."
+              exit 1
+            fi
           done
           for url in $(grep -oh 'https://calendar.app.google/[^"]*' $pages | sort -u); do
-            status=$(curl -sSL -H 'Accept-Language: en' -o booking.html -w '%{http_code}' "$url")
+            landed=$(curl -sSL -H 'Accept-Language: en' -o booking.html -w '%{http_code} %{url_effective}' "$url")
             title=$(sed -n 's:.*<title>\([^<]*\)</title>.*:\1:p' booking.html)
-            echo "$url -> $status $title"
-            if [ "$status" != 200 ] || [ "$title" = "(No title)" ]; then
-              echo "::error::The booking page $url is gone: it answers $status, titled \"$title\". Restore the appointment schedule in Google Calendar, or link a live one from every page."
+            echo "$url -> $landed, titled \"$title\""
+            if [[ "$landed" != "200 "*/calendar/appointments/schedules/* || -z "$title" || "$title" = "(No title)" ]]; then
+              echo "::error::The booking page $url takes no bookings: it lands on $landed, titled \"$title\". Restore the appointment schedule in Google Calendar, or link a live one from every page."
               exit 1
             fi
           done

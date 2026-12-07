@@ -1,11 +1,8 @@
-import { test as base, expect, type Page, type Request } from '@playwright/test';
+import { test as base, expect, type Request } from '@playwright/test';
 import * as fs from 'fs';
 import * as path from 'path';
 
-/**
- * End to end: every production page as a visitor gets it. Pages load under
- * https://plepic.com so scripts/tracking.js runs; the local server answers.
- */
+// Every production page as a visitor gets it, under https://plepic.com so scripts/tracking.js runs; the local server answers.
 
 const ROOT = path.resolve(__dirname, '..');
 const PRODUCTION_PAGES: string[] = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/production-pages.json'), 'utf8'));
@@ -15,8 +12,7 @@ const urlPath = (page: string) => '/' + page.replace(/index\.html$/, '');
 const FORM_URL = 'https://forms.gle/3M7XrK845svufeFn6';
 const BOOKING_URL = 'https://calendar.app.google/h5sq5y19e8a11GRQ7';
 
-// What scripts/tracking.js pushes for a click on a link whose href contains
-// the pattern. Google Ads bids on these conversions: change both on purpose.
+// What scripts/tracking.js pushes per clicked href pattern. Google Ads bids on these: change both on purpose.
 const TRACKED = [
   { pattern: 'forms.gle/3M7XrK845svufeFn6', event: 'google_form_signup', sendTo: 'AW-17874572217/1kJMCIeh7vEbELmnoctC' },
   { pattern: 'calendar.app.google', event: 'calendar_click', sendTo: 'AW-17874572217/o9b0CIqh7vEbELmnoctC' },
@@ -43,9 +39,6 @@ const test = base.extend<{ aborted: string[] }>({
   }, { auto: true }],
 });
 
-const anchorHrefs = (page: Page) =>
-  page.locator('a[href]').evaluateAll((links) => links.map((link) => (link as HTMLAnchorElement).href));
-
 test.describe('end to end @e2e', () => {
   test.describe('links', () => {
     test.beforeEach(async ({}, testInfo) => {
@@ -67,7 +60,7 @@ test.describe('end to end @e2e', () => {
 
         // The tracker listens on document, so it still sees a click whose navigation is cancelled here.
         await page.evaluate(() => document.addEventListener('click', (event) => event.preventDefault()));
-        const hrefs = await anchorHrefs(page);
+        const hrefs = await page.locator('a[href]').evaluateAll((links) => links.map((link) => (link as HTMLAnchorElement).href));
         for (const { pattern, event, sendTo } of TRACKED.filter((tracked) => hrefs.some((href) => href.includes(tracked.pattern)))) {
           const index = hrefs.findIndex((href) => href.includes(pattern));
           const before = await page.evaluate(() => (window as any).dataLayer.length);
@@ -87,7 +80,7 @@ test.describe('end to end @e2e', () => {
 
       test(`${file}: calls to action use the canonical URLs and every internal link resolves`, async ({ page, request }) => {
         await page.goto(SITE + urlPath(file));
-        const hrefs = await anchorHrefs(page);
+        const hrefs = await page.locator('a[href]').evaluateAll((links) => links.map((link) => (link as HTMLAnchorElement).href));
         expect(hrefs.filter((href) => href.includes('forms.gle') && href !== FORM_URL), `${file} links to a sign-up form other than ${FORM_URL}, which is the one scripts/tracking.js counts. Use that URL.`).toEqual([]);
         expect(hrefs.filter((href) => href.includes('calendar.app.google') && href !== BOOKING_URL), `${file} links to a booking page other than ${BOOKING_URL}, which every other page uses. Use that URL.`).toEqual([]);
         expect(hrefs.filter((href) => href.startsWith('mailto:') && href.split('?')[0] !== 'mailto:kaido@plepic.com'), `${file} has a mailto: link scripts/tracking.js does not count. Use mailto:kaido@plepic.com.`).toEqual([]);
@@ -149,7 +142,9 @@ test.describe('end to end @e2e', () => {
         }
       });
       // networkidle fires once per page load, often before the last scroll step, so wait on the requests themselves.
-      await expect.poll(() => inFlight.size).toBe(0);
+      await expect.poll(() => [...inFlight].map((request) => request.url()), {
+        message: `${file} has requests that never finish. A visitor's browser waits on them too; find and fix each one.`,
+      }).toEqual([]);
       expect(problems, `${file} reports errors to a visitor's browser. Fix each one; do not exclude it here.`).toEqual([]);
     });
   }
