@@ -38,6 +38,8 @@ const scene = read('mu/water/scene.js').toString().replace("'./decode.js'", "'mw
 html = html.replace(/<script type="module" src="\/mu\/water\/scene\.js"><\/script>/,
   () => `<script>window.__MW_DATA = ${JSON.stringify(data)};</script>\n<script type="module">${scene.replaceAll('</script', '<\\/script')}</script>`);
 
+html = html.replace(/<script src="\/js\/site\.js" defer><\/script>/, () => `<script type="module">${read('js/site.js').toString().replaceAll('</script', '<\\/script')}</script>`);
+
 // Images of the page and of the site chrome become data URIs; links to other pages point at the live site.
 html = html.replace(/(src|srcset|href|data-rest)="(\/[^"]+\.(?:webp|png|svg))(\?[^"]*)?"/g, (_m, attr, rel) => `${attr}="${dataUri(rel.slice(1))}"`);
 html = html.replace(/(src|srcset|href)="\.\.\/\.\.\/([^"]+\.(?:webp|png|svg))(\?[^"]*)?"/g, (_m, attr, rel) => `${attr}="${dataUri(rel)}"`);
