@@ -853,11 +853,11 @@ async function boot() {
   new ResizeObserver(() => { resize(); measureLabels(); if (!running) draw(); }).observe(stage);
 
   // Adaptive quality, in the order the page can best afford to lose things.
-  const TIERS = ['full', 'no haze', 'half the particles', 'half the buildings', 'half the heightmap, pixel ratio 1'];
+  const TIERS = ['full', 'no haze or dunes', 'half the particles', 'half the buildings', 'half the heightmap, pixel ratio 1'];
   let buildings = null;
   function setQuality(q) {
     quality = Math.min(q, TIERS.length - 1);
-    U.uHaze.value = quality >= 1 ? 0 : 0.55;
+    U.uHaze.value = quality >= 1 ? 0 : 0.55; U.uDunes.value = quality >= 1 ? 0 : 1;
     particles.geometry.instanceCount = quality >= 2 ? N >> 1 : N;
     if (buildings) buildings.geometry.setDrawRange(0, quality >= 3 ? buildings.half : Infinity);
     terrain.geometry.setIndex(quality >= 4 ? terrainIndexHalf : terrainIndexFull);
@@ -1000,7 +1000,7 @@ async function boot() {
     sound.schedule(actx.currentTime + 14); setInterval(() => sound.schedule(actx.currentTime + 14), 4000);
     setSound();
   }
-  document.addEventListener('pointerup', startSound); document.addEventListener('keydown', startSound);
+  for (const type of ['pointerup', 'click', 'keydown']) document.addEventListener(type, startSound);
   soundBtn.addEventListener('click', () => { soundOn = !soundOn; localStorage.setItem('mw-sound', soundOn ? 'on' : 'off'); startSound(); setSound(); });
   setSound();
   window.__sound = { build: buildSound, level: LEVEL };

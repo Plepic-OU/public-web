@@ -39,7 +39,7 @@ A ring has positive area when sum(x[i] z[i+1] - x[i+1] z[i]) > 0. On a north-up 
 - `node scripts/mu-water/checks.mjs <base> <dir> [--tour]` runs the measurable checks and writes `report.json`.
 - `node scripts/mu-water/offline.mjs <out.html>` writes the offline copy. Do not commit it.
 ## Quality tiers
-The scene measures its frame time and steps down one tier when the median stays above budget: full, no haze, half the particles, half the buildings, then half the heightmap at pixel ratio 1. Depth of field is not built: the design system allows no blur.
+The scene measures its frame time and steps down one tier when the median stays above budget: full, no haze or dunes, half the particles, half the buildings, then half the heightmap at pixel ratio 1. Depth of field is not built: the design system allows no blur.
 
 Measured cost of one full draw at 2880 x 1504 pixels on an Apple M5 Pro, with the GPU flushed after each draw:
 
