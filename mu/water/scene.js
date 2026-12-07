@@ -58,8 +58,8 @@ async function boot() {
     return new THREE.Vector3((n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255);
   }
   const COL = {
-    bg: token('--bg'), bgAlt: token('--bg-alt'), surface: token('--surface'), border: token('--border'), ink: token('--text'),
-    vivid: token('--mw-water-light', stage), brand: token('--mw-water', stage), dark: token('--mw-water-deep', stage), accent: token('--accent'),
+    bg: token('--bg', stage), bgAlt: token('--bg-alt'), surface: token('--surface', stage), border: token('--border', stage), ink: token('--text'),
+    vivid: token('--mw-water-light', stage), brand: token('--mw-water', stage), dark: token('--mw-water-deep', stage), accent: token('--accent', stage),
     sand: token('--mw-sand', stage), low: token('--mw-low', stage), mid: token('--mw-mid', stage), high: token('--mw-high', stage), sea: token('--mw-sea', stage),
   };
 
@@ -137,7 +137,7 @@ async function boot() {
     uZA: { value: blank }, uZB: { value: blank },
     uExt: { value: new THREE.Vector2(W, H) }, uEx: { value: EX }, uPlinth: { value: PLINTH }, uTime: { value: 0 }, uSim: { value: 0 },
     uDpr: { value: 1 }, uCamDist: { value: 60 }, uHaze: { value: 0.55 }, uLight: { value: 1 }, uView: { value: new THREE.Vector2(1, 1) },
-    uLCOn: { value: 0 }, uBldOn: { value: 0 },
+    uLCOn: { value: 0 }, uBldOn: { value: 0 }, uDunes: { value: 1 },
     uSelA: { value: new THREE.Vector3() }, uSelB: { value: new THREE.Vector3() }, uSelAmt: { value: 0 },
     uTownA: { value: new THREE.Vector3() }, uTownB: { value: new THREE.Vector3() },
     uRes: { value: M.res.map(() => new THREE.Vector4()) }, uResOn: { value: M.res.map(() => 0) },
@@ -198,7 +198,7 @@ async function boot() {
           L *= 1.0 - 0.26*bd.g*farT*(1.0 - lit);
           col = mix(col, cSurf, 0.5*bd.g*farT*lit);
           float q = L*4.0; float Lq = mix(L, (floor(q) + smoothstep(0.38, 0.62, fract(q)))/4.0, 0.7);
-          col = mix(col*vec3(0.56, 0.54, 0.58), col*1.06, smoothstep(0.40, 1.02, Lq));
+          col = mix(col*vec3(0.60, 0.47, 0.50), col*1.06, smoothstep(0.40, 1.02, Lq));
           col /= max(1.0, max(col.r, max(col.g, col.b)));
           vec2 sp = vW.xz / 0.028; vec2 sid = floor(sp); vec2 sj = fract(sin(vec2(dot(sid, vec2(127.1, 311.7)), dot(sid, vec2(269.5, 183.3))))*43758.5453);
           float saa = fwidth(sp.x);
@@ -298,11 +298,42 @@ async function boot() {
     const sea = new THREE.Mesh(ground, new THREE.ShaderMaterial({
       uniforms: U,
       vertexShader: 'varying vec3 vW; void main(){ vW = position; gl_Position = projectionMatrix*viewMatrix*vec4(position,1.0); }',
-      fragmentShader: `uniform sampler2D uDist; uniform vec2 uExt; uniform vec3 cBg, cInk, cSea; uniform float uTime; varying vec3 vW;
+      fragmentShader: `uniform sampler2D uDist; uniform vec2 uExt; uniform vec3 cBg, cInk, cSea, cHigh; uniform float uTime, uDunes; varying vec3 vW;
         float dAt(vec2 p){ vec2 uv = (p + uExt*0.5)/uExt; if (any(lessThan(uv, vec2(0.0))) || any(greaterThan(uv, vec2(1.0)))) return 6.0; return texture2D(uDist, uv).r; }
+        float h21(vec2 p){ p = fract(p*vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x*p.y); }
+        float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0 - 2.0*f); return mix(mix(h21(i), h21(i + vec2(1.0, 0.0)), f.x), mix(h21(i + vec2(0.0, 1.0)), h21(i + vec2(1.0, 1.0)), f.x), f.y); }
+        // One dune train: a long windward slope and a short slip face. Returns light in x, crest line in y.
+        vec2 dunes(vec2 p, float k, float warp){ vec2 w = vec2(0.82, 0.57); float u = dot(p, w), v = dot(p, vec2(-w.y, w.x));
+          float ph = u*k + warp*(vn(p*0.05) + 0.45*vn(p*0.13 + 9.1)) + 1.6*vn(vec2(v*0.16, u*0.05));
+          float aa = fwidth(ph), s = fract(ph), keep = 1.0 - smoothstep(0.18, 0.5, aa);
+          float lee = smoothstep(0.70 - aa, 0.70 + aa, s) * (1.0 - smoothstep(0.93, 1.0, s));
+          float crest = 1.0 - smoothstep(0.0, aa*1.2 + 0.02, abs(s - 0.69));
+          return vec2(mix(0.7*s*s, -1.0, lee), crest) * keep; }
         void main(){ float d = dAt(vW.xz); vec2 suv = (vW.xz + uExt*0.5)/uExt; vec2 em = min(suv, 1.0 - suv);
           float lag = (1.0 - smoothstep(0.0, 3.2, d)) * smoothstep(0.0, 0.05, min(em.x, em.y));
-          vec3 col = mix(cBg, cSea, lag*lag*0.8 * step(0.001, d));
+          // The dune sea is exactly the flat ground beyond 62 km, so the stills can key it out.
+          float fall = (1.0 - smoothstep(38.0, 62.0, length(vW.xz))) * smoothstep(2.4, 5.2, d) * uDunes;
+          vec3 sand = cBg;
+          if (fall > 0.0) {
+            float field = smoothstep(0.30, 0.62, vn(vW.xz*0.045 + 3.7));
+            vec2 big = dunes(vW.xz, 1.55, 7.0), small = dunes(vW.xz + 13.0, 7.5, 4.0);
+            float lightD = big.x*mix(0.25, 1.0, field) + small.x*0.22*(1.0 - field*0.6);
+            sand *= 1.0 + 0.15*lightD; sand = mix(sand, cHigh, 0.20*max(-lightD, 0.0));
+            sand = mix(sand, vec3(1.0), 0.30*big.y*mix(0.25, 1.0, field));
+            // sand carried by the wind, low over the ground
+            vec2 w = vec2(0.82, 0.57); float u = dot(vW.xz, w), v = dot(vW.xz, vec2(-w.y, w.x));
+            float drift = smoothstep(0.60, 0.92, vn(vec2(u*0.16 - uTime*0.45, v*1.7))) * smoothstep(0.35, 0.7, vn(vW.xz*0.03 + vec2(uTime*0.03, 0.0)));
+            sand = mix(sand, vec3(1.0), 0.14*drift);
+            // something large moves under the sand, now and then
+            float cyc = fract(uTime/150.0), seen = smoothstep(0.50, 0.56, cyc) * (1.0 - smoothstep(0.92, 0.98, cyc));
+            if (seen > 0.0) { vec2 q = vW.xz/vec2(37.0, 43.0); float th = atan(q.y, q.x), head = uTime*0.03;
+              float back = mod(head - th, 6.2831853)*40.0, r = (length(q) - 1.0)*40.0 + 0.5*sin(back*0.9);
+              float wd = 0.35 + back*0.05, f = abs(r)/wd, trail = exp(-back/7.0) * seen;
+              float trough = 1.0 - smoothstep(0.0, 0.55, f), rim = smoothstep(0.45, 0.8, f) * (1.0 - smoothstep(0.8, 1.05, f));
+              sand *= 1.0 - 0.16*trail*trough; sand = mix(sand, vec3(1.0), 0.20*trail*rim); }
+          }
+          vec3 col = mix(cBg, sand, fall);
+          col = mix(col, cSea, lag*lag*0.8 * step(0.001, d));
           float sh = dAt(vW.xz - vec2(-0.28, -0.28)); col *= 1.0 - 0.06*(1.0 - smoothstep(0.0, 0.9, sh)) * step(0.001, d);
           float ink = 0.0; float fw = fwidth(d);
           for (int i=0;i<5;i++){ float r = 0.22 + float(i)*0.30 + float(i*i)*0.06; float f = abs(d - r)/max(fw,1e-4);
@@ -817,8 +848,8 @@ async function boot() {
     requestAnimationFrame(frame);
   }
   function wake() { if (!running && visible && !manual && !document.hidden) { running = true; last = performance.now(); requestAnimationFrame(frame); } }
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; wake(); }).observe(stage);
-  document.addEventListener('visibilitychange', wake);
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; wake(); setSound(); }).observe(stage);
+  document.addEventListener('visibilitychange', () => { wake(); if (actx) actx[document.hidden ? 'suspend' : 'resume'](); });
   new ResizeObserver(() => { resize(); measureLabels(); if (!running) draw(); }).observe(stage);
 
   // Adaptive quality, in the order the page can best afford to lose things.
@@ -908,6 +939,71 @@ async function boot() {
     S.d.target = Math.max(16, Math.hypot(x1 - x0, z1 - z0) / 1000 * (PHONE ? 3.2 : 1.7));
     for (const k of ['tx', 'ty', 'tz', 'az', 'pol', 'd']) S[k].w = 3;
   };
+
+  // ---------------------------------------------------------------- sound
+  // An original piece, synthesised here: a low drone, slow voices and wind. No recording is played.
+  // A browser lets sound start only inside a click, a tap or a key press, so the first one starts it.
+  const LEVEL = 0.2;
+  function buildSound(ctx) {
+    const out = ctx.createGain(), bus = ctx.createGain(), rate = ctx.sampleRate;
+    out.gain.value = 0;
+    let seedS = 20261207;
+    const rs = () => { seedS = (seedS * 1664525 + 1013904223) >>> 0; return seedS / 4294967296; };
+    const noise = (seconds, shape) => {
+      const b = ctx.createBuffer(2, rate * seconds, rate);
+      for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); for (let i = 0; i < d.length; i++) d[i] = (rs() * 2 - 1) * shape(i / d.length); }
+      return b;
+    };
+    const lfo = (hz, depth, param) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = hz; g.gain.value = depth; o.connect(g).connect(param); o.start(); };
+    const verb = ctx.createConvolver(), wet = ctx.createGain(), dry = ctx.createGain();
+    verb.buffer = noise(6, (f) => Math.pow(1 - f, 3)); wet.gain.value = 0.7; dry.gain.value = 0.5;
+    bus.connect(dry).connect(out); bus.connect(verb).connect(wet).connect(out);
+    // drone on D, with its fifth
+    const low = ctx.createBiquadFilter(), droneGain = ctx.createGain();
+    low.type = 'lowpass'; low.frequency.value = 420; low.Q.value = 0.7; droneGain.gain.value = 0.2;
+    for (const [type, hz, cents, gain] of [['sawtooth', 73.42, -7, 0.5], ['sawtooth', 73.42, 6, 0.5], ['sine', 36.71, 0, 0.12], ['triangle', 110, 3, 0.3], ['triangle', 146.83, -3, 0.35]]) {
+      const o = ctx.createOscillator(), g = ctx.createGain(); o.type = type; o.frequency.value = hz; o.detune.value = cents; g.gain.value = gain; o.connect(g).connect(low); o.start();
+    }
+    low.connect(droneGain).connect(bus); lfo(0.021, 160, low.frequency); lfo(0.013, 0.07, droneGain.gain);
+    // wind
+    const src = ctx.createBufferSource(), band = ctx.createBiquadFilter(), windGain = ctx.createGain();
+    src.buffer = noise(7, () => 1); src.loop = true; band.type = 'bandpass'; band.frequency.value = 480; band.Q.value = 0.8; windGain.gain.value = 0.08;
+    src.connect(band).connect(windGain).connect(bus); src.start(); lfo(0.047, 230, band.frequency); lfo(0.029, 0.05, windGain.gain);
+    // slow voices: D, A, C, D, E flat, G, A
+    const NOTES = [146.83, 220, 261.63, 293.66, 311.13, 392, 440, 293.66, 220];
+    let next = 3;
+    function schedule(until) {
+      while (next < until) {
+        const hz = NOTES[Math.floor(rs() * NOTES.length)], peak = 0.16 + 0.1 * rs(), g = ctx.createGain(), pan = ctx.createStereoPanner();
+        pan.pan.value = rs() * 1.2 - 0.6; g.gain.value = 0;
+        g.gain.setTargetAtTime(peak, next, 2.2); g.gain.setTargetAtTime(0, next + 6, 3.2);
+        for (const [mult, cents, gain] of [[1, -4, 1], [1, 5, 1], [2, 0, 0.12]]) {
+          const o = ctx.createOscillator(), og = ctx.createGain(); o.frequency.value = hz * mult; o.detune.value = cents; og.gain.value = gain;
+          o.connect(og).connect(g); o.start(next); o.stop(next + 24);
+        }
+        g.connect(pan).connect(bus);
+        next += 6 + 7 * rs();
+      }
+    }
+    return { out, schedule };
+  }
+  const soundBtn = stage.querySelector('.mw-sound');
+  let actx = null, sound = null, soundOn = localStorage.getItem('mw-sound') !== 'off';
+  function setSound() {
+    soundBtn.textContent = soundOn ? 'Mute sound' : 'Play sound';
+    if (sound) sound.out.gain.setTargetAtTime(soundOn && visible ? LEVEL : 0, actx.currentTime, soundOn && visible ? 2.5 : 0.6);
+  }
+  function startSound(e) {
+    if (!soundOn || (e && e.target === soundBtn)) return;
+    if (actx) { if (actx.state === 'suspended' && !document.hidden) actx.resume(); return; }
+    actx = new AudioContext(); sound = buildSound(actx); sound.out.connect(actx.destination);
+    sound.schedule(actx.currentTime + 14); setInterval(() => sound.schedule(actx.currentTime + 14), 4000);
+    setSound();
+  }
+  document.addEventListener('pointerup', startSound); document.addEventListener('keydown', startSound);
+  soundBtn.addEventListener('click', () => { soundOn = !soundOn; localStorage.setItem('mw-sound', soundOn ? 'on' : 'off'); startSound(); setSound(); });
+  setSound();
+  window.__sound = { build: buildSound, level: LEVEL };
 
   // ---------------------------------------------------------------- go live
   await document.fonts.ready;
@@ -1035,6 +1131,6 @@ async function boot() {
     counts: () => ({ buildings: buildings.count, routes: R, slots: N, labels: LBL.length, reservoirs: RES.map((r) => ({ id: r.id, level: r.level, x: r.c[0], z: r.c[1] })) }),
     layer(name, on) { ({ terrain, particles, routes: routeMesh, buildings, markers, districts: districtMesh })[name].visible = on; draw(); },
     terrainOnly(on) { bare = on; scene.children.forEach((c) => { c.visible = !on || c === terrain; }); stage.classList.toggle('is-bare', on); draw(); },
-    select, zoneAt, draw,
+    select, zoneAt, draw, dunes(on) { U.uDunes.value = +on; draw(); },
   };
 }

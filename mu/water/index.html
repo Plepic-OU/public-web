@@ -95,7 +95,7 @@
     .mw-notice { display: none; position: absolute; left: var(--sl); bottom: 3rem; max-width: 24rem; margin: 0; padding: 0 0.4rem; font: 400 0.8rem/1.45 var(--font-body); color: var(--text-2); background: rgb(from var(--bg) r g b / 0.88); }
     .mw-stage.is-static .mw-notice-static { display: block; }
     @media (prefers-reduced-motion: reduce) { .mw-stage:not(.is-static) .mw-notice-motion { display: block; } }
-    .mw-stage { --mw-water: #2a6fb0; --mw-water-light: #3f8fdb; --mw-water-deep: #1c4f82; --mw-sand: #f1e7cf; --mw-low: #e4dfc2; --mw-mid: #cfcba6; --mw-high: #b8a98c; --mw-sea: #a5d8dc; --sl: var(--pm); --story: calc(var(--sl) + clamp(19rem, 26cqi, 25rem)); --cw: calc(100cqi - var(--story)); position: relative; container-type: size; height: clamp(38.75rem, calc(100svh - var(--header-height)), 56.25rem); overflow: hidden; background: var(--bg); }
+    .mw-stage { --bg: #e8cfa2; --surface: #f8ecd2; --border: #c2a26d; --text-2: #4a3f2e; --text-3: #5e4f38; --accent: #c4441c; --green-surface: #f3e2bf; --mw-water: #2a6fb0; --mw-water-light: #3f8fdb; --mw-water-deep: #1c4f82; --mw-sand: #f2ddb4; --mw-low: #e9c691; --mw-mid: #d39d66; --mw-high: #a85f3c; --mw-sea: #8fd3d3; --sl: var(--pm); --story: calc(var(--sl) + clamp(19rem, 26cqi, 25rem)); --cw: calc(100cqi - var(--story)); position: relative; container-type: size; height: clamp(38.75rem, calc(100svh - var(--header-height)), 56.25rem); overflow: hidden; background: var(--bg); }
     .mw-still, .mw-canvas, .mw-labels { position: absolute; top: 0; left: var(--story); width: var(--cw); height: 100cqb; }
     .mw-still img { position: absolute; inset: 0; width: var(--cw); height: 100cqb; }
     .mw-still img { object-fit: contain; }
@@ -145,7 +145,7 @@
     .mw-next li { counter-increment: mw-next; display: grid; grid-template-columns: 2rem 1fr; font: 400 1.05rem/1.4 var(--font-body); color: var(--text-2); }
     .mw-next li::before { content: counter(mw-next); font: 700 1.25rem/1.25 var(--font-mono); color: var(--text); }
     .mw-next li b { display: block; font: 600 1.2rem/1.25 var(--font-body); color: var(--text); }
-    .mw-next a { font: 600 1.05rem/1.4 var(--font-body); }
+    .mw-next a { font: 600 1.05rem/1.4 var(--font-body); color: var(--green-dark); }
     .mw-caption.is-on { opacity: 1; }
     .mw-controls { position: absolute; right: var(--sl); bottom: var(--space-md); display: flex; align-items: flex-end; gap: var(--space-lg); opacity: 0; transition: opacity var(--dur-settle) var(--ease-settle); }
     .mw-stage.is-live .mw-controls { opacity: 1; }
@@ -173,13 +173,15 @@
     .mw-legend b { font: 400 0.72rem/1 var(--font-mono); text-transform: uppercase; letter-spacing: 0.12em; color: var(--text); margin-right: var(--space-xs); }
     .mw-stage.is-static .mw-canvas, .mw-stage.is-static .mw-controls, .mw-stage.is-static .mw-labels { display: none; }
     .mw-stage.is-seek * { transition: none !important; }
+    .mw-stage::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; background: radial-gradient(110% 85% at 88% -12%, rgb(255 240 205 / 0.5), transparent 58%), linear-gradient(to top, rgb(140 70 30 / 0.16), transparent 28%); }
+    .mw-stage.is-bare::after { display: none; }
     .mw-stage.is-bare > :not(.mw-canvas) { display: none; }
     .mw-stage.is-bare .mw-canvas { -webkit-mask-image: none; mask-image: none; }
     .mw-hero:has(.mw-stage.is-bare) .mw-hero-copy { visibility: hidden; }
     @media (max-width: 1100px) {
       .mw-stage { --band: 40rem; --story: 0px; height: calc(clamp(300px, 42svh, 390px) + var(--band)); }
       .mw-still, .mw-still img, .mw-canvas, .mw-labels { height: calc(100cqb - var(--band)); }
-      .mw-canvas { -webkit-mask-image: none; mask-image: none; }
+      .mw-canvas { -webkit-mask-image: linear-gradient(to top, transparent, #000 3rem); mask-image: linear-gradient(to top, transparent, #000 3rem); }
       .mw-story { left: var(--sl); right: var(--sl); width: auto; top: calc(100cqb - var(--band) + 0.4rem); bottom: auto; height: 25.4rem; align-content: start; }
       .mw-caption, .mw-next { align-self: start; }
       .mw-caption { font-size: 1.45rem; }
@@ -389,6 +391,7 @@
           <div class="mw-side">
           <p class="mw-total" aria-hidden="true"><b>60%</b><span>lost</span></p>
           <div class="mw-buttons">
+            <button type="button" class="mw-sound">Mute sound</button>
             <button type="button" class="mw-replay">Replay tour</button>
             <button type="button" class="mw-zoom-out" aria-label="Zoom out">&minus;</button>
             <button type="button" class="mw-zoom-in" aria-label="Zoom in">+</button>
@@ -408,6 +411,7 @@
             <li><b>Illustrative</b> Trunk routes. CWA&rsquo;s network map is not published as open data.</li>
             <li><b>Illustrative</b> Well points. Borehole positions are not published.</li>
             <li><b>Illustrative</b> How metered districts could divide the East zone.</li>
+            <li><b>Illustrative</b> The desert colours and the sand around the island. Mauritius is green and its sea is water.</li>
           </ul>
         </details>
       </div>

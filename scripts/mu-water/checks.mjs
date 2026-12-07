@@ -83,7 +83,7 @@ for (const [name, w, h] of [['1440', 1440, 900], ['390', 390, 844]]) {
 
 const { page } = await open(1440, 900);
 await ready(page);
-const paper = await page.evaluate(() => { const c = document.createElement('canvas').getContext('2d'); c.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim(); const n = parseInt(c.fillStyle.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; });
+const paper = await page.evaluate(() => { const c = document.createElement('canvas').getContext('2d'); c.fillStyle = getComputedStyle(document.getElementById('mw-stage')).getPropertyValue('--bg').trim(); const n = parseInt(c.fillStyle.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; });
 
 // ---- 3, 4: reservoirs and buildings
 const model = await page.evaluate(async () => {
