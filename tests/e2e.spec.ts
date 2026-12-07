@@ -47,7 +47,6 @@ test.describe('end to end @e2e', () => {
 
     for (const file of PRODUCTION_PAGES) {
       test(`${file}: a click on each tracked link pushes its GA4 event and Ads conversion`, async ({ page, aborted }) => {
-        test.fixme(file === '404.html', '404.html does not load scripts/tracking.js, so its booking, mail and phone clicks report nothing');
         await page.goto(SITE + urlPath(file));
         await expect(page.locator('script[src^="/scripts/tracking.js"]'), `${file} does not load /scripts/tracking.js, so no click on it is ever counted. Add the script tag the other pages carry.`).toHaveCount(1);
         expect(aborted, 'gtag.js was requested before any interaction. It must wait for the first interaction or 5 s, or the Lighthouse performance score drops.').toEqual([]);
