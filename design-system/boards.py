@@ -322,7 +322,7 @@ type_body = head("Type", "Three faces, one job each. Bitter carries every headin
 {canon([
     ("One title scale", "Every page opens on a title page whose title sets at %s. The closing chapter returns to it. An h1 elsewhere takes %s." % (TITLE_SCALE, css_rule("h1", "font-size"))),
     ("Display type follows the window", "The root stays 16px, so running text holds its size and browser zoom reaches it. The title and the chapter heading and numeral take the lower of a width term and a height term, each with a rem part."),
-    ("12px is the floor", "No text sets under 0.75rem. A label that must stay small stays at 0.75rem and gains weight or tracking, never a smaller size."),
+    ("12px is the floor", "No text renders under 12px at any window. A label that must stay small stays at 12px and gains weight or tracking, never a smaller size."),
     ("Weight carries the bottom", "At clamp minimums h3, h4 and body are one size; weight separates them, so an h3 is never 400."),
     ("Two namespaces", "<span class='mono'>--fs-</span> is size, <span class='mono'>--text-</span> is colour. A token that sets both is wrong for one of them."),
     ("The Line-Height Trap", "A control that inherits the body&rsquo;s 1.7 grows a box nobody asked for. Buttons and labels set <span class='mono'>line-height: normal</span>."),
