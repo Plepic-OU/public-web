@@ -1954,7 +1954,7 @@ plepic-mark > svg {
 
 /* III. Why Claude Code: the kite plate. The photograph's labels are HTML
    over it, the credit under it is a CC BY-SA 3.0 licence term, and the text
-   is a signed foreword. A plate 700px or wider carries the labels on the
+   is a signed foreword. A plate 590px or wider carries the labels on the
    photo; a narrower one keys numbered marks to the rows under it. */
 .kite-plate {
   margin: 0;
@@ -1983,7 +1983,7 @@ plepic-mark > svg {
 .kite-marks .k-rider   { left: 46%;   top: 31%; }
 .kite-marks .k-board   { left: 53%;   top: 55%; }
 
-.kite-labels .k-wind    { left: 30%;   top: 5%; }
+.kite-labels .k-wind    { left: 14%;   top: 4%; }
 .kite-labels .k-kite    { left: 71.5%; top: 16%; }
 .kite-labels .k-rider   { left: 44%;   top: 22%; }
 .kite-labels .k-harness { left: 54%;   top: 38%; }
@@ -2026,7 +2026,7 @@ plepic-mark > svg {
   display: block;
   font-family: var(--font-mono);
   font-weight: 700;
-  font-size: 1.5cqw;
+  font-size: 1.65cqw;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -2085,7 +2085,7 @@ plepic-mark > svg {
   color: var(--text);
 }
 
-@container kite (min-width: 700px) {
+@container kite (min-width: 590px) {
   .kite-marks { display: none; }
   .kite-labels,
   .kite-leaders { display: block; }
@@ -2100,9 +2100,22 @@ plepic-mark > svg {
   }
 }
 
+/* From 1024px the plate and the foreword stand side by side. The plate
+   gives up width on a short window, so the #why-claude-code jump shows the
+   heading, the photo and the foreword on one screen. */
 @media (min-width: 1024px) {
-  .kite-section .kite-plate { grid-column: 1 / 9; grid-row: 2; }
-  .kite-section .harness-text { grid-column: 9 / -1; grid-row: 2; align-self: end; margin: 0; }
+  .kite-section .chapter-head { margin-bottom: 1.5rem; }
+  .kite-section .kite-plate {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: min(calc((100% - 11 * var(--gutter)) * 2 / 3 + 7 * var(--gutter)), max(37rem, calc((100svh - var(--header-height) - 16rem) * 3 / 2)));
+  }
+  .kite-section .harness-text {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    align-self: end;
+    margin: 0 0 0 calc(min(calc((100% - 11 * var(--gutter)) * 2 / 3 + 7 * var(--gutter)), max(37rem, calc((100svh - var(--header-height) - 16rem) * 3 / 2))) + 2 * var(--gutter));
+  }
 }
 
 .harness-credit {
