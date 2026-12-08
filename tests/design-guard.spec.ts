@@ -375,7 +375,7 @@ test.describe('design guard @design-guard', () => {
     }
   });
 
-  test('harness band: the headline paints above the photo', async ({ page }) => {
+  test('kite band: the headline paints above the photo', async ({ page }) => {
     // The photo frame is positioned, so it paints over any unstacked headline
     // it overlaps, and screenshots of the frame alone never show it.
     await page.setViewportSize({ width: 1440, height: 900 });
@@ -387,6 +387,6 @@ test.describe('design guard @design-guard', () => {
       const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
       return !!hit && h.contains(hit);
     });
-    expect(onTop, 'the harness photo covers the "A harness turns raw power into work" headline; stack the headline above .harness-frame').toBe(true);
+    expect(onTop, 'the kite photo covers the chapter III headline; stack the headline above .kite-frame').toBe(true);
   });
 });
