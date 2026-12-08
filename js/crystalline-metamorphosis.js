@@ -1306,7 +1306,7 @@ export function init(stage, opts = {}) {
   // --- Sizing -------------------------------------------------------------------
   // Framing controls (all optional; defaults reproduce the original full-frame
   // centred mark). The mark spans design 0..300 wide, 0..280 tall. The px
-  // values below are at a 16px root and scale with the root font size.
+  // values below are at a 16px stage font size and scale with it.
   //   markPx: target on-screen mark WIDTH in CSS px. The frustum zooms so the
   //     300-unit mark renders at exactly this width, however wide the canvas
   //     box is. Lets a wide box (crawl room) hold a small resting mark.
@@ -1329,7 +1329,7 @@ export function init(stage, opts = {}) {
     renderer.setSize(w, h, false);
     let hw, viewH;
     if (markPx > 0) {
-      const ui = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16;
+      const ui = parseFloat(getComputedStyle(stage).fontSize) / 16;
       // px per design unit so the 300-wide mark == markPx on screen
       const pxPerUnit = markPx * ui / 300;
       hw = (w / 2) / pxPerUnit;                 // half frustum width, design units

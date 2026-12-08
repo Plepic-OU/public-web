@@ -70,12 +70,9 @@ def cap(value):
     return m.group(2).strip() if m else value
 
 
-# The Book's page values: the fluid root, the title scale, the chapter rhythm.
-FLUID = re.search(r"@media \(min-width: (\d+px)\) \{\n  html \{ font-size: ([^;]+); \}", CSS)
-TITLE_SCALE = re.search(r"\.title-page h1,\n  \.closing-section h2 \{ font-size: (min\([^)]*\)); \}", CSS).group(1)
+# The Book's page values: the title scale, the chapter rhythm.
+TITLE_SCALE = token("--title")
 _TITLE_RULE = re.search(r"^\.title-page h1,\n\.closing-section h2 \{([^}]*)\}", CSS, re.M).group(1)
-if not FLUID:
-    raise SystemExit("missing the fluid root")
 GRID_COLS = int(re.search(r"^\.book-grid \{[^}]*repeat\((\d+),", CSS, re.M).group(1))
 MARGIN_COLS = int(css_rule(".chapter-num", "grid-column").split("/")[1]) - 1
 
@@ -324,7 +321,8 @@ type_body = head("Type", "Three faces, one job each. Bitter carries every headin
     <h2 class="sec">What the scale assumes</h2>
 {canon([
     ("One title scale", "Every page opens on a title page whose title sets at %s. The closing chapter returns to it. An h1 elsewhere takes %s." % (TITLE_SCALE, css_rule("h1", "font-size"))),
-    ("The root follows the window", "From %s the root is %s. Type and every rem size grow with the window, so size what must grow in rem, never px." % (FLUID.group(1), FLUID.group(2))),
+    ("Display type follows the window", "The root stays 16px, so running text holds its size and browser zoom reaches it. The title and the chapter heading and numeral take the lower of a width term and a height term, each with a rem part."),
+    ("12px is the floor", "No text renders under 12px at any window. A label that must stay small stays at 12px and gains weight or tracking, never a smaller size."),
     ("Weight carries the bottom", "At clamp minimums h3, h4 and body are one size; weight separates them, so an h3 is never 400."),
     ("Two namespaces", "<span class='mono'>--fs-</span> is size, <span class='mono'>--text-</span> is colour. A token that sets both is wrong for one of them."),
     ("The Line-Height Trap", "A control that inherits the body&rsquo;s 1.7 grows a box nobody asked for. Buttons and labels set <span class='mono'>line-height: normal</span>."),
@@ -992,7 +990,6 @@ BREAKS = [
     ("1024px", "Below: the book grid drops its margin column, and numerals run above their heading"),
     (CV_FROM, "From here, on a hovering pointer: an author entry opens its facing page"),
     ("1100px", "From here: the header lockup shows its tagline"),
-    (FLUID.group(1), "From here: the root follows the window, so type and space scale together"),
     ("1280px", "From here: the header shows the running head"),
 ]
 
@@ -1080,7 +1077,6 @@ HERO_DESC = no_claims("title page sentence", " ".join(_desc.group(1).split()))
 HERO_CTA = re.findall(r'<a [^>]*>(.*?)</a>', _ctas.group(1))
 if len(HERO_CTA) != 2:
     raise SystemExit("expected two title page CTAs, found %d" % len(HERO_CTA))
-HERO_SIZE = re.search(r"\.hero \.tp-title \{ font-size: (min\([^)]*\)); \}", INDEX).group(1)
 HERO_TRACK = re.search(r"\.tp-desc \{ max-width: ([^;]+);", INDEX).group(1)
 STAGE = re.search(r"\.hero-visual \.meta-stage \{\s*position: relative;\s*width: ([^;]+);\s*height: ([^;]+);", INDEX)
 ENTRANCE = re.search(r"^\.hero-entrance \{([^}]*)\}", CSS, re.M).group(1)
@@ -1161,9 +1157,9 @@ title_body = head("Title page", "Every page opens on a title page: a series line
     <p class="sec-note">It overrides the type scale, so check these first when it looks wrong.</p>
 {kv([
     ("grid", "The book grid, aligned to the bottom: the title across the type area, the body under it, the device beside the body."),
-    ("title", "Title Case, -0.03em, 0.92 leading. Each line is markup, never a wrap. From 901px it sets at %s." % HERO_SIZE),
+    ("title", "Title Case, -0.03em, 0.92 leading. Each line is markup, never a wrap. From 901px it sets at the title scale, %s." % TITLE_SCALE),
     ("text track", "The type area less the stage and two gutters; the sentence %s." % HERO_TRACK),
-    ("device", "The crystalline mark on a %s by %s stage, scaling with the root. At 900px and under the page drops it rather than shrink it." % (STAGE.group(1), STAGE.group(2))),
+    ("device", "The crystalline mark on a %s by %s stage. An em is one fifth of the title, never under 1rem, so the device scales with the title. At 900px and under the page drops it rather than shrink it." % (STAGE.group(1), STAGE.group(2))),
     ("accent", "The body call to action spends the viewport&rsquo;s accent. The header&rsquo;s is an ink outline."),
     ("entrance", "Content starts %s low and fully legible, then settles once the fonts land." % re.search(r"translateY\(([^)]+)\)", ENTRANCE).group(1)),
     ("imprint", "A hairline closes the title page, with the client wordmarks beside a mono label."),

@@ -191,7 +191,11 @@
   /* The homepage book grid: page margin, column gap, chapter heading size, the ink rule. */
   --pm: clamp(1.25rem, 4.444vw, 4rem);
   --gutter: clamp(1rem, 2.222vw, 2rem);
-  --chapter-h: clamp(2.25rem, 1.2rem + 3.2vw, 4rem);
+  --chapter-h: clamp(2.25rem, min(1.2rem + 3.2vw, 1rem + 6.5vh), 5.5rem);
+  /* The title scale beside the hero device, from 901px: about three fifths of the window's width, or what its height allows. */
+  --title: clamp(2.5rem, min(6.944vw, 1rem + 9.2vh), 10rem);
+  /* The homepage hero device keeps the title's proportions: one fifth of the title, never under 1rem. */
+  --hero-unit: max(1rem, var(--title) / 5);
   --rule: 1.5px solid var(--text);
 
   /* Motion: durations and the signature easing */
@@ -243,12 +247,9 @@ html {
   scroll-behavior: smooth;
 }
 
-/* The fluid root: from 1152px wide the root follows the window's width or
-   height, whichever binds first, so type and elements enlarge with the window
-   instead of adding white space. Media queries still read the initial 16px. */
-@media (min-width: 1101px) {
-  html { font-size: clamp(1rem, min(1.3889vw, 2.2857vh), 2rem); }
-}
+/* The root stays 16px so running text holds 20px and browser zoom enlarges it.
+   Display sizes follow the window instead: each is the lower of a width term
+   and a height term, and each keeps a rem part so zoom still reaches it. */
 
 body {
   font-family: var(--font-body);
@@ -390,7 +391,8 @@ p:last-child {
   border-bottom: 1px solid var(--border);
 }
 
-.header .logo-lockup { zoom: 1.25; }
+/* 1.385 sets the 0.541rem tagline at 12px, the same as the footer lockup. */
+.header .logo-lockup { zoom: 1.385; }
 .header .logo-butterfly { width: 1.875rem; height: 1.75rem; }
 .header .logo-tagline { display: none; }
 
@@ -813,7 +815,7 @@ p:last-child {
 }
 
 /* Columns are counted so the widest mark (Cybernetica) keeps its cap height:
-   four to a row until the fluid root, five from there. */
+   four to a row up to 1100px, five from there. */
 .trained-logos {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -854,7 +856,7 @@ p:last-child {
 @media (max-width: 600px) {
   .trained-logos {
     gap: 1.25rem 1rem;
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
   }
 }
 
@@ -1701,7 +1703,7 @@ plepic-mark > svg {
   margin: 0;
   padding-top: 0.15rem;
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   /* The Line-Height Trap: body's 1.7 inherits into compact components. */
   line-height: normal;
   letter-spacing: 0.16em;
@@ -1830,7 +1832,7 @@ plepic-mark > svg {
   .team-grid { grid-template-columns: minmax(0, 1fr); }
   .team-grid > .tt-seat:nth-child(2) > .tt-card { border-top: 0; }
   .tt-card { grid-template-columns: 7.5rem minmax(0, 1fr); column-gap: 1.1rem; padding: 1.25rem 0 1.5rem; }
-  .tt-type { font-size: 0.58rem; letter-spacing: 0.1em; }
+  .tt-type { letter-spacing: 0.1em; }
   .tt-name { margin-top: 0.5rem; font-size: 1.6rem; }
   .tt-setglyph { width: 0.9375rem; }
   .tt-role { margin-top: 0.5rem; font-size: 1rem; line-height: 1.5; }
@@ -2026,7 +2028,7 @@ plepic-mark > svg {
   display: block;
   font-family: var(--font-mono);
   font-weight: 700;
-  font-size: 1.65cqw;
+  font-size: max(0.75rem, 1.65cqw);
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -2104,17 +2106,17 @@ plepic-mark > svg {
    gives up width on a short window, so the #why-claude-code jump shows the
    heading, the photo and the foreword on one screen. */
 @media (min-width: 1024px) {
-  .kite-section .chapter-head { margin-bottom: 1.5rem; }
+  .kite-section .chapter-head { margin-bottom: 1rem; }
   .kite-section .kite-plate {
     grid-column: 1 / -1;
     grid-row: 2;
-    width: min(calc((100% - 11 * var(--gutter)) * 2 / 3 + 7 * var(--gutter)), max(37rem, calc((100svh - var(--header-height) - 16rem) * 3 / 2)));
+    width: min(calc((100% - 11 * var(--gutter)) * 2 / 3 + 7 * var(--gutter)), max(37rem, calc((100svh - var(--header-height) - 12rem - var(--chapter-h)) * 3 / 2)));
   }
   .kite-section .harness-text {
     grid-column: 1 / -1;
     grid-row: 2;
     align-self: end;
-    margin: 0 0 0 calc(min(calc((100% - 11 * var(--gutter)) * 2 / 3 + 7 * var(--gutter)), max(37rem, calc((100svh - var(--header-height) - 16rem) * 3 / 2))) + 2 * var(--gutter));
+    margin: 0 0 0 calc(min(calc((100% - 11 * var(--gutter)) * 2 / 3 + 7 * var(--gutter)), max(37rem, calc((100svh - var(--header-height) - 12rem - var(--chapter-h)) * 3 / 2))) + 2 * var(--gutter));
   }
 }
 
@@ -2416,7 +2418,7 @@ plepic-mark > svg {
 
 .proposal-doc-label {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -2497,7 +2499,7 @@ plepic-mark > svg {
 
 .proposal-doc-row dt {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -2701,11 +2703,16 @@ plepic-mark > svg {
 .pyramid-band {
   width: 60%;
   font-family: var(--font-mono);
-  font-size: clamp(0.625rem, 1.9cqw, 0.75rem);
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--surface);
+}
+
+/* At 12px the top band's label fills its strip on a phone, so tracking goes first. */
+@container (max-width: 340px) {
+  .pyramid-band { letter-spacing: 0; }
 }
 
 .pyramid-tier-top .pyramid-band { top: 43.7%; }
@@ -2955,7 +2962,7 @@ plepic-mark > svg {
   display: block;
   margin-bottom: 0.125rem;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 700;
   color: var(--green-dark);
   text-transform: uppercase;
@@ -4135,7 +4142,7 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
 }
 .fp-label {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: 0.06em;
@@ -4218,7 +4225,7 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
   }
 }
 
-/* With the fluid root the text column takes five columns, the plate seven. */
+/* From 1101px the text column takes five columns, the plate seven. */
 @media (min-width: 1101px) {
   .fp-text { grid-column: 1 / 6; }
   .fp-plate {
@@ -4264,7 +4271,7 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
   padding-top: 0.15rem;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(3rem, 0.5rem + 8vw, 7.7rem);
+  font-size: clamp(3rem, min(0.5rem + 8vw, 1rem + 13vh), 10rem);
   line-height: 0.8;
   letter-spacing: -0.02em;
   color: var(--text);
@@ -4334,7 +4341,7 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
 
 @media (min-width: 901px) {
   .title-page h1,
-  .closing-section h2 { font-size: min(6.944vw, 5rem); }
+  .closing-section h2 { font-size: var(--title); }
 }
 .closing-section .closing-content {
   grid-column: 4 / 11;

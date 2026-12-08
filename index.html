@@ -231,7 +231,8 @@
     .tp-body {
       grid-row: 4;
       grid-column: 1 / -1;
-      padding: 1.75rem calc(27.5rem + 2 * var(--gutter)) 0 0;
+      align-self: last baseline;
+      padding: 1.75rem calc(27.5 * var(--hero-unit) + 2 * var(--gutter)) 0 0;
     }
     .tp-desc {
       max-width: 44rem;
@@ -251,30 +252,34 @@
       line-height: 1.4;
       color: var(--text-2);
     }
-    /* Beside the device the first line takes about three fifths of the
-       window; the rem term binds when the root follows the window's height. */
+    /* Beside the device the title takes the book's title scale. */
     @media (min-width: 901px) {
-      .hero .tp-title { font-size: min(6.944vw, 5rem); }
+      .hero .tp-title { font-size: var(--title); }
       .tp-body { padding-top: 2.5rem; }
       .tp-desc { max-width: 34rem; font-size: 1.25rem; }
     }
 
     /* The printer's device: the metamorphosis hero restored as one unit,
        stage, poster, code line and cursor. Every length is the original px
-       value in rem, so the unit scales with the root as a whole; the module
-       scales its framing by the same root (markPx is CSS px at 16px). The
-       canvas is opaque cream, so the stage box must clear all text. */
+       value in em of --hero-unit, so the unit scales with the title as a
+       whole; the module scales its framing by the stage's font size (markPx
+       is CSS px at 16px). The canvas is opaque cream, so the stage box must
+       clear all text. */
     .tp .hero-visual {
       grid-row: 4;
       grid-column: 1 / -1;
       justify-self: end;
+      /* The code line shares the proof line's baseline (BASELINE LOCK). */
+      align-self: last baseline;
+      font-size: var(--hero-unit);
+      transform: none;
       /* Rises beside "Agentic" (0.92 is the title's line height), never into the first line. */
-      margin-top: calc(-0.92 * min(6.944vw, 5rem));
+      margin-top: calc(-0.92 * var(--title));
     }
     .hero-visual .meta-stage {
       position: relative;
-      width: 27.5rem;
-      height: 18.75rem;
+      width: 27.5em;
+      height: 18.75em;
     }
     .meta-stage .meta-poster {
       position: absolute;
@@ -298,8 +303,8 @@
        drops the visible mark onto the canvas bottom. */
     .hero-visual .meta-stage .meta-poster .butterfly-svg {
       height: auto;
-      width: 18.5rem;
-      transform: translate(0.9375rem, 2.5rem);
+      width: 18.5em;
+      transform: translate(0.9375em, 2.5em);
     }
     .meta-stage canvas {
       position: absolute;
@@ -341,13 +346,14 @@
       min-width: 38ch;
       min-height: 0;
       margin-top: -0.6em;
-      margin-bottom: 0.36rem;
+      margin-bottom: 0.48em;
+      font-size: 0.75em;
       text-align: left;
       /* Optical centre: the code string is left-heavy ("while(task) {
          explore" outweighs "verify }"), so its ink centroid sits left of its
          geometric centre. Nudge right by that much so the text mass, not the
          box, centres under the butterfly body axis. */
-      transform: translateX(0.5rem);
+      transform: translateX(0.667em);
     }
     .hero-code .meta-code-line {
       display: block;
@@ -444,16 +450,17 @@
       text-transform: uppercase;
       color: var(--text-2);
     }
+    /* Marks hold 12 to 14px; the gap narrows with the window so each row keeps one line. */
     .tp-trust .client-logos {
       display: contents;
-      font-size: 0.6rem;
+      font-size: clamp(0.75rem, 1.05vw, 0.875rem);
     }
     .tp-trust .client-logos-row {
       grid-column: 4 / -1;
       display: flex;
       align-items: center;
       justify-content: flex-start;
-      gap: 2.6em;
+      gap: min(2.6em, 1.9vw);
     }
 
     /* ── Contents ─────────────────────────────────────────────────── */
@@ -553,7 +560,7 @@
         gap: 1.4rem 1rem;
         align-items: center;
         justify-items: start;
-        font-size: clamp(0.72rem, 3.2vw, 0.9rem);
+        font-size: clamp(0.75rem, 3.2vw, 0.9rem);
       }
       .tp-trust .client-logos-row { display: contents; }
       .tp-trust .company-logo { max-width: 100%; object-fit: contain; }
@@ -1349,8 +1356,8 @@
         let choreoOn = true;
         // Mark framing. One source for two consumers: the module's camera and
         // the replay hit-box below, which must land on the same pixels. CSS px
-        // at a 16px root: both scale them by the root font, which follows the window.
-        const rootScale = () => parseFloat(getComputedStyle(document.documentElement).fontSize) / 16;
+        // at a 16px stage font: both scale them by the stage's font, which follows the title.
+        const unitScale = () => parseFloat(getComputedStyle(stage).fontSize) / 16;
         const MARK_PX = 296;         // resting mark width ≈ code-loop width
         const MARK_RIGHT_PX = -15;   // visible right wing (design ~285) to the margin
         const MARK_BOTTOM_PX = 8;    // mark bottom near the box bottom → code sits snug
@@ -1392,7 +1399,7 @@
         const D_LEFT = 15, D_RIGHT = 285, D_TOP = 37.5, D_BOTTOM = 240;
         function inMarkRegion(clientX, clientY) {
           const r = stage.getBoundingClientRect();
-          const k = rootScale();
+          const k = unitScale();
           const u = MARK_PX * k / 300;                             // px per design unit
           const originX = r.right - (MARK_RIGHT_PX + MARK_PX) * k;  // design x = 0
           const originY = r.bottom - MARK_BOTTOM_PX * k;            // design y = D_BOTTOM
@@ -1468,7 +1475,7 @@
           const w = slots[2].getBoundingClientRect().width;
           if (w <= 0) return false;
           chWidth = w / txt.length;
-          nudge = CURSOR_NUDGE * rootScale();
+          nudge = CURSOR_NUDGE * unitScale();
           return true;
         }
         // Set the cursor's target x (in char-cells). Only write the style when
@@ -1476,7 +1483,7 @@
         // mid-transition by re-setting the same value every frame.
         let lastCursorPx = -1;
         let cursorDriven = false;
-        // The root font follows the window, so a resize makes the cell width and the pen's x stale.
+        // The hero's font follows the window, so a resize makes the cell width and the pen's x stale.
         addEventListener('resize', () => { chWidth = 0; lastCursorPx = -1; });
         function setCursorIdx(idx) {
           if (!measureCh()) return;

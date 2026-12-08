@@ -188,12 +188,10 @@ def style(name, size, lh, weight, sample, usage, ls=None):
     return s
 
 
-# The homepage title is .tp-title in index.html; from 901px it is min(vw, rem), shown at the rem cap.
+# From 901px every title page, the homepage's .tp-title included, and the closing chapter set at --title.
 HERO_TITLE = re.search(r"\.hero \.tp-title \{([^}]*)\}", INDEX).group(1)
-HERO_SIZE = re.search(r"\.hero \.tp-title \{ font-size: (min\([^,]+,\s*([^)]+)\)); \}", INDEX)
-# Every other title page, and the closing chapter, share one title scale in css/styles.css.
 TITLE_RULE = re.search(r"^\.title-page h1,\n\.closing-section h2 \{([^}]*)\}", CSS, re.M).group(1)
-TITLE_SIZE = re.search(r"\.title-page h1,\n  \.closing-section h2 \{ font-size: (min\([^,]+,\s*([^)]+)\)); \}", CSS)
+TITLE_SIZE = VALUE["title"]
 
 
 def title_prop(prop, block=HERO_TITLE):
@@ -205,12 +203,12 @@ TYPE = {
     "families": {"display": VALUE["font-display"], "body": VALUE["font-body"], "mono": VALUE["font-mono"]},
     "groups": [
         {"name": "Display", "family": "display", "note": "Bitter carries every heading, always ink.", "styles": [
-            style("display-hero", HERO_SIZE.group(2), title_prop("line-height"), HEADING_W,
-                  "We Make Engineers Agentic", "The homepage title only. %s from 901px; shown at its cap." % HERO_SIZE.group(1),
+            style("display-hero", TITLE_SIZE, title_prop("line-height"), HEADING_W,
+                  "We Make Engineers Agentic", "The homepage title only, at --title from 901px.",
                   title_prop("letter-spacing")),
-            style("display-title", TITLE_SIZE.group(2), title_prop("line-height", TITLE_RULE), HEADING_W,
+            style("display-title", TITLE_SIZE, title_prop("line-height", TITLE_RULE), HEADING_W,
                   "Agentic Engineering & Claude Code",
-                  "Every other page's title page, and the closing chapter's heading. %s from 901px; shown at its cap." % TITLE_SIZE.group(1),
+                  "Every other page's title page, and the closing chapter's heading, at --title from 901px.",
                   title_prop("letter-spacing", TITLE_RULE)),
             style("display-h1", rule("h1", "font-size"), HEADING_LH, HEADING_W,
                   "Privacy Policy", "An h1 outside a title page.", HEADING_LS),
