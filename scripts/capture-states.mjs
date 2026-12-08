@@ -21,7 +21,8 @@
  * and post-arc rest, plus butterfly-vs-code geometry.
  *
  * Viewports: mobile 390x844 (dpr3), tablet 820x1180, laptop 1440x900,
- * desktop 1920x1080, wide 2560x1440. Reduced-motion pass at 1440.
+ * desktop 1920x1080, Windows 1920x950 at 100% and 1536x730 at 125%, wide
+ * 2560x1440. Reduced-motion pass at 1440.
  */
 
 import { chromium } from 'playwright';

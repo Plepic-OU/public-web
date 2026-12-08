@@ -1832,7 +1832,7 @@ plepic-mark > svg {
   .team-grid { grid-template-columns: minmax(0, 1fr); }
   .team-grid > .tt-seat:nth-child(2) > .tt-card { border-top: 0; }
   .tt-card { grid-template-columns: 7.5rem minmax(0, 1fr); column-gap: 1.1rem; padding: 1.25rem 0 1.5rem; }
-  .tt-type { letter-spacing: 0.06em; }
+  .tt-type { letter-spacing: 0.1em; }
   .tt-name { margin-top: 0.5rem; font-size: 1.6rem; }
   .tt-setglyph { width: 0.9375rem; }
   .tt-role { margin-top: 0.5rem; font-size: 1rem; line-height: 1.5; }
@@ -2708,6 +2708,11 @@ plepic-mark > svg {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--surface);
+}
+
+/* At 12px the top band's label fills its strip on a phone, so tracking goes first. */
+@container (max-width: 340px) {
+  .pyramid-band { letter-spacing: 0; }
 }
 
 .pyramid-tier-top .pyramid-band { top: 43.7%; }

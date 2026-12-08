@@ -406,7 +406,7 @@ for (const win of WINDOWS) {
     });
 
     for (const rel of PRODUCTION_PAGES) {
-      test(`${rel}: no text under 12px, running text 16 to 21px, no sideways scroll`, async ({ page }) => {
+      test(`${rel}: no text under 12px, running text 18 to 21px, no sideways scroll`, async ({ page }) => {
         await page.goto('/' + rel);
         await page.evaluate(() => document.fonts.ready);
         const m = await page.evaluate(() => {
@@ -431,8 +431,10 @@ for (const win of WINDOWS) {
           return { small, body, overflow: document.documentElement.scrollWidth - innerWidth };
         });
         expect(m.small, 'text under 12px; raise it to 0.75rem or more').toEqual([]);
-        expect(m.body, 'running text left 16 to 21px; only display type follows the window').toBeGreaterThanOrEqual(16);
-        expect(m.body, 'running text left 16 to 21px; only display type follows the window').toBeLessThanOrEqual(21);
+        // /scopeful and the 404 page set their running text at 1rem.
+        const floor = ['scopeful/index.html', '404.html'].includes(rel) ? 16 : 18;
+        expect(m.body, 'running text left 18 to 21px; only display type follows the window').toBeGreaterThanOrEqual(floor);
+        expect(m.body, 'running text left 18 to 21px; only display type follows the window').toBeLessThanOrEqual(21);
         expect(m.overflow, 'the page scrolls sideways').toBeLessThanOrEqual(0);
       });
     }
