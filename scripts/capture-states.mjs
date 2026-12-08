@@ -38,6 +38,9 @@ const VIEWPORTS = [
   { name: 'tablet', width: 820, height: 1180, dpr: 2 },
   { name: 'laptop', width: 1440, height: 900, dpr: 2 },
   { name: 'desktop', width: 1920, height: 1080, dpr: 1 },
+  // A 1920x1080 Windows laptop at 100% and 125% scaling, minus taskbar and browser UI.
+  { name: 'win-100', width: 1920, height: 950, dpr: 1 },
+  { name: 'win-125', width: 1536, height: 730, dpr: 1.25 },
   { name: 'wide', width: 2560, height: 1440, dpr: 1 },
 ];
 

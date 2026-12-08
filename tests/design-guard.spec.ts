@@ -390,3 +390,61 @@ test.describe('design guard @design-guard', () => {
     expect(onTop, 'the kite photo covers the chapter III headline; stack the headline above .kite-frame').toBe(true);
   });
 });
+
+// The two windows most Windows laptops give a visitor: a 1920x1080 screen at
+// 100% scaling and the same screen at 125%, each minus taskbar and browser UI.
+const WINDOWS = [
+  { name: '1920x950 at 100%', viewport: { width: 1920, height: 950 }, deviceScaleFactor: 1 },
+  { name: '1536x730 at 125%', viewport: { width: 1536, height: 730 }, deviceScaleFactor: 1.25 },
+];
+
+for (const win of WINDOWS) {
+  test.describe(`type scale in a Windows window, ${win.name} @design-guard`, () => {
+    test.use({ viewport: win.viewport, deviceScaleFactor: win.deviceScaleFactor });
+    test.beforeEach(({}, testInfo) => {
+      test.skip(testInfo.project.name !== 'desktop', 'the window is set here, so one project covers it');
+    });
+
+    for (const rel of PRODUCTION_PAGES) {
+      test(`${rel}: no text under 12px, running text 16 to 21px, no sideways scroll`, async ({ page }) => {
+        await page.goto('/' + rel);
+        await page.evaluate(() => document.fonts.ready);
+        const m = await page.evaluate(() => {
+          const shown = (el: Element) => {
+            const r = el.getBoundingClientRect();
+            const cs = getComputedStyle(el);
+            return r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && !el.closest('[hidden], .sr-only, .visually-hidden');
+          };
+          // CSS zoom (the header lockup) is not in the computed font size.
+          const px = (el: Element) => parseFloat(getComputedStyle(el).fontSize) * ((el as HTMLElement).currentCSSZoom || 1);
+          const small: string[] = [];
+          for (const el of document.querySelectorAll('body *')) {
+            const own = [...el.childNodes].filter((n) => n.nodeType === Node.TEXT_NODE).map((n) => n.textContent).join('');
+            if (/\S/.test(own) && shown(el) && px(el) < 11.95) small.push(`${el.tagName.toLowerCase()}.${el.className} ${px(el).toFixed(1)}px "${own.trim().slice(0, 30)}"`);
+          }
+          // Running text is the size that carries the most characters of <main> paragraphs; on /jobs that is the 1.3rem lede.
+          const chars = new Map<number, number>();
+          for (const p of document.querySelectorAll('main p')) {
+            if (shown(p)) chars.set(px(p), (chars.get(px(p)) || 0) + p.textContent!.length);
+          }
+          const body = [...chars].sort((a, b) => b[1] - a[1])[0][0];
+          return { small, body, overflow: document.documentElement.scrollWidth - innerWidth };
+        });
+        expect(m.small, 'text under 12px; raise it to 0.75rem or more').toEqual([]);
+        expect(m.body, 'running text left 16 to 21px; only display type follows the window').toBeGreaterThanOrEqual(16);
+        expect(m.body, 'running text left 16 to 21px; only display type follows the window').toBeLessThanOrEqual(21);
+        expect(m.overflow, 'the page scrolls sideways').toBeLessThanOrEqual(0);
+      });
+    }
+
+    test('kite chapter: the #why-claude-code jump shows heading, photo and foreword on one screen', async ({ page }) => {
+      await page.goto('/#why-claude-code');
+      await page.evaluate(() => document.fonts.ready);
+      const bottom = await page.evaluate(() => {
+        document.querySelector('#why-claude-code')!.scrollIntoView({ behavior: 'instant' });
+        return Math.max(...['.kite-plate', '.harness-text'].map((s) => document.querySelector(`#why-claude-code ${s}`)!.getBoundingClientRect().bottom));
+      });
+      expect(bottom, 'the kite plate or foreword runs below the window; shrink the plate formula in css/styles.css').toBeLessThanOrEqual(win.viewport.height);
+    });
+  });
+}
