@@ -148,6 +148,9 @@
   /* Borders */
   --border: #e5e2dc;
 
+  /* Error text: 7.78:1 on --bg, 8.31:1 on --surface */
+  --error: #991b1b;
+
   /* Typography */
   --font-display: 'Bitter', 'Bitter Fallback', Georgia, serif;
   --font-body: 'Hanken Grotesk', 'Hanken Fallback', -apple-system, sans-serif;
@@ -376,7 +379,7 @@ p:last-child {
   right: 0;
   z-index: 100;
   height: var(--header-height);
-  background: rgba(250, 247, 242, 0.9);
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
@@ -392,7 +395,9 @@ p:last-child {
 }
 
 /* 1.385 sets the 0.541rem tagline at 12px, the same as the footer lockup. */
-.header .logo-lockup { zoom: 1.385; }
+.header .logo-lockup { zoom: 1.385; position: relative; }
+/* Extends the tap target to 44px without moving the drawn lockup. */
+.header .logo-lockup::after { content: ""; position: absolute; inset: -8px 0; }
 .header .logo-butterfly { width: 1.875rem; height: 1.75rem; }
 .header .logo-tagline { display: none; }
 
@@ -973,6 +978,7 @@ p:last-child {
 }
 
 .capstone-filter {
+  min-height: 44px;
   padding: 0.65rem 0.95rem;
   font-family: var(--font-body);
   font-size: 0.95rem;
@@ -1124,6 +1130,7 @@ p:last-child {
   font-weight: 600;
   color: var(--text);
   line-height: normal;
+  opacity: 0.7;
 }
 
 /* The careers live at body level: a revealed section's transform would trap a fixed box inside it.
@@ -1442,7 +1449,7 @@ p:last-child {
     flex-direction: column;
     overflow: hidden;
     padding: 2.25rem 2.5rem 1.75rem;
-    background: var(--surface) linear-gradient(to right, rgba(28, 28, 26, 0.06), rgba(28, 28, 26, 0) 2.5rem);
+    background: var(--surface) linear-gradient(to right, color-mix(in srgb, var(--text) 6%, transparent), transparent 2.5rem);
     border-radius: 0 var(--rounded-2xl) var(--rounded-2xl) 0;
     box-shadow: var(--card-shadow-hover);
     pointer-events: none;
@@ -1456,7 +1463,7 @@ p:last-child {
   .instructor-cvs .cv:nth-child(even) {
     left: max(0.75rem, calc(var(--pm) - 1.5rem));
     right: 50%;
-    background: var(--surface) linear-gradient(to left, rgba(28, 28, 26, 0.06), rgba(28, 28, 26, 0) 2.5rem);
+    background: var(--surface) linear-gradient(to left, color-mix(in srgb, var(--text) 6%, transparent), transparent 2.5rem);
     border-radius: var(--rounded-2xl) 0 0 var(--rounded-2xl);
     transform: perspective(200rem) rotateY(70deg);
     transform-origin: right center;
@@ -2364,7 +2371,7 @@ plepic-mark > svg {
   right: 0;
   z-index: 90;
   padding: var(--space-md);
-  background: rgba(250, 247, 242, 0.95);
+  background: color-mix(in srgb, var(--bg) 95%, transparent);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-top: 1px solid var(--border);
@@ -3316,6 +3323,7 @@ plepic-mark > svg {
 
 .td-watch { border: 1.5px solid var(--text); }
 .td-build { background: var(--green-light); border: 1.5px solid var(--green-brand); }
+.td-build time { color: var(--text-2); }
 .td-share { background: repeating-linear-gradient(135deg, var(--bg-alt) 0 4px, var(--bg) 4px 8px); border: 1.5px dashed var(--text-3); }
 .td-lunch { border: 1.5px dotted var(--text-3); color: var(--text-3); }
 
@@ -3670,7 +3678,7 @@ plepic-mark > svg {
   line-height: 1.5;
   text-align: left;
   border: 1px solid var(--green-light);
-  box-shadow: 0 8px 24px rgba(28, 28, 26, 0.1);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--text) 10%, transparent);
   opacity: 0;
   visibility: hidden;
   transition: opacity var(--transition-fast), visibility var(--transition-fast);
@@ -3710,6 +3718,7 @@ plepic-mark > svg {
    ======================================== */
 
 .text-dim { color: var(--text-2); }
+.text-dim a { text-decoration: underline; }
 .text-sm { font-size: 0.95rem; }
 
 .mt-sm { margin-top: var(--space-sm); }
@@ -4114,7 +4123,7 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
 .fp-head {
   margin: 0 0 0.15rem;
   padding-bottom: 0.2rem;
-  border-bottom: 1px solid rgba(28, 28, 26, 0.22);
+  border-bottom: 1px solid color-mix(in srgb, var(--text) 22%, transparent);
   font-family: var(--font-mono);
   font-size: 0.8rem;
   font-weight: 700;
@@ -4128,7 +4137,7 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
   align-items: baseline;
   gap: 0.75rem;
   padding: 0.22rem 0;
-  border-bottom: 1px solid rgba(28, 28, 26, 0.12);
+  border-bottom: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
 }
 .fp-row:last-child { border-bottom: 0; }
 .fp-value {
@@ -4171,7 +4180,7 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
     left: 3%;
     max-width: 36.5%;
     padding-left: 0.9rem;
-    border-left: 1px solid rgba(28, 28, 26, 0.22);
+    border-left: 1px solid color-mix(in srgb, var(--text) 22%, transparent);
     transform: translateY(-50%);
   }
 }
