@@ -5,6 +5,7 @@ The Plepic design system, generated from `css/styles.css`, `index.html` and `tra
 - Read the nine sections in order before you design anything: Foundations, Type, Voice, The mark, Layout, Motion, Components, The author page, Title page. Each is also a showcase page under the Brand book group.
 - Load `tokens.css`, then `components/bundle.css`, and keep `fonts/` beside `tokens.css`: its `@font-face` rules point there. Together they are the plepic.com stylesheet, so its classes (`.btn`, `.panel`, `.tt-card`, `.logo-lockup`) render as on the site. The component cards show the markup each class expects.
 - Take every value from a token. A new need takes an existing step, never a new value.
+- A Plepic web app (skill.plepic.com today) styles itself with plepic.com's own `css/styles.css`, pulled at build together with the font files. It copies no value, rule or font, and its CI runs the same type and accessibility guards.
 
 ## Logos
 
