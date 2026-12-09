@@ -1,20 +1,22 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import * as fs from 'fs';
+import * as path from 'path';
 
-const pages = [
-  { name: 'homepage', path: '/' },
-  { name: 'training', path: '/training/' },
-  { name: 'estonian', path: '/et/' },
-];
+const PRODUCTION_PAGES: string[] = JSON.parse(fs.readFileSync(path.join(__dirname, 'production-pages.json'), 'utf8'));
+const pages = PRODUCTION_PAGES.map((file) => ({ name: file, path: '/' + file.replace(/index\.html$/, '') }));
 
 for (const page of pages) {
   test(`accessibility - ${page.name} @a11y`, async ({ page: browserPage }) => {
+    // Reduced motion shows every scroll reveal, so axe scans the whole page and not only the first screen.
+    await browserPage.emulateMedia({ reducedMotion: 'reduce' });
     await browserPage.goto(page.path);
     await browserPage.waitForLoadState('networkidle');
 
     const accessibilityScanResults = await new AxeBuilder({ page: browserPage })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
       .exclude('iframe') // Third-party embed internals (YouTube player DOM) are not ours to fix
+      .exclude('.company-logo--word') // Client names set as logotypes: WCAG 1.4.3 sets no contrast minimum for logos
       .analyze();
 
     // Filter for serious and critical violations only

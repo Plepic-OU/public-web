@@ -94,7 +94,7 @@ _core = re.findall(r'<(?:path|circle)[^>]*/>', MARK)
 TOKEN_NAMES = [
     "--green-vivid", "--green-brand", "--green-dark", "--green-light", "--green-surface",
     "--accent", "--bg", "--bg-alt", "--surface",
-    "--text", "--text-2", "--text-3", "--border",
+    "--text", "--text-2", "--text-3", "--border", "--error",
     "--font-display", "--font-body", "--font-mono",
     "--fs-body", "--fs-body-lg", "--fs-h2", "--fs-h3", "--fs-h4", "--fs-faq-q",
     "--rounded-sm", "--rounded-md", "--rounded-lg", "--rounded-2xl", "--rounded-pill",
@@ -189,7 +189,7 @@ def canon(rows):
 # --- Foundations ------------------------------------------------------------
 # One ramp, lightest to darkest, then the accent after a break: it is not a step on the ramp.
 BRAND = ["--green-surface", "--green-light", "--green-vivid", "--green-brand", "--green-dark"]
-NEUTRALS = ["--bg", "--bg-alt", "--surface", "--border", "--text", "--text-2", "--text-3"]
+NEUTRALS = ["--bg", "--bg-alt", "--surface", "--border", "--text", "--text-2", "--text-3", "--error"]
 INKS = {"--text", "--text-2", "--text-3"}
 
 
@@ -814,7 +814,7 @@ FILTER = {p: css_rule(".capstone-filter", p) for p in ("background", "border", "
 
 # The whole shadow vocabulary. The build refuses a box-shadow outside it, or a listed value that left the stylesheet.
 SHADOWS = [
-    ("Tooltip", "0 8px 24px rgba(28, 28, 26, 0.1)", "A floating note above the page."),
+    ("Tooltip", "0 8px 24px color-mix(in srgb, var(--text) 10%, transparent)", "A floating note above the page."),
     ("Lifted sheet", T["--card-shadow-hover"], use("--card-shadow-hover")),
 ]
 _shadow_ok = {v for _, v, _ in SHADOWS} | {"none", "none !important", "var(--card-shadow-hover)"}

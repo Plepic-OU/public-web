@@ -91,6 +91,7 @@ USAGE = {
     "text-2": "Quieter ink: the supporting sentence.",
     "text-3": "Label ink: eyebrow, caption, token. Nothing lighter carries readable text.",
     "border": "Hairline: the 1px line between rows. The one heavier line is the ink rule, --rule.",
+    "error": "Error: the text of a failed action, 7.78:1 on --bg and 8.31:1 on --surface. Errors use --error text with a full 1px border, never a side stripe.",
     "fs-body": "Running text. Does not ramp with the viewport.",
     "fs-body-lg": "The lead paragraph under a section heading.",
     "fs-h2": "An h2 outside a chapter head; ramps with the viewport up to its cap.",

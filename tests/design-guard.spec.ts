@@ -128,6 +128,8 @@ test.describe('design guard @design-guard', () => {
       '#1c1c1a', '#4a4a45', '#6b6b60',
       // Border
       '#e5e2dc',
+      // Error
+      '#991b1b',
     ]);
     const checkHexes = (label: string, text: string) => {
       const hexes = text.match(/#[0-9a-f]{6}\b/gi) || [];
