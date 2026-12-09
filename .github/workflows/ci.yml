@@ -42,6 +42,26 @@ jobs:
       # The build minifies css/styles.css in place, which design-guard cannot read, so it runs after the source suites.
       - run: npm run build:site
       - run: npm run test:e2e
+      # skill.plepic.com wears this stylesheet: build it against this change and run its type and accessibility guards.
+      # Its header and footer contract compares with live plepic.com in its own CI, so it is skipped here.
+      - uses: actions/checkout@v4
+        with:
+          repository: Plepic-OU/skill
+          path: skill
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: skill/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: skill/.nvmrc
+      - run: pnpm install --frozen-lockfile
+        working-directory: skill
+      - run: pnpm exec playwright install chromium
+        working-directory: skill
+      - run: pnpm test:design --grep-invert "match plepic.com"
+        working-directory: skill
+        env:
+          PLEPIC_STYLESHEET: file://${{ github.workspace }}/css/styles.css
 
   claims:
     runs-on: ubuntu-latest
