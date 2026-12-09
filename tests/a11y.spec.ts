@@ -1,14 +1,15 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import * as fs from 'fs';
+import * as path from 'path';
 
-const pages = [
-  { name: 'homepage', path: '/' },
-  { name: 'training', path: '/training/' },
-  { name: 'estonian', path: '/et/' },
-];
+const PRODUCTION_PAGES: string[] = JSON.parse(fs.readFileSync(path.join(__dirname, 'production-pages.json'), 'utf8'));
+const pages = PRODUCTION_PAGES.map((file) => ({ name: file, path: '/' + file.replace(/index\.html$/, '') }));
 
 for (const page of pages) {
   test(`accessibility - ${page.name} @a11y`, async ({ page: browserPage }) => {
+    // Reduced motion shows every scroll reveal, so axe scans the whole page and not only the first screen.
+    await browserPage.emulateMedia({ reducedMotion: 'reduce' });
     await browserPage.goto(page.path);
     await browserPage.waitForLoadState('networkidle');
 
