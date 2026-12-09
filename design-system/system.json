@@ -226,6 +226,126 @@
       "size": 8102,
       "type": "image/png",
       "sha256": "ff91a076beea59540e34253d5ee46205fd3a0d0b9dc51809390245bc7286c1a2"
+    },
+    "Icons/bolt.svg": {
+      "blob": "a8e353c1ed01b3bca4a5aee0294febac",
+      "size": 208,
+      "type": "image/svg+xml",
+      "sha256": "dfaf230044ba022cf042c4e4275a4427be71b39e8e036f552cc15a14c6e6c005"
+    },
+    "Icons/box.svg": {
+      "blob": "34f7fc32458b4d62be7e08d496d6cc00",
+      "size": 275,
+      "type": "image/svg+xml",
+      "sha256": "da0390ce197841271dd4667b0fb8575c93abfecf5184608680e59a1c9d89007b"
+    },
+    "Icons/group.svg": {
+      "blob": "177d51c6b99b76cbbbabcaf69209182c",
+      "size": 297,
+      "type": "image/svg+xml",
+      "sha256": "0c390cbe5a13ecb4ee861635cbf661da3136ee5b9b65e848c75a2a903c0897e9"
+    },
+    "Icons/hub.svg": {
+      "blob": "8e1d2cf968ee9aad2a594590f319c38a",
+      "size": 438,
+      "type": "image/svg+xml",
+      "sha256": "3d8fd97af3f2d8b360e12a4027385d27ef0fd8598290ec599377cd7b15c8b89c"
+    },
+    "Icons/keyboard.svg": {
+      "blob": "c1f5d43c01ceb1e9d84dce0c4655d9fa",
+      "size": 286,
+      "type": "image/svg+xml",
+      "sha256": "ebe44ed3c9e4f3278a314d4fa9f9cae466d8f4664892004129f8c2aadb04bdb7"
+    },
+    "Icons/link.svg": {
+      "blob": "27bd2574cfa536363fa6d33da35862ff",
+      "size": 269,
+      "type": "image/svg+xml",
+      "sha256": "b496a51653ed904da2b9126df2caa766b8acfd607139178e57b0f514480d812a"
+    },
+    "Icons/medal.svg": {
+      "blob": "2b6a67673d8db77ac50f60b37bb3e1fc",
+      "size": 241,
+      "type": "image/svg+xml",
+      "sha256": "b1732d74028e273adc0c78dce622c3e81f1dff19fc594e7e9bcae2202e26e87c"
+    },
+    "Icons/panes.svg": {
+      "blob": "8822fccdddf4f6dbc46956d07230a62e",
+      "size": 240,
+      "type": "image/svg+xml",
+      "sha256": "7d2db95bf6fc060c03f5e2cb0770957c4bc64673b8ed0ffcdea95439ff551d18"
+    },
+    "Icons/pencil.svg": {
+      "blob": "d46af2654f696f27fabc4a6be2df00e6",
+      "size": 240,
+      "type": "image/svg+xml",
+      "sha256": "981b02202f37794b1379dd5bc1a9d95f7bdd9c58c5ddb643f74002ee68736eb3"
+    },
+    "Icons/plug.svg": {
+      "blob": "a6d0f4f7692fd44222882addd7888405",
+      "size": 222,
+      "type": "image/svg+xml",
+      "sha256": "df9d5d6af4f865a178c6b9091eeb710c1a7c64e81a029d462c6fa15e40e74b28"
+    },
+    "Icons/puzzle.svg": {
+      "blob": "70be761f36dbfbc894db0385d9c8c4ca",
+      "size": 231,
+      "type": "image/svg+xml",
+      "sha256": "b4d3ae7ad4800621bcabcf0d68e48c04385b75e87acd60767f4fb6af5d2e0352"
+    },
+    "Icons/queue.svg": {
+      "blob": "bf13c594584faee91985720f9f9b6591",
+      "size": 215,
+      "type": "image/svg+xml",
+      "sha256": "fd85a442d7a9776fdb713b58c3d04bd20b7ae9167e9cff96800b98d5ee7bf5d4"
+    },
+    "Icons/rocket.svg": {
+      "blob": "2b840dbd44563e63ee4c1413aeffc53c",
+      "size": 306,
+      "type": "image/svg+xml",
+      "sha256": "fae15fa97507e4fe2dc9cab8cfccbe44bbe9e05f2547f10f77515bdbe53e7989"
+    },
+    "Icons/single.svg": {
+      "blob": "a64763938e837a64c07fc5144f61e0d9",
+      "size": 250,
+      "type": "image/svg+xml",
+      "sha256": "ea926797c2c2d3e1da35809e93d722f3e5fa20271ef84c890a98eec18875479b"
+    },
+    "Icons/skull.svg": {
+      "blob": "f82787a1091cf33199176912322b05e4",
+      "size": 282,
+      "type": "image/svg+xml",
+      "sha256": "4637ced879233ae294430119a21423f860f919222a82f1e197182fd5a4988a5e"
+    },
+    "Icons/sprout.svg": {
+      "blob": "be45def0508363c155d1f152934923b1",
+      "size": 284,
+      "type": "image/svg+xml",
+      "sha256": "7b6435c362b1f0fdaa0c68961fe65d157076db1977f4d48a361f0584b8aef841"
+    },
+    "Icons/swarm.svg": {
+      "blob": "459ad84c1d9b4c7c289fcde98f8f867a",
+      "size": 267,
+      "type": "image/svg+xml",
+      "sha256": "c87c527c0c051e8a0d440e3392f880017e7444958487b4662e903b8a1035ab9d"
+    },
+    "Icons/verified.svg": {
+      "blob": "cbdfb025ff299c2ef1d7191f2dce0ce1",
+      "size": 229,
+      "type": "image/svg+xml",
+      "sha256": "2380f08f43d15040ee7b7ba1ae6f84aad6e169ae05397ef5131a35609aadd553"
+    },
+    "Icons/wand.svg": {
+      "blob": "9256dfbd64b82de6c39c229450ee41ed",
+      "size": 218,
+      "type": "image/svg+xml",
+      "sha256": "048eeee769561f2056b728639314965b94e0653d0e32424eecf0c26f96b88b00"
+    },
+    "Icons/wrench.svg": {
+      "blob": "0d72bae6e4d284b3636e367588208b72",
+      "size": 284,
+      "type": "image/svg+xml",
+      "sha256": "75efebd09b858291f58e031299b6bacbae0fd6e38d32db25040b2f5c97f85969"
     }
   },
   "logos": "2255d953d7761744c70e79ccbd9a89f01bc3eedcc486f9a8cd3c160bb8046abf"
