@@ -1844,9 +1844,18 @@ plepic-mark > svg {
   .tt-role { margin-top: 0.5rem; font-size: 1rem; line-height: 1.5; }
 }
 
+/* The 12px label is 180px untracked: it fits one line only if its column does. */
+@media (max-width: 389px) {
+  .tt-type { letter-spacing: 0; }
+}
+
 @media (max-width: 359px) {
   .tt-card { grid-template-columns: 6rem minmax(0, 1fr); column-gap: 0.9rem; }
   .tt-name { font-size: 1.4rem; }
+}
+
+@media (max-width: 339px) {
+  .tt-card { grid-template-columns: 5rem minmax(0, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2113,6 +2122,8 @@ plepic-mark > svg {
    heading, the photo and the foreword on one screen. */
 @media (min-width: 1024px) {
   .kite-section .chapter-head { margin-bottom: 1rem; }
+  /* The plate holds its 37rem floor on a 680px-high window, so the credit gives up 8px to land inside it. */
+  .kite-section .harness-credit { margin-top: 0.5rem; }
   .kite-section .kite-plate {
     grid-column: 1 / -1;
     grid-row: 2;
@@ -2597,7 +2608,7 @@ plepic-mark > svg {
 }
 
 .flow-step p {
-  font-size: 1rem;
+  font-size: var(--fs-body);
   color: var(--text-2);
   line-height: 1.6;
 }
@@ -2716,9 +2727,13 @@ plepic-mark > svg {
   color: var(--surface);
 }
 
-/* At 12px the top band's label fills its strip on a phone, so tracking goes first. */
+/* At 12px mono caps the top label is wider than its strip on a phone, so the label drops to sentence-case body type. */
 @container (max-width: 340px) {
-  .pyramid-band { letter-spacing: 0; }
+  .pyramid-band {
+    font-family: var(--font-body);
+    letter-spacing: 0;
+    text-transform: none;
+  }
 }
 
 .pyramid-tier-top .pyramid-band { top: 43.7%; }

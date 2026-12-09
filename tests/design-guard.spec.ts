@@ -394,10 +394,12 @@ test.describe('design guard @design-guard', () => {
 });
 
 // The two windows most Windows laptops give a visitor: a 1920x1080 screen at
-// 100% scaling and the same screen at 125%, each minus taskbar and browser UI.
+// 100% scaling and the same screen at 125%, each minus taskbar and browser UI,
+// and a 1280x680 laptop window at DPR 2.
 const WINDOWS = [
   { name: '1920x950 at 100%', viewport: { width: 1920, height: 950 }, deviceScaleFactor: 1 },
   { name: '1536x730 at 125%', viewport: { width: 1536, height: 730 }, deviceScaleFactor: 1.25 },
+  { name: '1280x680 at DPR 2', viewport: { width: 1280, height: 680 }, deviceScaleFactor: 2 },
 ];
 
 for (const win of WINDOWS) {
@@ -433,8 +435,8 @@ for (const win of WINDOWS) {
           return { small, body, overflow: document.documentElement.scrollWidth - innerWidth };
         });
         expect(m.small, 'text under 12px; raise it to 0.75rem or more').toEqual([]);
-        // /scopeful and the 404 page set their running text at 1rem.
-        const floor = ['scopeful/index.html', '404.html'].includes(rel) ? 16 : 18;
+        // The 404 page sets its running text at 1rem.
+        const floor = rel === '404.html' ? 16 : 18;
         expect(m.body, 'running text left 18 to 21px; only display type follows the window').toBeGreaterThanOrEqual(floor);
         expect(m.body, 'running text left 18 to 21px; only display type follows the window').toBeLessThanOrEqual(21);
         expect(m.overflow, 'the page scrolls sideways').toBeLessThanOrEqual(0);
