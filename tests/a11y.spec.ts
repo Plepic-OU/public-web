@@ -15,6 +15,7 @@ for (const page of pages) {
 
     const accessibilityScanResults = await new AxeBuilder({ page: browserPage })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+      .options({ rules: { 'label-content-name-mismatch': { enabled: true } } }) // WCAG 2.5.3; axe ships it disabled as experimental
       .exclude('iframe') // Third-party embed internals (YouTube player DOM) are not ours to fix
       .exclude('.company-logo--word') // Client names set as logotypes: WCAG 1.4.3 sets no contrast minimum for logos
       .analyze();
