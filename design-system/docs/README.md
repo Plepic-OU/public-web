@@ -20,7 +20,7 @@ Logos are uploads, not files: `design-system.json` lists each under `assetGroups
 Send the `.pdf` to a printer: it is vector with the fonts embedded. Use the `.svg`, text as outlines, in any tool. Use the transparent `.png` in slides and documents.
 ## Iconography
 
-The brand icon is the mark (Logos above). Plepic uses no emoji and one icon set: the curriculum pictograms. They are the `<symbol>` sprite in the curriculum section of `training/index.html` and `et/index.html`, one copy per page. Each is a 24-unit line drawing at stroke 2 with round caps and joins. `currentColor` sets it in ink, `--green-dark`, or white on the dark-green active node, never the accent. A pictogram names a week, a day mode (watch, build, share, lunch) or an outcome; it never decorates. A new pictogram joins that sprite in the same style. No icon library enters the site. An external link earns an arrow (↗), nothing more.
+The brand icon is the mark (Logos above). Plepic uses no emoji and one icon set: the curriculum pictograms. They are the `<symbol>` sprite in the curriculum section of `training/index.html` and `et/index.html`, one copy per page. Each is a 24-unit line drawing at stroke 2 with round caps and joins. `currentColor` sets it in ink, `--green-dark`, or white on the dark-green active node, never the accent. A pictogram names a week, a day mode (watch, build, share, lunch), a Skill Tree level, a stakes zone, an app action or an outcome; it never decorates. A new pictogram joins that sprite in the same style. No icon library enters the site. An external link earns an arrow (↗), nothing more.
 
 ## Not synced
 
