@@ -3471,7 +3471,7 @@ plepic-mark > svg {
 
 .pricing-card-price {
   font-family: var(--font-display);
-  font-size: 3rem;
+  font-size: var(--fs-h2);
   font-weight: 700;
   color: var(--text);
   line-height: 1;
@@ -4221,7 +4221,7 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
   .title-page.frontispiece { container-type: inline-size; }
   .frontispiece .book-grid {
     position: relative;
-    min-height: calc(100svh - var(--header-height));
+    min-height: calc(100svh - var(--header-height) - var(--space-4xl));
     grid-template-rows: auto auto minmax(min-content, 1fr);
     padding-block: 2rem 1.75rem;
   }
@@ -4357,6 +4357,12 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
   font-size: clamp(2.5rem, 1rem + 8vw, 8.2rem);
   line-height: 0.95;
   letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+
+/* The closing numeral follows the closing heading, which is set at the title scale. */
+@media (min-width: 1024px) {
+  .closing-section .chapter-num { font-size: calc(1.25 * var(--title)); }
 }
 
 @media (min-width: 901px) {
