@@ -319,10 +319,10 @@ p:last-child {
 /* Section label — replaces "// Tactical" mono labels */
 .label {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   line-height: normal;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
   color: var(--text);
   display: inline-flex;
   align-items: center;
@@ -742,10 +742,10 @@ p:last-child {
 .panel-header {
   margin: 0;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   line-height: 1.5;
   text-transform: uppercase;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.1em;
   color: var(--text-2);
 }
 
@@ -812,11 +812,11 @@ p:last-child {
   display: block;
   margin-bottom: var(--space-lg);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   line-height: 1.5;
   color: var(--text-2);
   text-transform: uppercase;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.1em;
 }
 
 /* Columns are counted so the widest mark (Cybernetica) keeps its cap height:
@@ -861,7 +861,7 @@ p:last-child {
 @media (max-width: 600px) {
   .trained-logos {
     gap: 1.25rem 1rem;
-    font-size: 0.75rem;
+    font-size: 0.875rem;
   }
 }
 
@@ -884,7 +884,7 @@ p:last-child {
 
 .hero-code {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   line-height: normal;
   color: var(--green-dark);
   background: transparent;
@@ -1080,12 +1080,12 @@ p:last-child {
 /* Stat captions follow the mono-label grammar (the one sanctioned uppercase). */
 .big-stat-label {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   line-height: normal;
   color: var(--text-3);
   margin-top: var(--space-xs);
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
   font-weight: 600;
 }
 
@@ -1712,10 +1712,10 @@ plepic-mark > svg {
   margin: 0;
   padding-top: 0.15rem;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   /* The Line-Height Trap: body's 1.7 inherits into compact components. */
   line-height: normal;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--text-3);
 }
@@ -1827,7 +1827,7 @@ plepic-mark > svg {
 }
 
 @media (max-width: 1439px) {
-  .tt-type { letter-spacing: 0.12em; }
+  .tt-type { letter-spacing: 0.03em; }
 }
 
 @media (max-width: 1023px) {
@@ -1838,7 +1838,7 @@ plepic-mark > svg {
   .team-grid { grid-template-columns: minmax(0, 1fr); }
   .team-grid > .tt-seat:nth-child(2) > .tt-card { border-top: 0; }
   .tt-card { column-gap: 1.1rem; }
-  .tt-type { letter-spacing: 0.1em; }
+  .tt-type { letter-spacing: 0; }
   .tt-role { font-size: 1rem; }
 }
 
@@ -1927,9 +1927,9 @@ plepic-mark > svg {
   margin-top: 2rem;
   font-family: var(--font-mono);
   font-style: normal;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   line-height: normal;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--text-2);
 }
@@ -2085,8 +2085,8 @@ plepic-mark > svg {
 }
 .kite-role {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.14em;
+  font-size: 0.875rem;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--text-2);
 }
@@ -2313,7 +2313,7 @@ plepic-mark > svg {
 .footer-legal {
   margin: 0;
   text-align: right;
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   line-height: 1.5;
   color: var(--text-2);
 }
@@ -2340,7 +2340,7 @@ plepic-mark > svg {
   margin: 0.35rem 0 0;
   font-family: var(--font-display);
   font-style: italic;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   line-height: 1.5;
   color: var(--text-3);
   text-align: right;
@@ -2432,9 +2432,9 @@ plepic-mark > svg {
 
 .proposal-doc-label {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--text-3);
   margin-bottom: var(--space-md);
@@ -2463,7 +2463,7 @@ plepic-mark > svg {
 .proposal-row dd {
   margin: 0;
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   font-weight: 600;
   color: var(--text);
   text-align: right;
@@ -2513,9 +2513,9 @@ plepic-mark > svg {
 
 .proposal-doc-row dt {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--green-brand);
   padding-top: 0.25rem;
@@ -2591,9 +2591,9 @@ plepic-mark > svg {
 
 .flow-step-num {
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.05em;
   color: var(--green-brand);
 }
 
@@ -2926,11 +2926,11 @@ plepic-mark > svg {
   align-items: center;
   gap: var(--space-sm);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 700;
   color: var(--green-dark);
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.05em;
 }
 
 .curriculum-sessions-badge {
@@ -2980,11 +2980,11 @@ plepic-mark > svg {
   display: block;
   margin-bottom: 0.125rem;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 700;
   color: var(--green-dark);
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.05em;
 }
 
 .cpath-chevron {
@@ -3031,11 +3031,11 @@ plepic-mark > svg {
   gap: var(--space-sm);
   margin: 0 0 var(--space-sm);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 700;
   color: var(--text);
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.05em;
 }
 
 /* Mode chip: the day-strip fills (.td-watch, .td-build, .td-share) with the mode's pictogram. */
@@ -3102,12 +3102,12 @@ plepic-mark > svg {
   display: block;
   margin-bottom: var(--space-md);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 600;
   line-height: 1.5;
   color: var(--text);
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
 }
 
 .cpath-outcomes ul {
@@ -3321,13 +3321,13 @@ plepic-mark > svg {
   display: flex;
   flex-direction: column;
   gap: var(--space-xs);
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   line-height: 1.25;
 }
 
 .td-block time {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   color: var(--text-3);
   font-variant-numeric: tabular-nums;
 }
@@ -3461,11 +3461,11 @@ plepic-mark > svg {
 .pricing-tier {
   display: block;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   line-height: 1.5;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.05em;
   color: var(--green-dark);
 }
 
@@ -3516,7 +3516,7 @@ plepic-mark > svg {
 
 .pricing-card-explainer {
   margin-top: var(--space-lg);
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   color: var(--text-3);
   line-height: 1.5;
 }
@@ -3922,10 +3922,10 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
   margin: 0;
   padding-top: 1.55rem;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   line-height: normal;
   text-transform: uppercase;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.1em;
   color: var(--text-2);
   font-weight: 400;
 }
@@ -4136,10 +4136,10 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
   padding-bottom: 0.2rem;
   border-bottom: 1px solid color-mix(in srgb, var(--text) 22%, transparent);
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   font-weight: 700;
   line-height: normal;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--text);
 }
@@ -4162,10 +4162,10 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
 }
 .fp-label {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 600;
   line-height: 1.2;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
   color: var(--text-2);
 }
@@ -4189,7 +4189,7 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
     position: absolute;
     top: 50%;
     left: 3%;
-    max-width: 36.5%;
+    max-width: 42%;
     padding-left: 0.9rem;
     border-left: 1px solid color-mix(in srgb, var(--text) 22%, transparent);
     transform: translateY(-50%);
@@ -4216,14 +4216,12 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
    height the first viewport leaves under the title (the 1fr of a title page
    at least 100svh tall). The plate stands in that row out of flow, so only
    the text and its 18rem floor size the row; it fills the row up to its
-   cap, the height at which it still clears the text column. The page stops
-   short of the window by two chapter paddings, so the first chapter's rule
-   shows under it. */
+   cap, the height at which it still clears the text column. */
 @media (min-width: 1024px) {
   .title-page.frontispiece { container-type: inline-size; }
   .frontispiece .book-grid {
     position: relative;
-    min-height: calc(100svh - var(--header-height) - 2 * var(--space-4xl));
+    min-height: calc(100svh - var(--header-height) - var(--space-4xl) - var(--space-xl));
     grid-template-rows: auto auto minmax(min-content, 1fr);
     padding-block: 2rem 1.75rem;
   }
@@ -4302,9 +4300,9 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
   display: block;
   max-width: 16em;
   margin: 1.75rem 0 0;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 400;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.1em;
   color: var(--text-2);
 }
 .chapter-head > :not(.chapter-num) { grid-column: 4 / -1; }
@@ -4398,7 +4396,7 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
 }
 
 @media (max-width: 767px) {
-  .tp-series { font-size: 0.8rem; letter-spacing: 0.12em; margin-bottom: 1rem; }
+  .tp-series { font-size: 0.875rem; letter-spacing: 0.08em; margin-bottom: 1rem; }
   .tp-series::before { width: 1.5rem; }
   .chapter { padding: var(--space-3xl) 0 var(--space-2xl); scroll-margin-top: calc(var(--header-height) - 2.5rem); }
   .closing-section { padding: var(--space-3xl) 0 var(--space-2xl); }
