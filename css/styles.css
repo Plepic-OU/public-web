@@ -4221,7 +4221,8 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
   .title-page.frontispiece { container-type: inline-size; }
   .frontispiece .book-grid {
     position: relative;
-    min-height: calc(100svh - var(--header-height) - var(--space-4xl));
+    /* Short of the window by a chapter's top padding and as much again, so the first chapter's rule shows under it. */
+    min-height: calc(100svh - var(--header-height) - 2 * var(--space-4xl));
     grid-template-rows: auto auto minmax(min-content, 1fr);
     padding-block: 2rem 1.75rem;
   }
