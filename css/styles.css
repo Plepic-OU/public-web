@@ -1437,19 +1437,15 @@ p:last-child {
     background: none;
   }
 
-  /* --cv-col is one column of the author list: half the text column, less the gap between the two. */
-  .instructor-cvs {
-    --cv-col: calc(((100% - 2 * var(--pm) - 11 * var(--gutter)) * 0.75 + 6 * var(--gutter)) / 2);
-    --cv-edge: max(0.75rem, calc(var(--pm) - 1.5rem));
-  }
-
+  /* The page covers the other column of the author list. One column is half the text column,
+     less the gap between the two: ((100% - 2pm - 11 gutters) * 0.75 + 6 gutters) / 2. */
   .instructor-cvs .cv {
     position: fixed;
     z-index: 10;
     top: calc(var(--header-height) + 1rem);
     max-height: calc(100svh - var(--header-height) - 2rem);
-    left: calc(100% - var(--pm) - var(--cv-col) - 1.5rem);
-    right: var(--cv-edge);
+    left: calc(100% - var(--pm) - (((100% - 2 * var(--pm) - 11 * var(--gutter)) * 0.75 + 6 * var(--gutter)) / 2) - 1.5rem);
+    right: max(0.75rem, calc(var(--pm) - 1.5rem));
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -1467,8 +1463,8 @@ p:last-child {
 
   .instructor-cvs .cv:nth-child(even) {
     left: auto;
-    right: calc(var(--pm) + var(--cv-col) + 2 * var(--gutter) - 1.5rem);
-    width: calc(var(--cv-col) + 1.5rem + var(--pm) - var(--cv-edge));
+    right: calc(var(--pm) + (((100% - 2 * var(--pm) - 11 * var(--gutter)) * 0.75 + 6 * var(--gutter)) / 2) + 2 * var(--gutter) - 1.5rem);
+    width: calc((((100% - 2 * var(--pm) - 11 * var(--gutter)) * 0.75 + 6 * var(--gutter)) / 2) + 1.5rem + var(--pm) - max(0.75rem, calc(var(--pm) - 1.5rem)));
     background: var(--surface) linear-gradient(to left, color-mix(in srgb, var(--text) 6%, transparent), transparent 2.5rem);
     border-radius: var(--rounded-2xl) 0 0 var(--rounded-2xl);
     transform: perspective(200rem) rotateY(70deg);
