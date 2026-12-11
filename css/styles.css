@@ -4216,12 +4216,13 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
    height the first viewport leaves under the title (the 1fr of a title page
    at least 100svh tall). The plate stands in that row out of flow, so only
    the text and its 18rem floor size the row; it fills the row up to its
-   cap, the height at which it still clears the text column. */
+   cap, the height at which it still clears the text column. The page stops
+   short of the window by two chapter paddings, so the first chapter's rule
+   shows under it. */
 @media (min-width: 1024px) {
   .title-page.frontispiece { container-type: inline-size; }
   .frontispiece .book-grid {
     position: relative;
-    /* Short of the window by a chapter's top padding and as much again, so the first chapter's rule shows under it. */
     min-height: calc(100svh - var(--header-height) - 2 * var(--space-4xl));
     grid-template-rows: auto auto minmax(min-content, 1fr);
     padding-block: 2rem 1.75rem;
