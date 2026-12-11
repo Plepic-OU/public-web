@@ -1694,7 +1694,7 @@ plepic-mark > svg {
 .tt-card {
   position: relative;
   display: grid;
-  grid-template-columns: clamp(7.5rem, 10vw, 9rem) minmax(0, 1fr);
+  grid-template-columns: 7.5rem minmax(0, 1fr);
   grid-template-rows: auto auto 1fr;
   grid-template-areas: "art type" "art name" "art role";
   column-gap: var(--space-lg);
