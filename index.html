@@ -201,9 +201,10 @@
       padding: var(--header-height) 0 0;
       overflow: visible;
     }
+    /* The title page stops short of the window, so the contents page shows under it. */
     .tp {
-      min-height: calc(100vh - var(--header-height));
-      min-height: calc(100svh - var(--header-height));
+      min-height: calc(100vh - var(--header-height) - var(--space-4xl));
+      min-height: calc(100svh - var(--header-height) - var(--space-4xl));
       grid-template-rows: minmax(1.25rem, 1fr) auto auto auto minmax(2rem, 1.15fr) auto;
       align-items: end;
     }
@@ -248,9 +249,9 @@
     .hero .tp-body .btn-primary { margin: 0; }
     .tp-proof {
       margin: 0.85rem 0 0;
-      font-size: 0.95rem;
+      font-size: 1.05rem;
       line-height: 1.4;
-      color: var(--text-2);
+      color: var(--text);
     }
     /* Beside the device the title takes the book's title scale. */
     @media (min-width: 901px) {
@@ -464,7 +465,7 @@
     }
 
     /* ── Contents ─────────────────────────────────────────────────── */
-    .contents { padding: 6rem 0 2rem; }
+    .contents { padding: var(--space-xl) 0 var(--space-xl); }
     .contents .margin-label { grid-column: 1 / 4; }
     .margin-label {
       margin: 0;
@@ -564,7 +565,7 @@
       }
       .tp-trust .client-logos-row { display: contents; }
       .tp-trust .company-logo { max-width: 100%; object-fit: contain; }
-      .contents { padding: 4.5rem 0 1rem; }
+      .contents { padding: var(--space-2xl) 0 var(--space-md); }
     }
 
   </style>

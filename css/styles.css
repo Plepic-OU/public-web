@@ -194,11 +194,11 @@
   /* The homepage book grid: page margin, column gap, chapter heading size, the ink rule. */
   --pm: clamp(1.25rem, 4.444vw, 4rem);
   --gutter: clamp(1rem, 2.222vw, 2rem);
-  --chapter-h: clamp(2.25rem, min(1.2rem + 3.2vw, 1rem + 6.5vh), 5.5rem);
-  /* The title scale beside the hero device, from 901px: about three fifths of the window's width, or what its height allows. */
-  --title: clamp(2.5rem, min(6.944vw, 1rem + 9.2vh), 10rem);
-  /* The homepage hero device keeps the title's proportions: one fifth of the title, never under 1rem. */
-  --hero-unit: max(1rem, var(--title) / 5);
+  --chapter-h: clamp(2rem, min(1.1rem + 2.2vw, 1rem + 4.6vh), 3.5rem);
+  /* The title scale beside the hero device, from 901px: about two fifths of the window's width, or what its height allows. */
+  --title: clamp(2.5rem, min(5vw, 1rem + 7vh), 6rem);
+  /* The homepage hero device keeps the title's proportions: one quarter of the title, never under 1rem. */
+  --hero-unit: max(1rem, var(--title) / 4);
   --rule: 1.5px solid var(--text);
 
   /* Motion: durations and the signature easing */
@@ -1437,13 +1437,19 @@ p:last-child {
     background: none;
   }
 
+  /* --cv-col is one column of the author list: half the text column, less the gap between the two. */
+  .instructor-cvs {
+    --cv-col: calc(((100% - 2 * var(--pm) - 11 * var(--gutter)) * 0.75 + 6 * var(--gutter)) / 2);
+    --cv-edge: max(0.75rem, calc(var(--pm) - 1.5rem));
+  }
+
   .instructor-cvs .cv {
     position: fixed;
     z-index: 10;
     top: calc(var(--header-height) + 1rem);
-    bottom: 1rem;
-    left: 50%;
-    right: max(0.75rem, calc(var(--pm) - 1.5rem));
+    max-height: calc(100svh - var(--header-height) - 2rem);
+    left: calc(100% - var(--pm) - var(--cv-col) - 1.5rem);
+    right: var(--cv-edge);
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -1460,8 +1466,9 @@ p:last-child {
   }
 
   .instructor-cvs .cv:nth-child(even) {
-    left: max(0.75rem, calc(var(--pm) - 1.5rem));
-    right: 50%;
+    left: auto;
+    right: calc(var(--pm) + var(--cv-col) + 2 * var(--gutter) - 1.5rem);
+    width: calc(var(--cv-col) + 1.5rem + var(--pm) - var(--cv-edge));
     background: var(--surface) linear-gradient(to left, color-mix(in srgb, var(--text) 6%, transparent), transparent 2.5rem);
     border-radius: var(--rounded-2xl) 0 0 var(--rounded-2xl);
     transform: perspective(200rem) rotateY(70deg);
@@ -1469,12 +1476,12 @@ p:last-child {
   }
 
   .instructor-cvs .cv-timeline {
-    margin-top: auto;
+    margin-top: var(--space-lg);
   }
 
   /* A short window sets the page tighter, so the whole career still fits. */
   @media (max-height: 760px) {
-    .instructor-cvs .cv { top: calc(var(--header-height) + 0.5rem); bottom: 0.5rem; padding: 1.5rem 2rem 1.25rem; }
+    .instructor-cvs .cv { top: calc(var(--header-height) + 0.5rem); max-height: calc(100svh - var(--header-height) - 1rem); padding: 1.5rem 2rem 1.25rem; }
     .instructor-cvs .cv-top { grid-template-columns: 4.5rem minmax(0, 1fr); }
     .instructor-cvs .cv-top:has(.cv-book) { grid-template-columns: 4.5rem minmax(0, 1fr) 3.5rem; }
     .instructor-cvs .cv-book img { width: 3.5rem; }
@@ -1669,10 +1676,10 @@ plepic-mark > svg {
    Instructors: the author page
    ========================================
    The instructors are set as a book's "about the authors" page: a ruled
-   list, two entries a line, the name large in Bitter beside the portrait.
+   list in the text column, two entries a line, each as tall as its text.
    No box at rest or on hover; hover and focus turn the name green. */
 .team-showcase {
-  grid-column: 1 / -1;
+  grid-column: 4 / -1;
 }
 
 .team-grid {
@@ -1691,12 +1698,12 @@ plepic-mark > svg {
 .tt-card {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr);
+  grid-template-columns: clamp(7.5rem, 10vw, 9rem) minmax(0, 1fr);
   grid-template-rows: auto auto 1fr;
   grid-template-areas: "art type" "art name" "art role";
-  column-gap: 1.75rem;
+  column-gap: var(--space-lg);
   height: 100%;
-  padding: 1.75rem 0 2.25rem;
+  padding: var(--space-lg) 0;
   border-bottom: 1px solid var(--border);
 }
 
@@ -1720,12 +1727,12 @@ plepic-mark > svg {
 /* Block, not flex: the set glyph follows the last word of a wrapped name. */
 .tt-name {
   grid-area: name;
-  margin: 0.85rem 0 0;
+  margin: var(--space-sm) 0 0;
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 2.5rem;
-  line-height: 1.02;
-  letter-spacing: -0.025em;
+  font-size: var(--fs-h3);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
   color: var(--text);
   text-wrap: balance;
   transition: color var(--dur-fast) var(--ease-settle);
@@ -1738,8 +1745,8 @@ plepic-mark > svg {
 
 .tt-setglyph {
   display: inline-block;
-  width: 1.05rem;
-  margin-left: 0.45rem;
+  width: 0.9375rem;
+  margin-left: 0.4rem;
 }
 
 /* The portrait. Square corners, no frame, a tone instead of an edge: multiply
@@ -1804,10 +1811,10 @@ plepic-mark > svg {
 .tt-role {
   grid-area: role;
   max-width: 22rem;
-  margin: 1rem 0 0;
+  margin: var(--space-sm) 0 0;
   font-family: var(--font-body);
-  font-size: 1.2rem;
-  line-height: 1.55;
+  font-size: 1.05rem;
+  line-height: 1.5;
   color: var(--text-2);
   text-wrap: pretty;
   overflow-wrap: anywhere;
@@ -1823,25 +1830,20 @@ plepic-mark > svg {
   outline-offset: 0.5rem;
 }
 
-@media (min-width: 1024px) and (max-width: 1439px) {
-  .tt-name { font-size: 2.2rem; }
+@media (max-width: 1439px) {
   .tt-type { letter-spacing: 0.12em; }
 }
 
 @media (max-width: 1023px) {
-  .tt-card { column-gap: 1.25rem; }
-  .tt-name { font-size: 1.85rem; }
-  .tt-role { font-size: 1.05rem; }
+  .team-showcase { grid-column: 1 / -1; }
 }
 
 @media (max-width: 767px) {
   .team-grid { grid-template-columns: minmax(0, 1fr); }
   .team-grid > .tt-seat:nth-child(2) > .tt-card { border-top: 0; }
-  .tt-card { grid-template-columns: 7.5rem minmax(0, 1fr); column-gap: 1.1rem; padding: 1.25rem 0 1.5rem; }
+  .tt-card { column-gap: 1.1rem; }
   .tt-type { letter-spacing: 0.1em; }
-  .tt-name { margin-top: 0.5rem; font-size: 1.6rem; }
-  .tt-setglyph { width: 0.9375rem; }
-  .tt-role { margin-top: 0.5rem; font-size: 1rem; line-height: 1.5; }
+  .tt-role { font-size: 1rem; }
 }
 
 /* The 12px label is 180px untracked: it fits one line only if its column does. */
@@ -1851,7 +1853,6 @@ plepic-mark > svg {
 
 @media (max-width: 359px) {
   .tt-card { grid-template-columns: 6rem minmax(0, 1fr); column-gap: 0.9rem; }
-  .tt-name { font-size: 1.4rem; }
 }
 
 @media (max-width: 339px) {
@@ -4084,9 +4085,9 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
   gap: 1rem;
   margin: 0 0 1.25rem;
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   line-height: 1.5;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--text-2);
 }
@@ -4259,10 +4260,10 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
 
 /* ── Chapters ─────────────────────────────────────────────────── */
 .chapter {
-  padding: 6.5rem 0;
+  padding: var(--space-4xl) 0 var(--space-3xl);
   background: var(--bg);
   /* An anchor lands on the chapter's rule, 1.5rem under the header, not on the padding above it. */
-  scroll-margin-top: calc(var(--header-height) - 5rem);
+  scroll-margin-top: calc(var(--header-height) - 4.5rem);
 }
 .chapter-head {
   position: relative;
@@ -4271,7 +4272,7 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
   grid-template-columns: subgrid;
   align-items: start;
   padding-top: 1.25rem;
-  margin-bottom: 3.5rem;
+  margin-bottom: var(--space-2xl);
 }
 /* The opening rule is inked left to right as the chapter arrives. */
 .chapter-head::before {
@@ -4294,7 +4295,7 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
   padding-top: 0.15rem;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(3rem, min(0.5rem + 8vw, 1rem + 13vh), 10rem);
+  font-size: calc(1.5 * var(--chapter-h));
   line-height: 0.8;
   letter-spacing: -0.02em;
   color: var(--text);
@@ -4349,7 +4350,7 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
 }
 
 /* The last chapter sits on a recessed ground. */
-.closing-section { padding: 6.5rem 0 4.5rem; background: var(--bg-alt); }
+.closing-section { padding: var(--space-4xl) 0 var(--space-3xl); background: var(--bg-alt); }
 .closing-section .chapter-head { margin-bottom: 2.5rem; }
 
 /* The title scale: a title page's title, and the last chapter's heading, so
@@ -4393,10 +4394,10 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
 }
 
 @media (max-width: 767px) {
-  .tp-series { letter-spacing: 0.12em; margin-bottom: 1rem; }
+  .tp-series { font-size: 0.8rem; letter-spacing: 0.12em; margin-bottom: 1rem; }
   .tp-series::before { width: 1.5rem; }
-  .chapter { padding: 4.5rem 0; scroll-margin-top: calc(var(--header-height) - 3rem); }
-  .closing-section { padding: 4.5rem 0 3rem; }
+  .chapter { padding: var(--space-3xl) 0 var(--space-2xl); scroll-margin-top: calc(var(--header-height) - 2.5rem); }
+  .closing-section { padding: var(--space-3xl) 0 var(--space-2xl); }
 }
 
 @media (prefers-reduced-motion: reduce) {
