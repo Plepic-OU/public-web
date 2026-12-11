@@ -382,7 +382,7 @@ PARTS = [
 ]
 
 author_body = head("The author page", "The instructors are set as a book&rsquo;s page about its authors: a ruled list, "
-                   "two entries a line, the name large beside the portrait.") + f"""
+                   "two entries a line in the text column, each as tall as its text.") + f"""
     <h2 class="sec">Entries</h2>
     <p class="sec-note">As the stylesheet sets them; the second entry shows hover.</p>
     <div class="team-grid">
@@ -393,7 +393,7 @@ author_body = head("The author page", "The instructors are set as a book&rsquo;s
 {"".join('    <div class="part"><b>%s</b><code>%s</code><span>%s</span></div>%s' % (n, c, d, chr(10)) for n, c, d in PARTS)}
     <hr class="rule">
     <h2 class="sec">The facing page</h2>
-    <p class="sec-note">The career opens across the spine as the one white page on the site. The entry being read stays in view.</p>
+    <p class="sec-note">The career opens over the other column as the one white page on the site, as tall as its text. The entry being read stays in view.</p>
     <div class="spread">
       <div class="stub"><p>Joosep Simm</p><p class="on">Kaido Koort</p><p>Vootele R&otilde;tov</p></div>
       <div class="sheet">
@@ -1159,7 +1159,7 @@ title_body = head("Title page", "Every page opens on a title page: a series line
     ("grid", "The book grid, aligned to the bottom: the title across the type area, the body under it, the device beside the body."),
     ("title", "Title Case, -0.03em, 0.92 leading. Each line is markup, never a wrap. From 901px it sets at the title scale, %s." % TITLE_SCALE),
     ("text track", "The type area less the stage and two gutters; the sentence %s." % HERO_TRACK),
-    ("device", "The crystalline mark on a %s by %s stage. An em is one fifth of the title, never under 1rem, so the device scales with the title. At 900px and under the page drops it rather than shrink it." % (STAGE.group(1), STAGE.group(2))),
+    ("device", "The crystalline mark on a %s by %s stage. An em is one quarter of the title, never under 1rem, so the device scales with the title. At 900px and under the page drops it rather than shrink it." % (STAGE.group(1), STAGE.group(2))),
     ("accent", "The body call to action spends the viewport&rsquo;s accent. The header&rsquo;s is an ink outline."),
     ("entrance", "Content starts %s low and fully legible, then settles once the fonts land." % re.search(r"translateY\(([^)]+)\)", ENTRANCE).group(1)),
     ("imprint", "A hairline closes the title page, with the client wordmarks beside a mono label."),
