@@ -1491,7 +1491,7 @@ p:last-child {
     .instructor-cvs .cv-cols > div,
     .instructor-cvs .cv-cols h4 { margin-bottom: 0.35rem; font-size: 0.95rem; line-height: 1.5; }
     .instructor-cvs .cv-tags { font-size: 0.9rem; }
-    .instructor-cvs .cv-timeline { padding-top: 0.5rem; }
+    .instructor-cvs .cv-timeline { margin-top: var(--space-sm); padding-top: 0.5rem; }
     .instructor-cvs .cv-row { min-height: 2rem; }
     .instructor-cvs .cv-axis { margin: 0.25rem 0; }
   }
