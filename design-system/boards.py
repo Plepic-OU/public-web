@@ -1091,14 +1091,19 @@ _FP_FLUID = re.search(r"@media \(min-width: (\d+px)\) \{\n  \.fp-text \{ grid-co
                       r"    grid-column: 6 / -1;\n    height: min\(100%, calc\(\(100cqi - 2 \* var\(--pm\)\) \* ([0-9.]+)\), max\(", CSS)
 _FP_PHONE = re.search(r"@media \(max-width: (\d+px)\) \{\n  \.fp-plate img \{ aspect-ratio: ([0-9 /]+); \}", CSS)
 _FP_FACTS = re.search(r"\.fp-facts \{\n    position: absolute;\n    top: 50%;\n    left: ([0-9.]+%);\n    max-width: ([0-9.]+%);", CSS)
-if not (_FP_WIDE and _FP_FLUID and _FP_PHONE and _FP_FACTS and STAGE):
+_FP_BIG = re.search(r"@media \(min-width: (\d+px)\) and \(min-height: (\d+px)\) \{\n  \.fp-value \{ font-size: var\((--fs-h\d)\); \}", CSS)
+_FP_PHONE_FIG = re.search(r"@media \(max-width: \d+px\) \{\n  \.fp-plate img[^@]*?\.fp-value \{ font-size: var\((--fs-h\d)\); \}", CSS)
+if not (_FP_WIDE and _FP_FLUID and _FP_PHONE and _FP_FACTS and _FP_BIG and _FP_PHONE_FIG and STAGE):
     raise SystemExit("title page rules not found")
 FP = {
     "wide": _FP_WIDE.group(1), "min_h": _FP_WIDE.group(2), "floor": _FP_WIDE.group(3), "cap_narrow": _FP_WIDE.group(4),
     "fluid": _FP_FLUID.group(1), "cap": _FP_FLUID.group(2),
     "phone": _FP_PHONE.group(1), "crop": _FP_PHONE.group(2),
     "left": _FP_FACTS.group(1), "width": _FP_FACTS.group(2),
-    "value": css_rule(".fp-value", "font-size"), "label": css_rule(".fp-label", "font-size"),
+    "value": css_rule(".fp-value", "font-size").removeprefix("var(").removesuffix(")"),
+    "label": css_rule(".fp-label", "font-size"),
+    "big_w": _FP_BIG.group(1), "big_h": _FP_BIG.group(2), "big": _FP_BIG.group(3),
+    "phone_fig": _FP_PHONE_FIG.group(1),
 }
 
 title_css = """    .hgrid { display: grid; grid-template-columns: 1.4fr 0.6fr; gap: 2rem; align-items: end; padding: 26px 0 10px; }
@@ -1186,7 +1191,7 @@ title_body = head("Title page", "Every page opens on a title page: a series line
     ("first viewport", "From %s the title page is at least %s tall. The plate fills what the series line and title leave, up to a cap." % (FP["wide"], FP["min_h"])),
     ("the cap", "The lower of what the window&rsquo;s height leaves and %s of the type area&rsquo;s width from %s; %s below that. The row never drops under %s." % (FP["cap"], FP["fluid"], FP["cap_narrow"], FP["floor"])),
     ("smaller", "Below %s the plate moves above the opening matter. At %s and under it crops to %s from the left, so only the calm ground goes." % (FP["wide"], FP["phone"], FP["crop"])),
-    ("facts", "%s in from the picture&rsquo;s left edge, at most %s of its width, on a hairline spine. Figures %s in Bitter, green-dark; labels %s in mono caps." % (FP["left"], FP["width"], FP["value"], FP["label"])),
+    ("facts", "%s in from the picture&rsquo;s left edge, at most %s of its width, on a hairline spine. Figures in Bitter, green-dark, at %s; at %s on a phone, and at %s from %s wide and %s tall. Labels %s in mono caps, all on one column." % (FP["left"], FP["width"], FP["value"], FP["phone_fig"], FP["big"], FP["big_w"], FP["big_h"], FP["label"])),
 ])}
     <hr class="rule">
     <div class="cant">

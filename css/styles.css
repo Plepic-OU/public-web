@@ -4128,6 +4128,7 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
   text-wrap: pretty;
 }
 .fp-text .hero-qualifier { margin-top: 0.85rem; }
+.fp-text .hero-qualifier + .hero-qualifier { margin-top: var(--space-sm); }
 
 /* The facts: headed groups of rows, each figure and its label on one baseline. */
 .fp-group + .fp-group { margin-top: 0.9rem; }
@@ -4153,9 +4154,8 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
 .fp-row:last-child { border-bottom: 0; }
 .fp-value {
   flex: none;
-  min-width: 3.8ch;
   font-family: var(--font-display);
-  font-size: 1.4rem;
+  font-size: var(--fs-h3);
   font-weight: 700;
   line-height: 0.95;
   color: var(--green-dark);
@@ -4181,19 +4181,33 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
   }
   .fp-group + .fp-group { margin-top: 0; }
   .fp-row { flex-direction: column; align-items: start; gap: 0.2rem; }
+  .fp-value { font-size: var(--fs-h2); }
 }
 
-/* Tablets and up: the facts stand on the picture's calm left ground. */
+/* Tablets and up: the facts stand on the picture's calm left ground, every
+   label one column after the widest figure of both groups. */
 @media (min-width: 641px) {
   .fp-facts {
     position: absolute;
     top: 50%;
     left: 3%;
     max-width: 42%;
+    display: grid;
+    grid-template-columns: max-content auto;
+    column-gap: 0.75rem;
     padding-left: 0.9rem;
     border-left: 1px solid color-mix(in srgb, var(--text) 22%, transparent);
     transform: translateY(-50%);
   }
+  .fp-group,
+  .fp-row { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; }
+  .fp-head { grid-column: 1 / -1; }
+}
+
+/* From 1408px wide and 800px tall the picture stands about 26rem tall, room
+   for six facts at the h2 step; a narrower or shorter window overflows it. */
+@media (min-width: 1408px) and (min-height: 800px) {
+  .fp-value { font-size: var(--fs-h2); }
 }
 
 /* Between 641px and 1023px the picture keeps its ratio and gives up height
