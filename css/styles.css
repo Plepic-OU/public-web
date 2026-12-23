@@ -1994,13 +1994,17 @@ plepic-mark > svg {
 
 /* Fractions of the photo place each mark and label on its part. */
 .kite-marks .k-wave    { left: 9%;    top: 86%; }
+.kite-marks .k-wind    { left: 36%;   top: 9%; }
 .kite-marks .k-kite    { left: 75%;   top: 22%; }
 .kite-marks .k-harness { left: 45.5%; top: 48%; }
 .kite-marks .k-rider   { left: 46%;   top: 31%; }
+.kite-marks .k-board   { left: 53%;   top: 55%; }
 
+.kite-labels .k-wind    { left: 14%;   top: 4%; }
 .kite-labels .k-kite    { left: 71.5%; top: 16%; }
 .kite-labels .k-rider   { left: 44%;   top: 22%; }
-.kite-labels .k-harness { left: 8%;    top: 10%; }
+.kite-labels .k-harness { left: 54%;   top: 38%; }
+.kite-labels .k-board   { left: 60%;   top: 52%; }
 .kite-labels .k-wave    { left: 72%;   top: 63%; }
 
 .kite-marks {

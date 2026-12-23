@@ -169,8 +169,9 @@
   <!-- Styles -->
   <link rel="stylesheet" href="css/styles.css">
   <!-- Before the first paint: hide the scroll reveals, and hold .hero-entrance
-       until webfonts are in (1.5s cap) so the glyph swap never repaints mid-rise. -->
-  <script>document.documentElement.classList.add('js-reveal');(function(g){Promise.all(['700 1em Bitter','400 1em "Hanken Grotesk"','400 1em "JetBrains Mono"'].map(function(f){return document.fonts.load(f)})).then(g,g);setTimeout(g,1500)})(function(){document.documentElement.classList.add('fonts-in')});</script>
+       until webfonts are in (1.5s cap) so the glyph swap never repaints mid-rise.
+       Only the preloaded faces; load() waits a frame because calling it here costs Lighthouse LCP. -->
+  <script>document.documentElement.classList.add('js-reveal');(function(g){requestAnimationFrame(function(){Promise.all(['700 1em Bitter','400 1em "Hanken Grotesk"','400 1em "JetBrains Mono"'].map(function(f){return document.fonts.load(f)})).then(g,g)});setTimeout(g,1500)})(function(){document.documentElement.classList.add('fonts-in')});</script>
 
   <!-- Pinned Three.js r0.185.1, vendored locally (vendor/three.module.min.js)
        so it loads under the site's strict same-origin CSP with no CDN and no
@@ -318,6 +319,9 @@
       transition: none;
       pointer-events: none;
     }
+    /* No assembly on this poster: the canvas takes over mid-entrance and the mark would snap. */
+    .meta-poster .butterfly-svg :is(polygon, path, circle) { opacity: 1; transform: none; animation-name: none; }
+    .meta-poster .butterfly-svg polygon { animation-name: none, facet-shift; }
     .meta-stage.is-live .meta-poster { opacity: 0; }
     .meta-stage.is-live canvas { opacity: 1; }
     @media (prefers-reduced-motion: reduce) {
@@ -936,27 +940,34 @@
             </picture>
             <ol class="kite-marks" aria-hidden="true">
               <li class="k-wave">1</li>
-              <li class="k-kite">2</li>
-              <li class="k-harness">3</li>
-              <li class="k-rider">4</li>
+              <li class="k-wind">2</li>
+              <li class="k-kite">3</li>
+              <li class="k-harness">4</li>
+              <li class="k-rider">5</li>
+              <li class="k-board">6</li>
             </ol>
             <svg class="kite-leaders" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-              <line x1="40.6" y1="45.2" x2="24.5" y2="21" vector-effect="non-scaling-stroke"/>
+              <line x1="40.6" y1="45.2" x2="53.5" y2="43" vector-effect="non-scaling-stroke"/>
+              <line x1="48.8" y1="53.4" x2="59.5" y2="57" vector-effect="non-scaling-stroke"/>
               <line x1="70.5" y1="81" x2="73.5" y2="74.5" vector-effect="non-scaling-stroke"/>
             </svg>
             <ul class="kite-labels" aria-hidden="true">
+              <li class="k-wind"><span class="r">Wind &rarr;</span><span class="m">AI upskilling subsidies</span></li>
               <li class="k-kite"><span class="r">Kite</span><span class="m">The LLM</span></li>
               <li class="k-rider"><span class="r">Rider</span><span class="m">Your engineers</span></li>
               <li class="k-harness"><span class="r">Harness</span><span class="m">Claude Code</span></li>
+              <li class="k-board"><span class="r">Board</span><span class="m">Your own codebase</span></li>
               <li class="k-wave"><span class="r">Wave</span><span class="m">Agentic engineering</span></li>
             </ul>
           </div>
           <p class="harness-credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Kite_surfing_strapless.jpg" target="_blank" rel="noopener noreferrer">Halferitos</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer license">CC BY-SA 3.0</a>, darkened, cropped</p>
           <dl class="kite-key">
             <div class="kite-row"><dt><span class="kite-n">1</span><span class="kite-role">Wave</span></dt><dd>Agentic engineering</dd></div>
-            <div class="kite-row"><dt><span class="kite-n">2</span><span class="kite-role">Kite</span></dt><dd>The LLM</dd></div>
-            <div class="kite-row"><dt><span class="kite-n">3</span><span class="kite-role">Harness</span></dt><dd>Claude Code</dd></div>
-            <div class="kite-row"><dt><span class="kite-n">4</span><span class="kite-role">Rider</span></dt><dd>Your engineers</dd></div>
+            <div class="kite-row"><dt><span class="kite-n">2</span><span class="kite-role">Wind</span></dt><dd>AI upskilling subsidies</dd></div>
+            <div class="kite-row"><dt><span class="kite-n">3</span><span class="kite-role">Kite</span></dt><dd>The LLM</dd></div>
+            <div class="kite-row"><dt><span class="kite-n">4</span><span class="kite-role">Harness</span></dt><dd>Claude Code</dd></div>
+            <div class="kite-row"><dt><span class="kite-n">5</span><span class="kite-role">Rider</span></dt><dd>Your engineers</dd></div>
+            <div class="kite-row"><dt><span class="kite-n">6</span><span class="kite-role">Board</span></dt><dd>Your own codebase</dd></div>
           </dl>
         </figure>
 
