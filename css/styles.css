@@ -282,7 +282,10 @@ a:hover {
   color: var(--green-brand);
 }
 
-a:focus-visible {
+a:focus-visible,
+.cpath-step:focus-visible,
+.tooltip-trigger:focus-visible,
+.menu-toggle:focus-visible {
   /* Dark green, not vivid: WCAG 2.1 SC 1.4.11 needs 3:1 against the adjacent
      surface, and vivid measures 2.15:1 on cream. Dark bands override below. */
   outline: 2px solid var(--green-dark);

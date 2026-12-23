@@ -169,8 +169,9 @@
   <!-- Styles -->
   <link rel="stylesheet" href="css/styles.css">
   <!-- Before the first paint: hide the scroll reveals, and hold .hero-entrance
-       until webfonts are in (1.5s cap) so the glyph swap never repaints mid-rise. -->
-  <script>document.documentElement.classList.add('js-reveal');(function(g){document.fonts.ready.then(g);setTimeout(g,1500)})(function(){document.documentElement.classList.add('fonts-in')});</script>
+       until webfonts are in (1.5s cap) so the glyph swap never repaints mid-rise.
+       Only the preloaded faces; load() waits a frame because calling it here costs Lighthouse LCP. -->
+  <script>document.documentElement.classList.add('js-reveal');(function(g){requestAnimationFrame(function(){Promise.all(['700 1em Bitter','400 1em "Hanken Grotesk"','400 1em "JetBrains Mono"'].map(function(f){return document.fonts.load(f)})).then(g,g)});setTimeout(g,1500)})(function(){document.documentElement.classList.add('fonts-in')});</script>
 
   <!-- Pinned Three.js r0.185.1, vendored locally (vendor/three.module.min.js)
        so it loads under the site's strict same-origin CSP with no CDN and no
@@ -318,6 +319,9 @@
       transition: none;
       pointer-events: none;
     }
+    /* No assembly on this poster: the canvas takes over mid-entrance and the mark would snap. */
+    .meta-poster .butterfly-svg :is(polygon, path, circle) { opacity: 1; transform: none; animation-name: none; }
+    .meta-poster .butterfly-svg polygon { animation-name: none, facet-shift; }
     .meta-stage.is-live .meta-poster { opacity: 0; }
     .meta-stage.is-live canvas { opacity: 1; }
     @media (prefers-reduced-motion: reduce) {
@@ -401,6 +405,8 @@
        set by translateX from JS and gliding to each new insertion point.
        Without JS it anchors to the end of the line. */
     .hero-code .meta-code-line.has-cursor { position: relative; }
+    /* An empty line box collapses and moves the text column's last-baseline alignment. */
+    .hero-code .meta-code-line.has-cursor .t::after { content: "\200B"; }
     .hero-code .meta-code-line.has-cursor .hero-cursor {
       position: absolute;
       left: 100%;
@@ -947,7 +953,7 @@
             </svg>
             <ul class="kite-labels" aria-hidden="true">
               <li class="k-wind"><span class="r">Wind &rarr;</span><span class="m">AI upskilling subsidies</span></li>
-              <li class="k-kite"><span class="r">Kite</span><span class="m">Plepic</span></li>
+              <li class="k-kite"><span class="r">Kite</span><span class="m">The LLM</span></li>
               <li class="k-rider"><span class="r">Rider</span><span class="m">Your engineers</span></li>
               <li class="k-harness"><span class="r">Harness</span><span class="m">Claude Code</span></li>
               <li class="k-board"><span class="r">Board</span><span class="m">Your own codebase</span></li>
@@ -958,7 +964,7 @@
           <dl class="kite-key">
             <div class="kite-row"><dt><span class="kite-n">1</span><span class="kite-role">Wave</span></dt><dd>Agentic engineering</dd></div>
             <div class="kite-row"><dt><span class="kite-n">2</span><span class="kite-role">Wind</span></dt><dd>AI upskilling subsidies</dd></div>
-            <div class="kite-row"><dt><span class="kite-n">3</span><span class="kite-role">Kite</span></dt><dd>Plepic</dd></div>
+            <div class="kite-row"><dt><span class="kite-n">3</span><span class="kite-role">Kite</span></dt><dd>The LLM</dd></div>
             <div class="kite-row"><dt><span class="kite-n">4</span><span class="kite-role">Harness</span></dt><dd>Claude Code</dd></div>
             <div class="kite-row"><dt><span class="kite-n">5</span><span class="kite-role">Rider</span></dt><dd>Your engineers</dd></div>
             <div class="kite-row"><dt><span class="kite-n">6</span><span class="kite-role">Board</span></dt><dd>Your own codebase</dd></div>
@@ -1590,7 +1596,12 @@
           code.classList.toggle('is-dim', s.dim);
           code.classList.toggle('is-settled', s.settled);
         }
-        (function codeLoop() { applyCode(); syncMarkCursor(); requestAnimationFrame(codeLoop); })();
+        let codeFrame = 0;
+        function codeLoop() { applyCode(); syncMarkCursor(); codeFrame = requestAnimationFrame(codeLoop); }
+        new IntersectionObserver((entries) => {
+          cancelAnimationFrame(codeFrame);
+          if (entries.at(-1).isIntersecting) codeLoop();
+        }).observe(stage.parentElement);
       }
     }
   </script>
