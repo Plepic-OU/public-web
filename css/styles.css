@@ -2000,12 +2000,12 @@ plepic-mark > svg {
 .kite-marks .k-rider   { left: 46%;   top: 31%; }
 .kite-marks .k-board   { left: 53%;   top: 55%; }
 
-.kite-labels .k-wind    { left: 14%;   top: 4%; }
-.kite-labels .k-kite    { left: 71.5%; top: 16%; }
-.kite-labels .k-rider   { left: 44%;   top: 22%; }
-.kite-labels .k-harness { left: 54%;   top: 38%; }
-.kite-labels .k-board   { left: 60%;   top: 52%; }
-.kite-labels .k-wave    { left: 72%;   top: 63%; }
+.kite-labels .k-wind    { left: 37%;   top: 3%; }
+.kite-labels .k-kite    { left: 69%;   top: 16%; }
+.kite-labels .k-rider   { left: 44%;   top: 23%; }
+.kite-labels .k-harness { left: 7%;    top: 9%; }
+.kite-labels .k-board   { left: 58%;   top: 47%; }
+.kite-labels .k-wave    { left: 72%;   top: 66%; }
 
 .kite-marks {
   margin: 0;
