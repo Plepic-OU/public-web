@@ -159,7 +159,7 @@
         <a href="#hind">Hind</a>
         <a href="#kkk">KKK</a>
         <a href="/" lang="en" hreflang="en">ENG</a>
-        <a href="https://calendar.app.google/h5sq5y19e8a11GRQ7" target="_blank" rel="noopener noreferrer" class="nav-cta">Räägi Kaidoga</a>
+        <a href="#alusta" data-pond="start" class="nav-cta">Vaata, kas sobime</a>
       </nav>
     </div>
   </header>
@@ -179,9 +179,7 @@
           <p class="fp-lede hero-entrance hero-entrance-2">Enamik arendajaid kasutab juba AI-agente. Agentne arendus on töömeetod, mis muudab agentide töö usaldusväärseks: selged spetsifikatsioonid, piirangud, automaatsed kontrollid ja paralleelselt töötavad agendid. Ehitate esimesest päevast peale oma koodibaasis, nii et õpitu rakendub juba koolituse ajal.</p>
 
           <div class="btn-group hero-entrance hero-entrance-4">
-            <a href="https://calendar.app.google/h5sq5y19e8a11GRQ7" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
-              Räägi Kaidoga
-            </a>
+            <a href="#alusta" data-pond="start" class="btn btn-primary btn-lg">Vaata, kas sobime</a>
           </div>
 
           <p class="hero-qualifier">Kõigile, kellel on vähemalt kaks aastat tööstaaži tarkvaratiimis, mis tahes rollis.</p>
@@ -214,6 +212,21 @@
     </section>
 
     <!-- Programm -->
+    <!-- Open cohorts only. Pipedrive products COHORT7, COHORT8 own the dates and
+         the price; a scheduled job compares these attributes with them. -->
+    <section id="lennud" class="dates">
+      <div class="book-grid">
+        <div>
+          <h2>Järgmised lennud</h2>
+          <ul>
+            <li data-cohort="7" data-start="2027-02-05" data-end="2027-03-12" data-price="2500"><b>7. lend</b><span>5. veebruar kuni 12. märts</span><a href="#alusta" data-pond="seat" class="btn btn-outline">Broneeri koht</a></li>
+            <li data-cohort="8" data-start="2027-03-05" data-end="2027-04-09" data-price="2500"><b>8. lend</b><span>5. märts kuni 9. aprill, kavandatud</span><a href="#alusta" data-pond="seat" class="btn btn-outline">Broneeri koht</a></li>
+          </ul>
+          <p>Seitse lendu on programmi juba lõpetanud, neist kolm olid ühe ettevõtte omad.</p>
+        </div>
+      </div>
+    </section>
+
     <section id="programm" class="chapter curriculum-section reveal" data-chapter="I">
       <!-- One icon set for the whole section: weeks, day modes, outcomes.
            Stroke styling comes from .cpath-icon, so a symbol carries geometry only. -->
@@ -504,7 +517,7 @@
           <h2>Hind ja Töötukassa koolitustoetus</h2>
           <p class="section-subtitle">Töö teie enda koodibaasis esimesest päevast (või meie näidisrepos) &middot; 6 reedet &middot; 37,5 tundi &middot; veebis, Google Meetis</p>
 
-          <p class="text-dim mt-md">Jaanuari lennud on välja müüdud. Järgmine lend algab 5.&nbsp;veebruaril ja sinna on veel kohti.</p>
+          <p class="text-dim mt-md">Järgmine lend algab 5.&nbsp;veebruaril ja sinna on veel kohti.</p>
         </header>
 
           <div class="pricing-cards">
@@ -519,10 +532,7 @@
                 <li>Lõpuprojekt teie enda koodibaasis</li>
                 <li>Plepicu tõend</li>
               </ul>
-              <a href="https://calendar.app.google/h5sq5y19e8a11GRQ7" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-lg">
-                Räägi Kaidoga
-              </a>
-              <p class="hero-qualifier">Avaneb Google'i kalender, kus saate aja valida</p>
+              <a href="#alusta" data-pond="seat" class="btn btn-primary btn-lg">Broneeri koht</a>
             </div>
 
             <div class="pricing-card pricing-card-featured">
@@ -545,10 +555,7 @@
                   <span class="savings">käibemaksu</span>
                 </div>
               </div>
-              <a href="https://calendar.app.google/h5sq5y19e8a11GRQ7" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
-                Räägi Kaidoga
-              </a>
-              <p class="hero-qualifier">Avaneb Google'i kalender, kus saate aja valida</p>
+              <a href="#alusta" data-pond="team" class="btn btn-secondary btn-lg">Küsi koolitust oma tiimile</a>
               <p class="pricing-card-explainer">
                 Töötukassa hüvitab Eesti tööandjale 80% koolitusarvest koos käibemaksuga, kuni 2500&nbsp;€ töötaja kohta kolme aasta jooksul. Kui tööandja vähese tähtsusega abi piirmäär on ammendunud, on hüvitis 50%. Enamik meie kliente on käibemaksukohustuslased ja arvavad maha ka arvel oleva käibemaksu, nii et tagasi tuleb peaaegu kogu hind. Taotluse esitab tööandja enne koolituse algust ja me valmistame selle koos teiega ette. Koolitusasutus: Plepic koolitus (EHIS-e majandustegevusteade nr 260952).
                 <a href="https://www.tootukassa.ee/et/teenused/tooandjatele/koolitustoetus-tooandjatele-tootaja-ikt-oskuste-arendamiseks" target="_blank" rel="noopener noreferrer">Toetuse tingimused Töötukassa lehel&nbsp;&rarr;</a>
@@ -722,17 +729,21 @@
     </section>
 
     <!-- Closing CTA -->
-    <section class="chapter closing-section reveal" data-chapter="V">
+    <!-- js/contact-form.js fills the stage; the direct line works without it. -->
+    <section id="alusta" class="closing-section chapter pond" data-chapter="V">
       <div class="book-grid">
         <header class="chapter-head">
           <p class="chapter-num" aria-hidden="true">V</p>
-          <h2>Alustage <span class="highlight">oma koodibaasist</span></h2>
+          <h2>Kala või õng?</h2>
         </header>
-        <div class="closing-content">
-          <p>20-minutiline kõne Kaidoga. Ettevalmistust ega slaide pole vaja. Võtke kaasa üks päris ülesanne, mis teil töös on, ja vaatame, mida agent sellega peale hakkab.</p>
-          <p>Tulete kogu tiimiga? Samas kõnes selgitab Kaido, kuidas Töötukassa koolitustoetus kulud hüvitab, ja koostab teiega kohordi teie tiimi ja koodibaasi järgi.</p>
-          <a href="https://calendar.app.google/h5sq5y19e8a11GRQ7" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">Broneeri 20-minutiline kõne</a>
-          <p class="hero-qualifier">Avaneb Google'i kalender, kus saate aja valida</p>
+        <div class="tackle"><span class="line"></span><svg class="hook" viewBox="0 0 32 46" aria-hidden="true"><circle cx="24" cy="4" r="3"/><path d="M24 7v23a10 10 0 0 1-20 0v-7m0 0l6 6"/></svg><ol></ol></div>
+        <div class="stage"></div>
+        <div class="direct">
+          <span>Või otse Kaidole:</span>
+          <a href="https://calendar.app.google/h5sq5y19e8a11GRQ7" target="_blank" rel="noopener noreferrer">Broneeri 20-minutiline kõne</a>
+          <a href="mailto:kaido@plepic.com">kaido@plepic.com</a>
+          <a href="tel:+3725077333">+372 5077 333</a>
+          <a href="https://linkedin.com/in/kaidokoort/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </div>
       </div>
     </section>
@@ -773,11 +784,10 @@
 
   <!-- Mobile Sticky CTA -->
   <div class="sticky-cta" id="stickyCta">
-    <a href="https://calendar.app.google/h5sq5y19e8a11GRQ7" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-      Räägi Kaidoga
-    </a>
+    <a href="#alusta" data-pond="start" class="btn btn-primary">Vaata, kas sobime</a>
   </div>
 
   <script src="/js/site.js" defer></script>
+  <script src="/js/contact-form.js" defer></script>
 </body>
 </html>

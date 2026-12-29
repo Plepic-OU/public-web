@@ -270,10 +270,10 @@ test.describe('design guard @design-guard', () => {
 
   test('no white cards: --surface paints only the career page and controls (Ruled, never boxed)', () => {
     // Content is ruled matter on the page ground. White is left to the
-    // instructor career page (the facing page), a filter button and a portrait disc.
+    // instructor career page (the facing page), a filter button, a form field and a portrait disc.
     const ALLOWED = new Set([
       '.instructor-cvs .cv', '.instructor-cvs .cv:nth-child(even)',
-      '.capstone-filter', '.team-strip img.team-member-photo',
+      '.capstone-filter', '.team-strip img.team-member-photo', '.stage input.t',
     ]);
     const css = (text: string) => text.replace(/\/\*[\s\S]*?\*\//g, '');
     const sources: [string, string][] = [['css/styles.css', css(read('css/styles.css'))]];

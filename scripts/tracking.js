@@ -44,21 +44,13 @@ gtag('config', 'G-65CCEV6RS9');
 gtag('config', 'AW-17874572217', { send_page_view: false });
 
 // Conversion tracking (GA4 events + Google Ads conversions).
-// Values are modeled intent. The registration form carries the seat price,
-// EUR 2,500, matching the Ads action "Training Registration Click" (Kaido,
-// 2026-12-29); a value sent here overrides the account default.
+// Values are modeled intent.
 document.addEventListener('click', function(e) {
   var link = e.target.closest('a');
   if (!link) return;
   var href = link.href || '';
 
-  if (href.indexOf('forms.gle/3M7XrK845svufeFn6') !== -1) {
-    gtag('event', 'google_form_signup', { value: 2500, currency: 'EUR' });
-    gtag('event', 'conversion', {
-      'send_to': 'AW-17874572217/1kJMCIeh7vEbELmnoctC',
-      'value': 2500, 'currency': 'EUR'
-    });
-  } else if (href.indexOf('calendar.app.google') !== -1) {
+  if (href.indexOf('calendar.app.google') !== -1) {
     gtag('event', 'calendar_click', { value: 504, currency: 'EUR' });
     gtag('event', 'conversion', {
       'send_to': 'AW-17874572217/o9b0CIqh7vEbELmnoctC',
@@ -84,6 +76,26 @@ document.addEventListener('click', function(e) {
     });
   } else if (href.indexOf('discord.gg/') !== -1) {
     gtag('event', 'discord_click', { value: 2, currency: 'EUR' });
+  }
+});
+
+// The contact form (js/contact-form.js): one event per step, one when it is sent.
+// A reservation is the Ads action "Training Registration Click" at the seat price,
+// EUR 2,500 (Kaido, 2026-12-29). A training enquiry counts as a booked call.
+// Asking for a fish is no training lead, so Ads skips it.
+document.addEventListener('contact-form', function(e) {
+  if (e.detail.step) {
+    gtag('event', 'contact_form_step', { step: e.detail.step });
+    return;
+  }
+  var seat = e.detail.sent === 'seat';
+  var value = seat ? 2500 : e.detail.sent === 'fish' ? 0 : 504;
+  gtag('event', 'contact_form_sent', { choice: e.detail.sent, value: value, currency: 'EUR' });
+  if (value) {
+    gtag('event', 'conversion', {
+      'send_to': 'AW-17874572217/' + (seat ? '1kJMCIeh7vEbELmnoctC' : 'o9b0CIqh7vEbELmnoctC'),
+      'value': value, 'currency': 'EUR'
+    });
   }
 });
 
