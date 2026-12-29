@@ -108,6 +108,8 @@ test.describe('end to end @e2e', () => {
         });
         await page.goto(SITE + pagePath);
         await expect(page.locator(`a[href="${BOOKING_URL}"]`).first(), `${pagePath} no longer links to the booking calendar. Restore it beside the form.`).toBeAttached();
+        await page.mouse.move(9, 9); // js/contact-form.js loads on the visitor's first move
+        await expect(page.locator('.js-pond')).toBeAttached();
         await page.locator(opener).first().click();
         await page.locator('.chips label').nth(1).click();
         await page.locator('#pond-co').fill('Test OÜ');
@@ -130,6 +132,8 @@ test.describe('end to end @e2e', () => {
     test('a contact form answer that cannot be sent keeps the visitor\'s words and offers mail', async ({ page }) => {
       await page.route('**/formResponse', (route) => route.abort());
       await page.goto(SITE + '/');
+      await page.mouse.move(9, 9); // js/contact-form.js loads on the visitor's first move
+      await expect(page.locator('.js-pond')).toBeAttached();
       await page.locator('.title-page [data-pond]').click();
       await page.locator('.stage [data-go=fish]').click();
       await page.locator('#pond-mail').fill('test@example.com');

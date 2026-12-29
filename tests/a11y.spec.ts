@@ -11,6 +11,7 @@ for (const page of pages) {
     // Reduced motion shows every scroll reveal, so axe scans the whole page and not only the first screen.
     await browserPage.emulateMedia({ reducedMotion: 'reduce' });
     await browserPage.goto(page.path);
+    await browserPage.mouse.move(9, 9); // loads the contact form
     await browserPage.waitForLoadState('networkidle');
 
     const accessibilityScanResults = await new AxeBuilder({ page: browserPage })

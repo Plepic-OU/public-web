@@ -4369,9 +4369,9 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
 
 /* The title scale: a title page's title, and the last chapter's heading, so
    the book closes the way it opened. */
+.pond .choice,
 .title-page h1,
-.closing-section h2,
-.pond .choice {
+.closing-section h2 {
   max-width: none;
   font-size: clamp(2.5rem, 1rem + 8vw, 8.2rem);
   line-height: 0.95;

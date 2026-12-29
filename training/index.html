@@ -924,6 +924,6 @@
     );
   </script>
   <script src="/js/site.js" defer></script>
-  <script src="/js/contact-form.js" defer></script>
+  <script>['scroll', 'pointermove', 'pointerdown', 'keydown'].forEach((e) => addEventListener(e, () => import('/js/contact-form.js'), { once: true }));</script>
 </body>
 </html>
