@@ -32,6 +32,7 @@ const CONVERSION_VALUES: Record<string, number> = {
   // Intent / lead signals (clicks). Modeled lead values, NOT realized revenue:
   // a click is interest, not a sale. Tune as real conversion data accrues.
   google_form_signup: 50, // click to the registration Google Form (intent to enroll)
+  contact_form_sent: 50, // sent contact form: a seat, a team enquiry or a question
   calendar_click: 25, // click to the "Talk to Kaido" calendar (intent to book a call)
   contact_click: 5,
   email_click: 5,
