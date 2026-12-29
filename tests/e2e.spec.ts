@@ -121,8 +121,9 @@ test.describe('end to end @e2e', () => {
           'entry.174816413': cohort, 'entry.1736895021': 'Test OÜ', 'entry.1022834826': 'test@example.com',
         }]);
         const counted = await page.evaluate(() => (window as any).dataLayer.map((entry: any) => Array.from(entry))
-          .filter((entry: any) => ['contact_form_sent', 'conversion'].includes(entry[1])));
-        expect(counted, 'scripts/tracking.js must count one sent answer as one event and one Ads conversion').toEqual([
+          .filter((entry: any) => ['contact_form_sent', 'conversion', 'user_data'].includes(entry[1])));
+        expect(counted, 'scripts/tracking.js must keep the email from Google and count one sent answer as one event and one Ads conversion').toEqual([
+          ['set', 'user_data', {}],
           ['event', 'contact_form_sent', { choice, value, currency: 'EUR' }],
           ['event', 'conversion', { send_to: sendTo, value, currency: 'EUR' }],
         ]);

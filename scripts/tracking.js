@@ -35,6 +35,9 @@ else window.addEventListener('load', afterLoad, { once: true });
 
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
+// Google's tag otherwise reads the email typed into the contact form and sends a
+// hash of it with every hit. An empty user_data stops that; conversions still count.
+gtag('set', 'user_data', {});
 gtag('js', new Date());
 gtag('config', 'G-65CCEV6RS9');
 // No Ads page view on load: it sets a third-party doubleclick cookie, which
