@@ -23,7 +23,7 @@ QS is 3 or lower on every keyword. Components, unchanged every week since July: 
 
 ## Decisions
 
-- Registration-form click is worth EUR 2,520, the seat price (Kaido 2026-08-27, reconfirmed 2026-09-28). The site sends the same value.
+- Registration-form click is worth EUR 2,500, the seat price (Kaido 2026-12-29). The site sends the same value.
 - Subsidy wording is "Töötukassa reimburses 80%" in ads and page headlines (Kaido 2026-09-28). The 50% de minimis case is stated once, in the `/training/` subsidy card.
 
 ## Change log
@@ -40,3 +40,4 @@ QS is 3 or lower on every keyword. Components, unchanged every week since July: 
 | 2026-09-28 | Form click value 50 to 2,520 on the site; "up to 80%" to "80%" on /, /training/, /jobs/ | one value per action; Kaido's wording | done |
 | 2026-09-29 | `/et/` Estonian landing page (hreflang pair with `/`, sitemap entry); Course schema on `/training/` gains `offers` and `hasCourseInstance` | Estonian search had no page to rank; Estonian ads had no Estonian landing page | 2026-11-23: `/et/` indexed in Google; `/training/` eligible for the course rich result |
 | 2026-09-29 | New ad group "Claude Code koolitus" (id 199334744046): phrase keywords claude code koolitus, claude code kursus, claude koolitus, claude kursus; negatives tasuta, mis on; one Estonian RSA to `/et/`; 4 Estonian sitelinks and 8 callouts at ad-group level, replacing the English campaign extensions for this group only (`scripts/add-estonian-adgroup.ts`, applied by Kaido) | Estonian searches landed on the English page (QS 1); `/et/` now exists. Keyword Planner: 0 to 20 searches a month, so relevance, not reach | 2026-11-23: QS on the Estonian keywords above 1; landing page experience not BELOW_AVERAGE |
+| 2026-12-29 | Seat price €2,520 to €2,500: ad 824137909366 (one headline, one description), sitelink "Price and Next Cohort", callouts EN and ET, form click value on the site and in the Ads action | every course from February costs €2,500; Kaido approved | 2026-12-30: ad approved after review |
