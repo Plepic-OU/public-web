@@ -45,18 +45,18 @@ gtag('config', 'AW-17874572217', { send_page_view: false });
 
 // Conversion tracking (GA4 events + Google Ads conversions).
 // Values are modeled intent. The registration form carries the seat price,
-// EUR 2,520, matching the Ads action "Training Registration Click" (Kaido,
-// 2026-08-27, reconfirmed 2026-09-28); a value sent here overrides the account default.
+// EUR 2,500, matching the Ads action "Training Registration Click" (Kaido,
+// 2026-12-29); a value sent here overrides the account default.
 document.addEventListener('click', function(e) {
   var link = e.target.closest('a');
   if (!link) return;
   var href = link.href || '';
 
   if (href.indexOf('forms.gle/3M7XrK845svufeFn6') !== -1) {
-    gtag('event', 'google_form_signup', { value: 2520, currency: 'EUR' });
+    gtag('event', 'google_form_signup', { value: 2500, currency: 'EUR' });
     gtag('event', 'conversion', {
       'send_to': 'AW-17874572217/1kJMCIeh7vEbELmnoctC',
-      'value': 2520, 'currency': 'EUR'
+      'value': 2500, 'currency': 'EUR'
     });
   } else if (href.indexOf('calendar.app.google') !== -1) {
     gtag('event', 'calendar_click', { value: 504, currency: 'EUR' });

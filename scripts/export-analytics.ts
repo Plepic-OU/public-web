@@ -26,7 +26,7 @@ const CONVERSION_VALUES: Record<string, number> = {
   // Real completions = full economic value. The site does NOT emit these today
   // (registration is an external Google Form, booking an external Google
   // Calendar), so they only score if real completion tracking is wired up later.
-  form_submit: 2520, // completed training registration = net revenue per seat
+  form_submit: 2500, // completed training registration = net revenue per seat
   calendar_booking: 50, // completed discovery-call booking
 
   // Intent / lead signals (clicks). Modeled lead values, NOT realized revenue:
