@@ -153,7 +153,7 @@
         <a href="/jobs/">Jobs</a>
         <a href="https://skill.plepic.com">Skill Tree</a>
         <a href="/et/" lang="et" hreflang="et">EST</a>
-        <a href="https://calendar.app.google/h5sq5y19e8a11GRQ7" target="_blank" rel="noopener noreferrer" class="nav-cta">Talk to Kaido</a>
+        <a href="#enlist" data-pond="start" class="nav-cta">See if we fit</a>
       </nav>
     </div>
   </header>
@@ -175,9 +175,7 @@
           <p class="fp-lede hero-entrance hero-entrance-2">Most developers already use agents. Agentic engineering is the method around them: specs, guardrails, verification gates, and parallel agents. In six weeks you build it into how your team works.</p>
 
           <div class="btn-group hero-entrance hero-entrance-4">
-            <a href="https://calendar.app.google/h5sq5y19e8a11GRQ7" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
-              Talk to Kaido
-            </a>
+            <a href="#enlist" data-pond="start" class="btn btn-primary btn-lg">See if we fit</a>
           </div>
 
           <p class="hero-qualifier">For anyone with 2+ years in a software team, in any role.</p>
@@ -214,6 +212,21 @@
     </section>
 
     <!-- Curriculum Section -->
+    <!-- Open cohorts only. Pipedrive products COHORT7, COHORT8 own the dates and
+         the price; a scheduled job compares these attributes with them. -->
+    <section id="dates" class="dates">
+      <div class="book-grid">
+        <div>
+          <h2>Next cohorts</h2>
+          <ul>
+            <li data-cohort="7" data-start="2027-02-05" data-end="2027-03-12" data-price="2500"><b>Cohort 7</b><span>5 February to 12 March</span><a href="#enlist" data-pond="seat" class="btn btn-outline">Reserve a seat</a></li>
+            <li data-cohort="8" data-start="2027-03-05" data-end="2027-04-09" data-price="2500"><b>Cohort 8</b><span>5 March to 9 April, planned</span><a href="#enlist" data-pond="seat" class="btn btn-outline">Reserve a seat</a></li>
+          </ul>
+          <p>Seven cohorts have finished the program so far, three of them private.</p>
+        </div>
+      </div>
+    </section>
+
     <section id="curriculum" class="chapter curriculum-section reveal" data-chapter="I">
       <!-- One icon set for the whole section: weeks, day modes, outcomes.
            Stroke styling comes from .cpath-icon, so a symbol carries geometry only. -->
@@ -631,13 +644,10 @@
           <h2>Training program</h2>
           <p class="section-subtitle">Your own codebase from day one, or our sample repo &middot; Six Fridays, 9:00&ndash;15:30 Estonian time &middot; 37.5 hours &middot; Online via Google Meet</p>
 
-          <!-- Cohort status. Sold-out history is the strongest true signal the
-               page carries, and the date is what a buyer needs, because the
-               Töötukassa application must go in before the course begins. The
-               third sentence is load-bearing: without it, "sold out" reads as
-               if 5 February is full too. No
-               headcount here, by the founder's ruling. -->
-          <p class="text-dim mt-md">Both January cohorts are sold out. The next one starts on 5&nbsp;February. You can still join it.</p>
+          <!-- Cohort status: the date is what a buyer needs, because the Töötukassa
+               application must go in before the course begins. No headcount here,
+               by the founder's ruling. -->
+          <p class="text-dim mt-md">The next cohort starts on 5&nbsp;February. You can still join it.</p>
         </header>
 
           <div class="pricing-cards">
@@ -653,10 +663,7 @@
                 <li>Capstone project on your own codebase</li>
                 <li>Certificate of Completion included</li>
               </ul>
-              <a href="https://forms.gle/3M7XrK845svufeFn6" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-lg">
-                Reserve a seat
-              </a>
-              <p class="hero-qualifier">Opens a Google Form, 2 minutes</p>
+              <a href="#enlist" data-pond="seat" class="btn btn-primary btn-lg">Reserve a seat</a>
             </div>
 
             <div class="pricing-card pricing-card-featured">
@@ -679,10 +686,6 @@
                   <span class="savings">the VAT</span>
                 </div>
               </div>
-              <a href="https://forms.gle/3M7XrK845svufeFn6" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
-                Reserve a seat
-              </a>
-              <p class="hero-qualifier">Opens a Google Form, 2 minutes</p>
               <p class="pricing-card-explainer">
                 T&ouml;&ouml;tukassa reimburses Estonian employers 80% of the training invoice including VAT, capped at &euro;2,500 per employee over three years. If the employer has used up its de minimis aid limit, the rate is 50%. Most of our customers are VAT-registered and deduct the invoice's VAT as well, so almost the whole price comes back. We prepare the application with you. Provider: Plepic koolitus, EHIS majandustegevusteade nr 260952.
                 <a href="https://www.tootukassa.ee/et/teenused/tooandjatele/koolitustoetus-tooandjatele-tootaja-ikt-oskuste-arendamiseks" target="_blank" rel="noopener noreferrer">Apply before training starts&nbsp;&rarr;</a>
@@ -693,6 +696,7 @@
           <!-- Was a three-cell stat block that repeated 300+ and 8.7/10. The
                hero panel holds both, so this says something new instead. -->
           <p class="pricing-proof-line">Every cohort we have run finished the full six weeks.</p>
+          <p><span class="tooltip-trigger" tabindex="0" aria-describedby="guarantee-tip">A 3&times; promise.<span class="tooltip" role="tooltip" id="guarantee-tip">3× Time Savings Guarantee: if you don't experience at least 3× time savings in typical development tasks after completing this training, we'll refund your contribution in full. Conditions apply.</span></span></p>
 
           <div class="trained-logos-wrap">
             <span class="trained-logos-label">Trained engineers at</span>
@@ -820,30 +824,27 @@
           <div class="panel mt-xl">
             <div class="panel-header">For CTOs and heads of engineering</div>
             <h3>Bring your whole team</h3>
-            <p class="text-dim">Book a call with Kaido. He explains how Estonian state aid funds the training under the de minimis rules, then shapes a cohort around your team and your codebase.</p>
-            <a href="https://calendar.app.google/h5sq5y19e8a11GRQ7" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-lg mt-md">Talk to Kaido</a>
-            <p class="hero-qualifier">Opens Google Calendar to pick a time</p>
+            <p class="text-dim">Kaido explains how Estonian state aid funds the training under the de minimis rules, then shapes a cohort around your team and your codebase.</p>
+            <a href="#enlist" data-pond="team" class="btn btn-secondary btn-lg mt-md">Ask for your own cohort</a>
           </div>
       </div>
     </section>
 
-    <!-- MASSIVE CTA Section -->
-    <section id="enlist" class="chapter closing-section reveal" data-chapter="VI">
+    <!-- js/contact-form.js fills the stage; the direct line works without it. -->
+    <section id="enlist" class="closing-section chapter pond" data-chapter="VI">
       <div class="book-grid">
         <header class="chapter-head">
           <p class="chapter-num" aria-hidden="true">VI</p>
-          <h2>Start your Claude Code course</h2>
+          <h2>A fish, or learn to fish?</h2>
         </header>
-        <div class="closing-content">
-          <p><span class="tooltip-trigger" tabindex="0" aria-describedby="guarantee-tip">A 3&times; promise.<span class="tooltip" role="tooltip" id="guarantee-tip">3× Time Savings Guarantee: if you don't experience at least 3× time savings in typical development tasks after completing this training, we'll refund your contribution in full. Conditions apply.</span></span></p>
-
-          <a href="https://calendar.app.google/h5sq5y19e8a11GRQ7" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
-            </svg>
-            Talk to Kaido
-          </a>
-          <p class="hero-qualifier">Opens Google Calendar to pick a time</p>
+        <div class="tackle"><span class="line"></span><svg class="hook" viewBox="0 0 32 46" aria-hidden="true"><circle cx="24" cy="4" r="3"/><path d="M24 7v23a10 10 0 0 1-20 0v-7m0 0l6 6"/></svg><ol></ol></div>
+        <div class="stage"></div>
+        <div class="direct">
+          <span>Or straight to Kaido:</span>
+          <a href="https://calendar.app.google/h5sq5y19e8a11GRQ7" target="_blank" rel="noopener noreferrer">Book a 20-minute call</a>
+          <a href="mailto:kaido@plepic.com">kaido@plepic.com</a>
+          <a href="tel:+3725077333">+372 5077 333</a>
+          <a href="https://linkedin.com/in/kaidokoort/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </div>
       </div>
     </section>
@@ -885,9 +886,7 @@
 
   <!-- Mobile Sticky CTA -->
   <div class="sticky-cta" id="stickyCta">
-    <a href="https://forms.gle/3M7XrK845svufeFn6" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-      Reserve a seat
-    </a>
+    <a href="#enlist" data-pond="start" class="btn btn-primary">See if we fit</a>
   </div>
 
   <script>
@@ -925,5 +924,6 @@
     );
   </script>
   <script src="/js/site.js" defer></script>
+  <script>['scroll', 'pointermove', 'pointerdown', 'keydown'].forEach((e) => addEventListener(e, () => import('/js/contact-form.js'), { once: true }));</script>
 </body>
 </html>

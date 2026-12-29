@@ -9,12 +9,10 @@ const PRODUCTION_PAGES: string[] = JSON.parse(fs.readFileSync(path.join(ROOT, 't
 const SITE = 'https://plepic.com';
 const urlPath = (page: string) => '/' + page.replace(/index\.html$/, '');
 
-const FORM_URL = 'https://forms.gle/3M7XrK845svufeFn6';
 const BOOKING_URL = 'https://calendar.app.google/h5sq5y19e8a11GRQ7';
 
 // What scripts/tracking.js pushes per clicked href pattern. Google Ads bids on these: change both on purpose.
 const TRACKED = [
-  { pattern: 'forms.gle/3M7XrK845svufeFn6', event: 'google_form_signup', sendTo: 'AW-17874572217/1kJMCIeh7vEbELmnoctC' },
   { pattern: 'calendar.app.google', event: 'calendar_click', sendTo: 'AW-17874572217/o9b0CIqh7vEbELmnoctC' },
   { pattern: 'mailto:kaido@plepic.com', event: 'email_click', sendTo: 'AW-17874572217/RDYVCIul7vEbELmnoctC' },
   { pattern: 'tel:+3725077333', event: 'phone_click', sendTo: 'AW-17874572217/Rl7sCI6l7vEbELmnoctC' },
@@ -80,7 +78,7 @@ test.describe('end to end @e2e', () => {
       test(`${file}: calls to action use the canonical URLs and every internal link resolves`, async ({ page, request }) => {
         await page.goto(SITE + urlPath(file));
         const hrefs = await page.locator('a[href]').evaluateAll((links) => links.map((link) => (link as HTMLAnchorElement).href));
-        expect(hrefs.filter((href) => href.includes('forms.gle') && href !== FORM_URL), `${file} links to a sign-up form other than ${FORM_URL}, which is the one scripts/tracking.js counts. Use that URL.`).toEqual([]);
+        expect(hrefs.filter((href) => href.includes('forms.gle')), `${file} links to a sign-up form. The contact form (js/contact-form.js) replaced it; link to that with data-pond.`).toEqual([]);
         expect(hrefs.filter((href) => href.includes('calendar.app.google') && href !== BOOKING_URL), `${file} links to a booking page other than ${BOOKING_URL}, which every other page uses. Use that URL.`).toEqual([]);
         expect(hrefs.filter((href) => href.startsWith('mailto:') && href.split('?')[0] !== 'mailto:kaido@plepic.com'), `${file} has a mailto: link scripts/tracking.js does not count. Use mailto:kaido@plepic.com.`).toEqual([]);
         expect(hrefs.filter((href) => href.startsWith('tel:') && href !== 'tel:+3725077333'), `${file} has a tel: link scripts/tracking.js does not count. Use tel:+3725077333.`).toEqual([]);
@@ -96,14 +94,52 @@ test.describe('end to end @e2e', () => {
       });
     }
 
-    test('the homepage, /training/ and /et/ offer a booking call, and /training/ the sign-up form', async ({ page }) => {
-      const required = { '/': [BOOKING_URL], '/training/': [BOOKING_URL, FORM_URL], '/et/': [BOOKING_URL] };
-      for (const [pagePath, urls] of Object.entries(required)) {
+    const ANSWERS = [
+      { path: '/', opener: '[data-pond=team]', choice: 'team', cohort: '', value: 504, sendTo: 'AW-17874572217/o9b0CIqh7vEbELmnoctC' },
+      { path: '/training/', opener: '[data-cohort="8"] [data-pond=seat]', choice: 'seat', cohort: 'Cohort 8', value: 2500, sendTo: 'AW-17874572217/1kJMCIeh7vEbELmnoctC' },
+      { path: '/et/', opener: '[data-cohort="7"] [data-pond=seat]', choice: 'seat', cohort: '7. lend', value: 2500, sendTo: 'AW-17874572217/1kJMCIeh7vEbELmnoctC' },
+    ];
+    for (const { path: pagePath, opener, choice, cohort, value, sendTo } of ANSWERS) {
+      test(`${pagePath}: the contact form sends every answer once and counts it once`, async ({ page }) => {
+        const sent: Record<string, string>[] = [];
+        await page.route('**/formResponse', async (route) => {
+          sent.push(Object.fromEntries(new URLSearchParams(route.request().postData()!)));
+          await route.fulfill({ status: 200, body: '' });
+        });
         await page.goto(SITE + pagePath);
-        for (const url of urls) {
-          await expect(page.locator(`a[href="${url}"]`).first(), `${pagePath} no longer links to ${url}. Visitors on that page convert through it; restore the link.`).toBeAttached();
-        }
-      }
+        await expect(page.locator(`a[href="${BOOKING_URL}"]`).first(), `${pagePath} no longer links to the booking calendar. Restore it beside the form.`).toBeAttached();
+        await page.mouse.move(9, 9); // js/contact-form.js loads on the visitor's first move
+        await expect(page.locator('.js-pond')).toBeAttached();
+        await page.locator(opener).first().click();
+        await page.locator('.chips label').nth(1).click();
+        await page.locator('#pond-co').fill('Test OÜ');
+        await page.locator('#pond-mail').fill('test@example.com');
+        await page.locator('.send button').click();
+        await expect(page.locator('.stage')).toContainText('test@example.com');
+        expect(sent, 'the entry ids are the Google Form\'s and scripts/weekly-curator/web-leads.py reads the choice codes; change all three together').toEqual([{
+          'entry.730324747': pagePath, 'entry.833030980': choice, 'entry.2078138219': '', 'entry.131418433': '4–19',
+          'entry.174816413': cohort, 'entry.1736895021': 'Test OÜ', 'entry.1022834826': 'test@example.com',
+        }]);
+        const counted = await page.evaluate(() => (window as any).dataLayer.map((entry: any) => Array.from(entry))
+          .filter((entry: any) => ['contact_form_sent', 'conversion'].includes(entry[1])));
+        expect(counted, 'scripts/tracking.js must count one sent answer as one event and one Ads conversion').toEqual([
+          ['event', 'contact_form_sent', { choice, value, currency: 'EUR' }],
+          ['event', 'conversion', { send_to: sendTo, value, currency: 'EUR' }],
+        ]);
+      });
+    }
+
+    test('a contact form answer that cannot be sent keeps the visitor\'s words and offers mail', async ({ page }) => {
+      await page.route('**/formResponse', (route) => route.abort());
+      await page.goto(SITE + '/');
+      await page.mouse.move(9, 9); // js/contact-form.js loads on the visitor's first move
+      await expect(page.locator('.js-pond')).toBeAttached();
+      await page.locator('.title-page [data-pond]').click();
+      await page.locator('.stage [data-go=fish]').click();
+      await page.locator('#pond-mail').fill('test@example.com');
+      await page.locator('.send button').click();
+      await expect(page.locator('.fail a')).toHaveAttribute('href', /^mailto:kaido@plepic\.com\?.*test%40example\.com/);
+      await expect(page.locator('#pond-mail')).toHaveValue('test@example.com');
     });
 
     test('the language switch links the homepage and /et/ both ways', async ({ page }) => {

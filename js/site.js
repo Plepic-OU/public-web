@@ -53,7 +53,7 @@
       stickyCta.classList.toggle('visible', onScreen.size === 0);
       document.body.classList.toggle('has-sticky-cta', onScreen.size === 0);
     }, { threshold: 0 });
-    [document.querySelector('.title-page'), ...document.querySelectorAll('.btn-primary')]
+    [document.querySelector('.title-page'), ...document.querySelectorAll('.btn-primary, .pond')]
       .filter((el) => !stickyCta.contains(el))
       .forEach((el) => ctaObserver.observe(el));
   }

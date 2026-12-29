@@ -194,6 +194,7 @@
   /* The homepage book grid: page margin, column gap, chapter heading size, the ink rule. */
   --pm: clamp(1.25rem, 4.444vw, 4rem);
   --gutter: clamp(1rem, 2.222vw, 2rem);
+  --line-depth: 0.12;         /* contact form: how far the fishing line is down, set by js/contact-form.js */
   --chapter-h: clamp(2rem, min(1.1rem + 2.2vw, 1rem + 4.6vh), 3.5rem);
   /* The title scale beside the hero device, from 901px: about two fifths of the window's width, or what its height allows. */
   --title: clamp(2.5rem, min(5vw, 1rem + 7vh), 6rem);
@@ -4368,6 +4369,7 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
 
 /* The title scale: a title page's title, and the last chapter's heading, so
    the book closes the way it opened. */
+.pond .choice,
 .title-page h1,
 .closing-section h2 {
   max-width: none;
@@ -4384,7 +4386,8 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
 
 @media (min-width: 901px) {
   .title-page h1,
-  .closing-section h2 { font-size: var(--title); }
+  .closing-section h2,
+  .pond .choice { font-size: var(--title); }
 }
 .closing-section .closing-content {
   grid-column: 4 / 11;
@@ -4422,4 +4425,103 @@ html.fonts-in .hero-entrance { animation-play-state: running; }
 @media (prefers-reduced-motion: reduce) {
   .chapter-head::before { transition: none; }
   .js-reveal .chapter.reveal:not(.visible) .chapter-head::before { transform: none; }
+}
+
+/* ========================================
+   Contact form (js/contact-form.js)
+   ======================================== */
+
+/* The closing chapter as a form. The chapter's ink rule drops a fishing line
+   into the margin column; each answer hangs on it and is the way back. */
+.pond .tackle { z-index: 1; grid-column: 1 / 4; grid-row: 1; position: relative; container-type: size; height: 25.5rem; }
+.tackle .line { position: absolute; left: 48%; top: 0; width: 1.5px; height: calc(100% - 46px); background: var(--text); transform: scaleY(var(--line-depth)); transform-origin: top; transition: transform 1.1s var(--ease-settle); }
+.tackle .hook { position: absolute; left: calc(48% - 23.25px); top: 0; width: 32px; height: 46px; transform: translateY(calc(var(--line-depth) * (100cqh - 46px))); transition: transform 1.1s var(--ease-settle); fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.tackle ol { list-style: none; margin: 0; padding: 0; }
+.tackle li { position: absolute; left: calc(48% + .9rem); transform: translateY(-50%); }
+.tackle li:nth-child(1) { top: 18%; }
+.tackle li:nth-child(2) { top: 40%; }
+.tackle li button { min-height: 44px; padding: 0 .25rem; border: 0; background: none; font: 600 1.05rem/1.2 var(--font-display); color: var(--text); text-align: left; white-space: nowrap; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; cursor: pointer; }
+.tackle li button:hover { color: var(--green-brand); }
+.pond .chapter-head { grid-row: 1; margin: 0; }
+.pond .stage { position: relative; grid-column: 4 / -1; grid-row: 1; min-height: 23rem; padding-top: 1.25rem; }
+.stage h3:focus { outline: none; }
+.pond button:focus-visible, .pond a:focus-visible, .pond input:focus-visible { outline: 2px solid var(--green-dark); outline-offset: 3px; }
+
+.js-pond .chapter-head h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.stage .ask { max-width: none; margin: .25rem 0 1.5rem; font-size: 1.4rem; }
+.pond .choice { display: flex; flex-wrap: wrap; align-items: flex-start; column-gap: .28em; row-gap: .35em; margin: 0; }
+.choice .or { color: var(--text-3); }
+.choice button { padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; line-height: inherit; color: var(--text); text-align: left; cursor: pointer; }
+.choice .word { display: block; padding-bottom: .1em; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 3px no-repeat; transition: color var(--dur-base) var(--ease-settle), background-size var(--dur-settle) var(--ease-settle); }
+.choice button:hover .word { color: var(--green-brand); background-size: 100% 8px; }
+.choice [data-go="where"] .word { color: var(--green-brand); }
+.choice .cap { display: block; max-width: 17rem; margin-top: .9rem; font: 400 1.25rem/1.4 var(--font-body); letter-spacing: 0; color: var(--text-2); }
+
+.stage h3 { max-width: 17em; margin: 0 0 1.25rem; font: 700 clamp(1.9rem, 1.2rem + 2.4vw, 3.2rem)/1.08 var(--font-display); letter-spacing: -.02em; text-wrap: balance; }
+.stage > p, .stage form > p { max-width: 38rem; margin: 0 0 1.5rem; font-size: 1.25rem; line-height: 1.55; color: var(--text-2); }
+.stage .rows { max-width: 48rem; border-bottom: 1px solid var(--text-3); }
+.rows button { display: grid; grid-template-columns: 11rem minmax(0, 1fr); align-items: baseline; gap: .25rem 1.5rem; width: 100%; padding: 1.15rem 0; border: 0; border-top: 1px solid var(--text-3); background: none; font: 400 1.2rem/1.4 var(--font-body); color: var(--text-2); text-align: left; cursor: pointer; transition: color var(--dur-fast) var(--ease-settle); }
+.rows b { font: 700 1.8rem/1.1 var(--font-display); color: var(--text); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.rows button:hover, .rows button:hover b { color: var(--green-brand); }
+
+.stage form { max-width: 38rem; }
+.stage fieldset { margin: 0 0 1.5rem; padding: 0; border: 0; }
+.stage legend, .stage label.f { display: block; margin-bottom: .5rem; padding: 0; font-size: 1.1rem; font-weight: 600; color: var(--text); }
+.chips { display: flex; flex-wrap: wrap; gap: .6rem; }
+.chips label { position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: 5rem; min-height: 48px; padding: 0 1.1rem; border: 1.5px solid var(--text-3); border-radius: var(--rounded-md); font-size: 1.1rem; cursor: pointer; }
+.chips input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.chips label:has(:checked) { border-color: var(--green-dark); background: var(--green-dark); color: var(--surface); }
+.chips label:has(:focus-visible) { outline: 2px solid var(--green-dark); outline-offset: 3px; }
+.send { display: flex; flex-wrap: wrap; gap: .75rem; }
+.stage input.t { flex: 1 1 16rem; min-width: 0; width: 100%; min-height: 54px; padding: .5rem 1rem; border: 1.5px solid var(--text-3); border-radius: var(--rounded-md); background: var(--surface); font: 400 1.2rem/1.4 var(--font-body); color: var(--text); }
+.stage .f + input.t { margin-bottom: 1.25rem; }
+.send .btn { flex: 0 0 auto; min-height: 54px; }
+
+.pond .direct { grid-column: 4 / -1; grid-row: 2; display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.75rem; margin-top: 1.75rem; padding-top: 1rem; border-top: 1px solid var(--text-3); font-size: 1.15rem; }
+.direct span { color: var(--text-2); }
+.direct a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
+.direct a:first-of-type { font-weight: 600; }
+.direct a:hover { color: var(--green-brand); }
+
+.js-pond .stage > * { animation: surface .6s var(--ease-settle) both; }
+
+@keyframes surface { from { opacity: 0; transform: translateY(20px); } }
+
+@media (max-width: 1023px) {
+  .pond .tackle { grid-column: 1 / -1; height: 7.5rem; margin-left: 3.5rem; }
+  .tackle .line { left: 22px; }
+  .tackle .hook { left: -1.25px; }
+  .tackle li { left: 3rem; }
+  .tackle li:nth-child(1) { top: 28%; }
+  .tackle li:nth-child(2) { top: 68%; }
+  .pond .stage { grid-column: 1 / -1; grid-row: 2; min-height: 0; }
+  .pond .direct { grid-column: 1 / -1; grid-row: 3; }
+  .rows button { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tackle .line, .tackle .hook { transition: none; }
+  .js-pond .stage > * { animation: none; }
+}
+
+@media (max-width: 767px) { .choice .or { flex-basis: 100%; } .send .btn { flex: 1 1 100%; } }
+.stage p.turn { margin-top: 1.25rem; }
+.stage .trap { position: absolute; left: -9999px; }
+.stage form > p.fail { margin: .75rem 0 0; color: var(--error); }
+.stage p.fail:empty { display: none; }
+.fail a { color: inherit; text-decoration: underline; }
+
+/* The open cohorts, under the title page of /training/ and /et/. */
+.dates { padding-block: 3rem 1rem; }
+.dates h2 { margin: 0 0 1rem; font-size: var(--chapter-h); }
+.dates ul { margin: 0; padding: 0; border-bottom: 1px solid var(--text-3); list-style: none; }
+.dates li { display: grid; grid-template-columns: 11rem minmax(0, 1fr) auto; align-items: center; gap: .25rem 1.5rem; padding: .9rem 0; border-top: 1px solid var(--text-3); font-size: 1.2rem; }
+.dates b { font: 700 1.6rem/1.2 var(--font-display); }
+.dates span { color: var(--text-2); }
+.dates p { margin: 1rem 0 0; color: var(--text-2); }
+.offering-row .btn { margin-top: 1.25rem; }
+
+@media (max-width: 640px) {
+  .dates li { grid-template-columns: minmax(0, 1fr); }
+  .dates .btn { justify-self: start; margin-top: .5rem; }
 }
