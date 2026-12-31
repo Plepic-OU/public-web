@@ -10,10 +10,12 @@
  * Folder convention (~/Documents/plepic-video/):
  *   inbox/   raw source only — the original camera/screen file goes here.
  *   work/    per-video processing scratch (transcripts, cuts, thumbnails).
- *   outbox/  finished deliverables ONLY, named <name>_edited.<ext>. One file
- *            per video, no sidecar text/instructions. YouTube uploads
- *            automatically; LinkedIn is a manual drag from here. Iterating on a
- *            video OVERWRITES its outbox file — no version accumulation.
+ *   outbox/  finished deliverables ONLY, no sidecar text/instructions. A vertical
+ *            video gets one file per platform (see PLATFORMS): <name>_edited.mp4
+ *            (YouTube, uploaded automatically), <name>_instagram.mp4 and
+ *            <name>_linkedin.mp4 (manual drag from here). A long-form video gets
+ *            <name>_edited.<ext> only. Iterating on a video OVERWRITES its outbox
+ *            files — no version accumulation.
  *   archive/ retired sources.
  *
  * Ad-hoc edits done outside this script (e.g. hand-built ffmpeg one-offs) follow
@@ -30,6 +32,7 @@
  *   npx ts-node scripts/video-publish.ts <file> --no-captions   (skip caption burn-in)
  *   npx ts-node scripts/video-publish.ts <file> --thumbnail-time 2047   (grab thumbnail frame at 2047s)
  *   npx ts-node scripts/video-publish.ts <file> --captions-only (reuse existing workdir; re-burn captions + end card only)
+ *   npx ts-node scripts/video-publish.ts <file> --linkedin-crop-top 300  (top edge of the 4:5 crop, in px of the 1080x1920 frame; default 190)
  *   npx ts-node scripts/video-publish.ts <file> --opening-image <path> [--opening-image-at <sec>]  (top-right photo insert; 4.5s window starting at <sec>, default 0)
  *   npx ts-node scripts/video-publish.ts <file> --no-open       (suppress VLC preview at end)
  *   npx ts-node scripts/video-publish.ts --clean                (archive workdirs older than 7 days; no source file needed)
@@ -59,8 +62,7 @@ import { google, youtube_v3 } from "googleapis";
 const VIDEO_ROOT = path.join(os.homedir(), "Documents", "plepic-video");
 const INBOX_DIR = path.join(VIDEO_ROOT, "inbox");
 const WORK_ROOT = path.join(VIDEO_ROOT, "work");
-// Finished deliverables land here as <slug>_edited.<ext>, one file per video
-// (written by writeToOutbox). Manual LinkedIn upload / auto YouTube both from here.
+// Finished deliverables land here (written by writeToOutbox).
 const OUTBOX_DIR = path.join(VIDEO_ROOT, "outbox");
 const ARCHIVE_DIR = path.join(VIDEO_ROOT, "archive");
 const WHISPER_MODEL = path.join(VIDEO_ROOT, "models", "ggml-large-v3-turbo-q5_0.bin");
@@ -86,23 +88,67 @@ const CAPTION_COLOR_BODY = "#1c1c1a";     // var(--text). Brand near-black. Stro
 const CAPTION_COLOR_EMPHASIS = "#137b30"; // var(--green-brand). Same as .highlight on the site. AA on cream.
 const CAPTION_BG_COLOR = "#faf7f2";       // var(--bg). Cream pill behind text.
 const CAPTION_BORDER_COLOR = "#c5f6d3";   // var(--green-light). Soft shadow accent under the pill.
-const CAPTION_FONT_SIZE_VLOG = 100;       // base for 1920px-tall reference; scales with actual video height. Sized up to use the top-third room.
+const CAPTION_FONT_SIZE_VLOG = 100;       // px in the 1080px-wide frame. Sized up to use the top-third room.
 const CAPTION_BOX_PADDING = 28;           // ASS Outline value when BorderStyle=3. Pixels of pill around text on each side.
 const CAPTION_BOX_SHADOW = 6;             // subtle drop shadow under the pill. Separates from busy backgrounds.
 const CAPTION_MAX_WORDS_PER_CUE = 3;
 const CAPTION_MAX_CUE_DURATION = 1.0;
-const CAPTION_TOP_MARGIN_PCT = 0.14;      // caption top offset (fraction of height); places the pill in the top third with Alignment=8.
 
-// End-card overlay (vlog only). Height fraction = bottom slice of frame
-// reserved for the wordmark + butterfly; 1/3 keeps the speaker's face clear
-// when the end card slides in. END_CARD_SECONDS = window during which the
-// overlay renders and captions are suppressed.
-const END_CARD_HEIGHT_FRACTION = 1 / 3;
-const END_CARD_SECONDS = 5;
+// Vertical outputs, one per platform. `safe` is the fraction of the frame kept free of text and logos;
+// zero means the platform publishes no figure.
+export const PLATFORMS = {
+  youtube: {
+    suffix: "edited",
+    width: 1080,
+    height: 1920,
+    captionTop: 0.14, // top third
+    safe: { top: 0, bottom: 0, sides: 0 },
+    minSeconds: 0,
+    maxSeconds: 180, // https://support.google.com/youtube/answer/15424877
+    maxBytes: Infinity,
+  },
+  instagram: {
+    suffix: "instagram",
+    width: 1080,
+    height: 1920,
+    captionTop: 0.14,
+    safe: { top: 0.14, bottom: 0.35, sides: 0.06 }, // https://www.facebook.com/business/ads-guide/update/video/instagram-reels
+    minSeconds: 3, // https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media
+    maxSeconds: 900, // same page
+    maxBytes: 300 * 1000 * 1000, // same page
+  },
+  linkedin: {
+    suffix: "linkedin",
+    width: 1080,
+    height: 1350, // measured 31 Dec 2026: the desktop feed box is 550x688, so 9:16 gets blurred side bars
+    captionTop: 0.78, // low, because the 4:5 crop brings the face up to the top third
+    safe: { top: 0, bottom: 0, sides: 0 },
+    minSeconds: 3, // https://www.linkedin.com/help/linkedin/answer/a548372
+    maxSeconds: 900, // same page
+    maxBytes: 5e9, // same page
+  },
+};
+type PlatformName = keyof typeof PLATFORMS;
+type Platform = (typeof PLATFORMS)[PlatformName];
+
+// One encode for all three. 8 Mbps: https://support.google.com/youtube/answer/1722171.
+// 23-60 fps, 4:2:0, AAC 48 kHz 128k, moov first, no edit lists: the Instagram page above.
+const VERTICAL_ENCODE = [
+  "-c:v", "libx264", "-b:v", "8M", "-maxrate", "12M", "-bufsize", "16M", "-pix_fmt", "yuv420p", "-fpsmax", "30",
+  "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-movflags", "+faststart", "-use_editlist", "0",
+];
+
+// Default top edge of the 4:5 crop: cuts 190 px above and 380 px below, because heads sit high in handheld footage.
+const LINKEDIN_CROP_TOP = 190;
+
+const END_CARD_SECONDS = 2; // logo card appended after the last frame of every vertical output
+const END_CARD_LOCKUP_SVG = path.join(
+  __dirname, "..", "design-system", "assets", "Logos", "plepic-com-lockup-stacked.svg",
+);
 const OUTRO_SECONDS = 3;   // full-frame outro card (screenshot + logo + link) window when --outro-image is given.
 // Full-geometry mark. design-system.html Section 8 reserves the 8-facet
-// favicon cut for marks under 48px; both cards render it far larger than that
-// (0.17-0.25 of frame height). Same viewBox, so this is a drop-in.
+// favicon cut for marks under 48px; the outro card renders it far larger than
+// that (0.17 of frame height). Same viewBox, so this is a drop-in.
 const END_CARD_LOGO_SVG = path.join(REPO_ROOT, "images", "butterfly.svg");
 
 // Tokens that should pop in brand-green. Numerals are matched separately by
@@ -220,6 +266,7 @@ interface CliOptions {
   openingImageAt: number;      // start (seconds) of the insert window; fade/enable offset by this. Default 0.
   link: string | null;         // e.g. "skill.plepic.com" -> bottom URL strip + outro-card link
   noCuts: boolean;             // keep the full take (no filler/pause trimming); still captions/strip/outro
+  linkedinCropTop: number;     // top edge of the LinkedIn 4:5 crop, px in the 1080x1920 frame
 }
 
 // ---------- CLI parsing ----------
@@ -248,6 +295,7 @@ function parseArgs(): CliOptions {
       openingImageAt: 0,
       link: null,
       noCuts: false,
+      linkedinCropTop: LINKEDIN_CROP_TOP,
     };
   }
 
@@ -275,6 +323,7 @@ function parseArgs(): CliOptions {
     );
   }
   const linkIdx = args.indexOf("--link");
+  const cropIdx = args.indexOf("--linkedin-crop-top");
   const thumbIdx = args.indexOf("--thumbnail-time");
   const thumbnailTime = thumbIdx !== -1 ? parseFloat(args[thumbIdx + 1]) : null;
   if (thumbnailTime !== null && !Number.isFinite(thumbnailTime)) {
@@ -297,6 +346,7 @@ function parseArgs(): CliOptions {
     openingImageAt,
     link: linkIdx !== -1 ? args[linkIdx + 1] : null,
     noCuts: args.includes("--no-cuts"),
+    linkedinCropTop: cropIdx !== -1 ? Number(args[cropIdx + 1]) : LINKEDIN_CROP_TOP,
   };
 }
 
@@ -1123,28 +1173,27 @@ function escapeAssText(s: string): string {
   return s.replace(/\\/g, "\\\\").replace(/\{/g, "\\{").replace(/\}/g, "\\}");
 }
 
-function wordsToAss(
-  cues: Cue[],
-  videoHeight: number,
-  fontSize: number
-): string {
+function wordsToAss(cues: Cue[], platform: Platform): string {
   const textStyle = hexToAssStyleColor(CAPTION_COLOR_BODY);
   const boxFillStyle = hexToAssStyleColor(CAPTION_BG_COLOR);
   const shadowStyle = hexToAssStyleColor(CAPTION_BORDER_COLOR);
   const bodyOverride = hexToAssOverride(CAPTION_COLOR_BODY);
   const emphasisOverride = hexToAssOverride(CAPTION_COLOR_EMPHASIS);
-  const marginV = Math.round(CAPTION_TOP_MARGIN_PCT * videoHeight);
+  // The pill extends CAPTION_BOX_PADDING beyond the text margins.
+  const marginV = Math.round(
+    Math.max(platform.captionTop * platform.height, platform.safe.top * platform.height + CAPTION_BOX_PADDING),
+  );
+  const marginH = Math.round(Math.max(80, platform.safe.sides * platform.width + CAPTION_BOX_PADDING));
 
   // PlayResX/PlayResY define the coordinate system libass scales font sizes
   // against. We pin to the actual video resolution so Fontsize is in pixels.
-  const playResX = Math.round((videoHeight * 9) / 16);
   const header = [
     "[Script Info]",
     "ScriptType: v4.00+",
     "WrapStyle: 2",
     "ScaledBorderAndShadow: yes",
-    `PlayResX: ${playResX}`,
-    `PlayResY: ${videoHeight}`,
+    `PlayResX: ${platform.width}`,
+    `PlayResY: ${platform.height}`,
     "",
     "[V4+ Styles]",
     "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, " +
@@ -1155,10 +1204,9 @@ function wordsToAss(
     // OutlineColour (slot 6), not BackColour. We put the cream pill there,
     // the near-black body text in PrimaryColour, and a green-light shadow
     // in BackColour to lift the pill off busy iPhone backgrounds.
-    // Alignment=8 (top-center); with top alignment MarginV is from the top
-    // edge, placing the pill in the top third.
-    `Style: Default,Plus Jakarta Sans,${fontSize},${textStyle},${textStyle},` +
-      `${boxFillStyle},${shadowStyle},-1,0,0,0,100,100,0,0,3,${CAPTION_BOX_PADDING},${CAPTION_BOX_SHADOW},8,80,80,${marginV},1`,
+    // Alignment=8 (top-center); with top alignment MarginV is from the top edge.
+    `Style: Default,Plus Jakarta Sans,${CAPTION_FONT_SIZE_VLOG},${textStyle},${textStyle},` +
+      `${boxFillStyle},${shadowStyle},-1,0,0,0,100,100,0,0,3,${CAPTION_BOX_PADDING},${CAPTION_BOX_SHADOW},8,${marginH},${marginH},${marginV},1`,
     "",
     "[Events]",
     "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
@@ -1225,7 +1273,7 @@ async function edit(
   transcript: Transcript,
   format: Format,
   workDir: string,
-  opts: { noCaptions: boolean; planMarkdown: string | null; outroImage: string | null; openingImage: string | null; openingImageAt: number; link: string | null; noCuts: boolean },
+  opts: { noCaptions: boolean; planMarkdown: string | null; outroImage: string | null; openingImage: string | null; openingImageAt: number; link: string | null; noCuts: boolean; linkedinCropTop: number },
   log: PublishLog
 ): Promise<string> {
   const duration = transcript.duration || probeVideoInfo(sourceFile).duration;
@@ -1267,27 +1315,12 @@ async function edit(
     const editedInfo = probeVideoInfo(edited);
     const editedDuration = editedInfo.duration || duration;
     const wantCaptions = !opts.noCaptions;
-    // End-card needs at least END_CARD_SECONDS + 2s of breathing room before
-    // it slides in. Anything shorter, skip — the overlay would devour the
-    // whole clip.
-    const outroSecs = opts.outroImage ? OUTRO_SECONDS : END_CARD_SECONDS;
-    const wantEndCard = editedDuration >= outroSecs + 2;
-    const endCardStart = Math.max(0, editedDuration - outroSecs);
+    // The outro card needs OUTRO_SECONDS + 2s, else it would devour the clip.
+    const wantOutro = !!opts.outroImage && editedDuration >= OUTRO_SECONDS + 2;
+    const outroStart = Math.max(0, editedDuration - OUTRO_SECONDS);
 
-    if (!wantEndCard) {
-      console.log(
-        `edit: skipping end card (edited duration ${editedDuration.toFixed(1)}s < ${END_CARD_SECONDS + 2}s minimum)`
-      );
-    }
-
-    let assPath: string | null = null;
+    let cues: Cue[] | null = null;
     if (wantCaptions) {
-      // Scale font from the 1080×1920 reference. Falls back gracefully on
-      // non-standard resolutions; height is the more stable axis for vertical.
-      const fontSize = Math.max(
-        24,
-        Math.round(CAPTION_FONT_SIZE_VLOG * (editedInfo.height / 1920))
-      );
       // Remap source-time word timestamps onto the edited timeline. Without
       // this, ASS cue starts reference uncut source positions while ffmpeg
       // burns them onto the spliced (cut) video, and drift accumulates at
@@ -1311,7 +1344,6 @@ async function edit(
       //     Deterministic, emphasis comes straight from bold markers.
       //  2. Claude-chunked (LLM groups Whisper words; heuristic emphasis).
       //  3. Mechanical 3-word/1.0s grouping (offline / chunk failure).
-      let cues: Cue[] | null = null;
       if (opts.planMarkdown) {
         const aligned = alignTranscriptToScript(captionableWords, opts.planMarkdown);
         if (aligned && aligned.matchRatio >= 0.8) {
@@ -1339,48 +1371,34 @@ async function edit(
         }
       }
 
-      // Drop cues whose start is within the end-card window. Otherwise
-      // captions would render on top of the wordmark.
-      if (wantEndCard) {
+      // Captions would render on top of the outro card.
+      if (wantOutro) {
         const before = cues.length;
-        cues = cues.filter((c) => c.start < endCardStart);
+        cues = cues.filter((c) => c.start < outroStart);
         if (before !== cues.length) {
-          console.log(`edit: dropped ${before - cues.length} cues overlapping end-card window`);
+          console.log(`edit: dropped ${before - cues.length} cues overlapping outro-card window`);
         }
       }
-
-      assPath = path.join(workDir, "captions.ass");
-      fs.writeFileSync(
-        assPath,
-        wordsToAss(cues, editedInfo.height || 1920, fontSize)
-      );
-      console.log(
-        `edit: burning in captions (vlog, ${cues.length} cues, font ${fontSize}px)...`
-      );
+      console.log(`edit: burning in captions (vlog, ${cues.length} cues)...`);
     }
 
-    if (wantCaptions || wantEndCard || opts.openingImage) {
-      // Preserve the un-captioned splice so --captions-only can re-burn later
-      // without re-running the concat.
-      const editedNoCaptions = path.join(workDir, "edited-no-captions.mp4");
-      if (!fs.existsSync(editedNoCaptions)) {
-        fs.copyFileSync(edited, editedNoCaptions);
-      }
-      const captioned = path.join(workDir, "edited-captioned.mp4");
-      await burnVlogOverlays(edited, captioned, {
-        assPath,
-        width: editedInfo.width,
-        height: editedInfo.height,
-        wantOutro: wantEndCard,
-        outroStart: endCardStart,
-        outroImage: opts.outroImage,
-        openingImage: opts.openingImage,
-        openingImageAt: opts.openingImageAt,
-        link: opts.link,
-        workDir,
-      });
-      fs.renameSync(captioned, edited);
+    // Preserve the un-captioned splice so --captions-only can re-burn later
+    // without re-running the concat.
+    const editedNoCaptions = path.join(workDir, "edited-no-captions.mp4");
+    if (!fs.existsSync(editedNoCaptions)) {
+      fs.copyFileSync(edited, editedNoCaptions);
     }
+    const assPath = await renderPlatforms(edited, {
+      cues,
+      wantOutro,
+      outroStart,
+      outroImage: opts.outroImage,
+      openingImage: opts.openingImage,
+      openingImageAt: opts.openingImageAt,
+      link: opts.link,
+      linkedinCropTop: opts.linkedinCropTop,
+      workDir,
+    });
 
     // Sync gate: re-Whisper the rendered video and assert each ASS cue
     // start matches the spoken word's audio time. Catches drift bugs that
@@ -1423,6 +1441,8 @@ async function edit(
       openingImageAt: opts.openingImageAt,
       link: wantOutro ? opts.link : null,
       workDir,
+      platform: null,
+      cropTop: 0,
     });
     fs.renameSync(overlaid, edited);
     console.log(
@@ -1863,60 +1883,28 @@ function brandFontCss(): string {
   );
 }
 
-// Render the end-card PNG (cream bg + butterfly + Plepic.com wordmark) at the
-// caller's exact width/height so ffmpeg overlays it 1:1 with no scaling.
-// Playwright is already a dev dep here (visual regression). One-shot launch
-// per pipeline invocation is fine — ~600ms overhead, runs once.
-async function renderEndCard(
-  width: number,
-  height: number,
-  outPath: string
-): Promise<void> {
-  if (!fs.existsSync(END_CARD_LOGO_SVG)) {
-    throw new Error(`end-card SVG not found: ${END_CARD_LOGO_SVG}`);
-  }
-  const svgRaw = fs.readFileSync(END_CARD_LOGO_SVG, "utf8");
-  // Strip width/height from the source SVG so CSS sizing wins.
-  const svgInline = svgRaw.replace(/\s(width|height)="[^"]*"/g, "");
-
-  // Scale typography off the rendered height so 1080-tall preview frames
-  // and 3840-tall iPhone-4K frames both look proportional.
-  const wordmarkPx = Math.round(height * 0.2);
-  const butterflyPx = Math.round(height * 0.25);
-  const gapPx = Math.round(height * 0.025);
+// Render the last screen: the stacked Plepic.com lockup centred in the platform's safe zone.
+// Playwright is already a dev dep here (visual regression).
+async function renderEndCard(platform: Platform, outPath: string): Promise<void> {
+  const { width, height, safe } = platform;
+  // The file's clip paths cut the bottoms of the tagline letters at 290.121094.
+  const svg = fs
+    .readFileSync(END_CARD_LOCKUP_SVG, "utf8")
+    .replace(/^<\?xml[^>]*>/, "")
+    .replace(/290\.121094/g, "300");
 
   const html = `<!doctype html><html><head>
 <style>
-  ${brandFontCss()}
-  :root {
-    --bg: #faf7f2;
-    --green-brand: #137b30;
-    --text: #1c1c1a;
-  }
   * { margin: 0; box-sizing: border-box; }
   body {
     width: ${width}px; height: ${height}px;
-    background: var(--bg);
-    display: flex; flex-direction: row;
-    align-items: center; justify-content: center;
-    font-family: 'Hanken Grotesk', sans-serif;
-    color: var(--text);
-    gap: ${gapPx}px;
+    background: ${BRAND_CREAM};
+    display: flex; align-items: center; justify-content: center;
+    padding: ${safe.top * height}px 0 ${safe.bottom * height}px;
   }
-  .butterfly { width: ${butterflyPx}px; height: ${butterflyPx}px; flex-shrink: 0; }
-  .wordmark {
-    font-family: 'Bitter', serif;
-    font-weight: 700;
-    font-size: ${wordmarkPx}px;
-    color: var(--green-brand);
-    letter-spacing: 0.005em;
-    line-height: 1;
-  }
+  svg { width: ${Math.round(width * 0.8)}px; height: auto; overflow: visible; }
 </style>
-</head><body>
-  <div class="butterfly">${svgInline}</div>
-  <div class="wordmark">Plepic.com</div>
-</body></html>`;
+</head><body>${svg}</body></html>`;
 
   // Lazy-require so non-vlog runs don't pay Playwright's import cost.
   const { chromium } = require("playwright") as typeof import("playwright");
@@ -1928,13 +1916,6 @@ async function renderEndCard(
     });
     const page = await ctx.newPage();
     await page.setContent(html);
-    // page.evaluate runs in the browser context; cast through unknown so
-    // tsconfig (Node lib only) doesn't try to resolve `document` against
-    // Node's built-in types.
-    await page.evaluate(
-      "document.fonts.ready" as unknown as () => Promise<unknown>
-    );
-    await page.waitForTimeout(300);
     await page.screenshot({ path: outPath, fullPage: false });
   } finally {
     await browser.close();
@@ -2004,11 +1985,10 @@ export async function renderOutroCard(
   }
 }
 
-// Burn ASS captions + an optional bottom URL strip + the outro overlay onto a
-// vlog. Shared by edit() and runCaptionsOnly() so the two never diverge. The
-// outro is either a full-frame composed card (when outroImage is set) overlaid
-// at y=0, or the legacy logo end-card on the bottom third. The URL strip is
-// hidden once the outro takes over (enable lt(t,outroStart)).
+// Burn ASS captions + an optional bottom URL strip + an optional outro card
+// onto a video. With a platform, the input is first shaped to its frame, the
+// logo end card is appended and the output is encoded for upload. The outro
+// card covers the URL strip when it takes over.
 async function burnVlogOverlays(
   inputVideo: string,
   outVideo: string,
@@ -2023,25 +2003,29 @@ async function burnVlogOverlays(
     openingImageAt: number;
     link: string | null;
     workDir: string;
+    platform: Platform | null; // null = long-form, which keeps its own frame and gets no end card
+    cropTop: number;
   }
 ): Promise<void> {
   const fontsDir = path.join(__dirname, "fonts");
 
   let overlayPng: string | null = null;
-  let overlayY = 0;
-  if (o.wantOutro) {
-    overlayPng = path.join(o.workDir, "end-card.png");
-    if (o.outroImage) {
-      console.log(`  rendering outro card (screenshot + logo + link) ${o.width}×${o.height}...`);
-      await renderOutroCard(o.width, o.height, { screenshotPath: o.outroImage, link: o.link ?? "" }, overlayPng);
-      overlayY = 0;
-    } else {
-      const ecHeight = Math.round(o.height * END_CARD_HEIGHT_FRACTION);
-      console.log(`  rendering end card ${o.width}×${ecHeight}...`);
-      await renderEndCard(o.width, ecHeight, overlayPng);
-      overlayY = o.height - ecHeight;
-    }
+  if (o.wantOutro && o.outroImage) {
+    overlayPng = path.join(o.workDir, `outro-${o.height}.png`);
+    console.log(`  rendering outro card (screenshot + logo + link) ${o.width}×${o.height}...`);
+    await renderOutroCard(o.width, o.height, { screenshotPath: o.outroImage, link: o.link ?? "" }, overlayPng);
   }
+  let endCardPng: string | null = null;
+  if (o.platform) {
+    endCardPng = path.join(o.workDir, `end-card-${o.platform.suffix}.png`);
+    await renderEndCard(o.platform, endCardPng);
+  }
+
+  // Fill the 9:16 frame first, then take the platform's window out of it, so captions are never cropped.
+  const shapeStep = o.platform
+    ? "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1," +
+      `crop=${o.width}:${o.height}:0:${o.cropTop}`
+    : null;
 
   const assStep = o.assPath
     ? `ass='${o.assPath.replace(/'/g, "\\'")}':fontsdir='${fontsDir.replace(/'/g, "\\'")}'`
@@ -2068,7 +2052,7 @@ async function burnVlogOverlays(
     stripStep = `${bar},${rule},${txt}`;
   }
 
-  const steps = [assStep, stripStep].filter(Boolean).join(",");
+  const steps = [shapeStep, assStep, stripStep].filter(Boolean).join(",");
 
   // Inputs: [0]=video, then (if present) the outro PNG, then (if present) the
   // raw opening image. Track each input's index so the filtergraph references
@@ -2081,6 +2065,11 @@ async function burnVlogOverlays(
     outroInputIdx = nextInputIdx++;
   }
   let openingInputIdx: number | null = null;
+  let endCardInputIdx: number | null = null;
+  if (endCardPng) {
+    args.push("-i", endCardPng);
+    endCardInputIdx = nextInputIdx++;
+  }
   if (o.openingImage) {
     // -loop 1 turns the still into a continuous frame stream at the input
     // framerate so the alpha `fade` filter has frames to ramp across (a single
@@ -2140,15 +2129,15 @@ async function burnVlogOverlays(
     insertEnable = `between(t,${winStart},${winEnd})`;
   }
 
-  if (outroInputIdx !== null || insertLabel !== null) {
+  if (outroInputIdx !== null || insertLabel !== null || endCardInputIdx !== null) {
     // Filtergraph pipeline: base (captions + strip) -> optional outro overlay
-    // -> optional opening-insert overlay. Each stage renames the label it
+    // -> optional opening-insert overlay -> appended end card. Each stage renames the label it
     // consumes so stages compose in any combination.
     const parts: string[] = [`[0:v]${steps || "null"}[v0]`];
     let cur = "v0";
     if (outroInputIdx !== null) {
       parts.push(
-        `[${cur}][${outroInputIdx}:v]overlay=0:${overlayY}:enable='gte(t,${o.outroStart.toFixed(2)})'[vo]`
+        `[${cur}][${outroInputIdx}:v]overlay=0:0:enable='gte(t,${o.outroStart.toFixed(2)})'[vo]`
       );
       cur = "vo";
     }
@@ -2167,15 +2156,77 @@ async function burnVlogOverlays(
       );
       cur = "v";
     }
-    // Ensure the terminal label is [v] (outro-only path ends at [vo]).
-    const filter =
-      cur === "v" ? parts.join(";") : parts.join(";").replace(/\[vo\]$/, "[v]");
-    args.push("-filter_complex", filter, "-map", "[v]", "-map", "0:a");
+    if (endCardInputIdx !== null) {
+      const { duration } = probeVideoInfo(inputVideo);
+      parts.push(`[${cur}]tpad=stop_mode=clone:stop_duration=${END_CARD_SECONDS}[vp]`);
+      parts.push(
+        `[vp][${endCardInputIdx}:v]overlay=0:0:enable='gte(t,${(duration - 0.01).toFixed(3)})'[ve]`
+      );
+      cur = "ve";
+    }
+    args.push("-filter_complex", parts.join(";"), "-map", `[${cur}]`, "-map", "0:a");
   } else if (steps) {
     args.push("-vf", steps);
   }
-  args.push("-c:a", "copy", outVideo);
+  if (o.platform) {
+    args.push("-af", `apad=pad_dur=${END_CARD_SECONDS}`, ...VERTICAL_ENCODE, outVideo);
+  } else {
+    args.push("-c:a", "copy", outVideo);
+  }
   runFfmpeg(args, { silent: true });
+}
+
+// Render every platform from the same uncaptioned edit. The YouTube render
+// replaces that edit (it feeds the thumbnail and the upload); the others stay
+// beside it for writeToOutbox. Returns the YouTube caption file, if any.
+async function renderPlatforms(
+  edited: string,
+  o: {
+    cues: Cue[] | null;
+    wantOutro: boolean;
+    outroStart: number;
+    outroImage: string | null;
+    openingImage: string | null;
+    openingImageAt: number;
+    link: string | null;
+    linkedinCropTop: number;
+    workDir: string;
+  }
+): Promise<string | null> {
+  for (const name of Object.keys(PLATFORMS) as PlatformName[]) {
+    const platform = PLATFORMS[name];
+    let assPath: string | null = null;
+    if (o.cues) {
+      assPath = path.join(o.workDir, `captions-${name}.ass`);
+      fs.writeFileSync(assPath, wordsToAss(o.cues, platform));
+    }
+    const out = path.join(o.workDir, `edited-${name}.mp4`);
+    console.log(`render: ${name} ${platform.width}×${platform.height}...`);
+    await burnVlogOverlays(edited, out, {
+      assPath,
+      width: platform.width,
+      height: platform.height,
+      wantOutro: o.wantOutro,
+      outroStart: o.outroStart,
+      outroImage: o.outroImage,
+      openingImage: o.openingImage,
+      openingImageAt: o.openingImageAt,
+      link: o.link,
+      workDir: o.workDir,
+      platform,
+      cropTop: name === "linkedin" ? o.linkedinCropTop : 0,
+    });
+    const { duration } = probeVideoInfo(out);
+    const bytes = fs.statSync(out).size;
+    if (duration < platform.minSeconds || duration > platform.maxSeconds || bytes > platform.maxBytes) {
+      console.warn(
+        `WARNING: ${name} will reject or demote this file: ${duration.toFixed(1)}s, ${(bytes / 1e6).toFixed(0)} MB ` +
+          `(limits ${platform.minSeconds}-${platform.maxSeconds}s, ${platform.maxBytes / 1e6} MB)`
+      );
+    }
+  }
+  fs.renameSync(path.join(o.workDir, "edited-youtube.mp4"), edited);
+  return o.cues ? path.join(o.workDir, "captions-youtube.ass") : null;
 }
 
 // ---------- phase: makeThumbnail ----------
@@ -2414,6 +2465,21 @@ async function uploadToYoutube(
 
 // ---------- phase: writeToOutbox ----------
 
+export function outboxFile(slug: string, platform: PlatformName): string {
+  return path.join(OUTBOX_DIR, `${slug}_${PLATFORMS[platform].suffix}.mp4`);
+}
+
+// Copy the renders of renderPlatforms from the work dir. Returns the YouTube file.
+function writeVerticalToOutbox(editedFile: string, slug: string): string {
+  ensureDir(OUTBOX_DIR);
+  for (const name of Object.keys(PLATFORMS) as PlatformName[]) {
+    const render = name === "youtube" ? editedFile : path.join(path.dirname(editedFile), `edited-${name}.mp4`);
+    fs.copyFileSync(render, outboxFile(slug, name));
+    console.log(`writeToOutbox: ${outboxFile(slug, name)}`);
+  }
+  return outboxFile(slug, "youtube");
+}
+
 async function writeToOutbox(
   videoFile: string,
   duration: number,
@@ -2559,9 +2625,8 @@ async function runCaptionsOnly(opts: CliOptions): Promise<void> {
   const editedInfo = probeVideoInfo(edited);
   const editedDuration = editedInfo.duration || transcript.duration;
   const wantCaptions = !opts.noCaptions;
-  const outroSecs = opts.outroImage ? OUTRO_SECONDS : END_CARD_SECONDS;
-  const wantEndCard = editedDuration >= outroSecs + 2;
-  const endCardStart = Math.max(0, editedDuration - outroSecs);
+  const wantOutro = !!opts.outroImage && editedDuration >= OUTRO_SECONDS + 2;
+  const outroStart = Math.max(0, editedDuration - OUTRO_SECONDS);
 
   const log: PublishLog = readPublishLogIfExists(workDir) ?? {
     slug,
@@ -2605,18 +2670,13 @@ async function runCaptionsOnly(opts: CliOptions): Promise<void> {
     ? [[0, transcript.duration || editedDuration]]
     : computeKeepRanges(transcript.words, transcript.duration || editedDuration);
 
-  let assPath: string | null = null;
+  let cues: Cue[] | null = null;
   if (wantCaptions) {
-    const fontSize = Math.max(
-      24,
-      Math.round(CAPTION_FONT_SIZE_VLOG * (editedInfo.height / 1920))
-    );
     const editedWords = remapWordsToEdited(transcript.words, keeps);
     const captionableWords = editedWords.filter((w) => {
       const t = w.text.toLowerCase().replace(/[^a-z\s']/g, "").trim();
       return !FILLER_WORDS.has(t);
     });
-    let cues: Cue[] | null = null;
     if (planContent) {
       const aligned = alignTranscriptToScript(captionableWords, planContent);
       if (aligned && aligned.matchRatio >= 0.8) {
@@ -2633,34 +2693,29 @@ async function runCaptionsOnly(opts: CliOptions): Promise<void> {
         cues = groupCues(captionableWords);
       }
     }
-    if (wantEndCard) {
-      cues = cues.filter((c) => c.start < endCardStart);
+    if (wantOutro) {
+      cues = cues.filter((c) => c.start < outroStart);
     }
-    assPath = path.join(workDir, "captions.ass");
-    fs.writeFileSync(assPath, wordsToAss(cues, editedInfo.height || 1920, fontSize));
-    console.log(`captions-only: wrote ${cues.length} cues to ${assPath}`);
   }
 
-  if (wantCaptions || wantEndCard || opts.openingImage) {
-    const captioned = path.join(workDir, "edited-captioned.mp4");
-    await burnVlogOverlays(edited, captioned, {
-      assPath,
-      width: editedInfo.width,
-      height: editedInfo.height,
-      wantOutro: wantEndCard,
-      outroStart: endCardStart,
-      outroImage: opts.outroImage,
-      openingImage: opts.openingImage,
-      openingImageAt: opts.openingImageAt,
-      link: opts.link,
-      workDir,
-    });
-    fs.renameSync(captioned, edited);
-  }
+  const assPath = await renderPlatforms(edited, {
+    cues,
+    wantOutro,
+    outroStart,
+    outroImage: opts.outroImage,
+    openingImage: opts.openingImage,
+    openingImageAt: opts.openingImageAt,
+    link: opts.link,
+    linkedinCropTop: opts.linkedinCropTop,
+    workDir,
+  });
 
   if (assPath) {
     await verifySyncOrThrow(edited, assPath, workDir);
   }
+
+  const metadata = JSON.parse(fs.readFileSync(path.join(workDir, "metadata.json"), "utf8")) as VideoMetadata;
+  writeVerticalToOutbox(edited, metadata.slug);
 
   log.errors.push(`captions-only rerun at ${new Date().toISOString()}`);
   writePublishLog(workDir, log);
@@ -2808,7 +2863,7 @@ async function main(): Promise<void> {
       transcript,
       format,
       workDir,
-      { noCaptions: opts.noCaptions, planMarkdown: planContent, outroImage: opts.outroImage, openingImage: opts.openingImage, openingImageAt: opts.openingImageAt, link: opts.link, noCuts: opts.noCuts },
+      { noCaptions: opts.noCaptions, planMarkdown: planContent, outroImage: opts.outroImage, openingImage: opts.openingImage, openingImageAt: opts.openingImageAt, link: opts.link, noCuts: opts.noCuts, linkedinCropTop: opts.linkedinCropTop },
       log
     );
     log.phases_completed.push("edit");
@@ -2892,13 +2947,15 @@ async function main(): Promise<void> {
       writePublishLog(workDir, log);
     }
 
-    // Phase: write finished video to outbox (for manual LinkedIn upload)
-    const outboxPath = await writeToOutbox(
-      editedFile,
-      transcript.duration,
-      log.slug
-    );
-    log.linkedin = { assets_path: outboxPath, post_url: null };
+    // Phase: write finished videos to outbox (for manual upload)
+    const outboxPath =
+      format === "vlog"
+        ? writeVerticalToOutbox(editedFile, log.slug)
+        : await writeToOutbox(editedFile, transcript.duration, log.slug);
+    log.linkedin = {
+      assets_path: format === "vlog" ? outboxFile(log.slug, "linkedin") : outboxPath,
+      post_url: null,
+    };
     log.phases_completed.push("write-outbox");
 
     // Archive source
