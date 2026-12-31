@@ -79,7 +79,7 @@ const MOCKS_DIR = path.join(FIXTURES_DIR, "mock-responses");
 const FONT_PATH = path.join(__dirname, "fonts", "ZillaSlab-Bold.ttf");
 
 // Caption typography for 1080×1920 vertical short-form. Per-caption pill
-// positioned in the top third (Alignment=8). Caption styling mirrors the
+// positioned from the top edge (Alignment=8). Caption styling mirrors the
 // public-web .badge-default pattern (css/styles.css): var(--bg) cream pill
 // behind, var(--text) body text on top, var(--green-brand) emphasis. Mixing
 // the cream pill with the body --text token gives strong text-vs-emphasis
@@ -88,7 +88,7 @@ const CAPTION_COLOR_BODY = "#1c1c1a";     // var(--text). Brand near-black. Stro
 const CAPTION_COLOR_EMPHASIS = "#137b30"; // var(--green-brand). Same as .highlight on the site. AA on cream.
 const CAPTION_BG_COLOR = "#faf7f2";       // var(--bg). Cream pill behind text.
 const CAPTION_BORDER_COLOR = "#c5f6d3";   // var(--green-light). Soft shadow accent under the pill.
-const CAPTION_FONT_SIZE_VLOG = 100;       // px in the 1080px-wide frame. Sized up to use the top-third room.
+const CAPTION_FONT_SIZE_VLOG = 100;       // px in the 1080px-wide frame.
 const CAPTION_BOX_PADDING = 28;           // ASS Outline value when BorderStyle=3. Pixels of pill around text on each side.
 const CAPTION_BOX_SHADOW = 6;             // subtle drop shadow under the pill. Separates from busy backgrounds.
 const CAPTION_MAX_WORDS_PER_CUE = 3;
@@ -101,7 +101,7 @@ export const PLATFORMS = {
     suffix: "edited",
     width: 1080,
     height: 1920,
-    captionTop: 0.14, // top third
+    captionTop: 0.56, // chest height: higher covers the face in close shots, lower leaves Instagram's safe zone
     safe: { top: 0, bottom: 0, sides: 0 },
     minSeconds: 0,
     maxSeconds: 180, // https://support.google.com/youtube/answer/15424877
@@ -111,7 +111,7 @@ export const PLATFORMS = {
     suffix: "instagram",
     width: 1080,
     height: 1920,
-    captionTop: 0.14,
+    captionTop: 0.56,
     safe: { top: 0.14, bottom: 0.35, sides: 0.06 }, // https://www.facebook.com/business/ads-guide/update/video/instagram-reels
     minSeconds: 3, // https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media
     maxSeconds: 900, // same page
@@ -603,6 +603,8 @@ function callWhisper(
     });
   for (let i = 0; i < words.length - 1; i++) {
     words[i].end = Math.min(words[i].end, words[i + 1].start);
+    // Whisper hears "Claude Code" as "Cloud Code", with or without an initial prompt.
+    if (/^cloud$/i.test(words[i].text) && /^code\b/i.test(words[i + 1].text)) words[i].text = "Claude";
   }
   return { words, language: data.result.language, duration: probeVideoInfo(mediaFile).duration };
 }
