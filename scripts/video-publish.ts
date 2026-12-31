@@ -41,8 +41,9 @@
  *   YT_MOCK=1              skip the YouTube upload, emit a fake video id
  *   LI_MOCK=1              writeToOutbox copies to outbox without trim/re-encode
  *
- * Requires: ffmpeg + ffprobe on PATH (with drawtext, subtitles, silencedetect),
- * OPENAI_API_KEY, ANTHROPIC_API_KEY, YT_* env vars.
+ * Requires: ffmpeg, ffprobe and whisper-cli on PATH, the logged-in `claude` CLI,
+ * YT_* env vars, and the speech model at ~/Documents/plepic-video/models/ (from
+ * huggingface.co/ggerganov/whisper.cpp). Transcription is local and free.
  */
 
 import "dotenv/config";
@@ -62,6 +63,8 @@ const WORK_ROOT = path.join(VIDEO_ROOT, "work");
 // (written by writeToOutbox). Manual LinkedIn upload / auto YouTube both from here.
 const OUTBOX_DIR = path.join(VIDEO_ROOT, "outbox");
 const ARCHIVE_DIR = path.join(VIDEO_ROOT, "archive");
+const WHISPER_MODEL = path.join(VIDEO_ROOT, "models", "ggml-large-v3-turbo-q5_0.bin");
+const STRATEGY_DOC = path.join(os.homedir(), "Documents", "Plepic Business", "Strategy", "Plepic Strategy.md");
 
 const REPO_ROOT = path.join(__dirname, "..");
 const VIDEO_ARTIFACTS_ROOT = path.join(REPO_ROOT, "analytics", "video");
@@ -111,30 +114,16 @@ const NUMBER_WORDS = new Set([
   "sixty", "seventy", "eighty", "ninety", "hundred", "thousand",
 ]);
 const BRAND_EMPHASIS = new Set([
-  "squad", "plepic", "töötukassa", "claude", "friday", "september",
+  "cohort", "plepic", "töötukassa", "claude", "friday", "september",
   "august", "monday", "tuesday", "wednesday", "thursday", "saturday",
   "sunday", "nps", "ai",
 ]);
 
-const FILLER_WORDS = new Set([
-  "um",
-  "uh",
-  "like",
-  "you know",
-  "so",
-  "basically",
-  "right",
-  "okay",
-  "well",
-]);
+// Only sounds that never carry meaning: "so" and "like" are words in real sentences.
+const FILLER_WORDS = new Set(["um", "umm", "uh", "uhm", "er", "erm"]);
 
 const MIN_PAUSE_SEC = 2.0;    // only trim pauses longer than this; shorter "thinking" gaps stay (gentler cuts, avoids clipping words Whisper mis-timed).
 const PAUSE_KEEP_SEC = 0.6;   // breath retained on each side of a trimmed long pause, so big gaps don't hard-cut straight into the next line.
-const SILENCE_NOISE_DB = "-30dB";
-const SILENCE_MIN_DUR_SEC = 0.5;
-
-const WHISPER_MAX_BYTES = 24 * 1024 * 1024;
-const CHUNK_OVERLAP_SEC = 2;
 
 const YT_QUOTA_COST_UPLOAD = 1600;
 const YT_MAX_TITLE = 100;
@@ -513,62 +502,7 @@ async function transcribe(
     return { words, language, duration, fullText, srtText };
   }
 
-  const audioFile = path.join(workDir, "audio.ogg");
-  console.log("transcribe: extracting mono 16kHz ogg/opus...");
-  runFfmpeg(
-    [
-      "-i",
-      audioSourceFile,
-      "-vn",
-      "-ac",
-      "1",
-      "-ar",
-      "16000",
-      "-c:a",
-      "libopus",
-      "-b:a",
-      "32k",
-      audioFile,
-    ],
-    { silent: true }
-  );
-
-  const size = fs.statSync(audioFile).size;
-  console.log(`transcribe: audio ${(size / 1024 / 1024).toFixed(1)} MB`);
-
-  let words: TranscriptWord[] = [];
-  let language = "";
-  let duration = 0;
-
-  if (size <= WHISPER_MAX_BYTES) {
-    const res = await callWhisper(audioFile);
-    words = res.words;
-    language = res.language;
-    duration = res.duration;
-  } else {
-    console.log("transcribe: chunking on silence boundaries...");
-    const chunks = await chunkAudio(audioFile, workDir);
-    console.log(`transcribe: ${chunks.length} chunks`);
-    for (let i = 0; i < chunks.length; i++) {
-      const chunk = chunks[i];
-      console.log(
-        `transcribe: chunk ${i + 1}/${chunks.length} (offset ${chunk.offset.toFixed(1)}s)`
-      );
-      const res = await callWhisper(chunk.file);
-      for (const w of res.words) {
-        words.push({
-          text: w.text,
-          start: w.start + chunk.offset,
-          end: w.end + chunk.offset,
-        });
-      }
-      if (!language) language = res.language;
-      duration = Math.max(duration, chunk.offset + res.duration);
-    }
-    // Remove duplicate words from 2-second overlaps: keep the earliest occurrence
-    // of any word whose start is within 0.5s of a previously-seen matching token.
-    words = dedupeOverlap(words);
-  }
+  const { words, language, duration } = callWhisper(audioSourceFile, workDir);
 
   const fullText = words.map((w) => w.text).join(" ").replace(/\s+/g, " ").trim();
   const srtText = wordsToSrt(words);
@@ -585,145 +519,42 @@ async function transcribe(
   return { words, language, duration, srtText, fullText };
 }
 
-async function callWhisper(
-  audioFile: string
-): Promise<{ words: TranscriptWord[]; language: string; duration: number }> {
-  const key = process.env.OPENAI_API_KEY;
-  if (!key) throw new Error("OPENAI_API_KEY not set");
-
-  const buf = fs.readFileSync(audioFile);
-  const form = new FormData();
-  form.append(
-    "file",
-    new Blob([new Uint8Array(buf)], { type: "audio/ogg" }),
-    path.basename(audioFile)
-  );
-  form.append("model", "whisper-1");
-  form.append("language", "en");
-  form.append("response_format", "verbose_json");
-  form.append("timestamp_granularities[]", "word");
-
-  const r = await fetch("https://api.openai.com/v1/audio/transcriptions", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${key}` },
-    body: form,
-  });
-  if (!r.ok) {
-    const msg = await r.text();
-    throw new Error(`Whisper API ${r.status}: ${msg.slice(0, 500)}`);
-  }
-  const data = (await r.json()) as {
-    words?: Array<{ word?: string; start: number; end: number }>;
-    language?: string;
-    duration?: number;
-  };
-  const words = (data.words ?? []).map((w) => ({
-    text: w.word ?? "",
-    start: w.start,
-    end: w.end,
-  }));
-  return {
-    words,
-    language: data.language ?? "unknown",
-    duration: data.duration ?? 0,
-  };
-}
-
-async function chunkAudio(
-  audioFile: string,
+function callWhisper(
+  mediaFile: string,
   workDir: string
-): Promise<Array<{ file: string; offset: number }>> {
-  // Use silencedetect to find split points, then produce chunks of <24MB each.
-  const r = spawnSync(
-    "ffmpeg",
+): { words: TranscriptWord[]; language: string; duration: number } {
+  const wav = path.join(workDir, "whisper.wav");
+  const out = path.join(workDir, "whisper");
+  // Denoise and level first: gym and street recordings sit only ~7 dB above the room.
+  runFfmpeg(
     [
-      "-hide_banner",
-      "-i",
-      audioFile,
-      "-af",
-      `silencedetect=noise=${SILENCE_NOISE_DB}:d=${SILENCE_MIN_DUR_SEC}`,
-      "-f",
-      "null",
-      "-",
+      "-i", mediaFile, "-map", "0:a:0", "-ac", "1",
+      "-af", "highpass=f=100,lowpass=f=7000,afftdn=nr=12,dynaudnorm=f=150:g=15",
+      "-ar", "16000", wav,
     ],
-    { encoding: "utf8" }
+    { silent: true }
   );
-  const logLines = (r.stderr ?? "").split("\n");
-  const silenceStarts: number[] = [];
-  for (const line of logLines) {
-    const m = line.match(/silence_start:\s*(\d+\.?\d*)/);
-    if (m) silenceStarts.push(parseFloat(m[1]));
+  // Plain offsets drift by seconds across a pause; DTW times do not, and DTW needs -nfa.
+  execFileSync(
+    "whisper-cli",
+    ["-m", WHISPER_MODEL, "-f", wav, "-l", "en", "-ml", "1", "-sow", "-ojf",
+      "-dtw", "large.v3.turbo", "-nfa", "-np", "-of", out],
+    { stdio: "ignore" }
+  );
+  const data = JSON.parse(fs.readFileSync(`${out}.json`, "utf8")) as {
+    result: { language: string };
+    transcription: Array<{ text: string; tokens: Array<{ text: string; t_dtw: number }> }>;
+  };
+  const words = data.transcription
+    .filter((s) => s.text.trim())
+    .map((s) => {
+      const times = s.tokens.filter((t) => t.t_dtw >= 0).map((t) => t.t_dtw / 100);
+      return { text: s.text.trim(), start: times[0], end: times[times.length - 1] + 0.4 };
+    });
+  for (let i = 0; i < words.length - 1; i++) {
+    words[i].end = Math.min(words[i].end, words[i + 1].start);
   }
-
-  const total = probeVideoInfo(audioFile).duration;
-  // Convert silence points to chunk boundaries that keep each chunk <24MB.
-  // Rough bytes/sec from total size:
-  const bytesPerSec = fs.statSync(audioFile).size / Math.max(total, 1);
-  const maxSecPerChunk = WHISPER_MAX_BYTES / Math.max(bytesPerSec, 1);
-
-  const boundaries: number[] = [];
-  let lastBoundary = 0;
-  for (const s of silenceStarts) {
-    if (s - lastBoundary >= maxSecPerChunk * 0.7) {
-      // prefer splitting at silence if we're within a reasonable range
-      boundaries.push(s);
-      lastBoundary = s;
-    }
-  }
-  // Fill any remaining gap with forced splits
-  while (lastBoundary + maxSecPerChunk < total) {
-    lastBoundary += maxSecPerChunk;
-    boundaries.push(lastBoundary);
-  }
-  boundaries.push(total);
-
-  const chunksDir = path.join(workDir, "audio-chunks");
-  ensureDir(chunksDir);
-  const chunks: Array<{ file: string; offset: number }> = [];
-  let start = 0;
-  for (let i = 0; i < boundaries.length; i++) {
-    const end = boundaries[i];
-    const dur = end - start;
-    if (dur <= 0.1) {
-      start = end;
-      continue;
-    }
-    const file = path.join(chunksDir, `chunk-${String(i).padStart(3, "0")}.ogg`);
-    runFfmpeg(
-      [
-        "-ss",
-        String(Math.max(0, start - CHUNK_OVERLAP_SEC)),
-        "-t",
-        String(dur + CHUNK_OVERLAP_SEC),
-        "-i",
-        audioFile,
-        "-c:a",
-        "copy",
-        file,
-      ],
-      { silent: true }
-    );
-    chunks.push({ file, offset: Math.max(0, start - CHUNK_OVERLAP_SEC) });
-    start = end;
-  }
-  return chunks;
-}
-
-function dedupeOverlap(words: TranscriptWord[]): TranscriptWord[] {
-  const sorted = words.slice().sort((a, b) => a.start - b.start);
-  const out: TranscriptWord[] = [];
-  for (const w of sorted) {
-    const last = out[out.length - 1];
-    if (
-      last &&
-      last.text.toLowerCase() === w.text.toLowerCase() &&
-      Math.abs(last.start - w.start) < 0.5
-    ) {
-      continue;
-    }
-    out.push(w);
-  }
-  return out;
+  return { words, language: data.result.language, duration: probeVideoInfo(mediaFile).duration };
 }
 
 function wordsToSrt(words: TranscriptWord[]): string {
@@ -1366,6 +1197,10 @@ function computeKeepRanges(
   duration: number
 ): Array<[number, number]> {
   const cuts: Array<[number, number]> = [];
+  if (words.length > 0) {
+    cuts.push([0, words[0].start - PAUSE_KEEP_SEC]);
+    cuts.push([words[words.length - 1].end + PAUSE_KEEP_SEC, duration]);
+  }
   for (const w of words) {
     const token = w.text.toLowerCase().replace(/[^a-z\s']/g, "").trim();
     if (FILLER_WORDS.has(token)) {
@@ -1893,12 +1728,9 @@ function readVoiceMd(): string {
 }
 
 function readBrandContext(): string {
-  // Short inline brand summary — Plepic strategy + ICP + pillars.
   return [
-    "Plepic OÜ — agentic-coding training for software agencies (10–50 employees) in Nordic-Baltic region.",
-    "YouTube channel @plepic-agentic, content = tutorial / walkthrough screen recordings of Claude Code workflows, plus short vlogs.",
-    "ICP: software agency owners, CEOs, senior developers. They care about winning tenders, delivering faster, credibility with enterprise clients.",
-    "Content pillars (LinkedIn): Opinion (takes on incentive alignment) + Community (moments from meetups). YouTube pillar: practical how-to + agentic workflow demos.",
+    fs.readFileSync(STRATEGY_DOC, "utf8"),
+    "YouTube channel @plepic-agentic, in English: Shorts and walkthroughs of real agentic engineering work.",
     "CTA target: plepic.com/training. Always append ?utm_source=youtube&utm_content=<slug>.",
     "Banned marketing clichés: listed in system prompt. Hard fail.",
   ].join("\n");
@@ -1909,8 +1741,7 @@ function readBrandContext(): string {
 // Re-Whisper the rendered video and compare each ASS cue's start time
 // against the audio word that should land there. Asserts avg drift < 300ms
 // and max drift < 1500ms; on failure writes sync-report.json and throws.
-// Costs ~30s + ~$0.005/run; skipped when WHISPER_MOCK=1 (don't burn API
-// budget in tests) and when there are no captions to verify.
+// Skipped when WHISPER_MOCK=1 and when there are no captions to verify.
 async function verifySyncOrThrow(
   videoFile: string,
   assPath: string,
@@ -1925,21 +1756,8 @@ async function verifySyncOrThrow(
     return;
   }
 
-  const audioPath = path.join(workDir, "edited-audio.ogg");
-  console.log("verifySync: extracting audio from rendered video...");
-  runFfmpeg(
-    [
-      "-i", videoFile,
-      "-vn", "-ac", "1", "-ar", "16000",
-      "-c:a", "libopus", "-b:a", "32k",
-      audioPath,
-    ],
-    { silent: true }
-  );
-
   console.log("verifySync: re-transcribing rendered audio...");
-  const res = await callWhisper(audioPath);
-  const editedWords = res.words;
+  const editedWords = callWhisper(videoFile, workDir).words;
 
   const ass = fs.readFileSync(assPath, "utf8");
   const cueLines = ass.split("\n").filter((l) => l.startsWith("Dialogue:"));
